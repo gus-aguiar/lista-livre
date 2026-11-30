@@ -1722,3 +1722,9 @@ body {
     display: none;
   }
 }
+
+.attribution {
+  font-size: 0.78rem;
+  color: var(--muted, #666);
+  margin: 0.5rem 0 0;
+}

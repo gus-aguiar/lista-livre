@@ -14,6 +14,9 @@ export function createApp(options = {}) {
     dataPath:
       options.dataPath ||
       env.QUESTIONS_PATH ||
+      [resolve(dataDir, "bank.json"), resolve(dataDir, "questions.json")].find(
+        existsSync,
+      ) ||
       resolve(dataDir, "questions.json"),
   });
   const demo = "demo" in options ? options.demo : demoConfig(env);

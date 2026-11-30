@@ -33,6 +33,11 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import "./style.css";
+const exam = (q) => (q.exam?.nome || "ENEM") + " " + q.year;
+const sourceNames = {
+  "enem-dev": "ENEM (INEP, via ENEM API)",
+  "inep-encceja": "ENCCEJA (INEP)",
+};
 const names = {
   matematica: "Matemática",
   linguagens: "Linguagens",
@@ -135,10 +140,16 @@ function App() {
       localStorage.setItem("lista-livre-theme", next);
     } catch {}
   }
-  const [stats, setStats] = useState({ total: 0, years: [], disciplines: [] }),
+  const [stats, setStats] = useState({
+      total: 0,
+      years: [],
+      disciplines: [],
+      sources: [],
+    }),
     [query, setQuery] = useState(""),
     [discipline, setDiscipline] = useState(""),
     [year, setYear] = useState(""),
+    [source, setSource] = useState(""),
     [page, setPage] = useState(1),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -175,7 +186,7 @@ function App() {
     const t = setTimeout(
       () =>
         api(
-          `/questions?${new URLSearchParams({ q: query, discipline, year, page, limit: 12 })}`,
+          `/questions?${new URLSearchParams({ q: query, discipline, year, source, page, limit: 12 })}`,
         )
           .then((data) => {
             if (active) {
@@ -195,7 +206,7 @@ function App() {
       active = false;
       clearTimeout(t);
     };
-  }, [query, discipline, year, page]);
+  }, [query, discipline, year, source, page]);
   useEffect(() => {
     localStorage.setItem("lista-livre-draft", JSON.stringify(list));
   }, [list]);
@@ -438,7 +449,23 @@ function App() {
                 <option key={y}>{y}</option>
               ))}
             </select>
-            <span className="source-pill">ENEM · Acervo público</span>
+            <select
+              id="filter-source"
+              name="source"
+              aria-label="Filtrar por prova"
+              value={source}
+              onChange={(e) => {
+                setSource(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">Todas as provas</option>
+              {(stats.sources || []).map((s) => (
+                <option key={s.id} value={s.id}>
+                  {sourceNames[s.id] || s.id} ({s.total})
+                </option>
+              ))}
+            </select>
           </div>
           <div className="suggestions">
             <span>Explore conexões</span>
@@ -493,7 +520,7 @@ function App() {
                     <GripVertical size={19} className="grip" />
                   </div>
                   <div className="exam-meta">
-                    ENEM {q.year} <span>•</span> Questão {q.index}
+                    {exam(q)} <span>•</span> Questão {q.index}
                     {q.language && ` · ${q.language}`}
                   </div>
                   <button
@@ -673,7 +700,7 @@ function App() {
                         className="selected-title"
                         onClick={() => q && setModal(q)}
                       >
-                        {q ? `ENEM ${q.year} · Questão ${q.index}` : id}
+                        {q ? `${exam(q)} · Questão ${q.index}` : id}
                       </button>
                       <div className="reorder">
                         <button
@@ -769,7 +796,7 @@ function App() {
                   {names[modal.discipline] || modal.discipline}
                 </div>
                 <h2>
-                  ENEM {modal.year} · Questão {modal.index}
+                  {exam(modal)} · Questão {modal.index}
                 </h2>
                 <QuestionBody q={modal} />
                 <details>
@@ -780,6 +807,18 @@ function App() {
                       ?.letter || "não disponível"}
                   </p>
                 </details>
+                {modal.rights?.attribution && (
+                  <p className="attribution">
+                    {modal.rights.attribution}{" "}
+                    <a
+                      href={modal.rights.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      CC BY-ND 3.0
+                    </a>
+                  </p>
+                )}
                 <a
                   href={modal.sourceUrl || "https://enem.dev"}
                   target="_blank"
@@ -938,11 +977,14 @@ function App() {
                 <h3>
                   {i + 1}.{" "}
                   <span>
-                    ENEM {q.year} · {names[q.discipline] || q.discipline} ·
-                    Questão {q.index}
+                    {exam(q)} · {names[q.discipline] || q.discipline} · Questão{" "}
+                    {q.index}
                   </span>
                 </h3>
                 <QuestionBody q={q} printing />
+                {q.rights?.attribution && (
+                  <p className="attribution">{q.rights.attribution}</p>
+                )}
               </section>
             ))}
             {answers && (
@@ -960,7 +1002,8 @@ function App() {
               </section>
             )}
             <footer>
-              Fonte: provas do INEP, disponibilizadas pela ENEM API (enem.dev).
+              Fonte: provas do INEP (ENEM via ENEM API, enem.dev; ENCCEJA),
+              licença CC BY-ND 3.0, texto sem alterações.
             </footer>
           </article>
         </div>

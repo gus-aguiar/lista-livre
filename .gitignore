@@ -10,6 +10,7 @@ test-results/
 *.log
 # Imported third-party content stays local; fetch with npm run import.
 data/questions.json
+data/bank.json
 data/manifest.json
 data/*.tmp
 data/sources/

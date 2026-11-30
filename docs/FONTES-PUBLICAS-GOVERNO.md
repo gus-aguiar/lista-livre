@@ -49,7 +49,7 @@ Fazer uma prova de conceito com o **ENCCEJA** (ensino médio, uma área, uma edi
 
 ## Prova de conceito: ENCCEJA 2022, Ciências Humanas (ensino médio)
 
-Status: importado só localmente em `data/sources/`, que fica fora do Git. **Não é carregado pelo app nem publicado na demo** até a decisão sobre o pedido ao INEP pelo Fala.BR.
+Status (2026-11-30): **publicado no acervo** a pedido do autor. `npm run bank` junta o ENEM com as fontes de `data/sources/` em `data/bank.json`, que é o acervo carregado pelo app. Só entram itens com `status: "revisado"` (25 deste caderno); os 5 `requer-figura` ficam fora. Cada questão leva `source`, `exam` e `rights.attribution`, mostrados no detalhe da questão e na folha impressa. Pedir a confirmação por escrito ao INEP pelo Fala.BR continua recomendado.
 
 - **Edição:** 2022 é a mais recente com cadernos publicados; de 2023 a 2025 o INEP só publicou gabaritos. A prova de conceito cobre um caderno: Ensino Médio, Prova IV, Ciências Humanas e suas Tecnologias, questões 31 a 60. Os outros cadernos da edição usam o mesmo importador, cada um com a sua configuração revisada.
 - **Como rodar:** `npm run import:encceja`. Requer `pdftotext` (poppler-utils).
@@ -85,3 +85,17 @@ Status: importado só localmente em `data/sources/`, que fica fora do Git. **Nã
 - [dados.gov.br](https://dados.gov.br/).
 - Rodapés: [IFSC](https://www.ifsc.edu.br/), [IFBA](https://portal.ifba.edu.br/), [IFRN](https://portal.ifrn.edu.br/).
 - [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm): arts. 6º, 7º, 8º, 29 e 46.
+
+## Acervo ampliado: o que entra e o que fica bloqueado (2026-11-30)
+
+| Fonte                                  | Licença                                      | Situação                                                                                                  |
+| -------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| ENEM (INEP, via enem.dev)              | CC BY-ND 3.0                                 | No acervo, agora com `source: "enem-dev"` e atribuição                                                    |
+| ENCCEJA 2022 EM, Ciências Humanas      | CC BY-ND 3.0                                 | **No acervo**: 25 questões revisadas                                                                      |
+| Outros cadernos do ENCCEJA 2022        | CC BY-ND 3.0                                 | Liberados pela licença; entram quando cada caderno tiver configuração revisada (`scripts/encceja/*.json`) |
+| ENADE, Revalida                        | CC BY-ND 3.0                                 | Liberados, prioridade baixa (nicho)                                                                       |
+| Fuvest, Unicamp, UERJ, UFRGS           | Sem licença / "todos os direitos reservados" | **Bloqueado** (texto); só gabarito/índice                                                                 |
+| OBMEP / OBM                            | © IMPA, direitos reservados                  | **Bloqueado** até autorização do IMPA                                                                     |
+| Concursos (Cebraspe, FGV, FCC, Vunesp) | Direitos das bancas                          | **Bloqueado**                                                                                             |
+
+CC BY-ND permite copiar e redistribuir o texto literal, inclusive com fim comercial, com atribuição. Não permite adaptar: por isso o importador recusa qualquer diferença de palavra contra o PDF e não reproduz figuras.
