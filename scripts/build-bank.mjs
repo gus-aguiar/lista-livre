@@ -1,0 +1,72 @@
+// Monta data/bank.json, o acervo carregado pelo app: ENEM (data/questions.json,
+// via `npm run import`) + fontes com licença ok importadas em data/sources/.
+// Toda questão sai com `source` e `rights.attribution`. De data/sources/ só
+// entram itens com status "revisado" (texto literal conferido contra o PDF);
+// "requer-figura" fica de fora porque a figura não é reproduzida.
+// Fontes permitidas: ver ALLOWED e docs/FONTES-PUBLICAS-GOVERNO.md.
+import { readFile, readdir, writeFile, rename } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Só fontes cuja licença permite reproduzir o texto (CC BY-ND do INEP).
+export const ALLOWED = new Set(["inep-encceja"]);
+
+export const ENEM_RIGHTS = {
+  basis: "licenca:CC-BY-ND-3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
+};
+
+export function tagEnem(item) {
+  return {
+    ...item,
+    source: item.source || "enem-dev",
+    rights: item.rights || {
+      ...ENEM_RIGHTS,
+      attribution: `INEP. ENEM ${item.year}, questão ${item.index}. Texto via ENEM API (enem.dev).`,
+    },
+  };
+}
+
+export function pickSource(file) {
+  if (!ALLOWED.has(file.source))
+    throw new Error(`Fonte não autorizada no acervo: ${file.source}`);
+  return file.items
+    .filter((item) => item.status === "revisado")
+    .map((item) => {
+      if (item.source !== file.source || !item.rights?.attribution)
+        throw new Error(`Questão ${item.id} sem origem ou atribuição.`);
+      return item;
+    });
+}
+
+export function buildBank(enem, sources) {
+  const items = [...enem.map(tagEnem), ...sources.flatMap(pickSource)];
+  const ids = new Set();
+  for (const { id } of items) {
+    if (ids.has(id)) throw new Error(`ID repetido: ${id}`);
+    ids.add(id);
+  }
+  return items;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const data = path.join(root, "data");
+  const enem = JSON.parse(
+    await readFile(path.join(data, "questions.json"), "utf8"),
+  );
+  const dir = path.join(data, "sources");
+  const names = (await readdir(dir).catch(() => []))
+    .filter((n) => n.endsWith(".json"))
+    .sort();
+  const sources = [];
+  for (const n of names)
+    sources.push(JSON.parse(await readFile(path.join(dir, n), "utf8")));
+  const bank = buildBank(enem, sources);
+  const target = path.join(data, "bank.json");
+  await writeFile(`${target}.tmp`, JSON.stringify(bank));
+  await rename(`${target}.tmp`, target);
+  const counts = {};
+  for (const q of bank) counts[q.source] = (counts[q.source] || 0) + 1;
+  console.log(JSON.stringify({ total: bank.length, porFonte: counts }));
+}

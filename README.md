@@ -32,6 +32,7 @@ git clone https://github.com/gus-aguiar/lista-livre.git
 cd lista-livre
 npm ci
 npm run import
+npm run bank   # junta ENEM + fontes revisadas de data/sources/ em data/bank.json
 npm run build
 npm start
 ```

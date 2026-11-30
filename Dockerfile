@@ -19,15 +19,16 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000 \
     DATA_DIR=/data \
-    QUESTIONS_PATH=/app/seed/questions.json
+    QUESTIONS_PATH=/app/seed/bank.json
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY server ./server
-# Question snapshot produced locally by `npm run import` (gitignored, not
-# fetched at build time). On first start the store indexes it into /data.
-COPY data/questions.json data/manifest.json ./seed/
+# Question bank produced locally by `npm run import` + `npm run bank`
+# (gitignored, not fetched at build time): ENEM plus licensed sources from
+# data/sources/. On start the store re-indexes it into /data when it changes.
+COPY data/bank.json data/manifest.json ./seed/
 RUN mkdir -p /data && chown node:node /data
 USER node
 VOLUME ["/data"]

@@ -96,12 +96,19 @@ export function createStore({ dbPath, dataPath }) {
           )
           .all()
           .map((r) => r.discipline),
+        sources: db
+          .prepare(
+            "SELECT json_extract(payload, '$.source') AS src, COUNT(*) AS n FROM questions WHERE src IS NOT NULL GROUP BY src ORDER BY n DESC, src",
+          )
+          .all()
+          .map((r) => ({ id: r.src, total: r.n })),
       };
     },
     questions({
       q = "",
       discipline = "",
       year = "",
+      source = "",
       page = 1,
       limit = 20,
     } = {}) {
@@ -125,6 +132,10 @@ export function createStore({ dbPath, dataPath }) {
       if (discipline) {
         where.push("discipline = ?");
         args.push(String(discipline));
+      }
+      if (source) {
+        where.push("json_extract(payload, '$.source') = ?");
+        args.push(String(source));
       }
       if (year) {
         where.push("year = ?");

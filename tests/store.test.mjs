@@ -70,6 +70,7 @@ test("filtros, paginação e estatísticas", (t) => {
     total: 3,
     years: [2024, 2023],
     disciplines: ["Biologia", "Matemática"],
+    sources: [],
   });
 });
 test("listas persistem após reabrir banco e mantêm ordem de questões", (t) => {
