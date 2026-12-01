@@ -86,7 +86,7 @@ Fontes das questões:
 - **ENCCEJA, ENADE e Revalida**: importados direto dos PDFs oficiais do INEP, sob [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR). O texto é literal, com atribuição em cada questão, e as figuras de terceiros não são reproduzidas ([detalhes](docs/FONTES-PUBLICAS-GOVERNO.md)).
 - **Fuvest, Unicamp, OAB e POSCOMP**: essas fontes **não têm licença aberta**. Vêm de datasets públicos, são importadas por decisão do autor e levam atribuição e marcação em cada questão. Ficam desligadas por padrão (`ENABLED_RESTRICTED_SOURCES`), e quem detém os direitos pode pedir remoção em `/direitos` ([detalhes](docs/FONTES-RESTRITAS.md)). [Fontes, atribuição e limites do acervo](docs/SOURCES.md) registram a procedência. O Lista Livre não é afiliado ao INEP ou ao MEC.
 
-As hashtags temáticas são sugestões automáticas por palavras-chave, não classificação pedagógica oficial. Imagens continuam hospedadas na origem e precisam de internet. Conteúdo com problemas conhecidos é sinalizado; confira a questão antes de distribuir. A impressão aguarda as figuras e informa se alguma não carregou.
+As hashtags temáticas são sugestões automáticas por palavras-chave, não classificação pedagógica oficial. As imagens das questões do ENEM são servidas pelo próprio servidor depois de `npm run import:imagens` (STRATEGY H4); a que não foi baixada continua vindo da enem.dev. Conteúdo com problemas conhecidos é sinalizado; confira a questão antes de distribuir. A impressão aguarda as figuras e informa se alguma não carregou.
 
 ## Uso local e manutenção
 

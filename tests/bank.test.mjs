@@ -148,3 +148,21 @@ test("fonte restrita exige marca e só indexa se habilitada", (t) => {
   assert.equal(on.question("fuvest-2024-1").source, "fuvest");
   assert.equal(on.stats().total, 2);
 });
+
+test("H4: imagem do ENEM baixada vira /media/enem; ausente continua remota", async () => {
+  const { localizeImages } = await import("../scripts/build-bank.mjs");
+  const { localName } = await import("../scripts/import-enem-images.mjs");
+  const a = "https://enem.dev/2023/questions/1/a.png";
+  const b = "https://enem.dev/2023/questions/1/b.png";
+  const q = localizeImages(
+    {
+      context: `Veja ![](${a}) e ![](${b})`,
+      files: [a],
+      alternatives: [{ letter: "A", file: b }],
+    },
+    (name) => name === localName(a),
+  );
+  assert.equal(q.context, `Veja ![](/media/enem/${localName(a)}) e ![](${b})`);
+  assert.deepEqual(q.files, [`/media/enem/${localName(a)}`]);
+  assert.equal(q.alternatives[0].file, b);
+});

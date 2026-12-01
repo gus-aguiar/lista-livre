@@ -8,6 +8,8 @@ import { readFile, readdir, writeFile, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { keywordTags } from "./tags.mjs";
+import { localName } from "./import-enem-images.mjs";
+import { existsSync } from "node:fs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Só fontes cuja licença permite reproduzir o texto (CC BY-ND do INEP).
@@ -26,6 +28,30 @@ export const ENEM_RIGHTS = {
   basis: "licenca:CC-BY-ND-3.0",
   licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
 };
+
+// H4: imagem do ENEM baixada para data/media/enem passa a ser servida daqui;
+// a que faltar continua apontando para a origem.
+export function localizeImages(item, has) {
+  const swap = (url) =>
+    /^https:\/\/enem\.dev\//.test(url || "") && has(localName(url))
+      ? `/media/enem/${localName(url)}`
+      : url;
+  const md = (t) =>
+    String(t || "").replace(
+      /(!\[[^\]]*\]\()(https?:\/\/[^)\s]+)(\))/g,
+      (m, a, u, b) => a + swap(u) + b,
+    );
+  return {
+    ...item,
+    context: md(item.context),
+    alternativesIntroduction: md(item.alternativesIntroduction),
+    files: (item.files || []).map(swap),
+    alternatives: (item.alternatives || []).map((a) => ({
+      ...a,
+      file: a.file ? swap(a.file) : a.file,
+    })),
+  };
+}
 
 export function tagEnem(item) {
   return {
@@ -75,9 +101,10 @@ export function dedupeByText(items) {
   });
 }
 
+let hasEnemImage = () => false;
 export function buildBank(enem, sources) {
   const items = [
-    ...enem.map(tagEnem),
+    ...enem.map(tagEnem).map((q) => localizeImages(q, hasEnemImage)),
     // Mesmas hashtags por palavra-chave do ENEM em todas as fontes.
     ...dedupeByText(sources.flatMap(pickSource)).map((q) => ({
       ...q,
@@ -104,6 +131,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sources = [];
   for (const n of names)
     sources.push(JSON.parse(await readFile(path.join(dir, n), "utf8")));
+  const enemDir = path.join(data, "media/enem");
+  hasEnemImage = (name) => existsSync(path.join(enemDir, name));
   const bank = buildBank(enem, sources);
   const target = path.join(data, "bank.json");
   await writeFile(`${target}.tmp`, JSON.stringify(bank));

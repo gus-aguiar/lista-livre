@@ -19,7 +19,7 @@ Todas as fontes passam por `npm run bank`, que gera `data/bank.json`. Cada quest
 
 Os arquivos de questões e o manifesto são gerados por `npm run import` e não fazem parte da distribuição do código. A licença MIT do aplicativo não se aplica aos materiais importados.
 
-O manifesto `data/manifest.json` registra a data exata de coleta, edições, total e distribuição por área. `data/questions.json` é o snapshot local: pesquisar não depende da disponibilidade da API. As imagens continuam hospedadas na origem e exigem conexão.
+O manifesto `data/manifest.json` registra a data exata de coleta, edições, total e distribuição por área. `data/questions.json` é o snapshot local: pesquisar não depende da disponibilidade da API. As imagens do ENEM podem ser baixadas para `data/media/enem/` com `npm run import:imagens`, que faz uma requisição por vez com pausa e pode ser retomado. O `npm run bank` troca a URL remota pela local quando o arquivo existe.
 
 ## Importação reproduzível
 

@@ -43,7 +43,7 @@ The browser test uses `CHROME_PATH`, an installed `/usr/bin/google-chrome`, or P
 
 React + Vite, Express, Node's built-in SQLite with FTS5. Fonts are bundled locally. See [API documentation](docs/API.md), [data provenance](docs/SOURCES.md), and [contribution guide](CONTRIBUTING.md).
 
-This is a local-first, single-user MVP. There is no authentication or account isolation. By default the server binds to loopback only (`HOST=127.0.0.1`); for a public instance use the demo mode described in [Deploy](#deploy). Question images remain remote. Subject tags are automatic keyword-based suggestions, not official classifications. Review questions before distributing worksheets.
+This is a local-first, single-user MVP. There is no authentication or account isolation. By default the server binds to loopback only (`HOST=127.0.0.1`); for a public instance use the demo mode described in [Deploy](#deploy). ENEM question images are served from the local snapshot after `npm run import:imagens` (STRATEGY H4); any image not downloaded is still loaded from enem.dev. Subject tags are automatic keyword-based suggestions, not official classifications. Review questions before distributing worksheets.
 
 After importing, restart the server to reindex. Preserve the question years referenced by saved lists. Back up `data/` with the server stopped.
 
