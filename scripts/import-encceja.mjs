@@ -241,7 +241,10 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     );
   // A conferência de literalidade usa as linhas já reemparelhadas (mesmos
   // tokens, ordem de leitura do caderno).
-  const paired = pairBareLetters(lines, config.letters);
+  // Hífen real no fim da linha: junta depois de tirar as linhas de figura, para
+  // os hashes de dropLineHashes continuarem valendo.
+  const joined = joinHyphenated(lines.join("\n")).split("\n");
+  const paired = pairBareLetters(joined, config.letters);
   const { body, alternatives } = splitAlternatives(paired, config.letters);
   const paragraphs = toParagraphs(body, {
     verse: review.verse,
@@ -349,11 +352,18 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   };
 }
 
+// "-remove-hyphens soft": só remove o hífen discricionário (quebra silábica
+// do diagramador). O padrão do poppler ("all") apagava também o hífen real de
+// palavra composta ou URL no fim da linha ("pronto-socorro" → "prontosocorro").
 function pdftotext(file, args) {
-  return execFileSync("pdftotext", [...args, file, "-"], {
-    encoding: "utf8",
-    maxBuffer: 32 * 1024 * 1024,
-  });
+  return execFileSync(
+    "pdftotext",
+    ["-remove-hyphens", process.env.PDFTOTEXT_HYPHENS || "soft", ...args, file, "-"],
+    {
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+    },
+  );
 }
 
 export function skippedQuestion(raw, config) {
@@ -480,6 +490,24 @@ export function withParagraphBreaks(text, lines) {
     out.push(line);
   }
   return out.join("\n");
+}
+
+// Linha que termina em hífen real ("pronto-") recebe a primeira palavra da
+// linha seguinte, sem espaço ("pronto-socorro"). Só junta tokens; não troca
+// nem remove caractere.
+export function joinHyphenated(text) {
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length - 1; i++) {
+    if (!/[\p{L}\p{N}/.]-$/u.test(lines[i].trimEnd())) continue;
+    const next = lines[i + 1].trimStart();
+    if (!next) continue;
+    const [first, ...rest] = next.split(/\s+/);
+    if (process.env.DEBUG_JOINS)
+      console.error(`JOIN ${lines[i].trimEnd().split(/\s+/).pop()}${first}`);
+    lines[i] = lines[i].trimEnd() + first;
+    lines[i + 1] = rest.join(" ");
+  }
+  return lines.join("\n");
 }
 
 export function extractPages(file, config) {

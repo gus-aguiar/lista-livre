@@ -336,3 +336,16 @@ test("letras soltas do Revalida são reemparelhadas com os textos", async () => 
   ];
   assert.deepEqual(pairBareLetters(long), long);
 });
+
+test("hífen real no fim da linha junta a palavra seguinte sem espaço", async () => {
+  const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    joinHyphenated(
+      "vai ao pronto-\nsocorro com dor\nhttps://x.br/a-\nb-c. Acesso",
+    ),
+    "vai ao pronto-socorro\ncom dor\nhttps://x.br/a-b-c.\nAcesso",
+  );
+  // Travessão isolado ou linha vazia em seguida: não mexe.
+  assert.equal(joinHyphenated("texto -\nsegue"), "texto -\nsegue");
+  assert.equal(joinHyphenated("fim-\n\ncomeço"), "fim-\n\ncomeço");
+});

@@ -136,7 +136,7 @@
       "reviewedSha256": "285faa8d5e3dfc46e6663bdf99fd099747570c7a40299c2bc5a4072ca92c85e7"
     },
     "20": {
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "11af842d1976b516a55ac93a95a508fb8962f65dea9ffdaf5ef9d550651a60a3"
     },
     "21": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -154,14 +154,14 @@
     },
     "25": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "cd114837031b556ab8f4ce631bd0d7579264604c29bc0f256de4d24730fdefbe"
     },
     "26": {
       "dropLineHashes": ["07d9083515116ee3"],
       "reviewedSha256": "817088a3c6b409a1642db32dd479adfeb238ca1accb384710757caf3f4aa3fc7"
     },
     "27": {
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "24cc6ff3192cd0dc128224b51e3b8b3202620a5ea087907246176f053be0f001"
     },
     "28": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -191,14 +191,14 @@
     },
     "35": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha em 'Sentindo-se'; texto não seria literal"
+      "reviewedSha256": "9accc0a9b70d171e538afccfd0c14635bc934babc4ac5674b130687d0b5fed9e"
     },
     "36": {
       "reviewedSha256": "e99cca56ea0d62eedf31ab13f93340f98d0437579bdb451213e78b24691dfb25"
     },
     "37": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "b03e36d99f3ab01c9bcb0c643cf95a536297cf0a0c9a7084ed67c66e2013e7dd"
     },
     "38": {
       "reviewedSha256": "f43824c1735bf79a679f625943740f4cca7b42a22ecc0d452e1ed6a850c4d12d"
@@ -209,11 +209,11 @@
     },
     "40": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "67aed42bb031b783970475688d2bdd53e6c7aba7d010fb1d3b3ea74787ab3a58"
     },
     "41": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "b5bf07d77799c46f4d0e859156d67dde161bb9d327be8fd4a1a9ec375ba6e570"
     },
     "42": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -221,7 +221,7 @@
     },
     "43": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "017fdd481d7cbb1d9ebe69095ba3b1bbfe5836b33b81baebd68f8660ab278ae1"
     },
     "44": {
       "dropLineHashes": ["07d9083515116ee3"],

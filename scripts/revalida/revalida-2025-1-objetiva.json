@@ -20,8 +20,16 @@
     "sha256": "4f9ce7b7da42ca450780e7693bb9027dbd9643faad4216cc1f1612d0f9208dec",
     "formato": "grade"
   },
-  "letters": ["A", "B", "C", "D"],
-  "expectedNumbers": [1, 100],
+  "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "expectedNumbers": [
+    1,
+    100
+  ],
   "crop": {
     "top": 80,
     "height": 740,
@@ -97,7 +105,9 @@
       "reviewedSha256": "001f2188be5b086fc979a622ac6cf1b75b22fca6f456371d61468f369e5c1247"
     },
     "4": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "titleLines": 9,
       "reviewedSha256": "9110d616d96f1fc32ec456a34f2c25c3aa3bdbda5a7c6c5f19f4b33112e0864e"
     },
@@ -111,7 +121,9 @@
       "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
     },
     "8": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "594f5edb2ed659d1efa9575517be33234850165ac08fa3b9f3d242fd4a2145c1"
     },
     "9": {
@@ -167,8 +179,11 @@
         "22452b43ba375af9",
         "016e2832be6e2b69",
         "c404e24ab44cabc5",
-        "7e2dbc4cf1b6e375",
-        "63a736741da02024",
+        "5fd6ccf76558062d",
+        "cee1e3ac0396e29f",
+        "a8dc603ceab6063b",
+        "bcd8ad152c57becd",
+        "48083e72451947df",
         "5cec11ff2874756e",
         "5cec11ff2874756e",
         "849dadab3b1196eb",
@@ -196,7 +211,9 @@
       "reviewedSha256": "a7776a305f73bcba0619d89df6ca55cb1cbb10372bb6ab3bda7e753a969c8134"
     },
     "23": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "4bd7ff96a66ba0e94bedbbf46ac88fad7cfc47af70953136187a1e052a812468"
     },
     "24": {
@@ -207,9 +224,6 @@
     },
     "26": {
       "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
-    },
-    "27": {
-      "skip": "hífen de palavra composta perdido na quebra de linha (ântero-superior)"
     },
     "28": {
       "skip": "parágrafo falso após a primeira linha (entrelinha dupla)"
@@ -289,21 +303,22 @@
       "reviewedSha256": "d47c0676bec4224e5abbb492eb282f13935d767ed5d717e651f031da3b0e5211"
     },
     "38": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "d0ccb8c86662d1c935b0413ab7edc58f026e7e4b758b769104a7aabec69e319a"
     },
     "39": {
       "reviewedSha256": "b76a57c41f2903f715e31bfd7e2397d1e77943ae75a68a914239e1013d25505d"
-    },
-    "40": {
-      "skip": "hífen de palavra composta perdido na quebra de linha (anti-inflamatório)"
     },
     "41": {
       "titleLines": 10,
       "reviewedSha256": "949f32fc8bbe384e2cd8d59ca68ace1eee85bf4d93f1b8b7fe94a546e31638c3"
     },
     "42": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "1f4bb2dfe781c61801fe32308caf6fe418fe9b951009da26fc36ec7885d95216"
     },
     "43": {
@@ -457,7 +472,9 @@
       "reviewedSha256": "1b30bbd244ce1a960305a2f06e18de7784c87bf8ba187e241428f471ae9e8493"
     },
     "57": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "a89838b687727497cd04b201e735f09eaefe5a5edb665ac8f7c41a75dac1b4de"
     },
     "58": {
@@ -596,7 +613,9 @@
       "reviewedSha256": "33240d0d2e7cdc2b477ba944b469c1adc0c7b01af9ede17a442177a30f4fb285"
     },
     "97": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "d4569948451320812e144814706ded77c5747b7e87308584e15202d181210e86"
     },
     "98": {
@@ -606,8 +625,16 @@
       "reviewedSha256": "b550563931cfdddc1f57b9b9d24ef2757ba56447ff55a62305982af89f54fcc6"
     },
     "100": {
-      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "dropLineHashes": [
+        "a58fd84dd8c376ec"
+      ],
       "reviewedSha256": "36a7387025bfeeb0434c0923062ca3897cadc1f3e4ecb19b580e8c7b6fa0349f"
+    },
+    "27": {
+      "reviewedSha256": "a22b90b0c7d2dfbd4b82c664533c0b879710ecf71c70844e331db9a77ba4efd7"
+    },
+    "40": {
+      "reviewedSha256": "3f67e0a13abf3bbd479db7e421b566b1d216b969ed3738a805276be2e99e2e9c"
     }
   }
 }

@@ -126,7 +126,7 @@
     },
     "17": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "47c70951dc8b0d3de68625b074f10cedc50e4fa6cc69f8e5c1a128c09e3e17f2"
     },
     "18": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -142,7 +142,7 @@
       "reviewedSha256": "14553f489edffa659f3c7d4721cf517fc63fe8cbe54cc55437f6eb9c2856e81a"
     },
     "19": {
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "6cbb05ef54e228eeb3cdf33b2db43d72f6743bbefe1e85591c8068353ecd1fc6"
     },
     "20": {
       "dropLineHashes": [
@@ -169,7 +169,7 @@
     },
     "21": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "d9de8ccd2f1de9c4078cd75781d8664f1f01ff28f4d1b605b08c6d08b6c6e19f"
     },
     "22": {
       "reviewedSha256": "66f9b9d48993aa7992fb124c0f86e85ca82a661c26ef0e79570b872c9770f154"
@@ -243,7 +243,9 @@
     },
     "31": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://sebrae.com.br/sites/PortalSebrae/artigos/como-implementar-a- melhoria-continua-na-industria-de-base-tecnologica. Acesso em: 17 maio 2025 (adaptado).",
+      "reviewedSha256": "b3f80231f9b4138ac1665945cbbb600b910ef20217d2bbc25e391b06a8d3e817"
     },
     "32": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -314,7 +316,7 @@
     },
     "45": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "35a80c6ba524a0d520a99afa7ab86da6b58421dd133543fae57b74c99a1c32cc"
     }
   }
 }

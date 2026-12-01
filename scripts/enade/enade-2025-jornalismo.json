@@ -202,7 +202,7 @@
     },
     "38": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "reviewedSha256": "cceeae5202d9a8119dd21e42c7da77fbe07622a27940d3f2014d5e378fe7f4d9"
     },
     "39": {
       "reviewedSha256": "bf7ea6e7432d6339037de34b4f035173932352db18681fde784e1cb7de4b4d8a"
