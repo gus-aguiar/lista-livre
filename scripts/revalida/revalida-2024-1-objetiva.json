@@ -181,9 +181,6 @@
     "31": {
       "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
     },
-    "32": {
-      "skip": "hífen de quebra de linha perdido na extração (palavra unida)"
-    },
     "33": {
       "reviewedSha256": "d078468750f12aab6707b8ea1060f6eba5b06f2d721770b2a111c0ffd4b24aa8"
     },
@@ -328,9 +325,6 @@
       ],
       "reviewedSha256": "fd07fc8579374ff6f8d048099232b5c764f6a4daf051cd7a42cf5561664750fc"
     },
-    "71": {
-      "skip": "hífen de quebra de linha perdido na extração (palavra unida)"
-    },
     "72": {
       "reviewedSha256": "cb975df215f13f182cd5ff59cb0287961d2d8682d305cefac79b23e5219dd3b7"
     },
@@ -420,6 +414,12 @@
     },
     "100": {
       "reviewedSha256": "991ecde8891b8f8659fe2c1f8bc79eb2272dcf85474d7a860483082cad826231"
+    },
+    "32": {
+      "reviewedSha256": "1c9d5583a5bc1742a266b636a6ec31059758a789bbc86e8bfabc6802855b4c21"
+    },
+    "71": {
+      "reviewedSha256": "b45456b9d6db001a9e6d584484d9ed047dfff34fc396f644308156962f515a52"
     }
   }
 }

@@ -215,7 +215,7 @@
       "skip": "letra de música (estrofes) seguida de parágrafo em prosa no texto de apoio: sem verse as estrofes viram prosa; com verse a prosa ganha quebras de linha do diagramador"
     },
     "36": {
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+      "reviewedSha256": "49a67d5614287a97cfd5d0e3ef2dd00a431acfe64806cdc199a6b120cf0ce9f3"
     },
     "37": {
       "reviewedSha256": "13febb2e8a4205e9761d3cc9c1ca52cb9f71959e6869e073059a86be11ea7024"
@@ -238,7 +238,9 @@
     },
     "42": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito (leao-de-prata); além disso tem figura de terceiros (Disponível em: https://www.youtube.com. Acesso em: 23 ago. 2025.)"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.youtube.com. Acesso em: 23 ago. 2025.",
+      "reviewedSha256": "6f47d7c49442a72415b83b43e1a531eaa8f382e7250ee6e00db36512cf68855c"
     },
     "43": {
       "reviewedSha256": "e9283542547e9c510b7044455e75b56dc8ef371070fa69899f6629fa992132d1"

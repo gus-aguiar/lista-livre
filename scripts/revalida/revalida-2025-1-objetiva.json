@@ -167,8 +167,11 @@
         "22452b43ba375af9",
         "016e2832be6e2b69",
         "c404e24ab44cabc5",
-        "7e2dbc4cf1b6e375",
-        "63a736741da02024",
+        "5fd6ccf76558062d",
+        "cee1e3ac0396e29f",
+        "a8dc603ceab6063b",
+        "bcd8ad152c57becd",
+        "48083e72451947df",
         "5cec11ff2874756e",
         "5cec11ff2874756e",
         "849dadab3b1196eb",
@@ -207,9 +210,6 @@
     },
     "26": {
       "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
-    },
-    "27": {
-      "skip": "hífen de palavra composta perdido na quebra de linha (ântero-superior)"
     },
     "28": {
       "skip": "parágrafo falso após a primeira linha (entrelinha dupla)"
@@ -294,9 +294,6 @@
     },
     "39": {
       "reviewedSha256": "b76a57c41f2903f715e31bfd7e2397d1e77943ae75a68a914239e1013d25505d"
-    },
-    "40": {
-      "skip": "hífen de palavra composta perdido na quebra de linha (anti-inflamatório)"
     },
     "41": {
       "titleLines": 10,
@@ -608,6 +605,12 @@
     "100": {
       "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "36a7387025bfeeb0434c0923062ca3897cadc1f3e4ecb19b580e8c7b6fa0349f"
+    },
+    "27": {
+      "reviewedSha256": "a22b90b0c7d2dfbd4b82c664533c0b879710ecf71c70844e331db9a77ba4efd7"
+    },
+    "40": {
+      "reviewedSha256": "3f67e0a13abf3bbd479db7e421b566b1d216b969ed3738a805276be2e99e2e9c"
     }
   }
 }

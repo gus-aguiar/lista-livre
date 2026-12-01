@@ -161,7 +161,7 @@
       "reviewedSha256": "1f74fea00a3447773f35209595dcd97f88e7de14d1b13de9fde49c092dbc8d7c"
     },
     "27": {
-      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): países-membros"
+      "reviewedSha256": "28c9f1eac2484d3c6dba4ce8e9e0f3a894d692bac2f66ede5a633dd9594abce8"
     },
     "28": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -189,14 +189,14 @@
       "reviewedSha256": "09d53c68e3382f9223af425f6c1ad473d8d8943e837f5993b606d5ae8cf40122"
     },
     "34": {
-      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): URL Barreiras-Tecnicas-ao- Comercio-Internacional"
+      "reviewedSha256": "ed2bb140a1dc8f4cebf61a4fc4ac4a21a4794b9d1762190763a72de402c1026b"
     },
     "35": {
       "dropLineHashes": ["07d9083515116ee3"],
       "reviewedSha256": "57fd6969404daee461c313a047d67d3814906a5c467ab9b3550bd36e70c4519d"
     },
     "36": {
-      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): mantiveram-se"
+      "reviewedSha256": "36cb3e8543c1c529dccd81f6c02b7b83be5928850936038272c0a103cc70e7c4"
     },
     "37": {
       "figure": true,
@@ -219,7 +219,7 @@
     },
     "42": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): Estados-membros"
+      "reviewedSha256": "fa7e611d13c99c68819826833587b8de6d4de2b6b15955224d03b72899ce7789"
     },
     "43": {
       "reviewedSha256": "bf39aef7f25ec07752acb7bff34efb773447497ab91ba8e51e03aab7593ccff5"

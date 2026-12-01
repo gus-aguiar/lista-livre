@@ -142,3 +142,14 @@ Busquei em Hugging Face, GitHub e Kaggle (API pública). **Nenhum dataset tem li
 - **Só repetem o INEP:** os datasets de ENEM e ENADE (maritaca-ai/enem, ENEM-VL no Kaggle). Melhor importar direto do PDF oficial.
 - **Só para conferir gabarito:** o ENEM Official Answer Keys (Kaggle, CC0) e os microdados do ENCCEJA 2022.
 - **Decisão do Gustavo:** pedido formal de licença à SBC para o POSCOMP.
+
+## Hífen de fim de linha (2026-12-01)
+
+O pdftotext agora roda com `-remove-hyphens soft`, que remove só o hífen discricionário (a quebra silábica do diagramador). Uma linha que termina em hífen real ("pronto-", URL) recebe a primeira palavra da linha seguinte sem espaço. Antes, o modo padrão apagava também o hífen real, e a palavra saía "prontosocorro". Isso excluía cerca de 60 questões, das quais 43 voltaram ao acervo depois da revisão.
+
+**Conferência:**
+
+- `DEBUG_JOINS=1` lista cada junção feita: são 14, todas em URLs de crédito.
+- Uma varredura no acervo não achou palavra com hífen silábico indevido.
+
+O único caso desse tipo, "acompanha-/mento" (Revalida 2024/2, questão 66), continua excluído.

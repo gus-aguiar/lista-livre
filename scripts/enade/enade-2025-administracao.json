@@ -94,7 +94,7 @@
       "reviewedSha256": "b0799bddc170faee7596f4f71db4a39228bb50e8dfa5e49cf986eaa39763e3d3"
     },
     "6": {
-      "skip": "extração do pdftotext perde o hífen da URL do crédito na quebra de linha (associado-a-45%)"
+      "reviewedSha256": "6b1ecf90c306a64823e733fdddac44943f6f60631fb66428e7b1badf896781fc"
     },
     "7": {
       "reviewedSha256": "ecc5df5e11d5bc7899955402b1ca7b472b937b9b535ca4d2e0335c835d2cfe86"
@@ -124,7 +124,17 @@
       "reviewedSha256": "754348bb2e249571160484c1d540e606cb014d17494e61e393a32b8a0644562d"
     },
     "14": {
-      "skip": "extração do pdftotext perde o hífen da URL do crédito na quebra de linha (com-deficiencia)"
+      "titleLines": 1,
+      "figures": [
+        {
+          "page": 12,
+          "x": 62,
+          "y": 348,
+          "w": 515,
+          "h": 208
+        }
+      ],
+      "reviewedSha256": "f5ee6138f3cd249ecf42febda651e6721a24fa65ed0b234b6eabd36111c41d87"
     },
     "15": {
       "dropLineHashes": ["07d9083515116ee3"],

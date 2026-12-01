@@ -24,6 +24,10 @@ Decisão do autor (2026-12-01): importar Fuvest, Unicamp, OAB e POSCOMP **assumi
 5. **Flag por fonte:** o servidor só indexa uma fonte restrita listada em `ENABLED_RESTRICTED_SOURCES`, por exemplo `fuvest,unicamp,oab-fgv,poscomp-sbc`. **Padrão: nenhuma.** Fonte desligada não entra no SQLite (busca, estatística, questão por id e listas) e suas imagens em `/media` dão 404. Remover uma prova inteira é tirar o id da variável e reiniciar o container.
 6. **Pedidos de autorização** redigidos em `docs/PEDIDOS-AUTORIZACAO.md`.
 
+## Estado em produção
+
+**Ligadas desde 2026-12-01**, pelo Gustavo: `ENABLED_RESTRICTED_SOURCES=fuvest,unicamp,oab-fgv,poscomp-sbc` no `/opt/lista-livre/.env`, com acervo público de 7395 questões. O `.env` anterior ficou em `/opt/lista-livre/.env.bak-2026-12-01`.
+
 ## Ligar em produção
 
 ```sh

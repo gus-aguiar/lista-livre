@@ -331,10 +331,13 @@
       "reviewedSha256": "4041303317c3e856f04c97e10e271e0c68ac893b487b278bb9f823d0c0dbf517"
     },
     "40": {
-      "skip": "crédito: a extração une a URL quebrada no hífen (\"faca-ginsu\" vira \"facaginsu\")"
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f0c2cb267c42903ff36a0a44c17decc0f7ad22115a35288fc57708be3802fa69"
     },
     "41": {
-      "skip": "charge de terceiros (mauricioferro.com.br); crédito com URL quebrada no hífen, que a extração une"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.mauricioferro.com.br/o-crescimento-expressivo-da-mediacao-para-resolucao-de-conflitos-empresariais/. Acesso em: 15 jun. 2025.",
+      "reviewedSha256": "0126d9dc044d940e17558cc4c2214f75256d813076ad02bef5a3dbea606e770c"
     },
     "42": {
       "dropLineHashes": ["07d9083515116ee3"],

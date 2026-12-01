@@ -116,7 +116,7 @@
       "reviewedSha256": "db32bf6818a048e7144536d79bb76dbdfb6333b769fd27089189782f78a173bb"
     },
     "17": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "b292900a1c5a050c0b7129dba4a80bf8534ea8a0706418b29a8e2529d26da507"
     },
     "18": {
       "reviewedSha256": "069f669882ca81b70c3d9fb594fb985651adf219424b451d93269e71ed56f0c5"
@@ -154,10 +154,10 @@
       "reviewedSha256": "806aa1789c9263c11e4eba15328eda3b17632626b091be3ae04cb60823009efd"
     },
     "26": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "3bebf91c03bed4ae511993dc5f7779b87f8e381f4932d922b860d6952113fb5e"
     },
     "27": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "skip": "caractere invisível (U+200C, zero width non-joiner) extraído no fim do crédito"
     },
     "28": {
       "figure": true,
@@ -166,11 +166,13 @@
       "reviewedSha256": "02047dfa4f688314a8d5a1e756d91c10b2079cb9098ba1d3aa9c57bb7f1f44db"
     },
     "29": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)",
-      "dropLineHashes": ["07d9083515116ee3"]
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://investnews.com.br/negocios/magalu-mira-expansao-com-vendas-de-celular-em-redes-de-alimentos/. Acesso em: 30 jul. 2025 (adaptado).",
+      "reviewedSha256": "8d1dcf1cea4a005cf59df67a60442eac64c189db3ba49f2976f90bd5d1ff097f"
     },
     "30": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "6838762b9e31799e5dc61538cf5c355afb13842f2dbbf60b580c8cb2a91211d1"
     },
     "31": {
       "reviewedSha256": "c42161563b0080d4f7f0195aed000dddc7713c08aefcfea18d024f2cbdadedcc"
@@ -179,10 +181,10 @@
       "reviewedSha256": "b7809a2e6dff9dba102646577d89d3aa8cf173ddee981c7ec3f8be5eef368976"
     },
     "33": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "590fc0983ede12c58e21836a48f98665469d786e7d66d2c1a43cb794d32126dd"
     },
     "34": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "13d6ec2bca8d2dbc68eae4e119c241217b0809ea22fbebd29ec674e34da15b62"
     },
     "35": {
       "reviewedSha256": "ed040a80b0ebd52a8bd4047ea1eb1305c5dd06de9105dc315a31148805c3e254"
@@ -211,8 +213,10 @@
       "reviewedSha256": "5ae74db30ce0e701f2346f27ab212f91178904ee93e53935084ca8bd141a7eb9"
     },
     "37": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)",
-      "dropLineHashes": ["07d9083515116ee3"]
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "KOTLER, P.; KELLER, K. Administração de marketing. 15. ed. São Paulo: Pearson Education do Brasil, 2018. p. 381 (adaptado).",
+      "reviewedSha256": "939313a1a00cb3d79aed93a7aebf343cf80b9c6d31ed8250dbdd3e6d5b7a9ee2"
     },
     "38": {
       "reviewedSha256": "b345a9dc2bfca475c2277ca496a4a03305f9924a4df738cd36844bf61ed44cf9"
@@ -261,7 +265,7 @@
       "reviewedSha256": "1d94d97370dd75a2684a936eec7996043875697bc26bbd4459f13d4ca1566e23"
     },
     "43": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+      "reviewedSha256": "f3b2d9ef7d95a146253c1f86bbf1772a4550e508a03dd22c6d679e168c68eaea"
     },
     "44": {
       "reviewedSha256": "38ae612fcd3763981c70544dc27764455d91b31f4b5362793bd0347d6d85b8be"

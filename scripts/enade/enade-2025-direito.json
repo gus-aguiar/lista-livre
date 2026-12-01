@@ -194,7 +194,7 @@
       "reviewedSha256": "bfac5542e60079e643dcd24fc68b2d1e8671709745406b1d1a2aa614977f7fa1"
     },
     "41": {
-      "skip": "pdftotext remove o hífen de quebra de linha na URL do crédito (destaca-aumento), texto não literal"
+      "reviewedSha256": "b3227751c0cfd355426758cbb91258cd006112c6a242825c2dc639ae19fd50e5"
     },
     "42": {
       "reviewedSha256": "918fe6617fac8873bcb78ebc3d4ccfad7c166f83d6b8eeb5055fe927dd9d3a82"

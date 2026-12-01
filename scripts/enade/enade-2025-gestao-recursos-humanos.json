@@ -87,7 +87,7 @@
       "reviewedSha256": "8fae59d507577561867df77e3e3adf1300ba036335111fb70f26396c4ff6cf73"
     },
     "4": {
-      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito (excesso-de-redes); texto não seria literal"
+      "skip": "formação geral: importada do caderno de Administração"
     },
     "5": {
       "reviewedSha256": "492b4550bf53250b02de7dfc572847f61114445ee0519ce37648ad8c03676758"
@@ -255,8 +255,10 @@
       "dropLineHashes": ["07d9083515116ee3"]
     },
     "32": {
-      "skip": "hífen de quebra de linha perdido na extração (URL do crédito); infográfico",
-      "dropLineHashes": ["07d9083515116ee3"]
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://dossies.agenciapatriciagalvao.org.br/violencia-em-dados/76-das-brasileiras-ja-sofreram-violencia-e-assedio-no-trabalho/. Acesso em: 30 jul. 2025.",
+      "reviewedSha256": "2fe4e83edf5f3532e76195ea7e105d24c46ea921546babcc404e83401c8c85d8"
     },
     "33": {
       "reviewedSha256": "ae4785c4199c696556ac87585f49a382ed168561b6f58184a4c6dac89c339d55"

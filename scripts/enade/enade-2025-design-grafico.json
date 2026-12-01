@@ -94,7 +94,7 @@
       "reviewedSha256": "8fae59d507577561867df77e3e3adf1300ba036335111fb70f26396c4ff6cf73"
     },
     "4": {
-      "skip": "URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "skip": "formação geral: importada do caderno de Administração"
     },
     "5": {
       "reviewedSha256": "492b4550bf53250b02de7dfc572847f61114445ee0519ce37648ad8c03676758"
@@ -142,7 +142,9 @@
     },
     "16": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "figura de terceiros (capas; Disponível em: jornalnota.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://jornalnota.com.br/2024/01/25/conheca-as-capas-de-torto-arado-de-itamar-vieira-junior-ao-redor-do-mundo/ Acesso em: 26 jun. 2025.",
+      "reviewedSha256": "b84c7bae6c1b22c4e13ce44567684f2da058297e4e8115da7825f32f7970ed25"
     },
     "17": {
       "reviewedSha256": "8cd82b60d36091222f2ab082d615dbb35e50cac97481f9ad0462755235c036f7"
@@ -152,7 +154,9 @@
       "reviewedSha256": "b28bff99bb944dc0b3528d1abccc83102e8c05e1e6dca8f37cfa8f7da27d8f34"
     },
     "19": {
-      "skip": "figura de terceiros (embalagens; Disponível em: g1.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://g1.globo.com/sp/sao-paulo/noticia/2022/09/21/procon-sp-notifica-nestle-por-venda-de-misturas-lacteas-a-base-de-soro-de-leite-com-embalagens-semelhantes-a-produtos-originais.ghtml. Acesso em: 21 jun. 2025.",
+      "reviewedSha256": "82de88f3d2146d22fbda92a9a263fb30635981e7212390250428d2a97746c811"
     },
     "20": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -206,24 +210,32 @@
       "reviewedSha256": "892f70b82a431ee205d897bb4681412f490841a36bfb16043748a7d97e0d3e98"
     },
     "31": {
-      "skip": "figura de terceiros (Disponível em: folha.uol.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www1.folha.uol.com.br/ilustrissima/2021/09/quis-homenagear-obra-genial-de-carlos-zefiro-em-meu-disco-diz-marisa-monte.shtml. Acesso em: 20 jun. 2025 (adaptado).",
+      "reviewedSha256": "15241e27c89fcb2fa891904524c384b747077356b7a33dbd98948eb4b1accb7a"
     },
     "32": {
       "dropLineHashes": ["07d9083515116ee3"],
       "reviewedSha256": "951e8ec7e695c0df7506ef0630e8e26b7737390496c0a69e446eda00e4f70585"
     },
     "33": {
-      "skip": "figura de terceiros (Disponível em: veja.abril.com.br; aeroin.net) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://aeroin.net/azul-tem-aviao-vermelho-para-nao-criar-briga-com-passageiros-de-parintins/. Acesso em: 5 ago. 2025. / Disponível em: https://turisnews.com.br/azul-apresenta-aeronave-com-duas-cores-em-homenagem-ao-festival-de-parintins/. Acesso em: 5 ago. 2025.",
+      "reviewedSha256": "9ec9e6cd42c611d758c153b1dabcb0933b12831d5fd95ae8796bc6b8e57ed091"
     },
     "34": {
       "dropLineHashes": ["07d9083515116ee3"],
       "skip": "expoente (250g/m²) perdido na extração"
     },
     "35": {
-      "skip": "figura de terceiros (Disponível em: mcb.org.br; textosdoberg.wordpress.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em:https://mcb.org.br/pt/pt/programacao/exposicoes/mostra-alex-wollner-brasil-design-visual/#gallery-71. Acesso em: 11 de jun. de 2025. / Disponível em: https://textosdoberg.wordpress.com/2018/08/11/o-vinil-faz-70/. Acesso em: 11 de jun. de 2025.",
+      "reviewedSha256": "3caceb7d46c8a6e343cb115c722063b697f5cfae447e14851be9958e958ea52e"
     },
     "36": {
-      "skip": "figura de terceiros (Disponível em: macmagazine.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://macmagazine.com.br/post/2022/11/09/atualizacao-do-spotify-para-apple-watch-traz-nova-interface/. Acesso em: 16 jun. 2025.",
+      "reviewedSha256": "e0cc71dd57172a92a2c24eb7d0c9e33be9ae2ad6f2f302d6544f288af7dc3728"
     },
     "37": {
       "dropLineHashes": ["07d9083515116ee3"],
@@ -248,7 +260,9 @@
     },
     "40": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "figura de terceiros (Disponível em: proceedings.blucher.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https:// www.proceedings.blucher.com.br/article-details/o-processo-de-criao-da-identidade-visual-do-centro-de-artesanato-de-pernambuco-8734. Acesso em: 17 jun. 2025 (adaptado).",
+      "reviewedSha256": "8f854dc72790f1014aa3b93d7fb0de54d47a761a666873beb2126c5c58fa5270"
     },
     "41": {
       "figure": true,
@@ -262,11 +276,15 @@
     },
     "43": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "figura de terceiros (Disponível em: tellus.org.br; epocanegocios.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://epocanegocios.globo.com/Empresa/noticia/2019/09/arquiteta-cria-um-clube-de-compartilhamento-de-copos.html. Acesso em: 5 ago. 2025.",
+      "reviewedSha256": "36b019061a3352479bf04478661ede793ac03033e9136540c6b909b8fcff3678"
     },
     "44": {
       "dropLineHashes": ["07d9083515116ee3"],
-      "skip": "figura de terceiros (Disponível em: g1.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://g1.globo.com/economia/midia-e-marketing/noticia/2016/08/bombril-muda-embalagem-apos-denuncia-de-falso-apelo-ecologico.html. Acesso em: 12 jun. 2025 (adaptado).",
+      "reviewedSha256": "e2cf0d49703c65391d9d5928d1d96506919a652a9cd7eea32e729b74f06f1f88"
     },
     "45": {
       "dropLineHashes": ["07d9083515116ee3"],
