@@ -32,7 +32,7 @@ test("acervo marca a origem do ENEM e só aceita itens revisados de fonte permit
   );
   assert.match(bank[0].rights.attribution, /INEP\. ENEM 2023, questão 1/);
   assert.throws(
-    () => pickSource({ source: "fuvest", items: [] }),
+    () => pickSource({ source: "cebraspe", items: [] }),
     /não autorizada/,
   );
   assert.throws(
@@ -102,4 +102,49 @@ test("Formação Geral repetida entre cursos entra uma vez", async () => {
     ),
     ["adm-1", "dir-16"],
   );
+});
+
+const restrita = (id) => ({
+  id,
+  year: 2024,
+  index: 1,
+  source: "fuvest",
+  status: "terceiros",
+  rights: { restricted: true, attribution: "Fuvest, 2024, questão 1." },
+  alternatives: [{ letter: "A", text: "a", isCorrect: true }],
+});
+
+test("fonte restrita exige marca e só indexa se habilitada", (t) => {
+  assert.throws(
+    () =>
+      pickSource({
+        source: "fuvest",
+        items: [{ ...restrita("f-1"), rights: { attribution: "x" } }],
+      }),
+    /sem marca/,
+  );
+  const dir = mkdtempSync(join(tmpdir(), "lista-restrita-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dataPath = join(dir, "bank.json");
+  writeFileSync(
+    dataPath,
+    JSON.stringify(
+      buildBank(
+        [{ id: "enem-1", year: 2022, index: 1, alternatives: [] }],
+        [{ source: "fuvest", items: [restrita("fuvest-2024-1")] }],
+      ),
+    ),
+  );
+  const off = createStore({ dbPath: ":memory:", dataPath });
+  t.after(() => off.close());
+  assert.equal(off.question("fuvest-2024-1"), null);
+  assert.equal(off.stats().total, 1);
+  const on = createStore({
+    dbPath: ":memory:",
+    dataPath,
+    enabledRestricted: ["fuvest"],
+  });
+  t.after(() => on.close());
+  assert.equal(on.question("fuvest-2024-1").source, "fuvest");
+  assert.equal(on.stats().total, 2);
 });

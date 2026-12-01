@@ -11,6 +11,15 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Só fontes cuja licença permite reproduzir o texto (CC BY-ND do INEP).
 export const ALLOWED = new Set(["inep-encceja", "inep-enade", "inep-revalida"]);
+// Fontes sem licença aberta, importadas por decisão do autor (scripts/import-hf.mjs).
+// Entram no arquivo do acervo marcadas com rights.restricted; o servidor só as
+// indexa se estiverem em ENABLED_RESTRICTED_SOURCES (padrão: nenhuma).
+export const RESTRICTED = new Set([
+  "fuvest",
+  "unicamp",
+  "oab-fgv",
+  "poscomp-sbc",
+]);
 
 export const ENEM_RIGHTS = {
   basis: "licenca:CC-BY-ND-3.0",
@@ -29,10 +38,15 @@ export function tagEnem(item) {
 }
 
 export function pickSource(file) {
-  if (!ALLOWED.has(file.source))
+  const restricted = RESTRICTED.has(file.source);
+  if (!ALLOWED.has(file.source) && !restricted)
     throw new Error(`Fonte não autorizada no acervo: ${file.source}`);
+  if (restricted && !file.items.every((i) => i.rights?.restricted))
+    throw new Error(
+      `Fonte restrita sem marca rights.restricted: ${file.source}`,
+    );
   return file.items
-    .filter((item) => item.status === "revisado")
+    .filter((item) => item.status === (restricted ? "terceiros" : "revisado"))
     .map((item) => {
       if (item.source !== file.source || !item.rights?.attribution)
         throw new Error(`Questão ${item.id} sem origem ou atribuição.`);

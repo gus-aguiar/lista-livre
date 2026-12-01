@@ -48,6 +48,10 @@ const sourceNames = {
   "inep-encceja": "ENCCEJA (INEP)",
   "inep-enade": "ENADE (INEP)",
   "inep-revalida": "Revalida (INEP)",
+  fuvest: "Fuvest",
+  unicamp: "Unicamp",
+  "oab-fgv": "OAB (FGV)",
+  "poscomp-sbc": "POSCOMP (SBC)",
 };
 const names = {
   matematica: "Matemática",
@@ -73,6 +77,7 @@ const names = {
   "publicidade-e-propaganda": "Publicidade e propaganda",
   "relacoes-internacionais": "Relações internacionais",
   medicina: "Medicina",
+  computacao: "Computação",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
@@ -643,7 +648,8 @@ function App() {
               rel="noreferrer"
             >
               INEP <ExternalLink size={11} />
-            </a>
+            </a>{" "}
+            · <a href="/direitos">Fontes, direitos e remoção</a>
           </p>
         </section>
         <aside className="builder">
@@ -840,13 +846,19 @@ function App() {
                 {modal.rights?.attribution && (
                   <p className="attribution">
                     {modal.rights.attribution}{" "}
-                    <a
-                      href={modal.rights.licenseUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      CC BY-ND 3.0
-                    </a>
+                    {modal.rights.restricted ? (
+                      <a href="/direitos">
+                        Sem licença aberta · direitos e remoção
+                      </a>
+                    ) : (
+                      <a
+                        href={modal.rights.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        CC BY-ND 3.0
+                      </a>
+                    )}
                   </p>
                 )}
                 <a
@@ -1032,8 +1044,9 @@ function App() {
               </section>
             )}
             <footer>
-              Fonte: provas do INEP (ENEM via ENEM API, enem.dev; ENCCEJA),
-              licença CC BY-ND 3.0, texto sem alterações.
+              Fontes e atribuições em cada questão. Provas do INEP sob CC BY-ND
+              3.0, texto sem alterações. Direitos e pedidos de remoção:
+              lista-livre/direitos.
             </footer>
           </article>
         </div>

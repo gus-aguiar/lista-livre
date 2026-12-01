@@ -64,3 +64,35 @@ test("API consulta questões e mantém ciclo de criação, edição e exclusão 
   assert.equal((await request(`/api/lists/${list.id}`, "DELETE")).status, 204);
   assert.equal((await (await request("/api/lists")).json()).length, 0);
 });
+
+test("imagens de fonte restrita só saem com a fonte habilitada", async (t) => {
+  const { mkdirSync } = await import("node:fs");
+  const dir = mkdtempSync(join(tmpdir(), "lista-media-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, "media", "bluex"), { recursive: true });
+  writeFileSync(join(dir, "media", "bluex", "fuvest-2024-1-0.png"), "x");
+  writeFileSync(join(dir, "media", "bluex", "unicamp-2024-1-0.png"), "x");
+  writeFileSync(join(dir, "bank.json"), "[]");
+  const serve = async (enabledRestricted) => {
+    const app = createApp({
+      dataPath: join(dir, "bank.json"),
+      dbPath: join(dir, `${enabledRestricted.join("_") || "none"}.sqlite`),
+      env: { MEDIA_DIR: join(dir, "media") },
+      enabledRestricted,
+    });
+    const server = await new Promise((r) => {
+      const s = app.listen(0, "127.0.0.1", () => r(s));
+    });
+    t.after(async () => {
+      await new Promise((r) => server.close(r));
+      app.locals.store.close();
+    });
+    const base = `http://127.0.0.1:${server.address().port}/media/bluex/`;
+    return async (f) => (await fetch(base + f)).status;
+  };
+  const off = await serve([]);
+  assert.equal(await off("fuvest-2024-1-0.png"), 404);
+  const fuvest = await serve(["fuvest"]);
+  assert.equal(await fuvest("fuvest-2024-1-0.png"), 200);
+  assert.equal(await fuvest("unicamp-2024-1-0.png"), 404);
+});

@@ -10,6 +10,14 @@ export function createApp(options = {}) {
   const env = options.env || process.env;
   const dataDir = env.DATA_DIR || resolve(root, "data");
   const store = createStore({
+    // Fontes sem licença aberta só aparecem se listadas aqui (ex.:
+    // "fuvest,unicamp,oab-fgv,poscomp-sbc"). Ver docs/FONTES-RESTRITAS.md.
+    enabledRestricted:
+      options.enabledRestricted ??
+      String(env.ENABLED_RESTRICTED_SOURCES || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
     dbPath: options.dbPath || resolve(dataDir, "app.sqlite"),
     dataPath:
       options.dataPath ||
@@ -115,6 +123,22 @@ export function createApp(options = {}) {
   app.use("/api", (_req, res) =>
     res.status(404).json({ error: "Endpoint não encontrado." }),
   );
+  // Imagens de fontes restritas só são servidas se a fonte estiver habilitada.
+  const restrictedMedia = {
+    bluex: ["fuvest", "unicamp"],
+    poscomp: ["poscomp-sbc"],
+  };
+  app.use("/media/:dir", (req, res, next) => {
+    const owners = restrictedMedia[req.params.dir];
+    if (!owners) return next();
+    const file = req.path.split("/").pop() || "";
+    const allowed = owners.some(
+      (s) =>
+        store.enabledRestricted.has(s) &&
+        (req.params.dir !== "bluex" || file.startsWith(`${s}-`)),
+    );
+    return allowed ? next() : res.status(404).end();
+  });
   // Figuras recortadas dos cadernos oficiais (scripts/import-encceja.mjs).
   app.use(
     "/media",
@@ -126,6 +150,9 @@ export function createApp(options = {}) {
   const dist = resolve(root, "dist");
   if (existsSync(resolve(dist, "index.html"))) {
     app.use(express.static(dist));
+    app.get("/direitos", (_req, res) =>
+      res.sendFile(resolve(dist, "direitos.html")),
+    );
     app.get("/{*path}", (_req, res) =>
       res.sendFile(resolve(dist, "index.html")),
     );
