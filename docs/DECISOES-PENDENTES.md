@@ -28,3 +28,23 @@ Já estava pendente: criar conta exige login seu.
 ## 6. Revalida 2025/2
 
 Só tem gabarito preliminar. Entra quando o INEP publicar o definitivo; nada a fazer até lá.
+
+## 7. Redação da Vision (STRATEGY.md)
+
+O STRATEGY ganhou um adendo em 2026-12-01: o acervo não é mais só ENEM, as fontes restritas não seguem a regra "mantém a licença de origem", e o veredito H6 foi contrariado pela BLUEX. A nova redação da Vision é sua.
+
+## 8. H1: classificar assuntos com LLM
+
+O STRATEGY aceita como etapa opcional, rotulada como sugestão. Exige chave de API paga, então fica com você. Hoje as hashtags vêm de regras de palavra-chave (`scripts/tags.mjs`), aplicadas a todas as fontes.
+
+## 9. Próximas importações do INEP
+
+- ENADE 2023: 35 cadernos.
+- ENADE de edições anteriores.
+- Edições do ENCCEJA anteriores a 2022 que tenham caderno publicado.
+
+O processo é o mesmo: uma config revisada por caderno. Diga se quer priorizar.
+
+## 10. Métricas (H9)
+
+`GET /api/metrics` é público e só mostra contagem agregada. Se preferir que fique restrito, dá para pôr atrás de um token.
