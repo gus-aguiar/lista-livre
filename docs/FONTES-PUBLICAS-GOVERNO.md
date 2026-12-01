@@ -111,4 +111,4 @@ CC BY-ND permite copiar e redistribuir o texto literal, inclusive com fim comerc
 
 Por caderno, o campo `foraDoAcervo` de `data/sources/<idPrefix>.json` lista número, status e motivo.
 
-**Limites conhecidos:** o pdftotext nem sempre separa parágrafos, então alguns textos de apoio saem num parágrafo só e estrofes se juntam (o texto continua literal). `titleLines` é usado para separar o texto de apoio do comando. O padrão de crédito não reconhece "SOBRENOME JR., X." nem nomes com "E" isolado; essas questões foram excluídas.
+**Parágrafos e estrofes:** o modo texto do pdftotext não marca a separação entre parágrafos. O importador lê também o `-bbox-layout` e insere a quebra quando há vão vertical maior que 3 pt entre blocos; só acrescenta linhas em branco, então palavras, ordem e `reviewedSha256` não mudam. `titleLines` conta as N primeiras linhas não vazias do corpo. **Limites conhecidos:** parágrafos marcados só por recuo, sem vão, e listas com marcador (•) continuam corridos. O padrão de crédito não reconhece "SOBRENOME JR., X." nem nomes com "E" isolado; essas questões foram excluídas.
