@@ -135,12 +135,22 @@ export const containsRun = (haystack, needle) =>
 
 export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const review = config.questions?.[raw.number] || {};
-  const drop = new Set(review.dropLineHashes || []);
-  const lines = raw.lines.filter((l) => !l || !drop.has(lineHash(l)));
+  // Cada hash listado remove uma linha; rótulo repetido na figura (ex.: "N"
+  // duas vezes) entra repetido na lista.
+  const pending = new Map();
+  for (const h of review.dropLineHashes || [])
+    pending.set(h, (pending.get(h) || 0) + 1);
+  const lines = raw.lines.filter((l) => {
+    const h = l && lineHash(l);
+    if (!h || !pending.get(h)) return true;
+    pending.set(h, pending.get(h) - 1);
+    return false;
+  });
   const dropped = raw.lines.length - lines.length;
-  if (dropped !== drop.size)
+  const expectedDrop = (review.dropLineHashes || []).length;
+  if (dropped !== expectedDrop)
     throw new Error(
-      `Questão ${raw.number}: ${dropped} linhas de figura removidas, esperado ${drop.size}.`,
+      `Questão ${raw.number}: ${dropped} linhas de figura removidas, esperado ${expectedDrop}.`,
     );
   const { body, alternatives } = splitAlternatives(lines);
   const paragraphs = toParagraphs(body, {
@@ -164,7 +174,15 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       `Questão ${raw.number} não é literal no token ${check.at}: "${check.got}" ≠ "${check.expected}".`,
     );
   const warnings = [];
-  if (review.figure)
+  // figures: recortes do PDF (pontos, origem no canto superior esquerdo) que
+  // são reproduzidos como imagem. Figura de terceiros (figureThirdParty) não é
+  // coberta pela licença do INEP: a questão fica fora do acervo.
+  const figures = (review.figures || []).map((box, k) => ({
+    ...box,
+    page: box.page ?? raw.page,
+    url: `/media/encceja/${config.idPrefix}-${raw.number}-${k + 1}.png`,
+  }));
+  if (review.figure && !figures.length)
     warnings.push(
       `Questão com figura não reproduzida. Consulte o caderno oficial, p. ${raw.page}.`,
     );
@@ -185,7 +203,8 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       file: null,
       isCorrect: a.letter === answer,
     })),
-    files: [],
+    files: figures.map((f) => f.url),
+    figures,
     tags: [config.discipline, "encceja"],
     sourceUrl: pdfUrl,
     language: null,
@@ -210,7 +229,14 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       annulled: answer === null,
       kind: "definitivo",
     },
-    status: review.figure ? "requer-figura" : "revisado",
+    status: review.skip
+      ? "excluida"
+      : review.figureThirdParty
+        ? "figura-de-terceiros"
+        : review.figure && !figures.length
+          ? "requer-figura"
+          : "revisado",
+    statusReason: review.skip || review.figureThirdParty || null,
     provenance: {
       pdfUrl,
       page: raw.page,
@@ -238,6 +264,44 @@ function pdftotext(file, args) {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
   });
+}
+
+export function skippedQuestion(raw, config) {
+  return {
+    id: `${config.idPrefix}-${raw.number}`,
+    number: raw.number,
+    index: raw.number,
+    status: "excluida",
+    statusReason: config.questions[raw.number].skip,
+    figures: [],
+    provenance: { page: raw.page, textSha256: null },
+  };
+}
+
+// Recorta a figura da página em PNG (150 dpi). Coordenadas em pontos do PDF.
+export function renderFigure(file, { page, x, y, w, h }, target) {
+  const k = 150 / 72;
+  const px = (v) => String(Math.round(v * k));
+  execFileSync("pdftoppm", [
+    "-png",
+    "-r",
+    "150",
+    "-f",
+    String(page),
+    "-l",
+    String(page),
+    "-x",
+    px(x),
+    "-y",
+    px(y),
+    "-W",
+    px(w),
+    "-H",
+    px(h),
+    "-singlefile",
+    file,
+    target.replace(/\.png$/, ""),
+  ]);
 }
 
 export function extractPages(file, config) {
@@ -308,89 +372,117 @@ async function download(url, expected) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const configPath = process.argv[2];
-  if (!configPath)
+  const configPaths = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+  if (!configPaths.length)
     throw new Error("Informe o arquivo de configuração da edição.");
   const printHashes = process.argv.includes("--hashes");
-  const config = JSON.parse(await readFile(configPath, "utf8"));
-  const tmp = path.join(root, "data/sources/.tmp");
-  await mkdir(tmp, { recursive: true });
-  const retrievedAt = new Date().toISOString();
-  const files = {};
-  for (const key of ["caderno", "gabarito"]) {
-    files[key] = path.join(tmp, `${config.idPrefix}-${key}.pdf`);
-    await writeFile(
-      files[key],
-      await download(config[key].url, config[key].sha256),
-    );
-  }
-  const answers = parseGabarito(pdftotext(files.gabarito, ["-layout"]));
-  const raws = splitQuestions(extractPages(files.caderno, config));
-  const expected = config.expectedNumbers;
-  const numbers = raws.map((q) => q.number);
-  if (
-    JSON.stringify(numbers) !==
-    JSON.stringify(
-      Array.from(
-        { length: expected[1] - expected[0] + 1 },
-        (_, i) => expected[0] + i,
-      ),
-    )
-  )
-    throw new Error(`Questões fora de ordem ou faltando: ${numbers.join(",")}`);
-  const items = raws.map((raw) =>
-    buildQuestion(raw, { config, answers, retrievedAt }),
-  );
-  // Conferência independente: cada trecho precisa existir na extração da
-  // página inteira em modo -raw, sem recorte de coluna.
-  for (const item of items) {
-    const page = pdftotext(files.caderno, [
-      "-raw",
-      "-f",
-      String(item.provenance.page),
-      "-l",
-      String(item.provenance.page),
-    ]);
-    const parts = [
-      ...item.context.split("\n\n"),
-      item.alternativesIntroduction,
-      ...item.alternatives.map((a) => a.text),
-    ];
-    for (const part of parts)
-      if (!containsRun(page, part))
-        throw new Error(
-          `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,
-        );
-  }
-  if (printHashes) {
-    for (const item of items)
-      console.log(item.number, item.provenance.textSha256);
-    process.exit(0);
-  }
-  for (const item of items) {
-    const reviewed = config.questions?.[item.number]?.reviewedSha256;
-    if (reviewed !== item.provenance.textSha256)
-      throw new Error(
-        `Questão ${item.number}: texto difere do revisado (${reviewed || "sem revisão"}). Revise contra o PDF e atualize reviewedSha256.`,
+  for (const configPath of configPaths) {
+    const config = JSON.parse(await readFile(configPath, "utf8"));
+    const tmp = path.join(root, "data/sources/.tmp");
+    await mkdir(tmp, { recursive: true });
+    const retrievedAt = new Date().toISOString();
+    const files = {};
+    for (const key of ["caderno", "gabarito"]) {
+      files[key] = path.join(tmp, `${config.idPrefix}-${key}.pdf`);
+      await writeFile(
+        files[key],
+        await download(config[key].url, config[key].sha256),
       );
+    }
+    const answers = parseGabarito(pdftotext(files.gabarito, ["-layout"]));
+    const raws = splitQuestions(extractPages(files.caderno, config));
+    const expected = config.expectedNumbers;
+    const numbers = raws.map((q) => q.number);
+    if (
+      JSON.stringify(numbers) !==
+      JSON.stringify(
+        Array.from(
+          { length: expected[1] - expected[0] + 1 },
+          (_, i) => expected[0] + i,
+        ),
+      )
+    )
+      throw new Error(
+        `Questões fora de ordem ou faltando: ${numbers.join(",")}`,
+      );
+    // Questão com skip fica fora do acervo sem passar pelas conferências
+    // (é justamente a que a extração não representa fielmente).
+    const items = raws.map((raw) =>
+      config.questions?.[raw.number]?.skip
+        ? skippedQuestion(raw, config)
+        : buildQuestion(raw, { config, answers, retrievedAt }),
+    );
+    // Conferência independente: cada trecho precisa existir na extração da
+    // página inteira em modo -raw, sem recorte de coluna.
+    for (const item of items) {
+      if (item.status === "excluida") continue;
+      const page = pdftotext(files.caderno, [
+        "-raw",
+        "-f",
+        String(item.provenance.page),
+        "-l",
+        String(item.provenance.page),
+      ]);
+      const parts = [
+        ...item.context.split("\n\n"),
+        item.alternativesIntroduction,
+        ...item.alternatives.map((a) => a.text),
+      ];
+      for (const part of parts)
+        if (!containsRun(page, part))
+          throw new Error(
+            `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,
+          );
+    }
+    if (printHashes) {
+      // Arquivo de revisão: texto extraído de cada questão, para conferir
+      // contra a página renderizada antes de gravar reviewedSha256.
+      await writeFile(
+        path.join(tmp, `${config.idPrefix}-review.json`),
+        JSON.stringify(items, null, 2),
+      );
+      for (const item of items)
+        console.log(item.number, item.status, item.provenance.textSha256);
+      continue;
+    }
+    for (const item of items) {
+      if (item.status === "excluida") continue;
+      const reviewed = config.questions?.[item.number]?.reviewedSha256;
+      if (reviewed !== item.provenance.textSha256)
+        throw new Error(
+          `Questão ${item.number}: texto difere do revisado (${reviewed || "sem revisão"}). Revise contra o PDF e atualize reviewedSha256.`,
+        );
+    }
+    const media = path.join(root, "data/media/encceja");
+    await mkdir(media, { recursive: true });
+    for (const item of items)
+      for (const f of item.status === "revisado" ? item.figures : [])
+        renderFigure(files.caderno, f, path.join(root, "data", f.url));
+    const output = {
+      source: "inep-encceja",
+      edicao: config.edicao,
+      caderno: config.caderno,
+      gabarito: config.gabarito,
+      retrievedAt,
+      license: "CC BY-ND 3.0 (rodapé do portal do INEP, gov.br)",
+      count: items.length,
+      revisadas: items.filter((i) => i.status === "revisado").length,
+      requerFigura: items
+        .filter((i) => i.status === "requer-figura")
+        .map((i) => i.number),
+      foraDoAcervo: items
+        .filter((i) => i.status !== "revisado")
+        .map((i) => ({
+          numero: i.number,
+          status: i.status,
+          motivo: i.statusReason,
+        })),
+      items,
+    };
+    const target = path.join(root, "data/sources", `${config.idPrefix}.json`);
+    await writeFile(`${target}.tmp`, JSON.stringify(output, null, 2));
+    await rename(`${target}.tmp`, target);
+    const { items: _, ...summary } = output;
+    console.log(JSON.stringify(summary, null, 2));
   }
-  const output = {
-    source: "inep-encceja",
-    edicao: config.edicao,
-    caderno: config.caderno,
-    gabarito: config.gabarito,
-    retrievedAt,
-    license: "CC BY-ND 3.0 (rodapé do portal do INEP, gov.br)",
-    count: items.length,
-    revisadas: items.filter((i) => i.status === "revisado").length,
-    requerFigura: items
-      .filter((i) => i.status === "requer-figura")
-      .map((i) => i.number),
-    items,
-  };
-  const target = path.join(root, "data/sources", `${config.idPrefix}.json`);
-  await writeFile(`${target}.tmp`, JSON.stringify(output, null, 2));
-  await rename(`${target}.tmp`, target);
-  const { items: _, ...summary } = output;
-  console.log(JSON.stringify(summary, null, 2));
 }

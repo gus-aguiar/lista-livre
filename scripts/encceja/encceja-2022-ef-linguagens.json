@@ -1,0 +1,242 @@
+{
+  "idPrefix": "encceja-2022-ef-linguagens",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-fundamental",
+  "discipline": "linguagens",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova III - Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_lingua_portuguesa.pdf",
+    "sha256": "53529a0527f2f3f6bfbe35860026ea2d4516cb1bf3a9a38f5e06b25f9f1644ff"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_lingua_portuguesa.pdf",
+    "sha256": "e7fab75533f4aec707ed2fcbfc24de79b1854f006048fecaff846a73790dc728"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://image.jimcdn.com. Acesso em: 10 set. 2018.",
+      "dropLineHashes": [
+        "2a92df3852423e0d",
+        "1c079904fbea7177",
+        "196724a2909ca777"
+      ],
+      "reviewedSha256": "33290a347aa59ee538640b3b8ad44dd72cafaecfe8295563401346eadf054626"
+    },
+    "2": {
+      "reviewedSha256": "3a0fd69f18c86acd024551426f51d192db05cacf5e0cdbc9db1ada3a101e35d4"
+    },
+    "3": {
+      "titleLines": 1,
+      "reviewedSha256": "ee2cf57e2f7dcbc93469e85eeaa2e2400f7310915b847bfae13fc11c54e0c566"
+    },
+    "4": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.barbatuques.com.br. Acesso em: 18 set. 2019 (adaptado).",
+      "reviewedSha256": "74dc33488050fcd5f41477be8d4503ea743cfdff91de7a0742a785b13e2a3f14"
+    },
+    "5": {
+      "titleLines": 1,
+      "reviewedSha256": "07679b7abc07e7a10f9cb8266ab2da83e6c50dd60b60f1259cb1c84f2303fa7b"
+    },
+    "6": {
+      "reviewedSha256": "dcf059a2883b7e786444116da89ded09ccfae35a5788a8131f3bc1fffcd58d82"
+    },
+    "7": {
+      "reviewedSha256": "4be83ba91800c9b745948ffc04f6dcfc67725a13eb5023721ac042b0629cc9e2"
+    },
+    "8": {
+      "titleLines": 1,
+      "reviewedSha256": "6d00275e733b78015870f9f097e1b86e58104d99bf0045fc1b54ff0d5c1c1312"
+    },
+    "9": {
+      "reviewedSha256": "527b4927753e11417416e4f7dc0a9348d5c2a0e2a58f8b2edc7d29082a6b65bf"
+    },
+    "10": {
+      "reviewedSha256": "7e1f4f7678b505d5b7345162b5ceb5ae5719aeee7b32fd88ccc798f0c2657c06"
+    },
+    "11": {
+      "titleLines": 2,
+      "reviewedSha256": "f145c4e4dccdf134e25c929fb4d5af992a556b2a8348f34e9a793f6861da4a3b"
+    },
+    "12": {
+      "figure": true,
+      "figureThirdParty": "POZZEBOM, F. R. Disponível em: https://emais.estadao.com.br. Acesso em: 13 set. 2019.",
+      "reviewedSha256": "2b05726700cdaac36f148432ee1f145cadc43ae1264b4ae33d73f72e4399d333"
+    },
+    "13": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "1a29737b77b39905c009a81ed97aa5689e3478c8b9234bc8ce7d6f89a68c8ead"
+    },
+    "14": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://suipnovo.tecnologia.ws. Acesso em: 4 out. 2013.",
+      "dropLineHashes": [
+        "59784980b478bd46",
+        "30e7724015a1f378",
+        "82929ebe14466715",
+        "d4ada8ec276411a1",
+        "f18155f950630b57",
+        "a0ed8d8bf71c8e45",
+        "bc1051bc10d17a59",
+        "18c0406116c5e96a",
+        "bd927f808fb7a75d",
+        "49c8d5a8656c7737",
+        "a37a91e0947d1a74",
+        "42e7dd70e99b3206",
+        "bfd3f0070e933c22",
+        "e3dd90b68139313c",
+        "a81ec109e012ee16",
+        "fba140a3e7e484a5",
+        "fb4736bed5647b74",
+        "d1611992c7c3d043",
+        "502c50c8edb76288",
+        "172081f547ab8d39",
+        "829c2e71d792bccb",
+        "4e07408562bedb8b"
+      ],
+      "reviewedSha256": "6a054a87ac6bf4964227429c6ddbb0758d4e00582810492146c96b6a3ea00806"
+    },
+    "15": {
+      "titleLines": 1,
+      "reviewedSha256": "35913289eae17ba19d1a63706b05712305d9f9eb5297219914720d17d8b4e567"
+    },
+    "16": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.revistarias.com. Acesso em: 31 ago. 2019 (adaptado).",
+      "reviewedSha256": "8ec750d9e69513172242502135400c39f498741e28a9b76ac0b47f4638b6ce3b"
+    },
+    "17": {
+      "reviewedSha256": "9a4b80088ca1738462a27e38c1575471a5ebe0020317dc5039f9b1941e7273be"
+    },
+    "18": {
+      "figure": true,
+      "figureThirdParty": "MONTT, A. Disponível em: http://piaui.folha.uol.com.br. Acesso em: 13 set. 2019.",
+      "reviewedSha256": "8d0ea957859e69f43abb81fd62bf0de0bb0919f676de35223ffd688a73687785"
+    },
+    "19": {
+      "titleLines": 1,
+      "reviewedSha256": "78999a2610cc74af83b51b9de7271fdd88fbbda5ce502ef6df31473646cd3d32"
+    },
+    "20": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.gov.uk. Acesso em: 1 set. 2019.",
+      "dropLineHashes": [
+        "b0d79ac6b290cd14",
+        "41bac7dba2be7827",
+        "39e75aa6fcdaa7a3",
+        "a6c7d14cdf5aa748",
+        "05d4f4c17678c5f3",
+        "4b0ef1598bcedd61"
+      ],
+      "reviewedSha256": "fecc429e5bd88bafac718377969730d1dc063d0b26be7dd628d02ed79091a6c7"
+    },
+    "21": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "1011062352179f149d6ab31e3ab56eafe32cbbcb2cca50411df087df0a54d988"
+    },
+    "22": {
+      "titleLines": 1,
+      "reviewedSha256": "bb9642a6d09e78e85380df779c5b0de17fd456015e9b7e187b31f8c52aa5f860"
+    },
+    "23": {
+      "figure": true,
+      "figureThirdParty": "Revista Gol, set. 2019.",
+      "dropLineHashes": ["ca358758f6d27e6c"],
+      "reviewedSha256": "e75a5edb2ec5c7822bdc222d7def09c9aa35d26dceb4835abc84432cc7d16e83"
+    },
+    "24": {
+      "reviewedSha256": "5243e0b1ac0c3b735cefa18a52966823f7ec61031293953ebfe2bf44d6f707ef"
+    },
+    "25": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.kinoplex.com.br. Acesso em: 3 jul. 2021.",
+      "dropLineHashes": [
+        "5f32366a9e113675",
+        "05a1f39b7f4d2199",
+        "b5b94413acc1faac",
+        "1582a1489dc44e87",
+        "52922deef4ef4718",
+        "26ade4257ebdb895",
+        "162f05cac62a9468",
+        "519a560911ffa505",
+        "9cefd785ed9dc084",
+        "336aeba35bd2de2d",
+        "5768a03ed044ac49",
+        "4dd5ad4fc50070c9",
+        "04b113493c91bf9e",
+        "4d7d1572475f0824",
+        "077dd107fcaf090f",
+        "482b12f2b3de5ba6",
+        "301d1bae69fb4315",
+        "554969c7297611f6",
+        "8d2802c951f465de",
+        "8c53c5645eee2dd9",
+        "6b51d431df5d7f14",
+        "a8608472e27f7126",
+        "5352133e72a59d79"
+      ],
+      "reviewedSha256": "0daf7c66a609647a95cb219d972d1d969b3787149581fed7072ad8f3f54d14f5"
+    },
+    "26": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "74e3636eab90f66480d70619755da8ea5be69cdfa3882ff431bf81090f2d7861"
+    },
+    "27": {
+      "titleLines": 2,
+      "reviewedSha256": "3814532d328efee683e394b9192087da66b8408611d0c0c02fbfa6428473719a"
+    },
+    "28": {
+      "figure": true,
+      "figureThirdParty": "HENFIL. Disponível em: www.advivo.com.br. Acesso em: 5 set. 2013.",
+      "reviewedSha256": "3c9d7a0938fae89551d32f39fbee4fd6ffafe442c8ee3164db14818f31ea7d52"
+    },
+    "29": {
+      "reviewedSha256": "9ccb57d4d2c796285203b9461acf8d10225ca1130b02f020d87e69e7c468f2ed"
+    },
+    "30": {
+      "titleLines": 3,
+      "reviewedSha256": "3ed7b5e54c7b7f3c7e6fc53599bf1a189111556e072ab60bcff6bd95e9e8d9f9"
+    }
+  }
+}

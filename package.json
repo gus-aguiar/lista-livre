@@ -12,7 +12,7 @@
     "import": "node scripts/import-data.mjs",
     "bank": "node scripts/build-bank.mjs",
     "import:ufrgs": "node scripts/import-ufrgs-gabarito.mjs",
-    "import:encceja": "node scripts/import-encceja.mjs scripts/encceja/2022-em-ciencias-humanas.json",
+    "import:encceja": "node scripts/import-encceja.mjs scripts/encceja/*.json",
     "test:browser": "npm run build && node tests/browser.mjs",
     "format": "prettier --write src server scripts tests *.js *.json *.md docs .github",
     "format:check": "prettier --check src server scripts tests *.js *.json *.md docs .github"

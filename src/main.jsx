@@ -33,7 +33,15 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import "./style.css";
-const exam = (q) => (q.exam?.nome || "ENEM") + " " + q.year;
+const exam = (q) =>
+  [
+    q.exam?.nome || "ENEM",
+    q.year,
+    { "ensino-fundamental": "EF", "ensino-medio": "EM" }[q.exam?.nivel],
+    q.exam?.aplicacao === "reaplicacao-ppl" && "PPL",
+  ]
+    .filter(Boolean)
+    .join(" ");
 const sourceNames = {
   "enem-dev": "ENEM (INEP, via ENEM API)",
   "inep-encceja": "ENCCEJA (INEP)",

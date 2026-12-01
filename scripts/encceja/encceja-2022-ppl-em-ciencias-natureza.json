@@ -1,0 +1,226 @@
+{
+  "idPrefix": "encceja-2022-ppl-em-ciencias-natureza",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-medio",
+  "discipline": "ciencias-natureza",
+  "caderno": {
+    "nome": "Ensino Médio, Prova I - Ciências da Natureza e suas Tecnologias",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EM_ciencias_natureza.pdf",
+    "sha256": "d12ae28dcd610bfae1fe6a7ebb231448c8ff44eecc5bbcc666afb9343adc8866"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EM_ciencias_natureza.pdf",
+    "sha256": "2fcce557de5bf8b56b7d57e97c604081b56a12cc965044da9c201595b009e9ed"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "largura-total",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "FORMENTIA, L. Médicos agora miram anti-inflamatórios. O Estado de São Paulo, 7 abr. 2013 (adaptado).",
+      "reviewedSha256": "9642bdb07d2b4734122e2f5ac58a49c12d485623b14c411631e1591e3d6686f9"
+    },
+    "2": {
+      "reviewedSha256": "9b30dc94d1e6baa97a306497f65117d1afbe183f5b87ca546e95ae2a31ec4d58"
+    },
+    "3": {
+      "figure": true,
+      "figureThirdParty": "GOVERNO do Estado de São Paulo. Almanaque Semana da Água. Disponível em: www.sigrh.sp.gov.br. Acesso em: 10 maio 2011 (adaptado).",
+      "dropLineHashes": [
+        "3d7f9eef8138c3d1",
+        "6a28c90ab724cc8f",
+        "e640a82bb91e5f58",
+        "de6d4bcaf0e17f56",
+        "df85e43e685776ad",
+        "8f215c4a1e714105",
+        "81e3d12fc77844a3",
+        "5c502591cc6678d2",
+        "3e44a6736d86bbb6",
+        "2f6d19c9fcb4a022",
+        "b384863fa1f6e091",
+        "f8fe3dbc480f4a39",
+        "5be1f0ac0cc40eaa",
+        "910c0d8544e1b20b",
+        "7de253334d984bce",
+        "559d1085c44c5deb",
+        "c81e303608df2fbc",
+        "1dfd9a40864ec076",
+        "83b1d7e54834059a",
+        "51df54ff2240ef9d",
+        "ffd5652b62552a88",
+        "f965d94d3a583383",
+        "1a29709c476338b0",
+        "bc2e4591cfd94cb8",
+        "9283eb27b92342ab",
+        "c9b3c38247f744e1",
+        "27331f5cafab8294",
+        "ad57366865126e55",
+        "db423f1ddf275429",
+        "a37a7a8ab03614af"
+      ],
+      "reviewedSha256": "704486baa01e499baf8ee0541ef9130b39ed02663172c9d85ae3f4f77d9e25c6"
+    },
+    "4": {
+      "reviewedSha256": "bf2edd5cc2f4c1f818a853caac4964d6ca7598d3bdb01c198834ce5e65a8a04a"
+    },
+    "5": {
+      "reviewedSha256": "fcb27f94e14aaacb95db5ddf53b28aaca477dfdd2f90d079584a69f72c6c7cab",
+      "titleLines": 11
+    },
+    "6": {
+      "dropLineHashes": [
+        "64944b079e2cb98c",
+        "dbf25c5037a26eec",
+        "559aead08264d579",
+        "df7e70e5021544f4",
+        "c4694f2e93d5c4e7",
+        "38164fbd17603d73",
+        "c9b3c38247f744e1",
+        "1be983302704fee8",
+        "38a2db17514f94f5",
+        "ef2d127de37b942b",
+        "4b227777d4dd1fc6",
+        "7902699be42c8a8e",
+        "6b86b273ff34fce1",
+        "4523540f1504cd17"
+      ],
+      "figures": [
+        {
+          "page": 4,
+          "x": 294,
+          "y": 178,
+          "w": 244,
+          "h": 122
+        }
+      ],
+      "reviewedSha256": "72707808025c0be4cf4d378442ecb89c0b4e23e94ea5d36d617920dae4ea0c54"
+    },
+    "7": {
+      "reviewedSha256": "79cc507b5720082b62d7beb79aa1038eda8aac52a479faa06965aad2bdccd20a",
+      "titleLines": 15
+    },
+    "8": {
+      "skip": "índices de fórmulas químicas (NaHCO3, CH3COOH, CH3CH2OH) perdidos na extração",
+      "reviewedSha256": "0958804f89169fd5beff4ffc70e4ae1709da9479e35f10b8c3e874ade4bedaa5"
+    },
+    "9": {
+      "reviewedSha256": "d75ddd0789378b07734ce1d44cf2b66d4e76952571d2be436ab706b16e791d45",
+      "titleLines": 3
+    },
+    "10": {
+      "skip": "equação química com índices e seta de reação perdidos na extração",
+      "dropLineHashes": [
+        "0ff9e2393f559e18",
+        "581325fc96d77450",
+        "5dc4a99d0f453675"
+      ],
+      "reviewedSha256": "32bf88e51529eb895e9eb77c91218e015c09fdc146a6dcbc33af9ec3bacf7841"
+    },
+    "11": {
+      "reviewedSha256": "7b0d3ef174f20568752b7adca8eb686e69aa5c2faa020804a6bb758f5fca5e40",
+      "titleLines": 10
+    },
+    "12": {
+      "figure": true,
+      "figureThirdParty": "Ciência Hoje na Escola, v. 9, 2001 (adaptado).",
+      "dropLineHashes": [
+        "37aaa89ff7e93af7",
+        "3cf4205aca19ac25",
+        "5fc387cb1aeedc03",
+        "979fa2739aebd413",
+        "66baba2ef39239b3",
+        "acf8a68e64550665"
+      ],
+      "reviewedSha256": "55d4c4538ab653cc180f1755687b128eb0e57ba434e140751d6a6cc98137e73a"
+    },
+    "13": {
+      "reviewedSha256": "18b4f6fdb1d6f4b9398530bff309bd2d28bf92aa91847bf8879ac917225231d5",
+      "titleLines": 13
+    },
+    "14": {
+      "skip": "crédito fragmentado e parágrafos (Etapas 1-3) fundidos na extração de duas colunas",
+      "reviewedSha256": "e8573af7fca86a86077eb22d6749d54385184e5dd2e07fe9a3590c612ec7739f"
+    },
+    "15": {
+      "skip": "expoente em unidade (m/s2) perdido na extração",
+      "reviewedSha256": "133ac5643e350e349efbbb365a329a5230df6dabe2cc7320382ff108c20e2e45"
+    },
+    "16": {
+      "reviewedSha256": "dc258bea2cad2e765036bcdf44cd5a19fac7ec1e413079b591d124bce3e1a1c8",
+      "titleLines": 9
+    },
+    "17": {
+      "skip": "expoente em unidade (m/s2) perdido na extração",
+      "reviewedSha256": "d76f96ed8afbeabcc6ec4a790b7905e06b8ba37f4b8ed7c218925d6fa2083481"
+    },
+    "18": {
+      "reviewedSha256": "382780b4912d41150def81793cfa3be47cd3cf37c40616391ba5e3ec4f1485f1"
+    },
+    "19": {
+      "reviewedSha256": "83e7a9756bb0d631fd6d5d2722ba13db31cfa98ad6c7451ce14ba0cd52ea0469"
+    },
+    "20": {
+      "skip": "índices de fórmulas químicas (O2, CO2) perdidos na extração",
+      "reviewedSha256": "fd77065b747ae761b8a31b7e1f6690cc2062b8cb05053d8302fc4f8e5105df3e"
+    },
+    "21": {
+      "reviewedSha256": "769e0e4eba512f8c966a5121dd486322f56600177f94473edd4d9ab7c2b1c5b6"
+    },
+    "22": {
+      "reviewedSha256": "3341c7c18dd2a3f2d451440bbaa7f3cc9f9e1c339d835267c27fd5f711326e4b",
+      "titleLines": 11
+    },
+    "23": {
+      "reviewedSha256": "f9a2abd85132a4c3a6194c8d64d7c2fb8fa054f190ea6414d3824a7ed5a092bd",
+      "titleLines": 9
+    },
+    "24": {
+      "reviewedSha256": "5bd70d29c91c1d344ef5c85353c67b1995d7c6c81d633d00d424ea7466059407",
+      "titleLines": 9
+    },
+    "25": {
+      "reviewedSha256": "eb4123308ca87384f2dd01332b9f5eba89fbd1272c58cb177f23df2f242586e5",
+      "titleLines": 6
+    },
+    "26": {
+      "reviewedSha256": "9b57a91c85e74d321be0ec5597cb5bc8b91e0ace2f80499e27c4a44f440a6ffe",
+      "titleLines": 9
+    },
+    "27": {
+      "reviewedSha256": "113679eece81d628144220f00f4ae517e1ec143ff58b3ada8632e27afb4c76e2",
+      "titleLines": 4
+    },
+    "28": {
+      "skip": "equações químicas com índices perdidos na extração",
+      "reviewedSha256": "60f883b323d63be6679147d6b1c93b41649f517085f93a926d1b437f38d79d72"
+    },
+    "29": {
+      "reviewedSha256": "7f5232f1a2f911baafe44ecb643f665324348c7a45b11af5a274ab228131cef1"
+    },
+    "30": {
+      "reviewedSha256": "446b34a1ea8dbdfebb7de7b0ea2c612c726f1b358072c92b0c6443d1054b28aa",
+      "titleLines": 7
+    }
+  }
+}

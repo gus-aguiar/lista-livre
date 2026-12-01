@@ -1,0 +1,244 @@
+{
+  "idPrefix": "encceja-2022-ef-ciencias-humanas",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-fundamental",
+  "discipline": "ciencias-humanas",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova IV - História e Geografia",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_historia_geografia.pdf",
+    "sha256": "f9bafcb2974ed36e7699dfacfd2b48bf7690b3da41b1e9bb358c0f9cc7286d9d"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_historia_geografia.pdf",
+    "sha256": "f2ef38f632de1bbd5080399794972f7e11d002347cf25a7484968c3ef861344c"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "duas-colunas",
+    "13": "largura-total",
+    "14": "duas-colunas",
+    "15": "duas-colunas"
+  },
+  "questions": {
+    "31": {
+      "figure": true,
+      "figureThirdParty": "ALVES, E. Disponível em: http://quilombomoderno.blogspot.com. Acesso em: 24 jun. 2020.",
+      "reviewedSha256": "6e2ce5dceb79707a25eabec84da5542b44e5cdc0e3cf1c32b194824c31725e47"
+    },
+    "32": {
+      "skip": "pdftotext desloca a palavra \"são\" do comando para depois das alternativas; importador não passa (sem reviewedSha256)"
+    },
+    "33": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "2ac3c596ef7d453a714407a59f4b7d726d4cd3384c0e66176802de2faacdda6c"
+    },
+    "34": {
+      "reviewedSha256": "a85149525cbbe02e14125197ceba4689f35ae420da1c4f56ed9bbe62ad423013"
+    },
+    "35": {
+      "titleLines": 1,
+      "reviewedSha256": "4d069e1237c53054dd48ba7d4c9c59a0332b52b568547512bd99387518ab47b3"
+    },
+    "36": {
+      "reviewedSha256": "33220a4cf5ad519dc2fe5c52539486621f16f36376573bfab912415101a42d3c"
+    },
+    "37": {
+      "figure": true,
+      "figureThirdParty": "Fonte: Instituto Socioambiental (2012). Disponível em: https://mirim.org. Acesso em: 19 jun. 2020.",
+      "dropLineHashes": [
+        "f0ad9a79b2629eda",
+        "142cf22e5f611780",
+        "91c3901aa006a098",
+        "8fcddc557503e5d1",
+        "84810bfea2375dab",
+        "e6c5af58dda1be3d",
+        "86a7f47b333770c6",
+        "c8f48a68649d1cae",
+        "f0055891f09fff48",
+        "d68956cd067ac773",
+        "7c06efd88710f54f",
+        "0049aa51a630b791",
+        "b7aea05ac84d296a",
+        "f031b70a2653be44",
+        "c3bd7d9e8b2caee8",
+        "b7caf7be585c5dd3",
+        "296d71a7f66e75b7",
+        "409521f02c8b29bd",
+        "a0f949497a74dde0",
+        "c4694f2e93d5c4e7",
+        "5d79964a457d28e3",
+        "4a3161bbf086290c",
+        "e64c826b6b33f307",
+        "6f496e9738ca13d1",
+        "ea325d761f98c6b7",
+        "ce344a418127968f",
+        "eceba22a3c154598",
+        "4d95e550b47c0122",
+        "472e73d796e20aa8",
+        "0df9e03357ae3a2b",
+        "df3aba4dd6334a7d",
+        "f5aeb0b6798a7470",
+        "264f21a6d744cfc6",
+        "f4b2ad0f91acc0bb",
+        "559aead08264d579",
+        "e66016570cfafca0",
+        "c3972ccd73541907",
+        "32da6721804f1dd3",
+        "667e1c97e3c6f471",
+        "f7aa6e14c99970b4",
+        "ca978112ca1bbdca",
+        "1b16b1df538ba12d",
+        "0bc915cb3887473b",
+        "176626170a9042c7",
+        "cf25077a1a31594f",
+        "f9085bf3a4e33576",
+        "294763754a8efd4c",
+        "3f79bb7b435b0532",
+        "3205e5f5417c555a",
+        "f6c18ef6f04416af",
+        "87c8dd6f5a529368",
+        "87c8dd6f5a529368",
+        "65c74c15a686187b",
+        "65c74c15a686187b",
+        "65c74c15a686187b"
+      ],
+      "reviewedSha256": "4a1515a3116f569525471692b6621a91062d4912fbee135d0294a90bdf1df512"
+    },
+    "38": {
+      "titleLines": 1,
+      "reviewedSha256": "6e95002cf967646dda0a24ca81f9222abddf94016b9e9ecdb3b5c3e55819773c"
+    },
+    "39": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://sustentabilidade.sescsp.org.br. Acesso em: 1 ago. 2015.",
+      "dropLineHashes": [
+        "25e4d3eaf9bb91dd",
+        "88d14d2222c36175",
+        "dc934fe30a942bca",
+        "da8920821e236009",
+        "bac5c5895990003e",
+        "af0a163978e0610e",
+        "9f753044ad98962e",
+        "2eb3c217160da9b2",
+        "d1e1d77ec17c3b55"
+      ],
+      "reviewedSha256": "d0acdab710d885d6f3edd40e1b2ef1c032fb3329e4e11b0d19c0a18c7117a6d6"
+    },
+    "40": {
+      "reviewedSha256": "f007a854b83a5398ad101ec4b2ccab72c3c67f4b9e03b1d165d6455b905992e3"
+    },
+    "41": {
+      "reviewedSha256": "4962b51dac9c48bdb2f1d8d3c264ba18829dad09d403af53587d4cc1df001420"
+    },
+    "42": {
+      "titleLines": 1,
+      "reviewedSha256": "09ac87024b6a36eae605a9e0457272b41dd286ad7176832748048cf39eb60890"
+    },
+    "43": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://exame.com. Acesso em: 13 jun. 2021.",
+      "reviewedSha256": "15df1e18d8c192b3a41717133cb4db1e859cf1eaf3e0ec4ea43d975b64ba6600"
+    },
+    "44": {
+      "titleLines": 2,
+      "reviewedSha256": "1b80c05595d59df8b13bbcae6c878049fc732357092e8a6191492d3fe076fb07"
+    },
+    "45": {
+      "reviewedSha256": "9f9a1f715c0db28335c7c9dae2e70df8d8db9a4334392611c341d8ef24bb98e6"
+    },
+    "46": {
+      "figure": true,
+      "figureThirdParty": "AMÉRICO, P. Independência ou morte. Óleo sobre tela, 415 x 760 cm, Museu Paulista da USP, São Paulo, 1888. Disponível em: http://geopr1.planalto.gov.br. Acesso em: 9 set. 2013.",
+      "reviewedSha256": "04971e147317a4d8586b3c099707e3ce8280a478cb38122e0c77587ece68b4ed"
+    },
+    "47": {
+      "reviewedSha256": "1f2a52c07934b143daffbbf93bbd91c98b3d37fa6d715c4b06de48d68295adfb"
+    },
+    "48": {
+      "reviewedSha256": "11b8d2d526a413e1d9e232205e248531d8cf1a385105dda2ffb68647a45e1c25"
+    },
+    "49": {
+      "figure": true,
+      "figureThirdParty": "Fonte: BBC, 2017 Disponível em: www.bbc.com. Acesso em: 10 set. 2019.",
+      "dropLineHashes": [
+        "4998de3379b568db",
+        "ef2d127de37b942b",
+        "c73bcaadd9498526",
+        "4b227777d4dd1fc6",
+        "f129ab6516df2cf5",
+        "4e07408562bedb8b",
+        "43885ddd7140669b",
+        "d4735e3a265e16ee",
+        "e10f709ed16cc5cd",
+        "6b86b273ff34fce1",
+        "f6f0bae4d13cc5d8",
+        "5feceb66ffc86f38",
+        "3f5f3806e425deac",
+        "6606753e5a126d70",
+        "ad1f3889d0032e7c",
+        "051c2e380d07844f",
+        "a7be8e1fe282a37c",
+        "81a83544cf93c245",
+        "336b1b06200a52e8"
+      ],
+      "reviewedSha256": "4c32e322a850b4f6d999d2de9c723debd4becfe103b3e77cd258b10750bed787"
+    },
+    "50": {
+      "reviewedSha256": "74a67ab73b090570bc3951467fbaf7e4cf3183a6f863163246302f35828aeb77"
+    },
+    "51": {
+      "reviewedSha256": "04cff9b62d21b9e9264357f9137011ce227046f6a740a0290deb37d19797d617"
+    },
+    "52": {
+      "reviewedSha256": "0ec1f999d6a7ee8954f0fbb9f1cca9d1a910aab245eb88ec90aa08a746fdc067"
+    },
+    "53": {
+      "reviewedSha256": "8f3b7804561fed9063953540645203872967ab26069909616d93bf5bbb7ce154"
+    },
+    "54": {
+      "verse": true,
+      "reviewedSha256": "7c3f14233e058217158234d90a3ebb22835ebfc9981ca799e5be885fd01905b9"
+    },
+    "55": {
+      "reviewedSha256": "77ad8c7b01b2272e33f3ac5d7ba75a3eecf561cda09cf9e6dbd9d02068fc448f"
+    },
+    "56": {
+      "titleLines": 1,
+      "reviewedSha256": "b7c362d31b6f322db870ba1797cb974681b818bf217e334eded6d831f19afd1b"
+    },
+    "57": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://acritica.uol.com.br. Acesso em: 10 set. 2013.",
+      "reviewedSha256": "8b1786cc3220cdf4a66dd639f5bbaec1d87ff2f59517dca8a9669f19fb86c469"
+    },
+    "58": {
+      "reviewedSha256": "c4c979d25c2c4a5b1bc3ac66bfe263cc0ba51ba8a9b8232ffc7d51e8ad0ff02c"
+    },
+    "59": {
+      "figure": true,
+      "figureThirdParty": "Igreja da Ordem Terceira de São Francisco de Assis da Penitência (Ouro Preto – Minas Gerais). Acervo Barroco Memória Viva. Disponível em: https://acervodigital.unesp.br/handle/unesp/252188. Acesso em: 29 mai. 2021.",
+      "reviewedSha256": "f99bf584951dde21829a91ecfc4c74bcb6ce05555b42b88e233e05c3f3318f54"
+    },
+    "60": {
+      "reviewedSha256": "bba0691779ad3c8270dcbce46eb0a2b690bf70528cc5abb6eeda74ebe1e98c57"
+    }
+  }
+}

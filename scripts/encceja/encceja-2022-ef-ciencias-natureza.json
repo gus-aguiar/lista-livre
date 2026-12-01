@@ -1,0 +1,266 @@
+{
+  "idPrefix": "encceja-2022-ef-ciencias-natureza",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-fundamental",
+  "discipline": "ciencias-natureza",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova I - Ciências Naturais",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_ciencias_naturais.pdf",
+    "sha256": "5f6f14d0aae32ca3a657a0a5233a79ec83764cff4183faea347e51ce0e61d1e6"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_ciencias_naturais.pdf",
+    "sha256": "c64f87d9e8731400a934cd56fdf11565aa30083fb19411f80e0210b6b2cc3e68"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "duas-colunas",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "duas-colunas",
+    "15": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "titleLines": 1,
+      "reviewedSha256": "73c5cbc9659d66b27cba1f1327843695c4844c2adac62de290d2bc32f0477de0"
+    },
+    "2": {
+      "figure": true,
+      "figureThirdParty": "GONÇALVES FILHO, A.; TOSCANO, C. Física e realidade. São Paulo: Scipione, 1997.",
+      "reviewedSha256": "4d9d8daf58e20a155457a2183d62381258d4cc143c4f1dc321ad546d33e75aa5"
+    },
+    "3": {
+      "titleLines": 9,
+      "reviewedSha256": "4d20ad41206d9d895524b256b4baba9d9d394257be4370548d087de9ca0c19e1"
+    },
+    "4": {
+      "titleLines": 5,
+      "reviewedSha256": "e08c38b25b5663115c9de63460dc5aa7848f4c5d486a181cfb51b5229e53db5d"
+    },
+    "5": {
+      "titleLines": 4,
+      "reviewedSha256": "af1b6d11a2939796db21f49f5d72bcc66d4549234b558fd32e9d6f51447c9d7a"
+    },
+    "6": {
+      "titleLines": 4,
+      "reviewedSha256": "11adbbcc9ecbb0aa7c9337a62afe4362c9a43b6ff05682753628ebbe31222e68"
+    },
+    "7": {
+      "figure": true,
+      "figureThirdParty": "FREITAS, P. C. F. Luminotécnica e lâmpadas elétricas. Uberlândia: UFU, 2009 (adaptado).",
+      "dropLineHashes": [
+        "53ee298f4339b978",
+        "8d77d053a6e708f0",
+        "98a1ec7f9f9ce7d1",
+        "76e2d754fdffda1c",
+        "c4847d004fdcf7e0",
+        "f3dc590c069cf666",
+        "66628030d9a0bf0b",
+        "1dbbadb73182bef4",
+        "7fdad248d4c0e329",
+        "17183763520985fa",
+        "f8bc2e38442717a2",
+        "53cfd3eadb3b61c8",
+        "9445d35afde8cb5e",
+        "9f5cbd99370023ad",
+        "43d284bbbed3c528",
+        "f0b60967f484258f",
+        "22cf7c1efa046136",
+        "f5313bc9b63d6080",
+        "88edb1ea79e60c57",
+        "bf0147d34b78320b",
+        "8876a02d8fb5b8fa",
+        "9aef9570097c6478",
+        "5831d8ecd4c28cfe",
+        "ac0b26571f53769c",
+        "a626c5096d7ee96c",
+        "7a73b5486c331755",
+        "5feceb66ffc86f38",
+        "b56ff157ffeb0b6c",
+        "503f312cde03e217",
+        "36bae0e72894278c"
+      ],
+      "reviewedSha256": "2c3bcd42d708fd1214b70564a2c79ce8aaa2f79f813cf8c674f81d8df7b2c918"
+    },
+    "8": {
+      "reviewedSha256": "48c21dbbbc9c151e2591ddd61c79491cb1b36679cb0c3419a702dad69ce92d10"
+    },
+    "9": {
+      "figure": true,
+      "figureThirdParty": "MAURÍCIO DE SOUSA. Disponível em: turmadamonica.com.br. Acesso em: 27 jul. 2021.",
+      "reviewedSha256": "e50f6deef8c1859ddc19e436cba095f9c33af9fdd586f23c5c998f9705c50b52"
+    },
+    "10": {
+      "reviewedSha256": "fcdd5f0ed3dec04b01366432b169c25553a7c60f2f7d348eb447baf5d932d631"
+    },
+    "11": {
+      "titleLines": 1,
+      "reviewedSha256": "35720b2830c9b4623793385a4269afd1aa43858a71e9eb35f843880d723cc064"
+    },
+    "12": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.inca.gov.br. Acesso em: 12 set. 2018 (adaptado).",
+      "dropLineHashes": [
+        "69b64123acd97b8f",
+        "008ae272f1d56c15",
+        "4a185861b2c5b3a1",
+        "f16f6e530dda2f73",
+        "54b9bc8236609760",
+        "c46be442fb03c750",
+        "22cf7c1efa046136",
+        "351351c1e7d7cbce",
+        "7ac430018c04dac4",
+        "5feceb66ffc86f38",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "1c5b7004153d4a6b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "0969739753dbd7c4",
+        "6ea03058f0a393f7",
+        "ca26b5019abd2bfd"
+      ],
+      "reviewedSha256": "f4e585b31af00465757c7bf2cd289cd72da7954808c5f3ed218279f580dce5eb"
+    },
+    "13": {
+      "skip": "crédito UNICEF/UNFPA não reconhecido pelo extrator e lista com marcadores fundida ao texto",
+      "reviewedSha256": "424979ce6b988a821e7dee429b3aa36ab3582c85a91ba46790e82027197e865a"
+    },
+    "14": {
+      "titleLines": 4,
+      "reviewedSha256": "b2ea387bbe790dac581405c92b69a5294448aa84563270c20a0e2b24af174c56"
+    },
+    "15": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://dlpng.com. Acesso em: 8 jun. 2020 (adaptado).",
+      "titleLines": 3,
+      "reviewedSha256": "d0b35b99343b5354495b4dd856ae5141ec892c88a38a5046713c262b393a1bad"
+    },
+    "16": {
+      "titleLines": 4,
+      "reviewedSha256": "cef431e6b64679ab1a618c5fc8e0ae3e60befc330ac2c2235a55d5494e3720cf"
+    },
+    "17": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.tabelanutricional.com.br. Acesso: 7 ago. 2021 (adaptado).",
+      "reviewedSha256": "6d2ef3b146dc09a04f867487ca69bab5076d316ac964b464e2752a209cbb2985"
+    },
+    "18": {
+      "reviewedSha256": "80373e0dfa5bad75a7da79e0157bad28c8ae870382d14eca9cb8a5b3ab2dcf57"
+    },
+    "19": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://brasilescola.uol.com.br. Acesso em: 30 jun. 2021 (adaptado).",
+      "dropLineHashes": ["303dac1a95359971"],
+      "reviewedSha256": "5d4f9f3a55ea2329af9ef73d387f59114d08d52929e6049f2e6a069be3c5af6b"
+    },
+    "20": {
+      "titleLines": 4,
+      "reviewedSha256": "41a63989db938c44c78f0d8010b961179825e0972a66a4689e341a02cdaf1676"
+    },
+    "21": {
+      "titleLines": 3,
+      "reviewedSha256": "c08038bd7959ec8d964b9bf40ebc90a6b829e4fa605abf97c9b1d58a5d5b9b3e"
+    },
+    "22": {
+      "figures": [
+        {
+          "page": 12,
+          "x": 140,
+          "y": 362,
+          "w": 262,
+          "h": 262
+        }
+      ],
+      "titleLines": 3,
+      "reviewedSha256": "6e0cb52e0b95c781d79f091030485b2e1b67535a5f4b209b15518da490b84bd9"
+    },
+    "23": {
+      "reviewedSha256": "357fd279e945995b0ef5554dce3bdccf2c09d3f7ca82807b466ed4a1482db276"
+    },
+    "24": {
+      "figures": [
+        {
+          "page": 13,
+          "x": 96,
+          "y": 348,
+          "w": 374,
+          "h": 166
+        }
+      ],
+      "reviewedSha256": "a0fc9aa6029ce2d81a3b13b0785c47073c456ef8d54aeb02757adbdfc7762b2d"
+    },
+    "25": {
+      "reviewedSha256": "8ec2ef1ca8c21eef70d3e6f85c790870dd131ed73b89b1dcc0dde82ec1b51ecd"
+    },
+    "26": {
+      "reviewedSha256": "a73d365634ec1cf992242aaf69cfe074129fd610e5714fa9a8f6a43c261a61c8"
+    },
+    "27": {
+      "verse": true,
+      "titleLines": 1,
+      "skip": "parágrafo de apoio fundido ao comando na extração (sem linha em branco entre eles)",
+      "reviewedSha256": "9714c076f44f5b0dea9f74b0e49c48547702c93ba1c3b1b84051cecac61aa115"
+    },
+    "28": {
+      "titleLines": 8,
+      "reviewedSha256": "1afbaac0f9fe86111d881ce586a07d0ae9d92be44af2aec2d3ca54dbe7fb1cc9"
+    },
+    "29": {
+      "figure": true,
+      "figureThirdParty": "Fonte: Hoekstra (2011). Disponível em: www.dca.ufcg.edu.br. Acesso em: 18 jul. 2015 (adaptado).",
+      "dropLineHashes": [
+        "18bde5ff6dcc7e7c",
+        "ac12a81586b46ecf",
+        "a2407f56dfbd608f",
+        "1efdcc3393ccf827",
+        "d2bde3ad66abf447",
+        "e538fea3c3150fdb",
+        "1b34b90c24a8158c",
+        "38378d3a97013e0a",
+        "968322bfb00e381e",
+        "bdc5d8a48c238979",
+        "e9c08d12be24d708",
+        "99ee50221221864d",
+        "2b2b4ad00333d993",
+        "841a05fd378a2c06",
+        "82f8d3d29bc3b8e8",
+        "1e472b39b105d349",
+        "f8ccc6c16c679bd0",
+        "27badc983df1780b",
+        "96eaefafc3db56ca",
+        "7b69759630f869f2",
+        "71ce4ac6199acae6",
+        "38d66d9692ac5900"
+      ],
+      "reviewedSha256": "26653c2e34d6a64d561ca8f5f886546b4127100a59185f30743371fcad358307"
+    },
+    "30": {
+      "titleLines": 3,
+      "reviewedSha256": "6380f2ac3110c2257527d1a39c7b9ed1be1ef0e9f9b35b3ecd28398e47fdb8c6"
+    }
+  }
+}

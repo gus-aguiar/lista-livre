@@ -1,0 +1,528 @@
+{
+  "idPrefix": "encceja-2022-ppl-ef-matematica",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-fundamental",
+  "discipline": "matematica",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova II - Matemática",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EF_matematica.pdf",
+    "sha256": "7c045f88af0a70a65f694d66e9e68b8c79bc2f693d172301072d8ee501d8823e"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EF_matematica.pdf",
+    "sha256": "3254d63aba5c8d443b2fe67411c66359e922577a39cc33144dfd9ea9904686ae"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "duas-colunas",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "duas-colunas",
+    "14": "largura-total",
+    "15": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "titleLines": 5,
+      "reviewedSha256": "90ac8ced8ef40c4fdd3fd60875fa86a293bfecf47d494119fbebf0f992e43e39"
+    },
+    "32": {
+      "titleLines": 4,
+      "reviewedSha256": "2ccadb01d0a49418c7cfa5e6400022a39715d12114bc29e488ac56807c0ed31a"
+    },
+    "33": {
+      "skip": "expoente perdido (10ⁿ extraído como 10n); tirinha de terceiros (SCHULZ)"
+    },
+    "34": {
+      "dropLineHashes": [
+        "eade5944129757f3",
+        "22d20804f5c43286",
+        "e7f6c011776e8db7",
+        "e615d5519e2c328a",
+        "418f62fe92012bcc",
+        "418f62fe92012bcc",
+        "e615d5519e2c328a",
+        "e615d5519e2c328a",
+        "d6acb9a68e9239c2",
+        "e083bf6e504b5b58",
+        "294a6563fe771c47",
+        "8944bbc1689831cf",
+        "2c624232cdd22177",
+        "8d5449281a572d91"
+      ],
+      "figures": [
+        {
+          "page": 3,
+          "x": 75,
+          "y": 135,
+          "w": 415,
+          "h": 235
+        }
+      ],
+      "reviewedSha256": "e3552786c1b11379283a8ee8fb68d53180b48e851247a09bfc0e0041b1c579b7"
+    },
+    "35": {
+      "dropLineHashes": [
+        "2f37761bff65336a",
+        "c08c8ab76c909e97",
+        "f8114aa1e7db4613",
+        "f6b4a0b9b637999c",
+        "9bbf229615e75a69"
+      ],
+      "figures": [
+        {
+          "page": 4,
+          "x": 28,
+          "y": 130,
+          "w": 254,
+          "h": 250
+        }
+      ],
+      "reviewedSha256": "e569933adb655f896c2acee958d2bab03290afda29de36d402c59915b3b88df3"
+    },
+    "36": {
+      "dropLineHashes": ["2245c1c8daf7694b"],
+      "figures": [
+        {
+          "page": 4,
+          "x": 300,
+          "y": 188,
+          "w": 240,
+          "h": 218
+        }
+      ],
+      "reviewedSha256": "0125124ed942b6be0500dae09af72ce53b7f770f1d43b69eebbc7e478c3fd66a"
+    },
+    "37": {
+      "titleLines": 5,
+      "reviewedSha256": "9ed78be6407784e570712bf4705d06c7c26d0df28f7734a410a3f5eb641aa18a"
+    },
+    "38": {
+      "titleLines": 11,
+      "reviewedSha256": "817a15648cde07eaab9210668a4191460be590e8b169ab4b3a129b0aa2042ce1"
+    },
+    "39": {
+      "titleLines": 3,
+      "reviewedSha256": "0f4c5e0f402c938a582dff54ad019f4ef6d1be3d5616e4ffa44900cd65e710ce"
+    },
+    "40": {
+      "titleLines": 2,
+      "reviewedSha256": "7801443b6a98c5d371f29e424b4d3414c4ec396fa38c2ad565bfac0acf7b40e7"
+    },
+    "41": {
+      "dropLineHashes": [
+        "b87b18df54d97583",
+        "1ebaaac763c63db2",
+        "aae22dbddcf63733",
+        "11689ba32949d913",
+        "6fca6e7e13ab5809",
+        "1c8af96dbcd8c49b",
+        "382669c833981192",
+        "971458e6380528ff"
+      ],
+      "figures": [
+        {
+          "page": 6,
+          "x": 105,
+          "y": 318,
+          "w": 350,
+          "h": 52
+        }
+      ],
+      "reviewedSha256": "b4b411c707dfa3b234c5eb58426003d962c2556a1d6c3528837368160d8c8ad9"
+    },
+    "42": {
+      "dropLineHashes": [
+        "40e40d9bc8769c5a",
+        "917b54f0f81b8a56",
+        "9a05323d07f5c8c3",
+        "0528f844f84cdeec",
+        "0039440929e68a49",
+        "25fc0e7096fc6537",
+        "dc68029f530c312f",
+        "1217312c9651ff39",
+        "2fca346db6561871",
+        "2137f18cdbe82173",
+        "7b861a689f3d0354",
+        "dbae772db29058a8"
+      ],
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.faac.unesp.br. Acesso em: 8 set. 2013 (adaptado).",
+      "reviewedSha256": "15e07f94744c179d6cee1928a60f4dba4566f22014439c2d483acce0e312df56"
+    },
+    "43": {
+      "dropLineHashes": [
+        "6698bd8538e60bd5",
+        "3f39d5c348e5b79d",
+        "8de0b3c47f112c59",
+        "e632b7095b0bf32c",
+        "4ae81572f06e1b88",
+        "ce48fb520db85ede",
+        "4ae81572f06e1b88",
+        "8de0b3c47f112c59",
+        "8de0b3c47f112c59",
+        "3f39d5c348e5b79d",
+        "8de0b3c47f112c59",
+        "e632b7095b0bf32c",
+        "4ae81572f06e1b88",
+        "4ae81572f06e1b88",
+        "8de0b3c47f112c59",
+        "8de0b3c47f112c59",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14",
+        "3fdba35f04dc8c46",
+        "8527a891e2241369",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14",
+        "3fdba35f04dc8c46",
+        "8527a891e2241369",
+        "e629fa6598d73276",
+        "b17ef6d19c7a5b1e",
+        "4523540f1504cd17",
+        "e629fa6598d73276",
+        "b17ef6d19c7a5b1e",
+        "4523540f1504cd17",
+        "4ec9599fc203d176",
+        "9400f1b21cb527d7",
+        "f5ca38f748a1d6ea",
+        "6f4b6612125fb3a0",
+        "4ec9599fc203d176",
+        "9400f1b21cb527d7",
+        "f5ca38f748a1d6ea",
+        "6f4b6612125fb3a0",
+        "785f3ec7eb32f30b",
+        "535fa30d7e25dd8a",
+        "c2356069e9d1e79c",
+        "785f3ec7eb32f30b",
+        "535fa30d7e25dd8a",
+        "c2356069e9d1e79c",
+        "b7a56873cd771f2c",
+        "5f9c4ab08cac7457",
+        "670671cd97404156",
+        "59e19706d51d39f6",
+        "b7a56873cd771f2c",
+        "5f9c4ab08cac7457",
+        "670671cd97404156",
+        "59e19706d51d39f6",
+        "35135aaa6cc23891",
+        "624b60c58c9d8bfb",
+        "eb1e33e8a81b697b",
+        "3f39d5c348e5b79d",
+        "8de0b3c47f112c59",
+        "e632b7095b0bf32c",
+        "4ae81572f06e1b88",
+        "4ae81572f06e1b88",
+        "8de0b3c47f112c59",
+        "8de0b3c47f112c59",
+        "3f39d5c348e5b79d",
+        "8de0b3c47f112c59",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14",
+        "3fdba35f04dc8c46",
+        "8527a891e2241369",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "e629fa6598d73276",
+        "b17ef6d19c7a5b1e",
+        "4523540f1504cd17",
+        "4ec9599fc203d176",
+        "9400f1b21cb527d7",
+        "f5ca38f748a1d6ea",
+        "6f4b6612125fb3a0",
+        "6b51d431df5d7f14",
+        "785f3ec7eb32f30b",
+        "535fa30d7e25dd8a",
+        "c2356069e9d1e79c",
+        "b7a56873cd771f2c",
+        "5f9c4ab08cac7457",
+        "670671cd97404156",
+        "59e19706d51d39f6",
+        "35135aaa6cc23891",
+        "624b60c58c9d8bfb",
+        "eb1e33e8a81b697b",
+        "a6407537399738e1",
+        "fa4b5bc1ce45b7c0",
+        "4ae81572f06e1b88",
+        "4ae81572f06e1b88",
+        "8de0b3c47f112c59",
+        "8de0b3c47f112c59",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "3fdba35f04dc8c46",
+        "8527a891e2241369",
+        "e629fa6598d73276",
+        "b17ef6d19c7a5b1e",
+        "4523540f1504cd17",
+        "4ec9599fc203d176",
+        "9400f1b21cb527d7",
+        "f5ca38f748a1d6ea",
+        "6f4b6612125fb3a0",
+        "785f3ec7eb32f30b",
+        "535fa30d7e25dd8a",
+        "c2356069e9d1e79c",
+        "b7a56873cd771f2c",
+        "5f9c4ab08cac7457",
+        "670671cd97404156",
+        "59e19706d51d39f6",
+        "35135aaa6cc23891",
+        "624b60c58c9d8bfb",
+        "e632b7095b0bf32c"
+      ],
+      "titleLines": 1,
+      "figures": [
+        {
+          "page": 7,
+          "x": 100,
+          "y": 140,
+          "w": 362,
+          "h": 340
+        }
+      ],
+      "reviewedSha256": "cddc6408aa6b164d83664f1b69565ed28cca382a89092da686471b69d5dbbd4f"
+    },
+    "44": {
+      "dropLineHashes": [
+        "3d9f49158989fe01",
+        "39fa9ec190eee7b6",
+        "917b54f0f81b8a56",
+        "1a6562590ef19d10",
+        "d59eced1ded07f84",
+        "624b60c58c9d8bfb",
+        "f5ca38f748a1d6ea",
+        "4a44dc15364204a8",
+        "3f39d5c348e5b79d",
+        "2e23f8b81d15612b",
+        "582967534d0f909d",
+        "4cd0e21a9a0795a1",
+        "ac0b52a2ae6ef999",
+        "970f519c2cadbcef",
+        "c3c9e39e8068acfa",
+        "3a96b8af1e808ba3",
+        "b204d9d0fede067a",
+        "d7939186d51d823b",
+        "9baf4407202e5b0e",
+        "2c9dcded5b6e7e0e",
+        "3a96b8af1e808ba3",
+        "67a333356cdc566e",
+        "d3ef7de562f9a4a3",
+        "4ae81572f06e1b88",
+        "844bc172f032bdd2",
+        "b1a12b20962faab4",
+        "27df008128a74468",
+        "2c9dcded5b6e7e0e",
+        "3a96b8af1e808ba3",
+        "3a96b8af1e808ba3",
+        "27df008128a74468",
+        "ca4dd14d34d55219",
+        "7566ad8da86a5860",
+        "454349e422f05297",
+        "4ae81572f06e1b88",
+        "b204d9d0fede067a",
+        "6152d43caa491abe",
+        "051603900bc7a270",
+        "9baf4407202e5b0e",
+        "2c9dcded5b6e7e0e",
+        "3a96b8af1e808ba3",
+        "5feceb66ffc86f38"
+      ],
+      "figures": [
+        {
+          "page": 8,
+          "x": 35,
+          "y": 150,
+          "w": 500,
+          "h": 335
+        }
+      ],
+      "reviewedSha256": "cfa952bdf30b072a5825488fb558c3801922ac8b7883e76b4c513ed0c788f7cd"
+    },
+    "45": {
+      "skip": "alternativas são frações empilhadas"
+    },
+    "46": {
+      "figures": [
+        {
+          "page": 9,
+          "x": 195,
+          "y": 415,
+          "w": 175,
+          "h": 175
+        }
+      ],
+      "reviewedSha256": "d93fe1c725af9fad3d9b92cc142ed46380f9e6e1eaaf5807bee18fc14ede3c7b"
+    },
+    "47": {
+      "titleLines": 4,
+      "reviewedSha256": "dc873c04a2b99ad37289c4b8bcbc3d38ec8d1574a73b3bfba5e710e2a648af37"
+    },
+    "48": {
+      "titleLines": 8,
+      "reviewedSha256": "6708cd4c3052fce4b5614aba75cadc91f294902ac737e3497ad9a3808ec706bf"
+    },
+    "49": {
+      "dropLineHashes": [
+        "3790ece15c643885",
+        "db9354f3986b2744",
+        "f2c49f1f03491c21",
+        "1f32a8f90b509d86",
+        "361f15e2ab1be8ce",
+        "d75d29d3fb03bb62",
+        "7b844492c701260e",
+        "f5c95062eca4261b"
+      ],
+      "figures": [
+        {
+          "page": 11,
+          "x": 100,
+          "y": 150,
+          "w": 365,
+          "h": 100
+        }
+      ],
+      "reviewedSha256": "0da7039607a70a8820cc9bb5d98ffb65ee12c5186da49c5a7bd89b793cef3817"
+    },
+    "50": {
+      "titleLines": 8,
+      "reviewedSha256": "0908dfebdd72680b9be3020b2cbd69f6b17dd8e3011209530710c90115b37087"
+    },
+    "51": {
+      "titleLines": 6,
+      "reviewedSha256": "c96504d0c2d5c05abc76d95cf8bbc8b29631cb1ed287befd4f77f6f6bd898ee9"
+    },
+    "52": {
+      "titleLines": 3,
+      "reviewedSha256": "fced47754863ae7a2a83f326fb5aa1d2fe9b7daeb42ffbc1235c7c4bbebc0b8b"
+    },
+    "53": {
+      "skip": "alternativa B é fração empilhada"
+    },
+    "54": {
+      "titleLines": 9,
+      "reviewedSha256": "afa478fe3b9bf331cf3c51a0428a312a965810c84eda1f72124ec10e3690c16c"
+    },
+    "55": {
+      "reviewedSha256": "d3cb93170960da86f1a4cb88fd97001b9d3164cd861834bdd6ab107bc719acaa"
+    },
+    "56": {
+      "titleLines": 9,
+      "reviewedSha256": "e207a02bfe97929ba0f490f7be399c6de07a25d521af9985790716884191c631"
+    },
+    "57": {
+      "titleLines": 4,
+      "reviewedSha256": "2e6f046b79c6c7687ac2a94b42704611499dcc6a8afebb99c7c2d2d17d949cec"
+    },
+    "58": {
+      "dropLineHashes": [
+        "bd61bf5a230c4ff8",
+        "48449a14a4ff7d79",
+        "ff5a1ae012afa5d4",
+        "072dd36eb6856665",
+        "39fa9ec190eee7b6",
+        "1a6562590ef19d10",
+        "d59eced1ded07f84",
+        "624b60c58c9d8bfb",
+        "f5ca38f748a1d6ea",
+        "6fc7db0889888aab",
+        "4a44dc15364204a8",
+        "5bb2a4c04291b7e8",
+        "5feceb66ffc86f38",
+        "f37f3f2b0dc57a86",
+        "7d12ba56e9f8b3dc",
+        "72d1b5da6eeaf178",
+        "4b9a7f50c0bb198c"
+      ],
+      "figures": [
+        {
+          "page": 14,
+          "x": 75,
+          "y": 372,
+          "w": 450,
+          "h": 240
+        }
+      ],
+      "reviewedSha256": "1acf7df0ceffa943da751556305eef570dfd290c5672122fe257c0f2cca1d121"
+    },
+    "59": {
+      "dropLineHashes": [
+        "b7990c2da0a6887b",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e4e0b703e5beaf64",
+        "aa57740dea175294",
+        "3ccce1f4da948035",
+        "f3586438923090c6",
+        "f39dda09980ef9a6",
+        "b322f5a716ebd783"
+      ],
+      "figures": [
+        {
+          "page": 15,
+          "x": 155,
+          "y": 136,
+          "w": 240,
+          "h": 105
+        }
+      ],
+      "reviewedSha256": "972fd455056349edfd3c5a4d55099307fc9273389ce18fe76eeeb02d079d21df"
+    },
+    "60": {
+      "titleLines": 4,
+      "reviewedSha256": "229523381bb513011aae88b4df2b97cf367b405221949bf8cda7d53849d6930f"
+    }
+  }
+}

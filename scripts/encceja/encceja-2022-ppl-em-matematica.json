@@ -1,0 +1,495 @@
+{
+  "idPrefix": "encceja-2022-ppl-em-matematica",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-medio",
+  "discipline": "matematica",
+  "caderno": {
+    "nome": "Ensino Médio, Prova II - Matemática e suas Tecnologias",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EM_matematica.pdf",
+    "sha256": "9b996211e9c860ecf99d9ba0566aafb8a3a845ee243e9c4edf1238f1594ed19f"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EM_matematica.pdf",
+    "sha256": "9662f40f3c61d8fb6e8d3b6b63dd007af76d8aaa2f27064d3688d6aa3c2c086e"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "duas-colunas",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "figure": true,
+      "figureThirdParty": "Fonte: Ibama/ ICMBio Disponível em: www.pmfi.pr.gov.br. Acesso em: 21 jan. 2013 (adaptado).",
+      "dropLineHashes": [
+        "33621faf376fa140",
+        "1322ff5dab6d43ea",
+        "716d50cf7a7f7521",
+        "53fce043f4f496fd",
+        "c9b3c38247f744e1",
+        "705ad6dfad841ccc",
+        "06a3bdc6ea0d3e84",
+        "3ddb618d9fed5b2f",
+        "feb41b5455b8ce9d",
+        "734715f46d553ea7",
+        "24b5b3df175dc13b",
+        "5bdd22df7c6b879e",
+        "3102115a1d5a356c",
+        "d43f7b623e9a3a8a",
+        "d42353f927e513f2",
+        "3d574c4cb82f4b80",
+        "5181de59422320b1",
+        "d615fbe83c7e4e73",
+        "bc606cf2b893a46b",
+        "197ad376abebeaad",
+        "49aa3cf1ae5f75c9",
+        "39bf430151f687f3",
+        "74018d8417f6371e",
+        "21a32a594a8fb073",
+        "24414b551b4687e7",
+        "0830046659995125",
+        "a93fa34eb9caab0e",
+        "e6a0658ee819f2fa",
+        "8179e41214932788",
+        "e875c2609dabc7bd",
+        "7808fc47dbac37bc",
+        "0831b8b2a738076a",
+        "b974db8754dfca6d",
+        "78da66c31af815bc",
+        "0f08119cb90886e6",
+        "d10f588f380c88dc",
+        "95aa508ed212fb62",
+        "b5f6932118d26992",
+        "f5170c3acee526bb",
+        "85d73d306d87d26c",
+        "31e745e2ecba9cad",
+        "29005e29d6980abb",
+        "1c3931f1f823cb6e",
+        "1c8a2ea1ab83febf",
+        "a66f82db9b13d3df",
+        "8f1f0bfd24e0f8e1",
+        "a77195d0680d660f",
+        "d529f6c61ab74c2f",
+        "8b14448113feb0db",
+        "b4358996fadb2fcc",
+        "51452ca2becef9ce",
+        "95b69e1633d54d13",
+        "738cdef72cf8d5d9",
+        "c9b3c38247f744e1",
+        "6bef37529bb5cb0c",
+        "fcbbddc36675dcec",
+        "ff2610a4fef03375"
+      ],
+      "reviewedSha256": "7f6ca4490c668ed41b41ec60ad78f1acd30c8bcf8599a6f868cc1198a6a13d5c"
+    },
+    "32": {
+      "skip": "fração empilhada; alternativas são imagens de cartas"
+    },
+    "33": {
+      "figures": [
+        {
+          "page": 4,
+          "x": 30,
+          "y": 165,
+          "w": 510,
+          "h": 305
+        }
+      ],
+      "dropLineHashes": [
+        "4eece58a6a13a12d",
+        "b97766c6a461ad1a",
+        "16c4b6b5193bba56",
+        "cc978b125786adc9",
+        "0dd97bd7a4be3597",
+        "a5454d34bcda1be6",
+        "22451c54f4ebdcb6",
+        "b864cde841ded86a",
+        "e9a8c2af00889268",
+        "1c98c2c817fd6ac2"
+      ],
+      "reviewedSha256": "a5411c117bcb71d028148ab97d4edfaea24c012995c78bd85ab53b8d615a7d36"
+    },
+    "34": {
+      "figures": [
+        {
+          "page": 5,
+          "x": 80,
+          "y": 150,
+          "w": 410,
+          "h": 315
+        }
+      ],
+      "dropLineHashes": [
+        "dc5e6ba0b0c76bdb",
+        "e23376af2127c19a",
+        "022b8ff4d131740e",
+        "559aead08264d579",
+        "1d942922befbed83",
+        "bb875dbbc82840b9",
+        "085f404084c00b28",
+        "ee313a8510815902",
+        "df7e70e5021544f4",
+        "6b23c0d5f35d1b11",
+        "3f39d5c348e5b79d",
+        "a9f51566bd6705f7",
+        "e988394ccc0139b3"
+      ],
+      "reviewedSha256": "daea4822f4f6850026da6394763d36920182b7654481c7a542efd4fdbb549cfb"
+    },
+    "35": {
+      "skip": "subscritos (A1–A4) perdidos na extração, inclusive nas alternativas"
+    },
+    "36": {
+      "figures": [
+        {
+          "page": 6,
+          "x": 80,
+          "y": 405,
+          "w": 405,
+          "h": 222
+        }
+      ],
+      "reviewedSha256": "711baf1b2cbb17cabc36bf74152a23707c7da7158b5032dde55d3f595096d958"
+    },
+    "37": {
+      "titleLines": 7,
+      "reviewedSha256": "47333bb4d40906f655b5a4e4edf4dce031eaeb2da223bda860e6d62f830aa8d9"
+    },
+    "38": {
+      "titleLines": 7,
+      "reviewedSha256": "53a38063461a79232562109d89db385af23b8460c1359a748286a549e240bbac"
+    },
+    "39": {
+      "figures": [
+        {
+          "page": 8,
+          "x": 60,
+          "y": 165,
+          "w": 430,
+          "h": 365
+        }
+      ],
+      "dropLineHashes": [
+        "830b4bddd4a39cf4",
+        "983bd614bb5afece",
+        "d8d1790737d57ac4",
+        "6af1f692e9496c6d",
+        "d29d53701d3c859e",
+        "7b69759630f869f2",
+        "9ae2bdd7beedc2e7",
+        "2abaca4911e68fa9",
+        "69f59c273b6e669a",
+        "39fa9ec190eee7b6",
+        "624b60c58c9d8bfb",
+        "5feceb66ffc86f38",
+        "d4735e3a265e16ee",
+        "4b227777d4dd1fc6",
+        "e7f6c011776e8db7",
+        "2c624232cdd22177",
+        "4a44dc15364204a8",
+        "6b51d431df5d7f14",
+        "8527a891e2241369",
+        "b17ef6d19c7a5b1e",
+        "fa7f64d1d7457dc3"
+      ],
+      "reviewedSha256": "404a6918d6fda795138220cd5896fa070a8d54c431b71fc6033d76b0c2ae63fe"
+    },
+    "40": {
+      "skip": "expoente (m²) perdido na extração"
+    },
+    "41": {
+      "figures": [
+        {
+          "page": 10,
+          "x": 40,
+          "y": 168,
+          "w": 490,
+          "h": 365
+        }
+      ],
+      "dropLineHashes": [
+        "94383396a69e25d9",
+        "b93f17616655c9e1",
+        "b17ef6d19c7a5b1e",
+        "8527a891e2241369",
+        "6b51d431df5d7f14",
+        "4a44dc15364204a8",
+        "2c624232cdd22177",
+        "e7f6c011776e8db7",
+        "4b227777d4dd1fc6",
+        "d4735e3a265e16ee",
+        "5feceb66ffc86f38",
+        "ea88c1a096f13b39",
+        "02fe327721518939",
+        "adc23c2337f9e517",
+        "f7942c7610790483",
+        "d94e8e4a67c30bc6",
+        "b86729e922f27a29",
+        "30b980a569305a1f"
+      ],
+      "reviewedSha256": "90aee8a4f7f4cddbcd0f460f29052bfb5b07284bc4efebbb512c12c4903c22c3"
+    },
+    "42": {
+      "titleLines": 5,
+      "reviewedSha256": "c06d208a2e3b63e81386179b0bbe8de0039a25f4ce7a3485e0adcd763ae71974"
+    },
+    "43": {
+      "titleLines": 11,
+      "reviewedSha256": "c7899ca47f7a600550e734b3e6fbccad0c158bdd3492d4de0626af3a9647fc8f"
+    },
+    "44": {
+      "figures": [
+        {
+          "page": 12,
+          "x": 292,
+          "y": 325,
+          "w": 242,
+          "h": 95
+        }
+      ],
+      "dropLineHashes": [
+        "9ec403409559717d",
+        "37aaa89ff7e93af7",
+        "1cfc17d84fa8f767",
+        "6b86b273ff34fce1",
+        "4b227777d4dd1fc6",
+        "e7f6c011776e8db7",
+        "d4735e3a265e16ee",
+        "7902699be42c8a8e",
+        "7902699be42c8a8e",
+        "4e07408562bedb8b",
+        "19581e27de7ced00",
+        "7902699be42c8a8e",
+        "4b227777d4dd1fc6",
+        "4e07408562bedb8b",
+        "6b86b273ff34fce1"
+      ],
+      "reviewedSha256": "61deb542384c7a7d04ac19c44f537dc72f5677d4fdb2eb34d5b4512ee8270d88"
+    },
+    "45": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://cursosnocanada.com.br. Acesso em: 16 set. 2013.",
+      "dropLineHashes": [
+        "b8a335885f6f05b4",
+        "da52bb86680ff31b",
+        "e4c5a36da2b749aa",
+        "7edf2a4b33fb4981",
+        "39bf430151f687f3",
+        "a5de5d4fd7cbc06c",
+        "0c8c2e914fcc6da9",
+        "7d9c9858576380da",
+        "a37773260412bc94",
+        "ecfcd3b368339f69",
+        "b23dac1693d3000c",
+        "fc0c2db269a728be",
+        "0c800d73d501e880",
+        "9df2b035816396f4",
+        "9c633c81c4f7d3a4",
+        "6beb90697c6b5419",
+        "2c85100733178bb5",
+        "d9019582764b2be4",
+        "3c468d23fa12c3a4",
+        "0d7308ffe18bfd9b",
+        "d51827f9ffd8c0c6",
+        "11c1bd96cf0a631d",
+        "03f1afc52e2728cb",
+        "88f5e17f9bc5fb87",
+        "899b250b468f7ef9",
+        "d5f65532492eb466",
+        "38242916235b4863",
+        "381c1cd70bda0959"
+      ],
+      "reviewedSha256": "7159e282a3f05ba8b0c8770c819fe75b1c44fb10b7634a4f12a8eda6ad087de2"
+    },
+    "46": {
+      "figures": [
+        {
+          "page": 14,
+          "x": 130,
+          "y": 160,
+          "w": 295,
+          "h": 132
+        }
+      ],
+      "dropLineHashes": [
+        "509b3c4e5dad347d",
+        "36d6f54fbf8b6ce2",
+        "9167d7950d5983b0",
+        "a83dd0ccbffe39d0",
+        "fb449a031d4eb0ce",
+        "2e561ff2355c0648",
+        "da60a5dd746640b6",
+        "399dbc8659309a24",
+        "66d6afd87432fcec",
+        "01febe2822f28ae7",
+        "2c65a48513a36d84",
+        "e1c27c3bc88f6cf4",
+        "29a76d48f2b3af7b",
+        "4e07408562bedb8b",
+        "288b2ee91701eaca",
+        "4a44dc15364204a8",
+        "6b86b273ff34fce1",
+        "288b2ee91701eaca",
+        "4a44dc15364204a8"
+      ],
+      "reviewedSha256": "30d2560944703c7ff5e6a5da161384f493f06c2a48e8e0eaea67d367761abb14"
+    },
+    "47": {
+      "skip": "expoentes e fração nas alternativas"
+    },
+    "48": {
+      "titleLines": 4,
+      "reviewedSha256": "3d6c13de7da2e6a6aaa10281c9d70fef937e4d6d3c06438fa81a08d49da5a4f3"
+    },
+    "49": {
+      "figure": true,
+      "figureThirdParty": "DUARTE, M. O guia dos curiosos. São Paulo: Cia. das Letras, 2005.",
+      "dropLineHashes": [
+        "f5ca38f748a1d6ea",
+        "5feceb66ffc86f38",
+        "38d66d9692ac5900",
+        "2bccae9ab2501ac4",
+        "170901c4bd4020ae",
+        "434c9b5ae514646b",
+        "7595ad35b6d1dc21",
+        "d59eced1ded07f84",
+        "7b2d2317f1f102b2",
+        "39fa9ec190eee7b6",
+        "247b3a76c41fb983",
+        "ff299d1b0f0f6efb",
+        "48449a14a4ff7d79",
+        "b493d48364afe44d",
+        "ad57366865126e55",
+        "3e1e967e9b793e90",
+        "d80eae6e96d148b3",
+        "7045d16ae7f043ec"
+      ],
+      "reviewedSha256": "e7caf27c379906a118c46256e578d2133318ba99c9bd920c0dff7997e24cedfd"
+    },
+    "50": {
+      "skip": "fração empilhada no texto"
+    },
+    "51": {
+      "titleLines": 8,
+      "reviewedSha256": "a17f50f01ea174c02b3a6e8e8983eed08af6a31f4cc6d87a198dc0337cbf08a4"
+    },
+    "52": {
+      "skip": "alternativas em frações empilhadas"
+    },
+    "53": {
+      "titleLines": 3,
+      "reviewedSha256": "2d77c3cff1d27c53947c337d7b080ef54d71f9405d8f04a573f4ce49d6ae9efb"
+    },
+    "54": {
+      "titleLines": 6,
+      "reviewedSha256": "d2abcabfe82954ada0e69da93a1aa2c4313f16ec7c1b4529af57acc96b96bc75"
+    },
+    "55": {
+      "figures": [
+        {
+          "page": 19,
+          "x": 100,
+          "y": 390,
+          "w": 360,
+          "h": 100
+        }
+      ],
+      "dropLineHashes": [
+        "6259d8ba25f12733",
+        "a307ccb9718261c2",
+        "df3a62fc9abfb6d3",
+        "559aead08264d579",
+        "4b227777d4dd1fc6",
+        "19581e27de7ced00",
+        "df7e70e5021544f4",
+        "1a6562590ef19d10",
+        "ad57366865126e55",
+        "6b23c0d5f35d1b11",
+        "2c624232cdd22177",
+        "6b51d431df5d7f14",
+        "3f39d5c348e5b79d",
+        "02d20bbd7e394ad5",
+        "0e6523810856a138"
+      ],
+      "reviewedSha256": "8c2de773ed5f5a57e7d432032636bc8cb1c4417efcd995520a3bf857909d44a0"
+    },
+    "56": {
+      "titleLines": 5,
+      "reviewedSha256": "1a3f1ea892d622b0836a05ca930eae64fad87180091d580c529961ba6c1ea672"
+    },
+    "57": {
+      "figure": true,
+      "figureThirdParty": "Runner’s World Coach, n.1 (adaptado).",
+      "dropLineHashes": [
+        "b0597d81f331d9b5",
+        "6cd5b262f8a85e24",
+        "1ef46c130cca97ea",
+        "39fa9ec190eee7b6",
+        "ff5a1ae012afa5d4",
+        "48449a14a4ff7d79",
+        "69f59c273b6e669a",
+        "4b227777d4dd1fc6",
+        "fcffd471ba023ef5",
+        "8eeeb47c356129ab",
+        "8772597bbace86d6",
+        "51b81d06ac90c0fe",
+        "ef2d127de37b942b",
+        "34fc229088267620",
+        "d0314d51b3250c5c",
+        "8dfdd4a21f91de70",
+        "51cce2efceb91ea1",
+        "e7f6c011776e8db7",
+        "21c1f54ceaee1a45",
+        "baa4eb9b45bd2c13",
+        "556a96f0342633bc",
+        "5a6b9f5a728be701"
+      ],
+      "reviewedSha256": "12c173ba6a88fb68389c69a09a6ac62b5121d67d0a110c300eb7a5b9aa8770c1"
+    },
+    "58": {
+      "figures": [
+        {
+          "page": 21,
+          "x": 198,
+          "y": 130,
+          "w": 172,
+          "h": 150
+        }
+      ],
+      "reviewedSha256": "64803117239c20626ac893da903200be3ca62b60e5e02b830b2b128299a3a4d2"
+    },
+    "59": {
+      "titleLines": 1,
+      "reviewedSha256": "a47f5b3bdac82f4620501e7bbe29cab11c12a897298ef90a97486488127a1d36"
+    },
+    "60": {
+      "titleLines": 3,
+      "reviewedSha256": "6a2ec37c2ec81a796838478e69705fcfb49cffa654667e5d9cf522f5ee41b4f0"
+    }
+  }
+}

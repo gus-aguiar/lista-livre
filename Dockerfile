@@ -19,7 +19,8 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000 \
     DATA_DIR=/data \
-    QUESTIONS_PATH=/app/seed/bank.json
+    QUESTIONS_PATH=/app/seed/bank.json \
+    MEDIA_DIR=/app/seed/media
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
@@ -29,6 +30,7 @@ COPY server ./server
 # (gitignored, not fetched at build time): ENEM plus licensed sources from
 # data/sources/. On start the store re-indexes it into /data when it changes.
 COPY data/bank.json data/manifest.json ./seed/
+COPY data/media ./seed/media
 RUN mkdir -p /data && chown node:node /data
 USER node
 VOLUME ["/data"]
