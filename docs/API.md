@@ -37,3 +37,11 @@ Erros de validação retornam status 400 com `{ "error": "Mensagem" }`. Veja o e
 `GET /api/health` → `200 {"status":"ok","questions":2722,"version":"0.1.0","demo":false}`; `503` quando o banco está vazio (`status: "empty"`) ou inacessível (`status: "error"`).
 
 Com `DEMO_MODE=1`, `/api/lists` é isolado por visitante (cookie `ll_visitor` assinado), escritas têm rate limit por IP (`429`) e há limite de listas por visitante (`409`).
+
+## Métricas agregadas (STRATEGY H9)
+
+- `POST /api/metrics/impressao` e `POST /api/metrics/docx` → `204`. O app chama ao imprimir e ao baixar o `.docx`; qualquer outro evento dá `404`. No modo demo vale o mesmo limite por IP das listas.
+- A criação de lista (`POST /api/lists`) também conta, como `lista-criada`.
+- `GET /api/metrics?days=30` → `[{ "day": "2026-12-01", "event": "impressao", "n": 3 }]`.
+
+Só se guarda a contagem por dia e evento: nenhum IP, cookie, id de visitante ou script de terceiros.
