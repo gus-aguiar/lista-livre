@@ -220,3 +220,29 @@ test("dropLineHashes repetido remove uma linha por ocorrência listada", () => {
     /2 linhas de figura removidas, esperado 3/,
   );
 });
+
+test("quebras de parágrafo vêm do vão entre blocos do bbox, sem mudar palavras", async () => {
+  const { bboxLines, withParagraphBreaks } =
+    await import("../scripts/import-encceja.mjs");
+  const w = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 40}" yMax="${y + 12}">${t}</word>`;
+  // Dois blocos na coluna (vão de 8 pt) e um fora do recorte (x = 400).
+  const xml = `<flow><block xMin="0" yMin="10" xMax="200" yMax="36">
+    <line>${w(10, 10, "Primeira")}${w(60, 10, "estrofe")}</line>
+    <line>${w(10, 24, "segue")}</line></block>
+    <block xMin="0" yMin="44" xMax="200" yMax="56"><line>${w(10, 44, "Segunda")}</line></block>
+    <block xMin="400" yMin="60" xMax="500" yMax="72"><line>${w(400, 60, "Fora")}</line></block></flow>`;
+  const lines = bboxLines(xml, { x: 0, y: 0, w: 280, h: 700 });
+  assert.deepEqual(
+    lines.map((l) => [l.key, l.breakBefore]),
+    [
+      ["Primeira estrofe", false],
+      ["segue", false],
+      ["Segunda", true],
+    ],
+  );
+  assert.equal(
+    withParagraphBreaks("Primeira estrofe\nsegue\nSegunda\nsem par", lines),
+    "Primeira estrofe\nsegue\n\nSegunda\nsem par",
+  );
+});

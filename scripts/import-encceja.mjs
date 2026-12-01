@@ -69,6 +69,15 @@ export function splitAlternatives(lines, letters = ["A", "B", "C", "D"]) {
 // Blocos separados por linha em branco viram parágrafos. Prosa é unida com
 // espaço (só quebra de linha do diagramador); verso mantém as quebras.
 export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
+  // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
+  // (título, ou texto de apoio colado ao comando). Conta-se no corpo inteiro,
+  // então a separação cai na mesma linha com ou sem as quebras do bbox.
+  if (titleLines) {
+    let seen = 0;
+    const at = lines.findIndex((l) => l && ++seen === titleLines);
+    if (at >= 0 && lines[at + 1])
+      lines = [...lines.slice(0, at + 1), "", ...lines.slice(at + 1)];
+  }
   const blocks = [];
   let block = [];
   for (const line of [...lines, ""]) {
@@ -78,14 +87,6 @@ export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
       block = [];
     }
   }
-  // Título do texto de apoio (negrito centralizado no caderno) vira parágrafo.
-  if (titleLines && blocks[0]?.length > titleLines)
-    blocks.splice(
-      0,
-      1,
-      blocks[0].slice(0, titleLines),
-      blocks[0].slice(titleLines),
-    );
   const paragraphs = [];
   blocks.forEach((lines, b) => {
     const command = b === blocks.length - 1;
@@ -304,6 +305,77 @@ export function renderFigure(file, { page, x, y, w, h }, target) {
   ]);
 }
 
+// O modo texto do pdftotext não marca a separação entre parágrafos e
+// estrofes. O -bbox-layout traz cada bloco com sua posição: um vão vertical
+// maior que PARAGRAPH_GAP pontos entre blocos é quebra de parágrafo.
+export const PARAGRAPH_GAP = 3;
+const entity = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const unescape = (t) =>
+  t.replace(/&(amp|lt|gt|quot|apos);/g, (_, e) => entity[e]);
+
+// Linhas do -bbox-layout, marcando as que abrem parágrafo (primeira linha de
+// um bloco separado do anterior por um vão maior que PARAGRAPH_GAP). O
+// -bbox-layout ignora o recorte (-x/-y/-W/-H) e devolve a página inteira, então
+// só entram as palavras que tocam `box`.
+export function bboxLines(xml, box) {
+  const inside = (x0, y0, x1, y1) =>
+    !box ||
+    (x1 > box.x && x0 < box.x + box.w && y1 > box.y && y0 < box.y + box.h);
+  const lines = [];
+  let prevBottom = null;
+  let block = null;
+  let line = null;
+  for (const m of xml.matchAll(
+    /<block[^>]*>|<line[^>]*>|<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g,
+  )) {
+    if (m[0].startsWith("<block")) {
+      if (block?.bottom != null) prevBottom = block.bottom;
+      block = { bottom: null, started: false };
+      line = null;
+    } else if (m[0].startsWith("<line")) line = null;
+    else {
+      const [x0, y0, x1, y1] = m.slice(1, 5).map(Number);
+      if (!inside(x0, y0, x1, y1)) continue;
+      if (!line) {
+        line = {
+          words: [],
+          breakBefore:
+            !block.started &&
+            prevBottom !== null &&
+            y0 - prevBottom > PARAGRAPH_GAP,
+        };
+        block.started = true;
+        lines.push(line);
+      }
+      line.words.push(unescape(m[5]).normalize("NFC"));
+      block.bottom = Math.max(block.bottom ?? y1, y1);
+    }
+  }
+  return lines.map((l) => ({
+    key: l.words.join(" "),
+    breakBefore: l.breakBefore,
+  }));
+}
+
+// Insere linha em branco antes das linhas que abrem parágrafo. Só acrescenta
+// quebras, nunca muda palavra nem ordem. Cada linha do texto é casada com a
+// linha do bbox de mesmo conteúdo (a ordem das duas extrações pode diferir).
+export function withParagraphBreaks(text, lines) {
+  const queue = new Map();
+  for (const l of lines) {
+    if (!queue.has(l.key)) queue.set(l.key, []);
+    queue.get(l.key).push(l.breakBefore);
+  }
+  const out = [];
+  for (const line of text.split("\n")) {
+    const key = tokens(line).join(" ");
+    const breakBefore = key && queue.get(key)?.shift();
+    if (breakBefore && out.length && out.at(-1).trim() !== "") out.push("");
+    out.push(line);
+  }
+  return out.join("\n");
+}
+
 export function extractPages(file, config) {
   const { top, height, width, columnSplit } = config.crop;
   const pages = [];
@@ -316,14 +388,23 @@ export function extractPages(file, config) {
             [columnSplit, width - columnSplit],
           ]
         : [[0, width]];
-    for (const [x, w] of boxes)
+    for (const [x, w] of boxes) {
+      const args = [...p, "-x", x, "-y", top, "-W", w, "-H", height].map(
+        String,
+      );
       pages.push({
         page: Number(page),
-        text: pdftotext(
-          file,
-          [...p, "-x", x, "-y", top, "-W", w, "-H", height].map(String),
+        text: withParagraphBreaks(
+          pdftotext(file, args),
+          bboxLines(pdftotext(file, ["-bbox-layout", ...args]), {
+            x,
+            y: top,
+            w,
+            h: height,
+          }),
         ),
       });
+    }
   }
   return pages;
 }
