@@ -153,7 +153,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         .get(...args).n;
       const items = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ORDER BY year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT ? OFFSET ?`,
+          `SELECT payload FROM questions ${clause} ORDER BY CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT ? OFFSET ?`,
         )
         .all(...args, parsedLimit, (parsedPage - 1) * parsedLimit)
         .map((r) => JSON.parse(r.payload));

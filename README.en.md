@@ -1,6 +1,6 @@
 # Lista Livre
 
-**An open-source exercise-list builder for teachers.** Search real Brazilian ENEM exam questions, drag them into a worksheet, reorder, save and print with an optional separate answer key.
+**An open-source exercise-list builder for teachers.** Search real Brazilian exam questions (ENEM, ENCCEJA, ENADE, Revalida and more), drag them into a worksheet, reorder, save and print with an optional separate answer key.
 
 [Português](README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
@@ -24,7 +24,7 @@ npm start
 
 Open http://localhost:3000. Importing takes a few minutes. Use `npm run import -- 2023` for a faster, single-year import. This replaces the local question snapshot rather than appending to it.
 
-The initial full import validated 2,722 real questions from 2009–2023 on September 18, 2026. Future imports depend on the upstream catalog. Imported content and personal lists are not committed to this repository.
+As of December 1, 2026 the bank has 3,723 openly licensed questions (ENEM 2009–2023: 2,722; ENCCEJA 2022: 335; ENADE 2025: 437; Revalida: 229) plus 3,712 from sources without an open license (Fuvest, Unicamp, OAB, POSCOMP), shown only when enabled via `ENABLED_RESTRICTED_SOURCES`. Future imports depend on the upstream catalog. Imported content and personal lists are not committed to this repository.
 
 ## Development
 
@@ -83,4 +83,10 @@ To restore: `docker compose stop`, copy the chosen `app-<timestamp>.sqlite` over
 
 ## License
 
-Original application code is **MIT**. Imported exam text and images retain their own provenance and terms; the application license does not relicense them. Data is fetched from the community [ENEM API](https://enem.dev), whose repository declares GPL-2.0. This project is not affiliated with INEP or MEC.
+Original application code is **MIT**. Imported exam text and images retain their own provenance and terms; the application license does not relicense them. Question sources:
+
+- **ENEM**: via the community [ENEM API](https://enem.dev), whose repository declares GPL-2.0; the original exams are published by INEP under CC BY-ND 3.0.
+- **ENCCEJA, ENADE and Revalida**: imported directly from INEP's official PDFs under [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR). The text is literal, with attribution on every question, and third-party figures are not reproduced ([details](docs/FONTES-PUBLICAS-GOVERNO.md)).
+- **Fuvest, Unicamp, OAB and POSCOMP**: these sources have **no open license**. They come from public datasets, are imported at the author's own risk, and are attributed and flagged on every question. They are off by default (`ENABLED_RESTRICTED_SOURCES`), and rights holders can request removal at `/direitos` ([details](docs/FONTES-RESTRITAS.md)).
+
+This project is not affiliated with INEP, MEC or any exam board.

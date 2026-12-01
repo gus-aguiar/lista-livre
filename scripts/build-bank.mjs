@@ -7,6 +7,7 @@
 import { readFile, readdir, writeFile, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { keywordTags } from "./tags.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Só fontes cuja licença permite reproduzir o texto (CC BY-ND do INEP).
@@ -77,7 +78,11 @@ export function dedupeByText(items) {
 export function buildBank(enem, sources) {
   const items = [
     ...enem.map(tagEnem),
-    ...dedupeByText(sources.flatMap(pickSource)),
+    // Mesmas hashtags por palavra-chave do ENEM em todas as fontes.
+    ...dedupeByText(sources.flatMap(pickSource)).map((q) => ({
+      ...q,
+      tags: [...new Set([...(q.tags || []), ...keywordTags(q)])],
+    })),
   ];
   const ids = new Set();
   for (const { id } of items) {

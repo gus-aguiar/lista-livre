@@ -21,9 +21,12 @@ import {
   SlidersHorizontal,
   FileText,
   ExternalLink,
+  Download,
+  Upload,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { toFile, fromFile, fileName } from "./listFile.js";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
@@ -33,6 +36,30 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import "./style.css";
+// Selos do card e da lista: o professor vê antes de usar a questão.
+const isAnnulled = (q) =>
+  q.answer?.annulled ||
+  (q.qualityWarnings || []).some((w) => /anulada/i.test(w));
+function Badges({ q }) {
+  const tags = [];
+  if (q.rights?.restricted) tags.push(["restrita", "Sem licença aberta"]);
+  if (isAnnulled(q)) tags.push(["anulada", "Anulada"]);
+  else if (!q.rights?.restricted && q.qualityWarnings?.length)
+    tags.push(["conferir", "Conferir"]);
+  return tags.map(([k, label]) => (
+    <span key={k} className={"badge " + k}>
+      {label}
+    </span>
+  ));
+}
+// Área só aparece quando acrescenta algo ao rótulo da prova.
+const areaLabel = (q) => {
+  const area = names[q.discipline] || q.discipline;
+  return area &&
+    area.toLowerCase() !== String(q.exam?.curso || "").toLowerCase()
+    ? area
+    : null;
+};
 const exam = (q) =>
   [
     q.exam?.nome || "ENEM",
@@ -136,14 +163,38 @@ function QuestionBody({ q, answers = false, printing = false }) {
           </div>
         ))}
       </div>
-      {q.qualityWarnings?.length > 0 && (
+      {!printing && q.qualityWarnings?.length > 0 && (
         <p className="warning">
-          A fonte sinaliza conteúdo que precisa de conferência. Consulte a prova
-          original antes de usar.
+          <strong>Atenção:</strong> {q.qualityWarnings.join(" ")} Confira a
+          prova original antes de usar.
         </p>
       )}
     </div>
   );
+}
+const BASIC = new Set([
+  "matematica",
+  "linguagens",
+  "ciencias-humanas",
+  "ciencias-natureza",
+]);
+// Rodapé da folha: diz a verdade sobre as fontes que estão nesta lista.
+function printFooter(qs) {
+  const inep = qs.some((q) => !q.rights?.restricted);
+  const owners = [
+    ...new Set(
+      qs.filter((q) => q.rights?.restricted).map((q) => q.rights.owner),
+    ),
+  ].filter(Boolean);
+  return [
+    "Fonte e atribuição em cada questão.",
+    inep && "Provas do INEP sob CC BY-ND 3.0, texto sem alterações.",
+    owners.length &&
+      `Questões de ${owners.join(", ")} sem licença aberta, reproduzidas para uso educacional.`,
+    `Direitos e pedidos de remoção: ${location.origin}/direitos`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 function App() {
   const documentVersion = useRef(0);
@@ -352,6 +403,48 @@ function App() {
       setBusy(false);
     }
   }
+  function exportList() {
+    const blob = new Blob([toFile(list)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName(list);
+    a.click();
+    URL.revokeObjectURL(url);
+    setNotice("Arquivo da lista baixado.");
+  }
+  async function importList(file) {
+    try {
+      const imported = fromFile(await file.text());
+      const results = await Promise.allSettled(
+        imported.questionIds.map((id) =>
+          api("/questions/" + encodeURIComponent(id)),
+        ),
+      );
+      const found = results
+        .filter((r) => r.status === "fulfilled")
+        .map((r) => r.value);
+      setSelected((old) => ({
+        ...old,
+        ...Object.fromEntries(found.map((q) => [q.id, q])),
+      }));
+      const ids = new Set(found.map((q) => q.id));
+      documentVersion.current++;
+      setList({
+        ...empty(),
+        ...imported,
+        questionIds: imported.questionIds.filter((id) => ids.has(id)),
+      });
+      const missing = imported.questionIds.length - ids.size;
+      setNotice(
+        missing
+          ? `Lista importada. ${missing} questão(ões) não estão neste acervo e ficaram de fora.`
+          : "Lista importada. Salve para guardá-la no servidor.",
+      );
+    } catch (e) {
+      setError(e.message);
+    }
+  }
   async function openLists() {
     try {
       setSaved(await api("/lists"));
@@ -463,10 +556,17 @@ function App() {
               }}
             >
               <option value="">Todas as áreas</option>
-              {stats.disciplines.map((d) => (
-                <option key={d} value={d}>
-                  {names[d] || d}
-                </option>
+              {[
+                ["Educação básica", (d) => BASIC.has(d)],
+                ["Ensino superior e profissional", (d) => !BASIC.has(d)],
+              ].map(([label, test]) => (
+                <optgroup key={label} label={label}>
+                  {stats.disciplines.filter(test).map((d) => (
+                    <option key={d} value={d}>
+                      {names[d] || d}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
             <select
@@ -552,6 +652,7 @@ function App() {
                     <span className={"area " + q.discipline}>
                       {names[q.discipline] || q.discipline}
                     </span>
+                    <Badges q={q} />
                     <GripVertical size={19} className="grip" />
                   </div>
                   <div className="exam-meta">
@@ -617,39 +718,35 @@ function App() {
               </button>
             </div>
           )}
-          <div className="pagination">
-            <button
-              aria-label="Página anterior"
-              disabled={page <= 1 || loading}
-              onClick={() => setPage(page - 1)}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <span>
-              Página {page} de {Math.max(1, result.pages)}
-            </span>
-            <button
-              aria-label="Próxima página"
-              disabled={page >= result.pages || loading}
-              onClick={() => setPage(page + 1)}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          {result.total > 0 && (
+            <div className="pagination">
+              <button
+                aria-label="Página anterior"
+                disabled={page <= 1 || loading}
+                onClick={() => setPage(page - 1)}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <span>
+                Página {page} de {Math.max(1, result.pages)}
+              </span>
+              <button
+                aria-label="Próxima página"
+                disabled={page >= result.pages || loading}
+                onClick={() => setPage(page + 1)}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
           <p className="attribution">
-            Questões via{" "}
+            Provas do INEP (ENEM via{" "}
             <a href="https://enem.dev" target="_blank" rel="noreferrer">
               ENEM API
-            </a>{" "}
-            · Provas originais do{" "}
-            <a
-              href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos"
-              target="_blank"
-              rel="noreferrer"
-            >
-              INEP <ExternalLink size={11} />
-            </a>{" "}
-            · <a href="/direitos">Fontes, direitos e remoção</a>
+            </a>
+            ; ENCCEJA, ENADE e Revalida direto do INEP) sob CC BY-ND 3.0.
+            Vestibulares, OAB e POSCOMP: sem licença aberta.{" "}
+            <a href="/direitos">Fontes, direitos e remoção</a>
           </p>
         </section>
         <aside className="builder">
@@ -698,9 +795,9 @@ function App() {
                 </div>
                 <h3>Comece com uma boa questão</h3>
                 <p>
-                  Arraste as questões para cá
+                  Toque em <strong>Adicionar</strong> numa questão
                   <br />
-                  ou clique em <strong>Adicionar</strong>.
+                  ou arraste-a para cá.
                 </p>
                 <div className="dashed-line" />
               </div>
@@ -737,6 +834,7 @@ function App() {
                         onClick={() => q && setModal(q)}
                       >
                         {q ? `${exam(q)} · Questão ${q.index}` : id}
+                        {q && <Badges q={q} />}
                       </button>
                       <div className="reorder">
                         <button
@@ -788,6 +886,28 @@ function App() {
               <Save size={16} />
               {busy ? "Salvando…" : "Salvar lista"}
             </button>
+            <div className="file-actions">
+              <button
+                className="text-button"
+                disabled={!list.questionIds.length}
+                onClick={exportList}
+              >
+                <Download size={15} /> Exportar arquivo
+              </button>
+              <label className="text-button">
+                <Upload size={15} /> Importar arquivo
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    if (f) importList(f);
+                  }}
+                />
+              </label>
+            </div>
             <p className="local-note">
               <span /> Rascunho salvo neste navegador
             </p>
@@ -1019,8 +1139,9 @@ function App() {
                 <h3>
                   {i + 1}.{" "}
                   <span>
-                    {exam(q)} · {names[q.discipline] || q.discipline} · Questão{" "}
-                    {q.index}
+                    {[exam(q), areaLabel(q), `Questão ${q.index}`]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
                 </h3>
                 <QuestionBody q={q} printing />
@@ -1037,17 +1158,14 @@ function App() {
                     <p key={q.id}>
                       <b>{i + 1}.</b>{" "}
                       {(q.alternatives || []).find((a) => a.isCorrect)
-                        ?.letter || "Não disponível"}
+                        ?.letter ||
+                        (isAnnulled(q) ? "Anulada" : "Não disponível")}
                     </p>
                   ))}
                 </div>
               </section>
             )}
-            <footer>
-              Fontes e atribuições em cada questão. Provas do INEP sob CC BY-ND
-              3.0, texto sem alterações. Direitos e pedidos de remoção:
-              lista-livre/direitos.
-            </footer>
+            <footer>{printFooter(picked)}</footer>
           </article>
         </div>
       )}

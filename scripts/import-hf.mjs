@@ -66,11 +66,114 @@ const BLUEX_DISCIPLINE = {
   sociology: "ciencias-humanas",
 };
 
+// Rótulos dos datasets (inglês) → hashtags em português, no padrão do ENEM.
+export const TAGS_PT = {
+  english: "ingles",
+  portuguese: "portugues",
+  mathematics: "matematica",
+  physics: "fisica",
+  chemistry: "quimica",
+  biology: "biologia",
+  history: "historia",
+  geography: "geografia",
+  philosophy: "filosofia",
+  sociology: "sociologia",
+  ethics: "etica",
+  international: "direito-internacional",
+  constitutional: "direito-constitucional",
+  business: "direito-empresarial",
+  consumer: "direito-do-consumidor",
+  civil: "direito-civil",
+  "civil-procedure": "processo-civil",
+  administrative: "direito-administrativo",
+  taxes: "direito-tributario",
+  labour: "direito-do-trabalho",
+  "labour-procedure": "processo-do-trabalho",
+  environmental: "direito-ambiental",
+  criminal: "direito-penal",
+  "criminal-procedure": "processo-penal",
+  children: "eca",
+  "human-rights": "direitos-humanos",
+  philosophy_law: "filosofia-do-direito",
+  computer_technology: "tecnologia-da-computacao",
+  computer_fundamentals: "fundamentos-da-computacao",
+  software_engineering: "engenharia-de-software",
+  graph_theory: "teoria-dos-grafos",
+  data_structures: "estruturas-de-dados",
+  analytic_geometry: "geometria-analitica",
+  mathematical_logic: "logica-matematica",
+  compilers: "compiladores",
+  data_organization: "organizacao-de-dados",
+  algorithm_analysis: "analise-de-algoritmos",
+  linear_algebra: "algebra-linear",
+  artificial_intelligence: "inteligencia-artificial",
+  graphic_computing: "computacao-grafica",
+  discrete_mathematics: "matematica-discreta",
+  database: "banco-de-dados",
+  computer_architecture: "arquitetura-de-computadores",
+  image_processing: "processamento-de-imagens",
+  combinatorics: "analise-combinatoria",
+  distributed_systems: "sistemas-distribuidos",
+  formal_languages: "linguagens-formais",
+  digital_circuits: "circuitos-digitais",
+  programming_techniques: "tecnicas-de-programacao",
+  calculus: "calculo",
+  computer_networks: "redes-de-computadores",
+  probability_statistics: "probabilidade-e-estatistica",
+  programming_languages: "linguagens-de-programacao",
+  operational_systems: "sistemas-operacionais",
+};
+export const tagPt = (t) => {
+  const k = String(t || "").toLowerCase();
+  if (k === "philosophy" || k === "philoshopy") return null; // tratado por fonte
+  return TAGS_PT[k] || null;
+};
+
+// Fim de linha com hífen no texto do dataset (extraído de PDF):
+// "tem-\n-se" (hífen repetido, convenção brasileira) → "tem-se";
+// "X-\nY": mantém o hífen se Y é pronome enclítico ou se a forma com hífen
+// aparece em outro ponto do corpus; senão é quebra silábica → "XY".
+const ENCLITIC =
+  /^(?:se|me|te|lhe|lhes|nos|vos|o|a|os|as|lo|la|los|las|no|na|nas)\b/;
+export function fixLineHyphens(text, known = new Set()) {
+  // Separador de quebra: hífen seguido de fim de linha, ou de espaço quando o
+  // dataset já achatou a linha ("generali- zação").
+  return String(text)
+    .replace(/(\p{L})-(?:[ \t]*\n[ \t]*|[ \t]+)-(\p{L})/gu, "$1-$2")
+    .replace(
+      /(\S*\p{L})-(?:[ \t]*\n[ \t]*|[ \t]+)(\p{L}+)/gu,
+      (m, left, right) => {
+        // "pré- e pós-operatório": hífen suspenso antes de conjunção, não mexe.
+        if (/^(?:e|ou)$/.test(right)) return m;
+        const lw = left.split(/[\s(“"]/).pop();
+        const hyph = `${lw}-${right}`.toLowerCase();
+        const joined = `${lw}${right}`.toLowerCase();
+        if (WORDS.has(joined) && !known.has(hyph)) return `${left}${right}`;
+        const keep =
+          ENCLITIC.test(right) || known.has(hyph) || /^\p{Lu}/u.test(right);
+        return keep ? `${left}-${right}` : `${left}${right}`;
+      },
+    );
+}
+
+// Palavras com hífen vistas no meio da linha em todo o corpus (preenchido
+// antes de mapear; decide se "X-\nY" é palavra composta).
+export const KNOWN = new Set();
+// Palavras simples do corpus (decide "reme-\nte" → "remete").
+export const WORDS = new Set();
+export function learnHyphenated(text) {
+  for (const w of String(text).matchAll(/\p{L}+-\p{L}+/gu))
+    KNOWN.add(w[0].toLowerCase());
+  for (const w of String(text).matchAll(/(?<![\p{L}-])\p{L}+(?![\p{L}-])/gu))
+    WORDS.add(w[0].toLowerCase());
+}
+
 const WARNING =
   "Transcrição de terceiros (dataset público), sem licença do dono da prova e não conferida com o caderno oficial.";
 
 // "a) texto" / "A) texto" → { letter: "A", text }
 export function splitChoice(raw, fallbackLetter) {
+  raw = fixLineHyphens(String(raw), KNOWN);
   const m = String(raw).match(/^\s*([a-eA-E])\)\s*([\s\S]*)$/);
   return m
     ? {
@@ -87,20 +190,37 @@ export function splitChoice(raw, fallbackLetter) {
 
 // Texto de prova do dataset: quebras de linha do diagramador viram espaço;
 // linha em branco separa parágrafos; [IMAGE n] vira imagem.
-export function cleanText(text, imageUrl) {
-  return String(text)
-    .trim()
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
-    .filter(Boolean)
-    .join("\n\n")
-    .replace(
-      /\[IMAGE (\d+)\]/g,
-      (_, n) => `\n\n![](${imageUrl(Number(n))})\n\n`,
-    )
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+export function cleanText(text, imageUrl, known) {
+  return (
+    fixLineHyphens(String(text), known)
+      .trim()
+      .split(/\n\s*\n/)
+      // Linhas de tabela Markdown ("| a | b |") mantêm a quebra de linha.
+      .map((p) =>
+        p
+          .split("\n")
+          .map((l) => l.trim())
+          .reduce(
+            (out, line) =>
+              !out
+                ? line
+                : out +
+                  (/^\|/.test(line) || /\|$/.test(out) ? "\n" : " ") +
+                  line,
+            "",
+          )
+          .trim(),
+      )
+      .filter(Boolean)
+      .join("\n\n")
+      .replace(
+        /\[IMAGE (\d+)\]/g,
+        (_, n) => `\n\n![](${imageUrl(Number(n))})\n\n`,
+      )
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+  );
 }
 
 function rights(source, attribution) {
@@ -140,11 +260,11 @@ export function mapBluex(row) {
     year,
     index: number,
     discipline: BLUEX_DISCIPLINE[row.subject?.[0]] || "ciencias-humanas",
-    context: cleanText(row.question, (n) => images[n]),
+    context: cleanText(row.question, (n) => images[n], KNOWN),
     alternativesIntroduction: "",
     alternatives,
     files: [],
-    tags: [...(row.subject || []), source],
+    tags: [...(row.subject || []).map(tagPt).filter(Boolean), source],
     sourceUrl: null,
     language: null,
     qualityWarnings: [WARNING],
@@ -179,20 +299,23 @@ export function mapOab(row) {
     year: Number(year),
     index: Number(row.question_number),
     discipline: "direito",
-    context: cleanText(row.question, () => ""),
+    context: cleanText(row.question, () => "", KNOWN),
     alternativesIntroduction: "",
     alternatives: row.choices.text.map((text, k) => ({
       letter: row.choices.label[k],
-      text: String(text)
+      text: fixLineHyphens(String(text), KNOWN)
         .replace(/\s*\n\s*/g, " ")
         .trim(),
       file: null,
       isCorrect: !row.nullified && row.choices.label[k] === answer,
     })),
     files: [],
-    tags: ["oab", String(row.question_type || "").toLowerCase()].filter(
-      Boolean,
-    ),
+    tags: [
+      "oab",
+      /^philos/i.test(row.question_type || "")
+        ? "filosofia-do-direito"
+        : tagPt(row.question_type),
+    ].filter(Boolean),
     sourceUrl: null,
     language: null,
     qualityWarnings: row.nullified ? [WARNING, "Questão anulada."] : [WARNING],
@@ -236,14 +359,14 @@ export function mapPoscomp(row) {
     year,
     index: Number(row.number),
     discipline: "computacao",
-    context: cleanText(row.question, (n) => images[n]),
+    context: cleanText(row.question, (n) => images[n], KNOWN),
     alternativesIntroduction: "",
     alternatives: row.alternatives.map((a, k) => {
       const alt = splitChoice(a, "ABCDE"[k]);
       return { ...alt, file: null, isCorrect: alt.letter === answer };
     }),
     files: [],
-    tags: [...(row.subject || []), "poscomp"],
+    tags: [...(row.subject || []).map(tagPt).filter(Boolean), "poscomp"],
     sourceUrl: null,
     language: null,
     qualityWarnings: [WARNING],
@@ -325,6 +448,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bySource = {};
   for (const key of Object.keys(DATASETS)) {
     const rows = await load(key);
+    for (const row of rows)
+      for (const t of [
+        row.question,
+        ...(row.alternatives || row.choices?.text || []),
+      ])
+        learnHyphenated(String(t).replace(/-\s+/g, " "));
     for (const row of rows) {
       const item = mappers[key](row);
       const source =

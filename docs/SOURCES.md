@@ -1,5 +1,15 @@
 # Fontes do banco de questões
 
+## Visão geral (2026-12-01)
+
+| Fonte (`source`)                              | Questões            | Licença                                                                         | Como entra                                                             | Detalhes                                                 |
+| --------------------------------------------- | ------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |
+| `enem-dev` (ENEM)                             | 2722                | Transcrição comunitária (repositório GPL-2.0) das provas do INEP (CC BY-ND 3.0) | `npm run import`                                                       | esta página                                              |
+| `inep-encceja`, `inep-enade`, `inep-revalida` | 335, 437, 229       | CC BY-ND 3.0 (INEP)                                                             | `npm run import:inep`, conferida contra as páginas renderizadas do PDF | [FONTES-PUBLICAS-GOVERNO.md](FONTES-PUBLICAS-GOVERNO.md) |
+| `fuvest`, `unicamp`, `oab-fgv`, `poscomp-sbc` | 683, 681, 2210, 138 | **Sem licença aberta**; importação por decisão do autor                         | `npm run import:restritas` (datasets do Hugging Face)                  | [FONTES-RESTRITAS.md](FONTES-RESTRITAS.md)               |
+
+Todas as fontes passam por `npm run bank`, que gera `data/bank.json`. Cada questão leva `source`, `exam` e `rights.attribution`. Hashtags por palavra-chave (`scripts/tags.mjs`) são aplicadas a todas as fontes e são sugestão editorial, não classificação oficial.
+
 ## Base usada neste MVP
 
 - **API ENEM / enem.dev**: https://enem.dev — projeto comunitário de questões estruturadas do ENEM, com texto, alternativas, imagens e gabarito. Não é uma API oficial do INEP. O catálogo consultado contém edições de 2009 a 2023.
@@ -25,7 +35,7 @@ O importador solicita intervalos de 50 questões, espera ao menos 1,1 segundo en
 
 ## Assuntos e hashtags
 
-As tags de área e idioma vêm dos metadados. As demais são **inferidas por regras simples de palavras-chave** no enunciado e nas alternativas, sem classificação oficial ou validação pedagógica. As regras legíveis estão em `scripts/import-data.mjs`: meio ambiente, energia, geometria, estatística, probabilidade, porcentagem, funções, saúde, genética, química, física, história, geografia, cidadania, filosofia, sociologia, literatura, interpretação de texto, arte/cultura e tecnologia. Uma questão pode receber várias tags e falsos positivos são possíveis. A busca textual é o complemento essencial; refinamento manual é uma evolução prevista.
+As tags de área e idioma vêm dos metadados. As demais são **inferidas por regras simples de palavras-chave** no enunciado e nas alternativas, sem classificação oficial ou validação pedagógica. As regras legíveis estão em `scripts/tags.mjs` e valem para todas as fontes: meio ambiente, energia, geometria, estatística, probabilidade, porcentagem, funções, saúde, genética, química, física, história, geografia, cidadania, filosofia, sociologia, literatura, interpretação de texto, arte/cultura e tecnologia. Uma questão pode receber várias tags e falsos positivos são possíveis. A busca textual é o complemento essencial; refinamento manual é uma evolução prevista.
 
 ## Licenças e atribuição
 

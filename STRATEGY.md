@@ -56,6 +56,15 @@ Ele não é afiliado ao INEP nem ao MEC, e não se apresenta como classificaçã
 Uma mudança se alinha quando melhora achar questões reais, montar a lista ou imprimir a folha, mantém o app rodando localmente sem conta nem chave, preserva a procedência e vem com teste e verificação.
 Uma mudança deve ser resistida quando gera ou altera texto de questão, mistura sugestão editorial com dado da fonte, exige conta, serviço pago ou rede para o uso diário, quebra teclado, celular ou impressão, ou transforma a demo em serviço sem autenticação e backup.
 
+### Atualização de 2026-12-01 (pendente de aprovação do autor)
+
+O acervo deixou de ser só ENEM. Por decisão do autor, entraram:
+
+- provas do INEP sob CC BY-ND 3.0 (ENCCEJA, ENADE e Revalida, texto literal conferido contra o PDF);
+- Fuvest, Unicamp, OAB e POSCOMP **sem licença aberta**, assumindo o risco, com atribuição, marcação por questão, `/direitos` e uma flag por fonte (ver `docs/FONTES-RESTRITAS.md`).
+
+Isso contradiz duas frases da Vision acima: "questões reais do ENEM", porque o acervo agora tem várias provas, e "mantém a licença de origem", que não vale para as fontes restritas. Também contradiz o veredito H6, já que a BLUEX é uma extração de PDF feita por terceiros e não foi revisada. A redação final da Vision é decisão do autor; até lá vale este adendo.
+
 ## Hipotéticos
 
 Rascunho do agente, sem resposta do autor.
