@@ -20,16 +20,8 @@
     "sha256": "aae91b270bb7e472f3af30adaeca90838fcddb2af953a94cb7f4652c8d7ffb0f",
     "formato": "grade"
   },
-  "letters": [
-    "A",
-    "B",
-    "C",
-    "D"
-  ],
-  "expectedNumbers": [
-    1,
-    100
-  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 100],
   "crop": {
     "top": 82,
     "height": 760,
@@ -91,9 +83,7 @@
       "reviewedSha256": "a8824ac44d92e41428cc5d3a969ed1d7d58562434fcfca5679e822b4c4bf18ee"
     },
     "9": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "505458df76f7db3dd0a2d6f3245cb00601acb76b4826833fa8754014cb9e9591"
     },
     "10": {
@@ -203,9 +193,7 @@
       "skip": "marcadores das alternativas extraídos separados do texto (reemparelhamento não passa na conferência de literalidade, que compara com a ordem original das linhas)"
     },
     "43": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "d62ffd750b537676252e72f1c17fc51fc70616cbc0adf002237a7f5e848fb8c9"
     },
     "45": {
@@ -229,10 +217,7 @@
           "h": 518
         }
       ],
-      "dropLineHashes": [
-        "d284d6bac012589f",
-        "bbe934b0169951bc"
-      ],
+      "dropLineHashes": ["d284d6bac012589f", "bbe934b0169951bc"],
       "reviewedSha256": "8ba1744fbf02649098da249b9ab88a614cf6978a4710d5daa78a0c8540258c23"
     },
     "47": {
@@ -365,9 +350,7 @@
       "reviewedSha256": "115bbbe14b22fde4965fa4593db819712b8be6643e6bbb37c07f0a8335b77c40"
     },
     "80": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "e5f750c32d1509d6ff8e249f89cd32f97bcc3602f2af1150da6e8d02a70a3c88"
     },
     "81": {
@@ -429,9 +412,7 @@
     },
     "92": {
       "titleLines": 8,
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "446369ad87a2a5eed354e0a9b7541a4304fcc57c98545dfcc10b5f49844cf9ba"
     },
     "16": {

@@ -358,7 +358,13 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
 function pdftotext(file, args) {
   return execFileSync(
     "pdftotext",
-    ["-remove-hyphens", process.env.PDFTOTEXT_HYPHENS || "soft", ...args, file, "-"],
+    [
+      "-remove-hyphens",
+      process.env.PDFTOTEXT_HYPHENS || "soft",
+      ...args,
+      file,
+      "-",
+    ],
     {
       encoding: "utf8",
       maxBuffer: 32 * 1024 * 1024,

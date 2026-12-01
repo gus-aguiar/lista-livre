@@ -20,16 +20,8 @@
     "sha256": "e1b169df124e78c45e96bdde799d100616aaa4adbde1a654742c65b1ef71ea51",
     "formato": "grade"
   },
-  "letters": [
-    "A",
-    "B",
-    "C",
-    "D"
-  ],
-  "expectedNumbers": [
-    1,
-    100
-  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 100],
   "crop": {
     "top": 82,
     "height": 760,
@@ -75,9 +67,7 @@
       "reviewedSha256": "2fc75f80eec64f1ab5b7ed88b43379444423d43cab5aaff0cace856887468a5e"
     },
     "4": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "ffe5cffa6e25bdbc4a969ce6053fcb18c480ad7180686976a26f073cf78b230a"
     },
     "5": {
@@ -163,9 +153,7 @@
       "reviewedSha256": "789c71d4a78290221a0adbf750874343730bc7aa13a20dd25de8911f202ec7f4"
     },
     "23": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
     },
     "24": {
@@ -178,9 +166,7 @@
       "reviewedSha256": "312b512bb2184a7b8a9be1087649e907c3e441b4f2339a64bd9ad752a56f216e"
     },
     "27": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "1f504fc65e04be23ebb077b6cabf93c53ff93451b3703ef945f751e019a903b1"
     },
     "28": {
@@ -202,18 +188,14 @@
       "reviewedSha256": "28d8d9cc3d1fa43101cf1ce553ec8ada00c30786ebb330ba048c4abd4566481a"
     },
     "35": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "7ac160968d6a0df54615b9f833e84c4358402ea2c7f28f26dc673afe1f8ab5c8"
     },
     "36": {
       "skip": "tabela achatada pelo pdftotext (com sobrescritos perdidos); não reproduzida"
     },
     "37": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "c2414e753d2ceac61f47b7900d201763209208ada84df32858a03914ece0f79d"
     },
     "38": {
@@ -226,9 +208,7 @@
       "reviewedSha256": "aaf83d1d74195d384f46ed70adcb3a8c09c6797533a295034ddc8fe43e52153f"
     },
     "41": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "7257073e05f3ac3f9f677ba5b377bef962f9ee8c6ad77bdf8c13a865253a402b"
     },
     "42": {
@@ -241,9 +221,7 @@
       "reviewedSha256": "a21ac2f2662ef204b4b4365ec5dce5e09700f8915432f5dad7727620a70d1050"
     },
     "45": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "4dd74604f13c823e4bdd589de76c8568bdb6e11eb72c9a87722b549892a7fbac"
     },
     "46": {
@@ -262,9 +240,7 @@
       "skip": "sobrescrito perdido na extração (ex.: mm³, 8ª, 7.º, kg/m²)"
     },
     "48": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "30a2df2e5e8cc844ce382ae97ee381181c1244bad0b91e5570906f732b4b8f42"
     },
     "49": {
@@ -277,9 +253,7 @@
       "reviewedSha256": "c3d76f8ba28808a1d38dba4164659578dc11f735a0dfaae8b857554c888d0a17"
     },
     "52": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "1332eda807db25ee64b8c818d6ff642662204ae187a3f2fcf67c366f26ec158d"
     },
     "53": {
@@ -298,9 +272,7 @@
       "reviewedSha256": "96a87153bb337753959dd71882b9264a3e42889a2892709fd27fa90730b8a587"
     },
     "58": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
     },
     "59": {
@@ -375,9 +347,7 @@
       "reviewedSha256": "7a1dfd2d5e7c3908ee3c739744b594834ad946b090c0667e5347f2a44ee7634b"
     },
     "79": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "cb30bd98458f1ad692bd4502d32f825dcd3e8c3f8f730d74c743ae8f10bd56a5"
     },
     "80": {
@@ -405,9 +375,7 @@
       "reviewedSha256": "786221a0c3d51c73f12af045b90cc94dafc22f965b3798c701d9a4b2e0db1a16"
     },
     "88": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
     },
     "89": {
@@ -429,9 +397,7 @@
       "reviewedSha256": "d153b0eb8934f49aac5c6ca5a78fe02722bb111615a439257773758c9fbb66d9"
     },
     "95": {
-      "dropLineHashes": [
-        "a58fd84dd8c376ec"
-      ],
+      "dropLineHashes": ["a58fd84dd8c376ec"],
       "reviewedSha256": "6e5e8c121892ab7ffd086d543f23a5aae52a2d051902020fee69d369677100b8"
     },
     "96": {
