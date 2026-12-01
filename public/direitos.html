@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fontes e direitos · Lista Livre</title>
+    <meta
+      name="description"
+      content="De onde vêm as questões do Lista Livre, sob qual licença, e como pedir a remoção de um conteúdo."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #faf8ff;
+        --fg: #22182f;
+        --muted: #6b5d80;
+        --line: #e4dcf2;
+        --accent: #6d28d9;
+        --card: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171120;
+          --fg: #efe9f8;
+          --muted: #a99bbd;
+          --line: #33284a;
+          --accent: #b794ff;
+          --card: #1f1730;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 16px 64px;
+      }
+      a {
+        color: var(--accent);
+      }
+      h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin: 8px 0 4px;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 32px 0 8px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 0;
+      }
+      .back {
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+      .table {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        padding: 1px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Voltar ao Lista Livre</a>
+      <h1>Fontes e direitos</h1>
+      <p class="lead">
+        De onde vêm as questões, sob qual licença, e como pedir a remoção de um
+        conteúdo.
+      </p>
+
+      <h2>Fontes com licença aberta</h2>
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonte</th>
+              <th>Licença</th>
+              <th>Como usamos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ENEM, ENCCEJA, ENADE e Revalida (INEP)</td>
+              <td>
+                <a
+                  href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR"
+                  >CC BY-ND 3.0</a
+                >
+              </td>
+              <td>
+                Texto literal, sem alterações, com atribuição em cada questão.
+                Figuras de terceiros dentro das provas não são reproduzidas.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Fontes sem licença aberta</h2>
+      <p>
+        As provas abaixo não têm licença aberta publicada pelo dono. Quando
+        estão habilitadas no acervo, cada questão traz a banca, o ano e a origem
+        da transcrição, e é marcada como <em>sem licença aberta</em>. Vamos
+        pedir autorização às bancas, e qualquer conteúdo é removido a pedido de
+        quem detém os direitos.
+      </p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Prova</th>
+              <th>Dono dos direitos</th>
+              <th>Transcrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fuvest</td>
+              <td>Fuvest</td>
+              <td>BLUEX (Hugging Face)</td>
+            </tr>
+            <tr>
+              <td>Unicamp</td>
+              <td>Comvest/Unicamp</td>
+              <td>BLUEX (Hugging Face)</td>
+            </tr>
+            <tr>
+              <td>Exame de Ordem (OAB)</td>
+              <td>FGV / Conselho Federal da OAB</td>
+              <td>oab_exams (Hugging Face)</td>
+            </tr>
+            <tr>
+              <td>POSCOMP</td>
+              <td>Sociedade Brasileira de Computação</td>
+              <td>poscomp, Maritaca AI (Hugging Face)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Pedir remoção ou correção</h2>
+      <div class="box">
+        <p>
+          Se você detém os direitos sobre uma prova e não quer vê-la aqui, ou
+          encontrou um erro de transcrição, abra um pedido público:
+        </p>
+        <p>
+          <a
+            href="https://github.com/gus-aguiar/lista-livre/issues/new?template=remocao.md&title=Pedido+de+remo%C3%A7%C3%A3o"
+            >Abrir pedido de remoção</a
+          >
+        </p>
+        <p>
+          Informe a prova (banca e ano) ou o identificador da questão. A remoção
+          de uma prova inteira é feita desligando a fonte no servidor; não é
+          preciso apontar questão por questão.
+        </p>
+      </div>
+
+      <h2>Código</h2>
+      <p>
+        O código do Lista Livre é aberto, sob licença MIT:
+        <a href="https://github.com/gus-aguiar/lista-livre"
+          >github.com/gus-aguiar/lista-livre</a
+        >. A licença do código não se aplica às questões.
+      </p>
+    </main>
+  </body>
+</html>

@@ -11,6 +11,7 @@
     "test": "node --test tests/*.test.mjs",
     "import": "node scripts/import-data.mjs",
     "bank": "node scripts/build-bank.mjs",
+    "import:restritas": "node scripts/import-hf.mjs",
     "import:ufrgs": "node scripts/import-ufrgs-gabarito.mjs",
     "import:encceja": "node scripts/import-encceja.mjs scripts/encceja/*.json",
     "import:inep": "node scripts/import-encceja.mjs scripts/encceja/*.json scripts/enade/*.json scripts/revalida/*.json",
@@ -32,6 +33,7 @@
     "@playwright/test": "^1.55.0",
     "@vitejs/plugin-react": "^4.7.0",
     "concurrently": "^9.1.2",
+    "hyparquet": "^1.17.1",
     "prettier": "^3.9.8",
     "vite": "^7.0.0"
   },

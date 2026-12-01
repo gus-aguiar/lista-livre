@@ -8,7 +8,11 @@ export const normalize = (value) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-export function createStore({ dbPath, dataPath }) {
+// enabledRestricted: fontes restritas (rights.restricted) que podem ser
+// indexadas. As demais restritas nem entram no banco: não aparecem em busca,
+// estatística, questão por id nem lista.
+export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
+  const enabled = new Set(enabledRestricted);
   if (dbPath !== ":memory:") mkdirSync(dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
@@ -19,7 +23,7 @@ export function createStore({ dbPath, dataPath }) {
     CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);`);
   if (existsSync(dataPath)) {
     const stat = statSync(dataPath);
-    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}`;
+    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}`;
     if (
       db.prepare("SELECT value FROM metadata WHERE key=?").get("source")
         ?.value !== signature
@@ -35,6 +39,7 @@ export function createStore({ dbPath, dataPath }) {
       try {
         db.exec("DELETE FROM questions; DELETE FROM question_search;");
         for (const item of source) {
+          if (item.rights?.restricted && !enabled.has(item.source)) continue;
           const question = { ...item, id: String(item.id) };
           insert.run(
             question.id,
@@ -77,6 +82,7 @@ export function createStore({ dbPath, dataPath }) {
   const scope = (owner) =>
     owner === undefined ? ["", []] : [" AND owner IS ?", [owner]];
   return {
+    enabledRestricted: enabled,
     close: () => db.close(),
     health() {
       return db.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
