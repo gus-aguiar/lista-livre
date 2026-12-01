@@ -1,0 +1,238 @@
+{
+  "idPrefix": "encceja-2022-ppl-ef-ciencias-humanas",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-fundamental",
+  "discipline": "ciencias-humanas",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova IV - História e Geografia",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EF_historia_geografia.pdf",
+    "sha256": "014b4674cf66debd6a3793babf33cf67ebcb2297431f2ab2ced3ce7e92a974c6"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EF_historia_geografia.pdf",
+    "sha256": "cf8d7f1862fdf611d48b4ec43086a2c39fab9f086079aca1850c1a30993a3393"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "duas-colunas",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "reviewedSha256": "3b092d3e81009db423ae292a7bcef421827ff572fa2aa9f65691cfb7bde19a0b"
+    },
+    "32": {
+      "figure": true,
+      "figureThirdParty": "FERREIRA, J.; DELGADO, L. A. N. Brasil Republicano: o tempo do nacional-estatismo. Rio de Janeiro: Civilização Brasileira, 2003.",
+      "reviewedSha256": "9d7e20dd5503627a5a7aa92a914cbb11956c1b8f50bf3e789048537647214cf9"
+    },
+    "33": {
+      "titleLines": 1,
+      "reviewedSha256": "96d3fef7eba2fd989ddf1188c73f35ca817c4e4ec9afcb680e4e6bff59abb853"
+    },
+    "34": {
+      "reviewedSha256": "c097e9e82bd5fc4ccd098aa8835f69c651e8700847a6106581ceb84b04d73b2e"
+    },
+    "35": {
+      "reviewedSha256": "4958154100dbb55057e38d59e0df0822c02981fe35a79770ccdd341d4a0e578d"
+    },
+    "36": {
+      "figure": true,
+      "figureThirdParty": "GLASBERGEN, R. Cartuns. Piauí, fev. 2011.",
+      "reviewedSha256": "fd522186fcad42c8c48114495f6846103b81e495f8dc2dba40e4e5e644bd3480"
+    },
+    "37": {
+      "reviewedSha256": "2538c49dc88672b8d5fc4155c6a339444b7da4f849afbff1f6628bf69609dc9f"
+    },
+    "38": {
+      "titleLines": 1,
+      "reviewedSha256": "d992202021f02c91b931bd814c69fb289c3cdeff194dd9e04acf0a3214ed99d2"
+    },
+    "39": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.saopauloantiga.com.br. Acesso em: 30 ago. 2013.",
+      "reviewedSha256": "53ca3136c419924585e6e675ff1d7b7e4e8d21b16dc358fe5b425bc4625f76b2"
+    },
+    "40": {
+      "figure": true,
+      "figureThirdParty": "JOLY, C. A. et al. Diagnóstico da pesquisa em biodiversidade no Brasil. Revista USP, n. 89, mar.-maio 2011.",
+      "reviewedSha256": "0b7d597b527028de0f8117a09733e999ebc1696af6b62b11365aafd2d4a70a17"
+    },
+    "41": {
+      "reviewedSha256": "5f201d6a262e33ead135d8b1b4f4b9c97da2a1a30eb1f918436f689f5c57d7f2"
+    },
+    "42": {
+      "reviewedSha256": "b549f62a45a19d3c463e8085565fd69733df0b836d98629e81eebd6defd4881a"
+    },
+    "43": {
+      "reviewedSha256": "486c519957a2cdaa437b8c962942a5663e60503111399c20c4d850a7363d2c69"
+    },
+    "44": {
+      "figure": true,
+      "figureThirdParty": "IBGE. Censo demográfico. Disponível em: www1.seplag.rs.gov.br. Acesso em: 17 abr. 2013.",
+      "dropLineHashes": [
+        "dae7f3a056377ab9",
+        "c18582451338e0f0",
+        "32ed29e0294e6c03",
+        "93797144b3d31e88",
+        "bbf3f11cb5b43e70",
+        "c4694f2e93d5c4e7",
+        "e64c826b6b33f307",
+        "ea325d761f98c6b7",
+        "559aead08264d579",
+        "c69ab5406cd029ab",
+        "b8e83b96b3c4f1a3",
+        "78db4eb82c299bf7",
+        "c7e8288d45168a6a",
+        "8ce86a6ae65d3692",
+        "b4ddd5072c555067",
+        "5feceb66ffc86f38",
+        "0604cd3138feed20",
+        "3cae67a480a37535",
+        "dd89b93dad8c85e6",
+        "0a8794838f1698ee",
+        "65c74c15a686187b",
+        "65c74c15a686187b"
+      ],
+      "reviewedSha256": "100e0f449b68ceb80916e07793d541e5d1830c6b2b86eeec6818c46898bbaca4"
+    },
+    "45": {
+      "reviewedSha256": "f25f90f0071a311fc9d1927744f032a52b839c48acbd4c43b0db1a5a4d46f0bf"
+    },
+    "46": {
+      "reviewedSha256": "1e4a09f6fa42359fe4e61a4b366be45a5dce01059737fb9cc22f166f8925df97"
+    },
+    "47": {
+      "figure": true,
+      "figureThirdParty": "WATTERSON, B. Calvin e Haroldo: e foi assim que tudo começou. Disponível em: http://tiras-do-calvin.tumblr.com. Acesso em: 13 set. 2013.",
+      "reviewedSha256": "efe564dbe11699591e57cce1560a7a275ad638a6f9d14a95ccdfdcfd9e420d33"
+    },
+    "48": {
+      "reviewedSha256": "330696caa483a07cd09008f76b0c50cb53bd295c085dc64d4a1638f277692b55"
+    },
+    "49": {
+      "figure": true,
+      "figureThirdParty": "Disponivel em: www.cetelem.com.br. Acesso em: 25 ago. 2013 (adaptado).",
+      "dropLineHashes": [
+        "39fa9ec190eee7b6",
+        "1a6562590ef19d10",
+        "d59eced1ded07f84",
+        "82ea3b2feeedae20",
+        "624b60c58c9d8bfb",
+        "4d487c4791ce5331",
+        "53fbbe2c1f0df6af",
+        "f5ca38f748a1d6ea",
+        "4a44dc15364204a8",
+        "5feceb66ffc86f38",
+        "a20a2b7bb0842d5c",
+        "6f6a4e56098cfd9a",
+        "f1cfa5ebb149e809",
+        "e5e53c784d5d49de",
+        "f37f3f2b0dc57a86",
+        "7d12ba56e9f8b3dc"
+      ],
+      "reviewedSha256": "4efd541e86765783f7ea70cc394c525bc90445e122415d5f9506a0e7df4f42e6"
+    },
+    "50": {
+      "reviewedSha256": "9f296af6c7e7524b5aa340d3aabf5fb85a89753c7ebcbb00054aeacd58dd0ca0"
+    },
+    "51": {
+      "reviewedSha256": "1bfa6229519b3d5a2a6d625dab1de1670f6f85d7f619783be7ebd9bc1c66cfa5"
+    },
+    "52": {
+      "titleLines": 1,
+      "reviewedSha256": "0c57de9f6ebc9c463cebab023d3bab348275401c4779acb78dad684b29fcbd87"
+    },
+    "53": {
+      "verse": true,
+      "reviewedSha256": "9151ed2f03b33acd1ad57fa99b97274e1ccfdcc649c7b6ce217d84abc105080f"
+    },
+    "54": {
+      "figure": true,
+      "figureThirdParty": "Fonte: Pnad/2009 Disponível em: http://cursinhodoprojetocre-ser.blogspot.com. Acesso em: 26 out. 2011.",
+      "dropLineHashes": [
+        "e6c5af58dda1be3d",
+        "84810bfea2375dab",
+        "c8f48a68649d1cae",
+        "86a7f47b333770c6",
+        "f0055891f09fff48",
+        "d68956cd067ac773",
+        "cf25077a1a31594f",
+        "7c06efd88710f54f",
+        "472e73d796e20aa8",
+        "c3bd7d9e8b2caee8",
+        "0049aa51a630b791",
+        "f031b70a2653be44",
+        "296d71a7f66e75b7",
+        "409521f02c8b29bd",
+        "4a3161bbf086290c",
+        "a0f949497a74dde0",
+        "6f496e9738ca13d1",
+        "4d95e550b47c0122",
+        "f5aeb0b6798a7470",
+        "c3972ccd73541907",
+        "32da6721804f1dd3",
+        "667e1c97e3c6f471",
+        "ce344a418127968f",
+        "0df9e03357ae3a2b",
+        "f9085bf3a4e33576",
+        "294763754a8efd4c",
+        "b7aea05ac84d296a",
+        "4578fee813c3066c",
+        "64e9d140819c66ee",
+        "5e68b0eda19bd030",
+        "556ef367babd3db9",
+        "5b3fa10a8d90ee8b",
+        "ac7998d6005dab7a",
+        "a74186419096c33e"
+      ],
+      "reviewedSha256": "a990af700141da18b4138ce50210b40f292ad3f5d0c00cdac8e9b5dd95e0263f"
+    },
+    "55": {
+      "reviewedSha256": "53c877c7a778099fc6d432a0740ada6c345379dbbb42f8706b75aaaf17969ca3"
+    },
+    "56": {
+      "reviewedSha256": "4484a6278374872120f016b4c9692dc28a91f674a15a16d3619cf5d066e5ecae"
+    },
+    "57": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.mundoeducacao.com. Acesso em: 23 ago. 2013.",
+      "reviewedSha256": "4c81f3600fb539905da32b447dfd71f1431da8d4ebb2a7b0ec944067bbe0d323"
+    },
+    "58": {
+      "reviewedSha256": "b47e70c445ecc8b9543a223f5730d7f558653ae38f47ccda72103b9bf42ad4e0"
+    },
+    "59": {
+      "reviewedSha256": "a87af8018276051b762a59239a948ebbbf41a1186c17ba7ca589d919bd9ed984"
+    },
+    "60": {
+      "reviewedSha256": "0590d99999b868a9f55c3ccd7b43bbdd5c52180eae13a7d953daa16fc3813aff"
+    }
+  }
+}

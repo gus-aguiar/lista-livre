@@ -1,0 +1,180 @@
+{
+  "idPrefix": "encceja-2022-ppl-em-linguagens",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-medio",
+  "discipline": "linguagens",
+  "caderno": {
+    "nome": "Ensino Médio, Prova III - Linguagens, Códigos e suas Tecnologias e Redação",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EM_linguagens.pdf",
+    "sha256": "a490a80cf3a2f15b6109c47f8452e278cf3a892db556d8f3822fce6f7134f855"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EM_linguagens.pdf",
+    "sha256": "cea7a22b88b6bde1f113575715b251dd2605c2aa99d3f0b590d2b7f761a0e959"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "4": "duas-colunas",
+    "5": "largura-total",
+    "6": "duas-colunas",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "duas-colunas",
+    "13": "largura-total",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.ebah.com.br. Acesso em: 26 set. 2013 (adaptado).",
+      "reviewedSha256": "3eae53c47fbdc56e33772f6ba6cd69613d0b596cc0a1dcb5b96868e8bc95dacc"
+    },
+    "2": {
+      "titleLines": 2,
+      "reviewedSha256": "966fb1ce015503185fdfcd6caf936eb50245e1bdd79baf2326495884aa4486df"
+    },
+    "3": {
+      "skip": "alternativas são imagens (fotografias com crédito de terceiros)"
+    },
+    "4": {
+      "reviewedSha256": "6a48836d2871bf56e1c14e10dc23ba8d1a1969409ba8c1e41de217a601ddb8a8"
+    },
+    "5": {
+      "titleLines": 2,
+      "reviewedSha256": "69de4806d7e5b0b35243d9f6973582ac709268b9f1679ec062705d8beff7d3eb"
+    },
+    "6": {
+      "titleLines": 1,
+      "reviewedSha256": "496a516b18947cf3ec1cb3fecba9f269f9d8b825b74643f6f8809660569b0a53"
+    },
+    "7": {
+      "figures": [
+        {
+          "page": 7,
+          "x": 33,
+          "y": 434,
+          "w": 502,
+          "h": 158
+        }
+      ],
+      "reviewedSha256": "28c39d3625db6b578b87c006b5385779d432cce8323e65b4644e875bdededaf0"
+    },
+    "8": {
+      "titleLines": 1,
+      "reviewedSha256": "4ffedd49a4f93381478b492bdd982ded7bdc3b1bdd3473d061c3b6ff3a434221"
+    },
+    "9": {
+      "figure": true,
+      "figureThirdParty": "SMADS. Disponível em: www.prefeitura.sp.gov.br. Acesso em: 13 set. 2013.",
+      "reviewedSha256": "fd1741f3d8d944b534b21eb78dab5decffdb54300f41f2ccdc7140bc4596e8eb"
+    },
+    "10": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.rioonibus.com. Acesso em: 22 set. 2013.",
+      "reviewedSha256": "c8ddd8a86c24ee0508adda2cf42ca586c0b7b77ebdf0d63910dc21c72b7e2b0d"
+    },
+    "11": {
+      "reviewedSha256": "16ec6d5f3a73e31e65e1655f11cfee00f5d53d280414804430da8cf8b35d50e0"
+    },
+    "12": {
+      "titleLines": 1,
+      "reviewedSha256": "337a9c6592d08e984a65d1bea38e6ddf12a9f227acbc3a7a27d24d4cc618f11b"
+    },
+    "13": {
+      "verse": true,
+      "reviewedSha256": "1965962b27cf3e2f238a5af251acd9f7298b64d52557964dc7d6b858b8ba6799"
+    },
+    "14": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "d1a942f597f44f3d060e59048e726033ab16b46c818bebb908efa15f86b4b240"
+    },
+    "15": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "1ce250d0cf86dea0b3c88c14497e11aceaadd3cda7a3c74053b6e32912cdb439"
+    },
+    "16": {
+      "reviewedSha256": "3c816adf8ef95d51cc5f2538775f7aec41530126d0abecdec1af581210d8e2d5"
+    },
+    "17": {
+      "titleLines": 1,
+      "reviewedSha256": "e44b243efa8e8896c22ef171a99d94186ffd1c6038f0b17ac57027a7955919d3"
+    },
+    "18": {
+      "skip": "comando embaralhado pela extração (linha justificada em duas colunas)"
+    },
+    "19": {
+      "titleLines": 2,
+      "reviewedSha256": "3a6311c968ba514cdd8d468e8fbdba652ed741c8cc3b1be44248154c57eb37f6"
+    },
+    "20": {
+      "reviewedSha256": "2c4088fdc8519c1999c90310d6cb07666c8ad07ac7a5665f4ba9be6c4fceb7c4"
+    },
+    "21": {
+      "reviewedSha256": "812a3a1ba3354da0e1ce435eb877fa15515368751ef33ee9972f4d4b5b2e423c"
+    },
+    "22": {
+      "titleLines": 2,
+      "reviewedSha256": "1f8d300784c8fde4c113c74523dc661e8be8bccf5f57fd73d729cd36eb902d58"
+    },
+    "23": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "7e509c75af2eb41233aae4f7fcf8008f49615932f865df87ffa4157a263db55d"
+    },
+    "24": {
+      "titleLines": 2,
+      "reviewedSha256": "4c3d05cc376c297fcb6404a10c17410d00036ceed29b450cad5032a104e7b40b"
+    },
+    "25": {
+      "skip": "alternativas A e B embaralhadas pela extração (espaçamento justificado)"
+    },
+    "26": {
+      "reviewedSha256": "8c7a1ad65e79666772c9e2dfb5afa866d8f1f390728ff3f57e1f6077c439f132"
+    },
+    "27": {
+      "titleLines": 3,
+      "reviewedSha256": "6b614b22362658753ea47bb0bec206539711864c55a69480ff3f85b5e4e88746"
+    },
+    "28": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.livesaude.com. Acesso em: 1 set. 2013.",
+      "reviewedSha256": "0c1bff25749bdff7e73a41e57b7d7c07a838a2d8448a48f2109975c5cd8e1f77"
+    },
+    "29": {
+      "titleLines": 1,
+      "reviewedSha256": "71e78f565fe8404cbb9d624114653f238c8afe0110c0d09a43d4c8592922edcc"
+    },
+    "30": {
+      "figures": [
+        {
+          "page": 22,
+          "x": 156,
+          "y": 122,
+          "w": 254,
+          "h": 214
+        }
+      ],
+      "reviewedSha256": "710febc01cf8c6b6c1fff15cbae5911e6158d7dbf994eed73e40f12ea15def34"
+    }
+  }
+}

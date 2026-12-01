@@ -1,0 +1,192 @@
+{
+  "idPrefix": "encceja-2022-ppl-ef-linguagens",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-fundamental",
+  "discipline": "linguagens",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova III - Língua Portuguesa, Língua Estrangeira Moderna, Artes, Educação Física e Redação",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EF_lingua_portuguesa.pdf",
+    "sha256": "dcff89de9070e90a7443825174b4e12c73e3f07161328e42ede95efe3333baad"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EF_lingua_portuguesa.pdf",
+    "sha256": "7dcad3b51115f2e21a7f6b241cf8d2bf6be5af790017af36f26c531382a9bbf9"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "duas-colunas",
+    "9": "largura-total",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "duas-colunas",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "duas-colunas",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "RUGENDAS. Costumes do Rio de Janeiro. 1835, litografia, 25 x 17 cm. Disponível em: http://semanadeartecarioca.arteblog.com.br. Acesso em: 10 abr. 2011.",
+      "reviewedSha256": "ff8121cbd965e2f9d4e7ac176e7dd29660617f55dbc94f6ed92c63e70d804b19"
+    },
+    "2": {
+      "figure": true,
+      "figureThirdParty": "GOMES, C. O Globo, 18 jan. 2013.",
+      "reviewedSha256": "518182ee7da135017b60eeca1747103d89a905f934ae0037cc8adc0f0bdb75ed"
+    },
+    "3": {
+      "titleLines": 1,
+      "reviewedSha256": "e20e65c05eee86d6073fea5f17859fd4d1545ce0f6b9db8cc2cefa092eeb6be0"
+    },
+    "4": {
+      "titleLines": 1,
+      "reviewedSha256": "1b2acac055640bc3487ce7be840e54f48f536e9cf796fe3e40a62ac7618a8828"
+    },
+    "5": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://vintum.files.wordpress.com. Acesso em: 8 out. 2012.",
+      "reviewedSha256": "1762c449106cf6206f769477359c60d87b679cc1a9528736545f9dbd5cb64ec2"
+    },
+    "6": {
+      "reviewedSha256": "bfc3c492c597c7c1a6ee834e5a22f54be613c88a31db1d56885a329a891a7fb6"
+    },
+    "7": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "321987c0cc06215d44787586d43d26649546fc3dd781007c19ec939ccff4007e"
+    },
+    "8": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "d0c10f4336f50403b1e4639e6332e2224de37a1c390d266e8e758152408b6551"
+    },
+    "9": {
+      "reviewedSha256": "d46678f63fba21f38c63c3db24da735a7556b1125e36e148a794d6532fd89627"
+    },
+    "10": {
+      "titleLines": 1,
+      "reviewedSha256": "19bbc87d6d5392f8681b0ec9eec957837418703745cbd5eaa04618417c7cc10a"
+    },
+    "11": {
+      "titleLines": 1,
+      "reviewedSha256": "ffc45a8a1f203adf6c90be8faf3f9a413eeba39df6710ef7752f6afd60f4a2d3"
+    },
+    "12": {
+      "titleLines": 1,
+      "reviewedSha256": "c1f6efdb721089f3f35de9a88bd89692afbad6fd5daa3fdd714f695a48bfb831"
+    },
+    "13": {
+      "titleLines": 1,
+      "reviewedSha256": "078d6800d4a4986f433b257841a8071db56957016ab8f39c0630644fc5e24cde"
+    },
+    "14": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "2cbd4817ceb2f86c89a8a7837f57d9317b943a31de9321074cafb69fb7cfbff2"
+    },
+    "15": {
+      "reviewedSha256": "2f566b9da0e737adb17ed61023fcf233772473014367b2a7bdd169b680aedee8"
+    },
+    "16": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.blood.ca. Acesso em: 7 set. 2013.",
+      "titleLines": 1,
+      "reviewedSha256": "6f27a7426ff32fff4d712b4d26eb331788868646892cdd9b8d47cdcb5592c6f2"
+    },
+    "17": {
+      "titleLines": 1,
+      "reviewedSha256": "fbd03e305c5912ff2d96aefc6c7b7f9be621bf6c881b8d7d2a2661c6e15c7b4a"
+    },
+    "18": {
+      "figure": true,
+      "figureThirdParty": "Folha de Pernambuco. Classificados, 23 abr. 2011.",
+      "dropLineHashes": [
+        "fabafbcb3bbf2cfa",
+        "180786ffac950d15",
+        "b48d179cb3613db6",
+        "d52afc014c650232",
+        "dbc81b798eb82394",
+        "9ec4ae1b5aa588bd",
+        "e93b9b8142775f27",
+        "6b167ac0bc6ba4fa",
+        "6c2eb31a41a7d3e1",
+        "4abc7e6ae8f734f6",
+        "2a729f54f57a6f62",
+        "ceec485573df40cf",
+        "6e66a64a376a099f",
+        "6caf7c8dce2da239"
+      ],
+      "reviewedSha256": "c2380f15e67cf96a9efcda06c22a7e6f71306035373953f3e45045b44b26777d"
+    },
+    "19": {
+      "titleLines": 1,
+      "reviewedSha256": "99d7e47b2f2c6c6cc72177d0df09439ac572ec880f3c44518b38c0cca4b8c9da"
+    },
+    "20": {
+      "titleLines": 1,
+      "reviewedSha256": "7b8d5bd8ad0f93f26cc2f890202820a445e2b05d2630632e994e00e0d9fcdae7"
+    },
+    "21": {
+      "reviewedSha256": "f5a979e82f0f11ddbf24fa117509530c4d191900047259a347d3771a172b18b1"
+    },
+    "22": {
+      "figure": true,
+      "figureThirdParty": "BRASIL. Ministério da Saúde. Disponível em: http://culturadigital.br. Acesso em: 25 set. 2013.",
+      "reviewedSha256": "6da536c2e64886def79628ac686dcbe7e397898a4bb32cbe2ea09d32989c91ea"
+    },
+    "23": {
+      "reviewedSha256": "416957c4eb2f30c72ae9961feb284fbf8ea7eb34e4f05edeb5eb69d0fd83f899"
+    },
+    "24": {
+      "figure": true,
+      "figureThirdParty": "ALEIJADINHO. O carregamento da cruz (detalhe), 1796 - 1799. Madeira policromada, Santuário do Bom Jesus de Matosinhos, Congonhas, MG. Disponível em: www.historiadaarte.com.br. Acesso em: 10 ago. 2010.",
+      "reviewedSha256": "c59d5273ada3055fe77c5e9ef6131a17a390d38bd4f4da485717a8b86bdb63c7"
+    },
+    "25": {
+      "figure": true,
+      "figureThirdParty": "ALMEIDA JÚNIOR. Caipira picando fumo, 1893. Óleo sobre tela, 70 x 50 cm, Pinacoteca do Estado de São Paulo, São Paulo, SP. Disponível em: www.casadosvioleiros.com. Acesso em: 15 abr. 2011.",
+      "reviewedSha256": "54576e80e8999c2203c696070ba4b4a7703e854959ea7298e9608fc0d69480ae"
+    },
+    "26": {
+      "figure": true,
+      "figureThirdParty": "SALGADO, S. Ala de crianças no campo de refugiados de Korem, 1984. Disponível em: http://imafotogaleria.files.wordpress.com. Acesso em: 25 abr. 2011.",
+      "reviewedSha256": "0d1604073599a490703b48e9bdc418568cfe1af01acc6c0194659d79206da56d"
+    },
+    "27": {
+      "titleLines": 1,
+      "skip": "crédito (Brasil: Almanaque...) não é separado do texto pela extração",
+      "reviewedSha256": "328337c9675bb7790a150dd2ab5f258d7f32ba1c321a034fa40efe28cd0258d5"
+    },
+    "28": {
+      "figure": true,
+      "figureThirdParty": "WALTTERSON, B. Calvin & Haroldo. Disponível em: www.turmadocafe.com. Acesso em: fev. 2013.",
+      "reviewedSha256": "cb977a1d3a09c8920227e36e9d44af3f1120439536226e09e1e28ba573f77344"
+    },
+    "29": {
+      "reviewedSha256": "56a0e0ba325925e00a977c3c0624fbf09a5acd13b0410db271388eeda56f7f1f"
+    },
+    "30": {
+      "figure": true,
+      "figureThirdParty": "Noticias de la Semana, 13 dez. 2008.",
+      "reviewedSha256": "39a4c61b8b662c0cbe7d893bb54f2acd1972ea01d20b887435aa3f4b15e21f2c"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "idPrefix": "encceja-2022-em-ciencias-natureza",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-medio",
+  "discipline": "ciencias-natureza",
+  "caderno": {
+    "nome": "Ensino Médio, Prova I - Ciências da Natureza e suas Tecnologias",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_ciencias_natureza.pdf",
+    "sha256": "d55b8274bb21a76af7716b90dfc2652631e9e682ed2fe788cfe44482522806fb"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_ciencias_natureza.pdf",
+    "sha256": "ef949f78b72f9a1c50f6220712832fd78a113f766d92fde42752806d784944f4"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "titleLines": 3,
+      "reviewedSha256": "2e2417def6fd4152b4d20a7a80556e3f150c9f90cfe423262d8c57521ff16bfd"
+    },
+    "2": {
+      "reviewedSha256": "b5a3c65789489cd0e6d9cc80e2d8c78f0f5814d9cdec226c55c2bb0afb64b1ad"
+    },
+    "3": {
+      "titleLines": 1,
+      "reviewedSha256": "bd8c5374c2272950cdac7848c51ab6bf689b381fa4729d324dedb82008e1b46d"
+    },
+    "4": {
+      "titleLines": 3,
+      "reviewedSha256": "84c295904daa27fa3d390e3f165d1844cc2d0d0daf769d76da22b4594abf676c"
+    },
+    "5": {
+      "titleLines": 3,
+      "reviewedSha256": "0959ec5d8e4ec089ef261378928e5a3c96a8061cee1b7960e800918dd28e468f"
+    },
+    "6": {
+      "titleLines": 3,
+      "reviewedSha256": "79f2b323da3ef46d038fdc44f21e6296671fccf82ec269cf80a8190e794f902b"
+    },
+    "7": {
+      "reviewedSha256": "4945e0e72aae309e4456652db80ff45f09224d5ea19f1c04b7de70662e8e9a51"
+    },
+    "8": {
+      "reviewedSha256": "84ce18c72d0df6c143f147f71693d0418f8de983234af0f6479d788b8f1dbf8b"
+    },
+    "9": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.fame.com.br. Acesso em: 20 set. 2019 (adaptado).",
+      "dropLineHashes": [
+        "10d30a0e04650165",
+        "139effbd1b9ce2c2",
+        "e9121f824ac97c08",
+        "0c906d1a1ba433f2",
+        "1432c21c799131af",
+        "c3934115b7e60262"
+      ],
+      "reviewedSha256": "bd30a2e56fbe8f6c0975432117ef9013b61926ab58d7c45ad6605767fffce1ce"
+    },
+    "10": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://fbcdn-sphotos-d-a-akamaihd.net. Acesso em: 17 set. 2014 (adaptado).",
+      "reviewedSha256": "5661b045c3c656bdea3e54e99f8c836988c99e24282f2279bb2a703d6b5cce58"
+    },
+    "11": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://dicasverdes.com. Acesso em: 24 jun. 2021 (adaptado).",
+      "titleLines": 1,
+      "dropLineHashes": [
+        "d3aff719c77295ce",
+        "aa58b21b01d6b8a9",
+        "8d52fc2af6fc701d",
+        "c9bf3c00d1a6fe05",
+        "47cfe5eb8ada0e74",
+        "d4263f6daad7c8a0",
+        "959a45d44e6fcf58",
+        "796da015a6899588",
+        "dae96fc0046a5ae1",
+        "3c1da61d87862f8e"
+      ],
+      "reviewedSha256": "1204d4c7d38cb7874efb05eacf8b2e6135dcbff116441aecd00f4b70a28f8033"
+    },
+    "12": {
+      "dropLineHashes": [
+        "d58bdcf4e06db3bd",
+        "ac7f06e738e9b22a",
+        "99153781d573216a",
+        "307f210cd311143b",
+        "261ab9b297489310",
+        "2880c889e2e2217c",
+        "2880c889e2e2217c",
+        "2880c889e2e2217c",
+        "99153781d573216a",
+        "a666473e980cbb32",
+        "b708635505e8f040",
+        "2880c889e2e2217c",
+        "99153781d573216a",
+        "2880c889e2e2217c",
+        "99153781d573216a",
+        "2880c889e2e2217c",
+        "2880c889e2e2217c",
+        "2880c889e2e2217c"
+      ],
+      "figures": [
+        {
+          "page": 8,
+          "x": 146,
+          "y": 178,
+          "w": 262,
+          "h": 215
+        }
+      ],
+      "reviewedSha256": "144fcc7a83bcb41d02bb8691eddd6a8e7fdd848435e06579c9325c49df528091"
+    },
+    "13": {
+      "dropLineHashes": [
+        "6d3bc8da9b79dc55",
+        "1fc15608ecf40af5",
+        "97dc6bdf9b1a0291",
+        "eb9812784a404165",
+        "de3a03bf98fc01b5",
+        "7bac3ca7a62c4e0c",
+        "85afe65442d711c4",
+        "9d7df3b9d5a0348a"
+      ],
+      "figures": [
+        {
+          "page": 8,
+          "x": 150,
+          "y": 552,
+          "w": 258,
+          "h": 92
+        }
+      ],
+      "reviewedSha256": "4a9ee436c9e99e1ab66cc7fc24619e7980cce79ef37124c8b98bd0d65370dddd"
+    },
+    "14": {
+      "figure": true,
+      "figureThirdParty": "Laminação. Disponível em: www.abal.org.br. Acesso em: 7 jul. 2015 (adaptado).",
+      "dropLineHashes": ["7266f843affaf590"],
+      "reviewedSha256": "9a6d159f3b160e4decc2a6ef67e378224f7f3dcd38bd2262d6d76b537d4d1055"
+    },
+    "15": {
+      "skip": "sobrescrito em íons H+ perdido na extração",
+      "titleLines": 1,
+      "reviewedSha256": "8efd81a4b3186aaef1341b189c6146c94b75fb92387e3eba5e062f037948dcde"
+    },
+    "16": {
+      "reviewedSha256": "a09b733c47ee1dabf0b972407ac9f0ae36c59168ce95e3aa5858a860eff53261"
+    },
+    "17": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.if.ufrgs.br. Acesso em: 13 ago. 2015 (adaptado).",
+      "titleLines": 1,
+      "reviewedSha256": "5e12089bcacd026bef7f46ef19e6c00cbec889b1399038fc7373872bc715eb26"
+    },
+    "18": {
+      "titleLines": 4,
+      "reviewedSha256": "bff04f8b23064d8cd4817661ec9478a0ce52715ad303f41aad0770e023d89279"
+    },
+    "19": {
+      "titleLines": 7,
+      "reviewedSha256": "736c8cb7de89eb4b27487e446a41f245e8e58458d105d913566dcf34a676e64e"
+    },
+    "20": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://gestao-ambiental.dashofer.pt. Acesso em: 16 ago. 2015 (adaptado).",
+      "reviewedSha256": "315dd593bc5cd0f377932952c58717bcbf927bebcf6728cf178125b2b1299b6d"
+    },
+    "21": {
+      "titleLines": 4,
+      "reviewedSha256": "1139d7f009994709ad44762a415867827a0442914869ffae11d661ca67fa6907"
+    },
+    "22": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.forcajovemrn.com. Acesso em: 30 ago. 2013 (adaptado).",
+      "dropLineHashes": [
+        "559aead08264d579",
+        "29296c07a5ba406f",
+        "3f39d5c348e5b79d",
+        "df7e70e5021544f4",
+        "6b23c0d5f35d1b11"
+      ],
+      "reviewedSha256": "661fbec0567cfda71c7297180dea9ba03c7091df328930820017038152bcdd27"
+    },
+    "23": {
+      "skip": "alternativas são imagens (posições do coletor solar)"
+    },
+    "24": {
+      "reviewedSha256": "ab8471dd6772e9590aa1326a776144e67a62b7c1d2b1b901f6b04b41f94b0ac2"
+    },
+    "25": {
+      "skip": "índices de fórmulas químicas (N2, NH3, CO2, H2S) perdidos na extração",
+      "titleLines": 3,
+      "reviewedSha256": "2603fdbffe914dddfc69548ae03b9fe2c3b528fde6c76a351089b5c88ff15fcb"
+    },
+    "26": {
+      "reviewedSha256": "4bda318c37f134941b88f259fa88452b6a03527ae8538a616baddd0c402ce011"
+    },
+    "27": {
+      "reviewedSha256": "49e6f82460184f19b2e6b452756f903839d6e6e15fadec04d1f328f7cba2d043"
+    },
+    "28": {
+      "titleLines": 9,
+      "reviewedSha256": "8e59b8a72bbc3625ab3c1d14f5c93828d000a7d9d42f5d7a89da6d0044618df3"
+    },
+    "29": {
+      "reviewedSha256": "c32b327c9aae755f7ee097c4aad053f08e08a4a55e78814db3883f5fa9d47a78"
+    },
+    "30": {
+      "reviewedSha256": "7304d5e4a5590fccb30ed4d9bb8fd5478a22302b8fd75e8364a1c60e5390db0f"
+    }
+  }
+}

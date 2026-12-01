@@ -115,6 +115,14 @@ export function createApp(options = {}) {
   app.use("/api", (_req, res) =>
     res.status(404).json({ error: "Endpoint não encontrado." }),
   );
+  // Figuras recortadas dos cadernos oficiais (scripts/import-encceja.mjs).
+  app.use(
+    "/media",
+    express.static(env.MEDIA_DIR || resolve(dataDir, "media"), {
+      maxAge: "7d",
+      fallthrough: false,
+    }),
+  );
   const dist = resolve(root, "dist");
   if (existsSync(resolve(dist, "index.html"))) {
     app.use(express.static(dist));

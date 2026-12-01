@@ -1,0 +1,317 @@
+{
+  "idPrefix": "encceja-2022-ef-matematica",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-fundamental",
+  "discipline": "matematica",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova II - Matemática",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EF_matematica.pdf",
+    "sha256": "4a746c28b931fba4fc001ac09f016fe7fa5d2511d4798ac8a6549dcfab0a5271"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EF_matematica.pdf",
+    "sha256": "77b668951a61e5bc7b5c6e0b6cb6b9a69776e82b45bb0278af0b38a52b6d48a1"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "titleLines": 5,
+      "reviewedSha256": "c44dc209cca7e71972e79c32f3b9d78f2b10124187c4389bf5be4d036cf5f733"
+    },
+    "32": {
+      "titleLines": 2,
+      "reviewedSha256": "a6d9fb846fd47922f99d452c7940b579486edbc534ff7f1877842ced73e3ed69"
+    },
+    "33": {
+      "titleLines": 7,
+      "reviewedSha256": "a3e652dbdfb3a5cd7f91a6c36d840fbc558e793dbc2b731bf344734ef63d8237"
+    },
+    "34": {
+      "titleLines": 13,
+      "reviewedSha256": "87dbbf806ed60865aff87d1a342cbe1856fbb0d42dc83464d3c48f0aa4556be3"
+    },
+    "35": {
+      "titleLines": 3,
+      "reviewedSha256": "c0f3a39318decdecb20fbb940680809714899405550df0506f58c7300ae77acd"
+    },
+    "36": {
+      "figures": [
+        {
+          "page": 3,
+          "x": 30,
+          "y": 212,
+          "w": 250,
+          "h": 166
+        }
+      ],
+      "dropLineHashes": [
+        "8ce86a6ae65d3692",
+        "559aead08264d579",
+        "df7e70e5021544f4",
+        "6b23c0d5f35d1b11",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "c4694f2e93d5c4e7",
+        "72dfcfb0c470ac25",
+        "8de0b3c47f112c59",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6"
+      ],
+      "reviewedSha256": "d7c92139c236cce220bb710b5007e40ed3f4ed9728fa55f5effc8c6046ee1c88"
+    },
+    "37": {
+      "skip": "número misto (1 1/2) perdido e ordem de leitura embaralhada na extração"
+    },
+    "38": {
+      "titleLines": 5,
+      "reviewedSha256": "590a629239c5839fe2db6d94565a23d5ffbabbc5673bafafff1727867fbbf302"
+    },
+    "39": {
+      "figures": [
+        {
+          "page": 3,
+          "x": 288,
+          "y": 384,
+          "w": 254,
+          "h": 100
+        }
+      ],
+      "dropLineHashes": [
+        "4a2aec1cf07965bc",
+        "dfea8d0b070064dc",
+        "72139c4b4b5a06d6",
+        "9ecc5bf22551d296",
+        "4a44dc15364204a8",
+        "e25be68289a50d04",
+        "f5ca38f748a1d6ea",
+        "9409289c39a06755",
+        "624b60c58c9d8bfb"
+      ],
+      "reviewedSha256": "19bf78682fab563232ad89bbecf964b14fb93925c56c8ed9719eb802eb35a320"
+    },
+    "40": {
+      "titleLines": 9,
+      "reviewedSha256": "17b43fc689fe895a618635ea70192bdf045df56bf9dd831da45c04390f8d264a"
+    },
+    "41": {
+      "titleLines": 6,
+      "reviewedSha256": "88114dde43095930e06bfbd8d5035747a53eb6262c26b77324d1947e7637654e"
+    },
+    "42": {
+      "skip": "expoente perdido (m³ extraído como m3)"
+    },
+    "43": {
+      "titleLines": 4,
+      "reviewedSha256": "1ffb42c93b745c706a6f8b2309d6f945b14468a3771a77e53720a6520055a7bf"
+    },
+    "44": {
+      "titleLines": 6,
+      "reviewedSha256": "0a13789867879ed33731e6ddf722b7b89e635ecc794f45a20a4c6a2a16dbf145"
+    },
+    "45": {
+      "figure": true,
+      "figureThirdParty": "Revista Proteste, n. 309, jan. 2010 (adaptado).",
+      "dropLineHashes": [
+        "5a8bb84c72fb6f0e",
+        "18ac3e7343f01689",
+        "b6b8920378e321a2",
+        "8fef48853f5accbf"
+      ],
+      "reviewedSha256": "b7e99a69b01450cbfeca097f34501ae583dc64b3a0a6105fefa3f0b9551a803b"
+    },
+    "46": {
+      "skip": "expoente perdido (m³ extraído como m3)"
+    },
+    "47": {
+      "figures": [
+        {
+          "page": 7,
+          "x": 26,
+          "y": 315,
+          "w": 516,
+          "h": 80
+        }
+      ],
+      "dropLineHashes": [
+        "bee95d92cf3de90a",
+        "9ecc5bf22551d296",
+        "f36d81cc6decfa5c",
+        "c2596bce1e8ee635",
+        "9409289c39a06755",
+        "f5bf9109fb3ba12d",
+        "aae7422566f849d8",
+        "888da0f20dd5a141",
+        "88e7ce92ba504704",
+        "e2796078eccc0c8f",
+        "f0987b5bac21d99f",
+        "74c82726c88101f9",
+        "1c3fb34a53698e6b",
+        "1dd06a656a8b70db",
+        "bd68b34d733ff0cf"
+      ],
+      "reviewedSha256": "a786be3eb529abf454882b48106fc29d682361982340ee271051a84d261f0e9d"
+    },
+    "48": {
+      "titleLines": 3,
+      "reviewedSha256": "2a8e02b0f5316d5873e20aba3102ad5fa8181b969e99c8b25a09c8eaf03e2648"
+    },
+    "49": {
+      "titleLines": 10,
+      "reviewedSha256": "461d2dfb1c74140eaa3603838ac96bcca147f1026ca1fd29379f47634b0718d9"
+    },
+    "50": {
+      "figure": true,
+      "figureThirdParty": "PHILIPPI, S. T. Nutrição e técnica dietética. Barueri: Manole, 2006 (adaptado).",
+      "dropLineHashes": [
+        "f9a5ab0c9da3f378",
+        "d4e2884a176797ea",
+        "f60aea58f450dc7c",
+        "5bfd4b84b0bb22c2",
+        "1b30f0631cf5444e",
+        "5fc7339643ae4e37",
+        "fc025d9b437d1961",
+        "95db5026749bfcbb",
+        "da3e59883b89334c",
+        "b0e4f9bb7b55e4b1",
+        "446eab25e27d91e5",
+        "ec5c118473c7b6ce",
+        "a4ec78b1a76ea9a5",
+        "0a20e6f73bcd9267",
+        "022b8ff4d131740e",
+        "81816636d02acaf4",
+        "aa82b53a5a7f5b5b",
+        "f463eecc37fe3bcf"
+      ],
+      "reviewedSha256": "b6fb8cfe020918168a559370629378cafee7e1b97aca05736de2d717b2fd1bb0"
+    },
+    "51": {
+      "titleLines": 4,
+      "reviewedSha256": "125cc736cfd1053a1a33375f94f9a37e2e62233ff2a347ba9198fb4bc9aeb525"
+    },
+    "52": {
+      "skip": "subscritos perdidos (F1, F2, F3, Fn)"
+    },
+    "53": {
+      "titleLines": 6,
+      "reviewedSha256": "91a5b3995f4206ff84a7a6cda1c0d1532dc403eabf502854907986b8f23361f7"
+    },
+    "54": {
+      "titleLines": 2,
+      "reviewedSha256": "c2d90a9e6a1469c89043bfba5c14545ef6397128524b22b2f45a2e1f1e3f4da0"
+    },
+    "55": {
+      "figures": [
+        {
+          "page": 11,
+          "x": 28,
+          "y": 306,
+          "w": 512,
+          "h": 138
+        }
+      ],
+      "dropLineHashes": [
+        "fff5c032edd9c6f7",
+        "1c5b7004153d4a6b",
+        "c9b3c38247f744e1",
+        "433dbbf72d8da4cb",
+        "afa1fa0a86aee1e4",
+        "12c108a20744312f",
+        "f353d622cf59528c",
+        "cdf9325b93fa8651",
+        "39331a295537df28",
+        "7d12ba56e9f8b3dc",
+        "dc9c15da1819e33f",
+        "ec7b603899cf8697",
+        "981f89fbc2ddc5c0",
+        "e2f06c22a746f7b1",
+        "d4f85d36757c12f0",
+        "72d1b5da6eeaf178",
+        "40389a322954556c",
+        "ae0e50263bfd57c7",
+        "6261a89b6c30760f",
+        "06341b7958bd9d29",
+        "d4f85d36757c12f0",
+        "4b9a7f50c0bb198c",
+        "a917656a3f37bb70",
+        "ad0e9606c091feec",
+        "c700fd1911e9ae71",
+        "a75ff29d6aae3d21",
+        "cebc1f6e023a13a7",
+        "7931aa2a1bed8554",
+        "44b1c4059e5e1245",
+        "3867a8eab366904d",
+        "a6837b8267ae3bed",
+        "5beb8d942b8c9612",
+        "b8b4872f3a49d03c"
+      ],
+      "reviewedSha256": "51a2e00d6097c69ba4d58cb37c48bfcf2e576791af863844389fe37c451d241c"
+    },
+    "56": {
+      "figures": [
+        {
+          "page": 12,
+          "x": 103,
+          "y": 178,
+          "w": 362,
+          "h": 192
+        }
+      ],
+      "dropLineHashes": [
+        "2d6bd7502bdac271",
+        "15d10d6b749e7891",
+        "7aca156c47e97b0b",
+        "5feceb66ffc86f38",
+        "5456837dd7f7e72e",
+        "6b86b273ff34fce1",
+        "0359203ef1ad70d0",
+        "4e07408562bedb8b",
+        "68dc7d45e1c9f8a9",
+        "e7f6c011776e8db7",
+        "196084f3fe48483d",
+        "4a44dc15364204a8",
+        "125cdde4e8bf2a58",
+        "e629fa6598d73276",
+        "750c18788460c283",
+        "6f4b6612125fb3a0"
+      ],
+      "reviewedSha256": "4672ef6bd5d955935df5e3047b39a01b1de2d3a6a1c359d0814f3e7856469c0e"
+    },
+    "57": {
+      "skip": "expoente perdido (m³ extraído como m3)"
+    },
+    "58": {
+      "titleLines": 8,
+      "reviewedSha256": "08497f4858f2cfe7fb9d479feb62a17345d0a2860f28b8f7e1a6c60182b95a34"
+    },
+    "59": {
+      "skip": "alternativas são frações empilhadas"
+    },
+    "60": {
+      "titleLines": 2,
+      "reviewedSha256": "a2f7bca0f6da487931d9ada3dbed7d9969d13c4ab2e7e83b044b90c6956e1292"
+    }
+  }
+}

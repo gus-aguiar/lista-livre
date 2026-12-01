@@ -49,7 +49,8 @@
         "9e0eb54d45f5521e",
         "773e7042bd9df8ba"
       ],
-      "reviewedSha256": "92525fb4051ea2927cc61dc407c57a3a074175ea047b6a623f04cba411a593c1"
+      "reviewedSha256": "92525fb4051ea2927cc61dc407c57a3a074175ea047b6a623f04cba411a593c1",
+      "figureThirdParty": "MINISTÉRIO DA SAÚDE. Secretaria de Vigilância em Saúde. Boletim Epidemiológico, n. 51, dez. 2020."
     },
     "32": {
       "reviewedSha256": "56f59f9a80f3115c76e8ecf5e5884faba011924a0041574ea4cdab0b53a6724e"
@@ -65,7 +66,8 @@
     },
     "36": {
       "figure": true,
-      "reviewedSha256": "38c6c71b26400564b6fb21d581dc49a13f9b19bb938ee5fab90252ed9a136ec4"
+      "reviewedSha256": "38c6c71b26400564b6fb21d581dc49a13f9b19bb938ee5fab90252ed9a136ec4",
+      "figureThirdParty": "Disponível em: www.eucurtoeucuido.com.br. Acesso em: 23 ago. 2013."
     },
     "37": {
       "reviewedSha256": "baa438eeea5c7da9e0d56aeb22109f326c540c7ca9a84dc8fb8fcbe5a2a46158"
@@ -111,7 +113,8 @@
     "50": {
       "figure": true,
       "reviewedSha256": "9a20d455a0843f671cf485232b9e7832a687c3c63162e41def5c20600db9ba28",
-      "titleLines": 1
+      "titleLines": 1,
+      "figureThirdParty": "GUIMARÃES, J. Disponível em: http://grooeland.blogspot.com. Acesso em: 8 set. 2019."
     },
     "51": {
       "verse": true,
@@ -119,7 +122,8 @@
     },
     "52": {
       "figure": true,
-      "reviewedSha256": "5832ad31a6c03a42772c1ea92254013db602233aad84b67cbd99387b90c4c269"
+      "reviewedSha256": "5832ad31a6c03a42772c1ea92254013db602233aad84b67cbd99387b90c4c269",
+      "figureThirdParty": "O Gato, n. 76, 22 mar. 1913 (adaptado)."
     },
     "53": {
       "verse": true,
@@ -129,7 +133,8 @@
     "54": {
       "figure": true,
       "reviewedSha256": "fd0c489805deef00a318cbe60d158ca518df551e2e530c63fadc8e506248a5db",
-      "titleLines": 1
+      "titleLines": 1,
+      "figureThirdParty": "Disponível em: http://oglobo.globo.com. Acesso em: 31 jul. 2014 (adaptado)."
     },
     "55": {
       "reviewedSha256": "907fb51b8bf4ef03c69108145f5bdcfb9374da08e5666d191fadccf636fdb1c6"

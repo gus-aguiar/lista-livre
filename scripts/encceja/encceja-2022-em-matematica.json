@@ -1,0 +1,420 @@
+{
+  "idPrefix": "encceja-2022-em-matematica",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-medio",
+  "discipline": "matematica",
+  "caderno": {
+    "nome": "Ensino Médio, Prova II - Matemática e suas Tecnologias",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_matematica.pdf",
+    "sha256": "74d4f365abfc0a6f9e512c053b4915e05eaab9a09c37e32b4eab8acf04fa35ae"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_matematica.pdf",
+    "sha256": "055153837ad6466951ea2fb965c69f1f7f4111a3445adaad43a1c25065d2b6c6"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "titleLines": 1,
+      "reviewedSha256": "a8868e2817fa6048700f46af7c5ef9d8611519f0e52e096703ff1bef84749d56"
+    },
+    "32": {
+      "skip": "subscritos (T3, T4) perdidos na extração"
+    },
+    "33": {
+      "titleLines": 3,
+      "reviewedSha256": "9e62b31d617b0f54bbe65a5dc6bfc8232ebfb235f66fc8c19daddddd7be241f3"
+    },
+    "34": {
+      "skip": "frações empilhadas no texto e nas alternativas"
+    },
+    "35": {
+      "titleLines": 2,
+      "reviewedSha256": "40a9427bdaae12263161015b2efe313c6e16eb2991d649978761cc24272dc3cc"
+    },
+    "36": {
+      "skip": "crédito do texto aparece fora de ordem na extração -raw da página; conferência independente falha"
+    },
+    "37": {
+      "titleLines": 7,
+      "reviewedSha256": "1b3eb53b704e37041575dee4dcb4bc12ae039f4f3464b5705696cc2273ec0fd0"
+    },
+    "38": {
+      "titleLines": 8,
+      "reviewedSha256": "83995ebd711221fc4e7667e56c71cb38acfa3f972cf3ebbcec87b1285b5979f7"
+    },
+    "39": {
+      "titleLines": 3,
+      "reviewedSha256": "9b75d7e3330851251359e148cf0234058ce4c7f19ead9b570830023f4729031b"
+    },
+    "40": {
+      "figures": [
+        {
+          "page": 5,
+          "x": 150,
+          "y": 158,
+          "w": 250,
+          "h": 142
+        }
+      ],
+      "dropLineHashes": [
+        "b24ebf7ea19be83c",
+        "72bf925ea23765a2",
+        "702ba0ffc99dd4b6",
+        "6cd4b411cca55e02",
+        "e195458e52ddb02a",
+        "74b01caf39fb1578",
+        "cc5ad2d08ab862e3",
+        "5feceb66ffc86f38",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "5a1c3e74e64a8ace"
+      ],
+      "reviewedSha256": "483d2d7c84817161e3071cfa9cd250abe21c78f8df9e33e78181e6cae7ff50ee"
+    },
+    "41": {
+      "figures": [
+        {
+          "page": 5,
+          "x": 188,
+          "y": 443,
+          "w": 192,
+          "h": 180
+        }
+      ],
+      "dropLineHashes": [
+        "3f39d5c348e5b79d",
+        "a9f51566bd6705f7",
+        "6b23c0d5f35d1b11",
+        "f67ab10ad4e4c531",
+        "df7e70e5021544f4",
+        "559aead08264d579"
+      ],
+      "reviewedSha256": "a2f1b85007ec5e7f8539c958ba281c5538e0b9d84fe309320e4fe579e466c6b6"
+    },
+    "42": {
+      "figures": [
+        {
+          "page": 6,
+          "x": 140,
+          "y": 165,
+          "w": 280,
+          "h": 178
+        }
+      ],
+      "dropLineHashes": [
+        "559aead08264d579",
+        "6b86b273ff34fce1",
+        "df7e70e5021544f4",
+        "6b23c0d5f35d1b11",
+        "3f39d5c348e5b79d",
+        "8ce86a6ae65d3692",
+        "c4694f2e93d5c4e7",
+        "d4735e3a265e16ee",
+        "72dfcfb0c470ac25",
+        "8de0b3c47f112c59",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6"
+      ],
+      "reviewedSha256": "e9920873972be6e68c80e58d1c64bfc7685abf4bcd4a63bbb6774c472c41ced4"
+    },
+    "43": {
+      "skip": "alternativas em frações empilhadas"
+    },
+    "44": {
+      "figures": [
+        {
+          "page": 7,
+          "x": 180,
+          "y": 145,
+          "w": 210,
+          "h": 165
+        }
+      ],
+      "dropLineHashes": [
+        "c4694f2e93d5c4e7",
+        "559aead08264d579",
+        "df7e70e5021544f4"
+      ],
+      "reviewedSha256": "36ab6309e35e2ee82fa9e687790f61f89b2151ef9380e94d924eb2b89fc44cfd"
+    },
+    "45": {
+      "skip": "alternativas com raiz quadrada"
+    },
+    "46": {
+      "figures": [
+        {
+          "page": 8,
+          "x": 105,
+          "y": 180,
+          "w": 360,
+          "h": 185
+        }
+      ],
+      "dropLineHashes": [
+        "c85668218cd8a501",
+        "ad57366865126e55",
+        "48449a14a4ff7d79",
+        "39fa9ec190eee7b6",
+        "d59eced1ded07f84",
+        "f5ca38f748a1d6ea",
+        "5feceb66ffc86f38",
+        "6f041cada93d55aa",
+        "25aeadb0f215fe7b",
+        "90e1062f1578fa30",
+        "17ea4724806c9a84",
+        "01bdbb58d236b6a8",
+        "9616672e04ef79c5",
+        "8b6e37514c871d06",
+        "fb4506210213175c"
+      ],
+      "reviewedSha256": "ae28976dbb058233ce78b9fc0c29babd283eb9aee906c6205cb51bc992c3e98f"
+    },
+    "47": {
+      "figures": [
+        {
+          "page": 9,
+          "x": 160,
+          "y": 150,
+          "w": 240,
+          "h": 318
+        }
+      ],
+      "dropLineHashes": [
+        "526b7074f7b76b68",
+        "526b7074f7b76b68",
+        "7dd30dfd95c96236"
+      ],
+      "reviewedSha256": "56784dfb33276e490cb6ccf2d7066c1ad345842b1c7d144a2d257210a26698ea"
+    },
+    "48": {
+      "figures": [
+        {
+          "page": 10,
+          "x": 150,
+          "y": 125,
+          "w": 285,
+          "h": 170
+        }
+      ],
+      "dropLineHashes": [
+        "18ac3e7343f01689",
+        "379a48e50ebb54fa",
+        "391321dbab243d2f"
+      ],
+      "reviewedSha256": "58d38977454c80d81b03f0d4b73903dc9d815d80dace08d61d5a5f6ed77e2b79"
+    },
+    "49": {
+      "figures": [
+        {
+          "page": 10,
+          "x": 110,
+          "y": 442,
+          "w": 340,
+          "h": 200
+        }
+      ],
+      "dropLineHashes": [
+        "632ef755a5722b59",
+        "103b74701baa4502",
+        "e7f6c011776e8db7",
+        "06a263bf38adb6ce",
+        "ef2d127de37b942b",
+        "4b227777d4dd1fc6",
+        "4e07408562bedb8b",
+        "d4735e3a265e16ee",
+        "6b86b273ff34fce1",
+        "5feceb66ffc86f38",
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "6e61d9ceb42e584a",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7"
+      ],
+      "reviewedSha256": "2b1db4d9b90b8f761b3073726de8152990dd7cb9c9121dd427d471e5822db658"
+    },
+    "50": {
+      "figures": [
+        {
+          "page": 11,
+          "x": 135,
+          "y": 150,
+          "w": 300,
+          "h": 105
+        }
+      ],
+      "dropLineHashes": [
+        "8712973eceb10f2e",
+        "435ae5bfc6792d7f",
+        "ade5880f369fd976",
+        "ade5880f369fd976",
+        "8b68196705eeee20",
+        "ade5880f369fd976"
+      ],
+      "reviewedSha256": "fad2b60d879861d4688a25082ed6cbea26eecbe37395f29bddb6a065d9b775eb"
+    },
+    "51": {
+      "figures": [
+        {
+          "page": 11,
+          "x": 55,
+          "y": 430,
+          "w": 465,
+          "h": 125
+        }
+      ],
+      "dropLineHashes": [
+        "496f8537b4437c59",
+        "274322974b87a436",
+        "81a3c1106d88a3fd",
+        "373565c7f19412c4",
+        "81a3c1106d88a3fd",
+        "cd7381d31271351e",
+        "81a3c1106d88a3fd",
+        "a83dd0ccbffe39d0",
+        "9c806a830e5fe29a",
+        "a370ef10025e764d",
+        "ade0c7f21376bc31",
+        "2e561ff2355c0648",
+        "49771ddb50268faf",
+        "c20d6434d81ed5fd",
+        "ade0c7f21376bc31",
+        "399dbc8659309a24",
+        "8ac51829148a6873",
+        "3d70da0468435a6a",
+        "bffb5c7c7aeeeafc",
+        "2c65a48513a36d84",
+        "817b70fb22afcfc2",
+        "8bbc3050f8ccf783",
+        "bffb5c7c7aeeeafc"
+      ],
+      "reviewedSha256": "197ad09c01c3740ce3c005f6afe271ea64573c89b88b0fc2147d68539a5c6f67"
+    },
+    "52": {
+      "titleLines": 1,
+      "reviewedSha256": "370ace78bb015ebb17056a88374e9e72759095c0e6ad8e2f9596d25b2b32c35c"
+    },
+    "53": {
+      "figures": [
+        {
+          "page": 12,
+          "x": 100,
+          "y": 295,
+          "w": 365,
+          "h": 120
+        }
+      ],
+      "dropLineHashes": [
+        "1ec54fcbc0f8558a",
+        "1af2c263543ab2b8",
+        "05e653b1ddf33652",
+        "4671fcf0c3c7d2d9",
+        "ef2d127de37b942b",
+        "33de8fbad10a8632",
+        "151c296c50988948",
+        "4a44dc15364204a8",
+        "426567def1a849d2",
+        "45fbe99b103ce035",
+        "e629fa6598d73276",
+        "d4cd24e6a034274d"
+      ],
+      "reviewedSha256": "0a11c71b0f53dd9171b8eaa558cbaf255efdc4d5abb1b665507d7704f439847b"
+    },
+    "54": {
+      "titleLines": 3,
+      "reviewedSha256": "65496822ba489929f77ceb848dda60a839c393b1cbcda3c87e9f89451b96e16e"
+    },
+    "55": {
+      "titleLines": 5,
+      "reviewedSha256": "fa49325aceabd468ae4a290458919fb1fbda70ee539ce2c23db95fb8f8e36ef7"
+    },
+    "56": {
+      "skip": "alternativas são gráficos"
+    },
+    "57": {
+      "figures": [
+        {
+          "page": 14,
+          "x": 158,
+          "y": 158,
+          "w": 250,
+          "h": 105
+        }
+      ],
+      "dropLineHashes": [
+        "a21a4b82a2d2557c",
+        "a83dd0ccbffe39d0",
+        "2e561ff2355c0648",
+        "399dbc8659309a24",
+        "2c65a48513a36d84",
+        "94383396a69e25d9",
+        "07b7e3c4ea36ac96",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "e7f6c011776e8db7",
+        "ef2d127de37b942b",
+        "111cff8f31d96a8c",
+        "826b91f70ee2ec62",
+        "785f3ec7eb32f30b",
+        "4ec9599fc203d176",
+        "f5ca38f748a1d6ea",
+        "4523540f1504cd17"
+      ],
+      "reviewedSha256": "307a7e2099d7bce75fa602d6e0dbf945c18d0e7dfc81e7f57d8928549f08c89e"
+    },
+    "58": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.campograndenews.com.br. Acesso em: 20 set. 2018 (adaptado).",
+      "dropLineHashes": [
+        "de1c17687a54a0dd",
+        "1a58bdac56aeea54",
+        "2dc231fae92981ca",
+        "233b851afad904c5",
+        "b246a00ddaa1950e",
+        "eedd0ddf6af45889",
+        "84a615dadddd9a52",
+        "3dfc5219edd220c4",
+        "bdee2b1239e0c11b",
+        "bdee2b1239e0c11b"
+      ],
+      "reviewedSha256": "d560fcbe82f85af58800598d6eed5c2f29912e1c7c283b89ed098a6adc30709e"
+    },
+    "59": {
+      "titleLines": 5,
+      "reviewedSha256": "2a394c67930ac4b172c11bd07dcb2b43fd9ffdb5f070bfec083c6535466c9807"
+    },
+    "60": {
+      "titleLines": 5,
+      "reviewedSha256": "d982d7429972d6d150cb21d469f1f60319625eecaf1ceca399aef470d19630dc"
+    }
+  }
+}

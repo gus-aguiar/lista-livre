@@ -169,3 +169,54 @@ test("buildQuestion drops only reviewed figure lines and flags the figure", () =
     /0 linhas de figura removidas, esperado 1/,
   );
 });
+
+test("figuras: INEP vira imagem revisada; terceiros e skip ficam fora", () => {
+  const raw = raws[1];
+  const base = { dropLineHashes: [lineHash("Rótulo da figura")] };
+  const build = (review) =>
+    buildQuestion(raw, {
+      config: { ...config, questions: { 2: { ...base, ...review } } },
+      answers,
+      retrievedAt: "t",
+    });
+  const own = build({ figure: true, figures: [{ x: 1, y: 2, w: 3, h: 4 }] });
+  assert.equal(own.status, "revisado");
+  assert.deepEqual(own.files, ["/media/encceja/teste-2020-2-1.png"]);
+  assert.equal(own.figures[0].page, 4);
+  assert.ok(!own.qualityWarnings.some((w) => /não reproduzida/.test(w)));
+  const third = build({ figure: true, figureThirdParty: "Fulano/Agência" });
+  assert.equal(third.status, "figura-de-terceiros");
+  assert.equal(third.statusReason, "Fulano/Agência");
+  assert.equal(build({ figure: true }).status, "requer-figura");
+  assert.equal(build({ skip: "fração empilhada" }).status, "excluida");
+});
+
+test("dropLineHashes repetido remove uma linha por ocorrência listada", () => {
+  const raw = {
+    number: 9,
+    page: 1,
+    lines: [
+      "N",
+      "Texto",
+      "N",
+      "",
+      "Comando",
+      "A um.",
+      "B dois.",
+      "C três.",
+      "D quatro.",
+    ],
+  };
+  const h = lineHash("N");
+  const build = (dropLineHashes) =>
+    buildQuestion(raw, {
+      config: { ...config, questions: { 9: { dropLineHashes } } },
+      answers: { 9: "A" },
+      retrievedAt: "t",
+    });
+  assert.equal(build([h, h]).context, "Texto");
+  assert.throws(
+    () => build([h, h, h]),
+    /2 linhas de figura removidas, esperado 3/,
+  );
+});

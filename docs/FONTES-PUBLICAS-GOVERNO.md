@@ -88,14 +88,27 @@ Status (2026-11-30): **publicado no acervo** a pedido do autor. `npm run bank` j
 
 ## Acervo ampliado: o que entra e o que fica bloqueado (2026-11-30)
 
-| Fonte                                  | Licença                                      | Situação                                                                                                  |
-| -------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| ENEM (INEP, via enem.dev)              | CC BY-ND 3.0                                 | No acervo, agora com `source: "enem-dev"` e atribuição                                                    |
-| ENCCEJA 2022 EM, Ciências Humanas      | CC BY-ND 3.0                                 | **No acervo**: 25 questões revisadas                                                                      |
-| Outros cadernos do ENCCEJA 2022        | CC BY-ND 3.0                                 | Liberados pela licença; entram quando cada caderno tiver configuração revisada (`scripts/encceja/*.json`) |
-| ENADE, Revalida                        | CC BY-ND 3.0                                 | Liberados, prioridade baixa (nicho)                                                                       |
-| Fuvest, Unicamp, UERJ, UFRGS           | Sem licença / "todos os direitos reservados" | **Bloqueado** (texto); só gabarito/índice                                                                 |
-| OBMEP / OBM                            | © IMPA, direitos reservados                  | **Bloqueado** até autorização do IMPA                                                                     |
-| Concursos (Cebraspe, FGV, FCC, Vunesp) | Direitos das bancas                          | **Bloqueado**                                                                                             |
+| Fonte                                              | Licença                                      | Situação                                               |
+| -------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
+| ENEM (INEP, via enem.dev)                          | CC BY-ND 3.0                                 | No acervo, agora com `source: "enem-dev"` e atribuição |
+| ENCCEJA 2022, 16 cadernos (EF e EM, regular e PPL) | CC BY-ND 3.0                                 | **No acervo**: 335 de 480 questões                     |
+| ENADE, Revalida                                    | CC BY-ND 3.0                                 | Liberados, prioridade baixa (nicho)                    |
+| Fuvest, Unicamp, UERJ, UFRGS                       | Sem licença / "todos os direitos reservados" | **Bloqueado** (texto); só gabarito/índice              |
+| OBMEP / OBM                                        | © IMPA, direitos reservados                  | **Bloqueado** até autorização do IMPA                  |
+| Concursos (Cebraspe, FGV, FCC, Vunesp)             | Direitos das bancas                          | **Bloqueado**                                          |
 
 CC BY-ND permite copiar e redistribuir o texto literal, inclusive com fim comercial, com atribuição. Não permite adaptar: por isso o importador recusa qualquer diferença de palavra contra o PDF e não reproduz figuras.
+
+## ENCCEJA 2022 completo (2026-11-30)
+
+`npm run import:encceja` processa as 16 configurações em `scripts/encceja/`, uma por caderno, cada uma revisada contra as páginas renderizadas do PDF. Resultado: **335 de 480 questões no acervo**.
+
+| Status                | O que é                                                                                                                                                          | No acervo?       |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `revisado`            | Texto literal conferido; figura do INEP (gráfico, tabela, diagrama sem crédito de terceiros) recortada do PDF como PNG (`figures`, servida em `/media/encceja/`) | Sim (45 figuras) |
+| `figura-de-terceiros` | Foto, mapa, charge ou gráfico com crédito de terceiros (`figureThirdParty`), não coberto pela licença do INEP                                                    | Não              |
+| `excluida`            | A extração não representa o PDF fielmente: frações empilhadas, índices e expoentes, alternativas em imagem, linhas embaralhadas (`skip`)                         | Não              |
+
+Por caderno, o campo `foraDoAcervo` de `data/sources/<idPrefix>.json` lista número, status e motivo.
+
+**Limites conhecidos:** o pdftotext nem sempre separa parágrafos, então alguns textos de apoio saem num parágrafo só e estrofes se juntam (o texto continua literal). `titleLines` é usado para separar o texto de apoio do comando. O padrão de crédito não reconhece "SOBRENOME JR., X." nem nomes com "E" isolado; essas questões foram excluídas.

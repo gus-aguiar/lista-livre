@@ -1,0 +1,262 @@
+{
+  "idPrefix": "encceja-2022-ppl-em-ciencias-humanas",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-medio",
+  "discipline": "ciencias-humanas",
+  "caderno": {
+    "nome": "Ensino Médio, Prova IV - Ciências Humanas e suas Tecnologias",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EM_ciencias_humanas.pdf",
+    "sha256": "b383645b10beedaa9e00464b65f5324dfeba645d13e69cf13fff12c61a167354"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EM_ciencias_humanas.pdf",
+    "sha256": "eec2cd8a8ac1fccd53b545eac85d5997faa673b0ce91a8cb2d058b009b610439"
+  },
+  "expectedNumbers": [31, 60],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total",
+    "5": "duas-colunas",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "largura-total",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "largura-total"
+  },
+  "questions": {
+    "31": {
+      "reviewedSha256": "ea38ab99737971bdb478140064152f6d11bf8df1fc8d2721dfcdc69971fc0ff7"
+    },
+    "32": {
+      "figure": true,
+      "figureThirdParty": "BRASIL. Ministério da Educação. Mulher e trabalho. São Paulo: Unitrabalho; Brasília: MEC/Secad, 2007.",
+      "reviewedSha256": "2a8bd1bceecbc9923b5002e1cbe04d2990cfb2a1cd64302d34afb743ca13a727"
+    },
+    "33": {
+      "reviewedSha256": "0753afbc6cb8066627ccf34e8578aec99740b803284a061e381dc16d3dcb518b"
+    },
+    "34": {
+      "reviewedSha256": "b6e3cb8adfe8b2c4d2682efb56bb60d10bf5265ab11778be124a64872b6ceed3"
+    },
+    "35": {
+      "reviewedSha256": "b7342fec1ddb8e7b3e57487b3eebc9e632b332394e99335ea0e661c539d18589"
+    },
+    "36": {
+      "dropLineHashes": [
+        "01ff7aec6621a157",
+        "c6e555bc26ae05d9",
+        "06fb2c5d82942cb3",
+        "93b7f4301cf08bd9",
+        "a8e9f09d36bdb502",
+        "af2281c61f3cb13d",
+        "85c95ed8443f1a78",
+        "6f292a669cc3a6c0",
+        "09ed57c69894a8f2",
+        "5cd5e6e836cd7136",
+        "cdc8d01a6ab34127",
+        "e41d64db5703c644",
+        "6b5f40c09215713a",
+        "d0ab864a17dbd8a0",
+        "6606753e5a126d70",
+        "051c2e380d07844f",
+        "81a83544cf93c245"
+      ],
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.ipam.org.br. Acesso em: 13 abr. 2011.",
+      "reviewedSha256": "7ee05f81736a08a6c041209d734b429313968aaf1b2100ee377cf2fc9ca3c7f1"
+    },
+    "37": {
+      "reviewedSha256": "3992075122b25760f23eaa3f0f154e72a984d7963ca481b54722e1a6bd7b9350"
+    },
+    "38": {
+      "skip": "título \"TEXTO II\" fica colado no parágrafo na extração",
+      "reviewedSha256": "7d1127d009b50bb65b4eff5fd088aad1cdefeedd56d4525ad9044344bf2ea97c"
+    },
+    "39": {
+      "skip": "alternativas justificadas extraídas fora de ordem pelo pdftotext",
+      "dropLineHashes": [
+        "4e71b7dcc236cf57",
+        "92139dddc5762acc",
+        "c1299854f2b20963",
+        "ef74fa76408d0950",
+        "7a32d25ff7c04b2e",
+        "f6c7d53a6c6e7e10",
+        "3ea6bc47a6277afe",
+        "e811eb7830249bae",
+        "cef1c19e724fb9d4",
+        "959a45d44e6fcf58",
+        "e84e13beaf57e619",
+        "ba9e01dd549bb319",
+        "d86fff98482bae9b"
+      ],
+      "reviewedSha256": "218ccea1ebee821397dc0b603aade70814f4386889746b9c10b8da54cdb2b6c0"
+    },
+    "40": {
+      "figure": true,
+      "figureThirdParty": "SIMIELLI, M. E. Geoatlas. São Paulo: Ática, 2009 (adaptado).",
+      "reviewedSha256": "155b29aa9ba2adec326109bc11d5f2fb974c025f8a98ff5bab6483f0d6acfa26"
+    },
+    "41": {
+      "reviewedSha256": "e4265635417c8f966c54fabda0591eaaadc5762c19e6ade673f348e59c24ea31"
+    },
+    "42": {
+      "skip": "introdução em prosa e versos da canção extraídos no mesmo bloco, sem separação",
+      "reviewedSha256": "4a1dc712cbb40a5b1402e6b292a9c74379b3360e7ca02d9a8187cd347adea725"
+    },
+    "43": {
+      "reviewedSha256": "003f126a2e34b97748873c15bce442101be79bd9827a1b3ee7f0c8df6aa565fb"
+    },
+    "44": {
+      "dropLineHashes": [
+        "0c9613145df8c7c3",
+        "5f9c4ab08cac7457",
+        "670671cd97404156",
+        "670671cd97404156",
+        "670671cd97404156",
+        "885036a0da3dff3c",
+        "65c74c15a686187b",
+        "ece134c3f8737a95",
+        "1ea442a134b2a184",
+        "c4694f2e93d5c4e7",
+        "469cc643a19fb759",
+        "7ef9ec0cf2c4faca",
+        "4bd2c412ba70847f",
+        "62c66a7a5dd70c31",
+        "d69a8edeca1df99c",
+        "33129567e0bd787e",
+        "62c66a7a5dd70c31",
+        "885036a0da3dff3c",
+        "65c74c15a686187b",
+        "5f9c4ab08cac7457",
+        "62c66a7a5dd70c31",
+        "32e83e92d45d71f6",
+        "65c74c15a686187b",
+        "65c74c15a686187b",
+        "025b5573cb68f3af",
+        "5f9c4ab08cac7457",
+        "2d6c9a90dd38f685",
+        "5f9c4ab08cac7457",
+        "840a8dcfeae95966",
+        "663ea1bfffe5038f",
+        "5f9c4ab08cac7457",
+        "b204d9d0fede067a",
+        "5f9c4ab08cac7457",
+        "65c74c15a686187b",
+        "b7a56873cd771f2c",
+        "b7a56873cd771f2c",
+        "468415f0e1128f85",
+        "5f9c4ab08cac7457",
+        "535fa30d7e25dd8a",
+        "a9f615c4e7d33cf9",
+        "5f9c4ab08cac7457",
+        "785f3ec7eb32f30b",
+        "670671cd97404156",
+        "4ec9599fc203d176",
+        "f5ca38f748a1d6ea",
+        "8bc597b569e32076",
+        "9400f1b21cb527d7",
+        "8bc597b569e32076",
+        "32fcec9c2b3834eb",
+        "f5ca38f748a1d6ea",
+        "08f271887ce94707",
+        "785f3ec7eb32f30b",
+        "572c5b705e9fea80",
+        "535fa30d7e25dd8a",
+        "08f271887ce94707",
+        "c2356069e9d1e79c",
+        "cde9e58a9a4e1f36",
+        "1b16b1df538ba12d",
+        "b7a56873cd771f2c",
+        "ab5b62081b1d305e",
+        "77a1162f33b14fbf",
+        "71c1e7e3f62c5034",
+        "39d633dc9cf015fb",
+        "7ef9ec0cf2c4faca",
+        "80b8b8fe7baed8f6",
+        "4bd2c412ba70847f",
+        "3ac1ecbd2220c675",
+        "c11ffde27ac42197",
+        "9d1d9baacb381a17"
+      ],
+      "figure": true,
+      "figureThirdParty": "Anuário estatístico do Brasil. Brasília: IBGE, 1994 (adaptado).",
+      "reviewedSha256": "9b97da94e44f59bf43a26b9b5711fbed78a71254d47c846b740e5a384ff0d251"
+    },
+    "45": {
+      "reviewedSha256": "51595c72341efa737751858c555264b4f9ce7b845cf5bffe6fb1160e3355ae7b"
+    },
+    "46": {
+      "reviewedSha256": "c0f70aac657b4338806de29a542f4498447e9c99234f6584d3913c92d65f3e7d"
+    },
+    "47": {
+      "skip": "crédito \"PRADO JR., C.\" não reconhecido pelo extrator; fica dentro do parágrafo",
+      "reviewedSha256": "9a4b7fa662931cad24b04f1128e4babf2db8b5cb73bfe96c60b532dc16789c32"
+    },
+    "48": {
+      "reviewedSha256": "59b70f38c5c0fe83557dc4ceb62ea41289904fcdc889f437639a1b2289cafa80"
+    },
+    "49": {
+      "reviewedSha256": "00e752bb34223729be35f349b4665b313e05e2c24b531b75b851b90aa52494c9"
+    },
+    "50": {
+      "figure": true,
+      "figureThirdParty": "Lady Gaga, Bravo, maio 2010.",
+      "reviewedSha256": "76a41c263c691a1ff700b370fcd38520f2c652e3f3c2d8a4d1bdd64fcde41f89"
+    },
+    "51": {
+      "reviewedSha256": "db17b43532c92515331eb3c21eabf6202eff0c57f1ec04841f4f9f2bcfb8a722"
+    },
+    "52": {
+      "skip": "títulos \"TEXTO I\" e \"TEXTO II\" ficam colados nos parágrafos na extração",
+      "reviewedSha256": "599bed01010773e618b03b18f09cb6c1ac8b66d9f6e7b1e390396c3f5e8b1676"
+    },
+    "53": {
+      "figure": true,
+      "figureThirdParty": "CHIESA, P. A síntese geográfica de Ptolomeu. Conhecimento Prático Geografia, n. 33, out. 2010. / Disponível em: www.portalbrasil.net. Acesso em: 10 dez. 2010.",
+      "reviewedSha256": "706fae530cf2c8cf6bfcc507ab97826e3dfbf1eb345b2cb2ad58ab525b86fdae"
+    },
+    "54": {
+      "reviewedSha256": "22d8433a4b3985a5d364a38553e63c67c86544e5818bc61b5ea33acbf9d6ddcb"
+    },
+    "55": {
+      "skip": "título, artigo e comando extraídos num único bloco (sem linhas em branco)",
+      "reviewedSha256": "38ad42862cdd5fde665ac81f33afa4329c979c81cfec64809d873c6a7892d37c"
+    },
+    "56": {
+      "skip": "hifenização de linha (países-/-membros) e alternativa A justificada extraídas fora de ordem pelo pdftotext",
+      "dropLineHashes": [
+        "56dce7c73986ef82",
+        "27f64b5ebed4e843",
+        "deb5cff93568c1e9",
+        "5132a16013f22fbb"
+      ],
+      "reviewedSha256": "856dc1519f4e14041e7dc81f6d7a25be7961f2f89f5faca6d50d557a13517f7e"
+    },
+    "57": {
+      "reviewedSha256": "5cd98c081c3e7b8d3cf2fb13209f458fe1a3fded1fce4aa7695584f2a19ced47"
+    },
+    "58": {
+      "verse": true,
+      "reviewedSha256": "f75159b16b0e6cb0c25c3b1c7e5216348048b4955f3b496f322d7a970d633684"
+    },
+    "59": {
+      "reviewedSha256": "faddf298f62a3805a5ae359d4a7c45bf7e3b33dd0b1df0023e71a6d2fd984acd"
+    },
+    "60": {
+      "reviewedSha256": "8581005154de677d95563576a2cbca37918d5ec8e9b4e9e68c36cf238ca9a5a2"
+    }
+  }
+}

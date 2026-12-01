@@ -1,0 +1,243 @@
+{
+  "idPrefix": "encceja-2022-ppl-ef-ciencias-natureza",
+  "edicao": 2022,
+  "aplicacao": "reaplicacao-ppl",
+  "nivel": "ensino-fundamental",
+  "discipline": "ciencias-natureza",
+  "caderno": {
+    "nome": "Ensino Fundamental, Prova I - Ciências Naturais",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_reaplicacao_PPL_EF_ciencias_naturais.pdf",
+    "sha256": "e21bdad21510f11e2f5d2e103af40ceea40a8326fac9686177819d8196093398"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_reaplicacao_PPL_EF_ciencias_naturais.pdf",
+    "sha256": "2b22f16298899dfd0634a5de3b96930c1b389037108e7bcbe507ce0a77082249"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "duas-colunas",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "BIZZO, N.; JORDÃO, M. Ciências BJ. São Paulo: Editora do Brasil, 2000 (adaptado).",
+      "reviewedSha256": "79cf7493a4c05e7221fd834cb42070edfbd3141d34b1de1b4f07e14fddb76ade"
+    },
+    "2": {
+      "titleLines": 3,
+      "reviewedSha256": "363d614fb2d92013bdc840c9a28e7585fff25b6055366a6e05908ae9d0f15239"
+    },
+    "3": {
+      "titleLines": 5,
+      "reviewedSha256": "ce8f0539f52caa08f33b4fbff352bfe3a3ef1de48dd449089f667b71b8875dd7"
+    },
+    "4": {
+      "figures": [
+        {
+          "page": 3,
+          "x": 40,
+          "y": 370,
+          "w": 500,
+          "h": 100
+        }
+      ],
+      "dropLineHashes": [
+        "e8fafb0907866892",
+        "d0e8e699de0ef879",
+        "6c5c691dbd0275a7",
+        "c835f05740193d8b",
+        "aa74429a65fba09f",
+        "01b167a34303ecf8",
+        "bef1d9ed20f82482",
+        "6b1be4d10c4a353b",
+        "c76cba02e895b7d4",
+        "b01f55c987620817",
+        "37b1efe9f799d810",
+        "52281c25af483a8e"
+      ],
+      "reviewedSha256": "ad7a829efc45a98919b12308b75a8355b279540357728606b84f21e0bd057c86"
+    },
+    "5": {
+      "titleLines": 3,
+      "reviewedSha256": "20797685cac066a4b0abc7c52bed3df89a468750ff04725052675ee1ae68e0c0"
+    },
+    "6": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://atlasbrasil.org.br. Acesso em: 14 set. 2013 (adaptado).",
+      "reviewedSha256": "e0fba926d713b39ddf5bdcb8aeb5f37f45fc53e8c315d94d243907e4e5825d5a"
+    },
+    "7": {
+      "titleLines": 7,
+      "reviewedSha256": "fdef1dd3377941159a2f404f0f95c59baa5fc56b31493231f3ae77b4854d5991"
+    },
+    "8": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://sobregeografia.blogspot.com. Acesso em: 23 mar. 2011.",
+      "reviewedSha256": "fb869868e46cc4188b0afac457754750ed0b2b81fc5f592e2c0d4a5f3d25fee8"
+    },
+    "9": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://portaldoprofessor.mec.gov.br. Acesso em: 29 set. 2013.",
+      "reviewedSha256": "ed44d69bc778e479240b7adb1ae74452296dbbc59b515c45b05850748be68943"
+    },
+    "10": {
+      "reviewedSha256": "a67d503f4be6bf604037c1bfc10392e2bcfe59296b601b70f65b60d9a98e6d32"
+    },
+    "11": {
+      "reviewedSha256": "9ae55635f0eff01bda7832775ad11318541581a7ecc3a97b7eb631736de9adb8"
+    },
+    "12": {
+      "titleLines": 3,
+      "reviewedSha256": "507744cab35f3080b62d55a3264ba6ffa2c0de2e943d65f36e67f4f61c376c3b"
+    },
+    "13": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.mineropar.pr.gov.br. Acesso em: 30 set. 2013 (adaptado).",
+      "reviewedSha256": "cae9bfcc9e90c9016c0415580bf0131658470c2fde28f0ba897098334f754c2f"
+    },
+    "14": {
+      "titleLines": 4,
+      "reviewedSha256": "8659077c40760ffa6fb533472b251ea9cfdd9c6a61712620ef4fe39f877e88f4"
+    },
+    "15": {
+      "titleLines": 11,
+      "reviewedSha256": "bd1debbc0a6e04aabc6dc0c5589003c5565b50bf7c7f60e1c5ed84530cd11636"
+    },
+    "16": {
+      "reviewedSha256": "8fc7dae2215a1c2b28d6654a5f0bf97db766fbbd835da7c56902a209516cd08a"
+    },
+    "17": {
+      "titleLines": 9,
+      "reviewedSha256": "08a8a2027f3c731ddab963d746d4495c5936a1d8ebd5cc6793fb91f770f20f11"
+    },
+    "18": {
+      "titleLines": 7,
+      "reviewedSha256": "d791ba887a4290696ab9ac7af1a0069c425b5ade2966d67106ad23dde132c87a"
+    },
+    "19": {
+      "titleLines": 5,
+      "reviewedSha256": "44d53af10c7fee649b9bacf337adc9941c77a04314c3360fd9af3a92fa281f3c"
+    },
+    "20": {
+      "titleLines": 3,
+      "reviewedSha256": "d18a98715115de0b54b82752b946c0883b8476f8f2d690b19f96e632366f70d0"
+    },
+    "21": {
+      "titleLines": 6,
+      "reviewedSha256": "ef84f1f6a1cfd834587b2596915df791729f0ce4dd12483a9eab2346151b0005"
+    },
+    "22": {
+      "titleLines": 9,
+      "reviewedSha256": "779df4342920ce9184f3bf8e4474958bb69717e7fdf4a46f19e4c18d9e17d5c4"
+    },
+    "23": {
+      "titleLines": 1,
+      "reviewedSha256": "c9b9f4499ca4c56f854876fce42ffcbc9902291224ab87aaff1fa7178782339d"
+    },
+    "24": {
+      "titleLines": 11,
+      "reviewedSha256": "e2169dedc481f0ccd4944b6fa6578a4048176c6c4b1763fc5d7cb507cb9492b5"
+    },
+    "25": {
+      "titleLines": 9,
+      "reviewedSha256": "a8dda4a55a2c72e36d88e64d3f361d6d5639da1fa0186c40a4d0a8c6b889e255"
+    },
+    "26": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://sistemas.aids.gov.br. Acesso em: 10 out. 2013 (adaptado).",
+      "dropLineHashes": [
+        "624b60c58c9d8bfb",
+        "3c3277497ff20ebd",
+        "5c44eb7ed0916df0",
+        "b7a56873cd771f2c",
+        "f5ca38f748a1d6ea",
+        "e629fa6598d73276",
+        "4a44dc15364204a8",
+        "81a83544cf93c245",
+        "ef2d127de37b942b",
+        "f1cfa5ebb149e809",
+        "867a6ad21bd588df",
+        "acac86c0e609ca90",
+        "86b8b6fdef9e1b36",
+        "959a45d44e6fcf58",
+        "2d88a3a2842eb3c9",
+        "2d88a3a2842eb3c9",
+        "41c61f521e29163e",
+        "1880c40bb3e195a6",
+        "1ea442a134b2a184",
+        "41c61f521e29163e",
+        "f48ce5be7d52afa9",
+        "1ea442a134b2a184",
+        "870fb166b8b659b9",
+        "c62249ec06580c64",
+        "5feceb66ffc86f38",
+        "1433152b0c58a9b9"
+      ],
+      "reviewedSha256": "aa41432544817a96082fb0c658e17fcd898937163a336c230dd1c60c1545f3b1"
+    },
+    "27": {
+      "reviewedSha256": "c70e77521eb1095ad1fa603500a5c4fa50c84a52be8e7dfcda4d70cf30db7838"
+    },
+    "28": {
+      "figure": true,
+      "figures": [
+        {
+          "page": 13,
+          "x": 90,
+          "y": 95,
+          "w": 390,
+          "h": 335
+        }
+      ],
+      "dropLineHashes": [
+        "99eb47eba3e6f1ef",
+        "29bd5831ec0dcdd9",
+        "8ce86a6ae65d3692",
+        "8de0b3c47f112c59",
+        "a83dd0ccbffe39d0",
+        "2c65a48513a36d84",
+        "8ce86a6ae65d3692",
+        "f2f3d5165092368e",
+        "9beb666aae6dbce6",
+        "8ce86a6ae65d3692",
+        "8de0b3c47f112c59",
+        "8de0b3c47f112c59",
+        "361847a8cfe5a8dd",
+        "2e561ff2355c0648",
+        "8ce86a6ae65d3692",
+        "399dbc8659309a24",
+        "8de0b3c47f112c59",
+        "99eb47eba3e6f1ef",
+        "f013860425ed4dc8",
+        "f2f3d5165092368e",
+        "fced4acc91287c8e"
+      ],
+      "reviewedSha256": "66e22a06effdd2fe0d6cb398e7fa873852e89cb886632a36c0b84b87b93be52a"
+    },
+    "29": {
+      "titleLines": 4,
+      "reviewedSha256": "366f68859df0c591cc7a7260d8867c9b36da900cca7cb58ffc7a7d79f751a819"
+    },
+    "30": {
+      "reviewedSha256": "2b9e69851b1d5570760aee6dd8338bcc02164a5cd6b18fdd4b3296110c46f47f"
+    }
+  }
+}

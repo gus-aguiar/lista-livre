@@ -1,0 +1,319 @@
+{
+  "idPrefix": "encceja-2022-em-linguagens",
+  "edicao": 2022,
+  "aplicacao": "regular-nacional",
+  "nivel": "ensino-medio",
+  "discipline": "linguagens",
+  "caderno": {
+    "nome": "Ensino Médio, Prova III - Linguagens, Códigos e suas Tecnologias e Redação",
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_PV_EM_linguagens.pdf",
+    "sha256": "7ce2afd8d1277e309fc5fcee50db132789a56e249ea7f0f3b83bdbcf932c5580"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/encceja/provas_e_gabaritos/2022_GB_EM_linguagens.pdf",
+    "sha256": "3a19dba5c1f237b456a979b39a1c939ca278fc45a44754236f54fd0f5f55bfc2"
+  },
+  "expectedNumbers": [1, 30],
+  "crop": {
+    "top": 40,
+    "height": 715,
+    "width": 567,
+    "columnSplit": 283
+  },
+  "layout": {
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "titleLines": 1,
+      "reviewedSha256": "aec215625ab505fc50b472eed6c75c2a4069f6014c8520489c38fb65c0648cac"
+    },
+    "2": {
+      "reviewedSha256": "fc62adddb0cd84be3f0ce5832bc80d7acb9e5959de563f5092b253a9b7d043de"
+    },
+    "3": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "47700de495d399113dca2344feeb10d1ace7cbe3b6ab43c60663cfbf8fa4288a"
+    },
+    "4": {
+      "reviewedSha256": "0f2cee47b073b69d169142d9fbf659388d2aabca6b4dca433922821cd07e64f3"
+    },
+    "5": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "e71b9c464f612f974682281f76ab2c253b39d4a3142d65088f43d9dedad918d0"
+    },
+    "6": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.huffpost.com. Acesso em: 24 out. 2019 (adaptado).",
+      "dropLineHashes": [
+        "03de4828a40ab252",
+        "0358a60b6b2a7d8e",
+        "afc13d5e493ab645",
+        "feee36cf8e2e1e22",
+        "60c22dd5cb95deb6",
+        "f2113f0f7f09f378",
+        "261acd1326e541a7",
+        "031fdc476e31bcb2",
+        "c42695016d29936f",
+        "a90dd065c11fdc2b",
+        "cc25459532394dd2"
+      ],
+      "reviewedSha256": "ffe46fd04ceab4dd02e81284cdf8d25d80e7cba2f6af57a4bdf38077d3c82e1a"
+    },
+    "7": {
+      "reviewedSha256": "8fe8feacad426a7325a339982c033f7795f79446440ccb5021162b026b9daff0"
+    },
+    "8": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.researchgate.net. Acesso em: 5 set. 2019 (adaptado).",
+      "dropLineHashes": [
+        "fb3312d4eeb12737",
+        "4588e9911cfdd4c0",
+        "14cf81f983243245",
+        "acbd2fa065448b70",
+        "ca6e9841ba37f4f7",
+        "c353782db8edf522",
+        "ca6e9841ba37f4f7",
+        "7295d943dc0eb77c",
+        "102d42b9cc007c87",
+        "561d83ccc4be52bf",
+        "b7307c40dd11e599",
+        "c2e051338ce7287a",
+        "aaf24062ad5f6d67",
+        "94b8fa1cbfbbbd54",
+        "4244438e2ac77ce6",
+        "f3292cd1264eb904",
+        "f3292cd1264eb904",
+        "ddfea0c8907a8482",
+        "f3292cd1264eb904",
+        "43d284bbbed3c528",
+        "f3292cd1264eb904",
+        "93544cafae9e393a",
+        "f3292cd1264eb904"
+      ],
+      "reviewedSha256": "5686f8970b1488c638c03d7ffa2a3a6bdd3bda020169854fa1f0e2500854196a"
+    },
+    "9": {
+      "skip": "extração trata a última linha do texto (\"TV, fazendo...\") como crédito",
+      "reviewedSha256": "c8a23cc52aa33cf755fb8dd2320bc163894c46eda18a174e7bae749444a4b8b0"
+    },
+    "10": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://folhadolitoral.com.br. Acesso em: 28 out. 2019. / Disponível em: https://rabeca.org. Acesso em: 28 out. 2019.",
+      "reviewedSha256": "031ab26717d962baeaf136de9e8751022a6f8ecf313fe724e7505f9bceed0a4f"
+    },
+    "11": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.saopaulo.sp.gov.br. Acesso em: 30 ago. 2015.",
+      "reviewedSha256": "b2c30cf8e57f81eed6fde2729ffce81e0d067ddcb69f9490a553769fd3983ab2"
+    },
+    "12": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.sonora.ms.gov.br. Acesso em: 18 jul. 2015 (adaptado).",
+      "reviewedSha256": "b728ffb492e6f6d5ac6532b8d8257b92debd308ab924fe1a09d39586d9584ab0"
+    },
+    "13": {
+      "verse": true,
+      "titleLines": 1,
+      "skip": "crédito \"CRUZ E SOUSA.\" não reconhecido; fica dentro do poema e estrofes perdidas",
+      "reviewedSha256": "26f648ee73ffb92780762d6832722d4052286d887305bad945d8100393b4efdf"
+    },
+    "14": {
+      "reviewedSha256": "402f31f3ede394cc7a0f17dde423988543fbd2b33fd95162051d2fafdc848d92"
+    },
+    "15": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.scioto.com. Acesso em: 20 out. 2019.",
+      "dropLineHashes": [
+        "010a26716c8ac854",
+        "32a075cd424e63b8",
+        "cf1749ef620049de",
+        "dcbfec8a38866e6d",
+        "f253a3c2213815c6",
+        "3622ec27631cd578",
+        "759685013998636c",
+        "44f05dd3a2c59d62",
+        "32a075cd424e63b8",
+        "32a075cd424e63b8",
+        "48363601d08d91ac",
+        "eba2c7bec5b576cd",
+        "fb7bfeac4199393c",
+        "f7a52294dc98d967",
+        "3ad7a32ddab3784c",
+        "570605186b3151d6",
+        "8303949c1a75f416",
+        "0dfe5101ad2d8ff4",
+        "32a075cd424e63b8"
+      ],
+      "reviewedSha256": "16f2be47dbe9fadebea035a5821eb55d200215337585f5e95bcc1b39420743e2"
+    },
+    "16": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: www.internetsemvacilo.org.br. Acesso em: 30 out. 2019.",
+      "reviewedSha256": "b0b40e0c1a395461a38ad62daa95f44edeadfb5e07aede456cff69d15e78dd50"
+    },
+    "17": {
+      "verse": true,
+      "titleLines": 1,
+      "reviewedSha256": "2b6c51c3a0c61bb747e66b879de5d111bad38659d10849d635791ece64ed5ffa"
+    },
+    "18": {
+      "reviewedSha256": "7c73cbfb30d0d7778829babdcb59fe06aaa4e2c24dc14586e7f0376854eaa2ae"
+    },
+    "19": {
+      "reviewedSha256": "d637387d60b7134aa03cf7dd4bd707d9c16db5fbca98e3b6e85ceb9607bfdc87"
+    },
+    "20": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://nocautesport.com.br. Acesso em: 23 jul. 2015 (adaptado).",
+      "dropLineHashes": [
+        "aa36470b44fc3747",
+        "28af59d62f65ddd1",
+        "e156a777f6f13a3c",
+        "28b4d21fdd5418fd",
+        "fcfb4d9bc07bf6f9",
+        "d8597a0d1408e4d8",
+        "313550445a1ac44a",
+        "0b41028676848984",
+        "3f41b7072a175564",
+        "d1e1d77ec17c3b55",
+        "ffd72d7e02e16d43",
+        "30d9d37fe2d10335",
+        "f195e7ea7eb51825",
+        "caab4b4d3d7b14f7",
+        "204a48abfb535bf9",
+        "71b541faa2680863",
+        "f8ec223820828b5a"
+      ],
+      "reviewedSha256": "e2ff2626b51118ef32576a734dfffc395daf2a1f3b987193bbffbbf9df24bb62"
+    },
+    "21": {
+      "reviewedSha256": "6a2b01491e081f25b0b4465847ef3eaadb02359081caa1ba56710ae9a0c65549"
+    },
+    "22": {
+      "figure": true,
+      "figureThirdParty": "Fonte: Museu Olímpico de Lausanne. Disponível em: www.otempo.com.br. Acesso em: 18 mar. 2018.",
+      "dropLineHashes": [
+        "3a13efee83d6fbbc",
+        "5ac651abb9d5ed12",
+        "079443a9e333d26f",
+        "6c880161dbaee0cf",
+        "3d4acac28211b67c",
+        "2c0f62a84386588e",
+        "0ae78e27708bbbec",
+        "2ab2717b85d02e3b",
+        "c1299854f2b20963",
+        "48c695b58c063d66",
+        "702a800452fc99b9",
+        "733c0c1d49cf211c",
+        "99a0b871c9047c4f",
+        "12fb7b835d44de11",
+        "c5307464153bc139",
+        "3d4acac28211b67c",
+        "3598250498890daf",
+        "38714778f1ddfdaf",
+        "074466c559c6e938",
+        "64e56d028690e3ae",
+        "34a524d2e4e03a5f",
+        "3792a821edc4638c",
+        "3f7fa58bd0b6e1bf",
+        "ac6f2983bd8d2f77",
+        "33b31ad74948361d",
+        "61dc23bc5cad83f6",
+        "999fe64c410b9339",
+        "45161670b1699953",
+        "c87145f600f6eb8d",
+        "651bddb3777f1b21",
+        "ac6f2983bd8d2f77",
+        "260f67a0da7e180b",
+        "adc23c2337f9e517",
+        "b03b438cb7f9e82c",
+        "a7e1aac1b02c4f45",
+        "37d71f48e3226000",
+        "1dab4f6ff54ea110",
+        "b5126272e49f3f20",
+        "3ccd23918c1af219",
+        "bd45f36e742bb8a3",
+        "7cb56f7d0b74f746",
+        "15589e9e374d9622",
+        "d702dd6377fcd09b",
+        "1a272302833e1f96",
+        "20bf71a8aa921285",
+        "40f35ab0e6fc3e76",
+        "05ef1e7fb32cceef",
+        "15fd758f073f9669",
+        "b5126272e49f3f20",
+        "9ce04d52aafc9d73",
+        "e41d64db5703c644",
+        "47006c8bb6fd35bd",
+        "3849ba084da2faea",
+        "3a8b0c8df0f0e83b",
+        "b802182f1df21c2b",
+        "2a5392762f010a0a",
+        "81a83544cf93c245",
+        "4b9a7f50c0bb198c",
+        "da6e2f539726fabd"
+      ],
+      "reviewedSha256": "2dab59bcfc702daa3a7d1cd2adc56adc267adc7105672a289755a9ede408d1f7"
+    },
+    "23": {
+      "reviewedSha256": "0e5b4c14af2a0416446436eb7ecd86fdd562582d5d0a541d28d1f1bded3a405a"
+    },
+    "24": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://sebastiaosalgadoo.wordpress.com. Acesso em: 28 out. 2019.",
+      "reviewedSha256": "ee78c1196cc5f9e726b2befa6440a4f58403c745db6736a6f9ee0bbca5b10190"
+    },
+    "25": {
+      "titleLines": 1,
+      "reviewedSha256": "3eaf4b5a671db190265d9cac38a6d5a1bafc4b7f781b2e25b998492caa2b09fc"
+    },
+    "26": {
+      "figure": true,
+      "figureThirdParty": "AMARILDO. Disponível em: www.humorpolitico.com.br. Acesso em: 5 set. 2019.",
+      "dropLineHashes": [
+        "f1adf0052cabc051",
+        "2756a4730d0010ab",
+        "ba0117ab30ed746f"
+      ],
+      "reviewedSha256": "303a2a13afe9951deba43592b611f745bf4932efbd3dce4b6c14f255efd6d8be"
+    },
+    "27": {
+      "skip": "títulos \"TEXTO II\" e \"Vá plantar batatas\" ficam colados no parágrafo",
+      "reviewedSha256": "599beac3a71c1d0abb21c0f9cc5462c1c755be150e7127b1295a0edf3097b960"
+    },
+    "28": {
+      "figure": true,
+      "figureThirdParty": "ALVES. Disponível em: www1.folha.uol.com.br. Acesso em: 20 jul. 2014.",
+      "reviewedSha256": "5438d75f5bed6bd64faa243601e3659dc1edaeb965b4824da9d6ebab77b792fa"
+    },
+    "29": {
+      "reviewedSha256": "0a9c9f1a55a70bd3fb38861d16e2d3c72da42bc8b3eaa243f7792d830b1b59aa"
+    },
+    "30": {
+      "titleLines": 1,
+      "reviewedSha256": "2b6692be6a70fcae92311ab8fd4d5809cfd9b6fe58ed7aa0056dafa9c05d3ffd"
+    }
+  }
+}
