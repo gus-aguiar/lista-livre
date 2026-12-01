@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="64" alt="Lista Livre" />
   <h1>Lista Livre</h1>
   <p>Boas questões. Infinitas conexões.</p>
-  <p>Um editor open source para professores criarem listas de exercícios com questões reais do ENEM.</p>
+  <p>Um editor open source para professores criarem listas de exercícios com questões de provas reais: ENEM, ENCCEJA, ENADE, Revalida, vestibulares e mais.</p>
 
 [![CI](https://github.com/gus-aguiar/lista-livre/actions/workflows/ci.yml/badge.svg)](https://github.com/gus-aguiar/lista-livre/actions/workflows/ci.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-7c3aed)](LICENSE)
@@ -41,7 +41,7 @@ Abra **http://localhost:3000**. A importação leva alguns minutos e respeita os
 
 O importador cria `data/questions.json` e `data/manifest.json`. O servidor cria e indexa `data/app.sqlite` automaticamente. Arquivos importados e listas pessoais ficam na sua máquina, fora do Git.
 
-> No primeiro acervo completo validado: **2.722 questões**, ENEM **2009–2023**. Esses números são uma referência da coleta de 18/09/2026; novas importações refletem o catálogo disponível na fonte.
+> Acervo em 01/12/2026: **3.723 questões com licença aberta** (ENEM 2009–2023: 2.722; ENCCEJA 2022: 335; ENADE 2025: 437; Revalida: 229) e mais **3.712 de fontes sem licença aberta** (Fuvest, Unicamp, OAB e POSCOMP), que só aparecem com `ENABLED_RESTRICTED_SOURCES`. Os números mudam a cada importação; veja [as fontes](docs/SOURCES.md).
 
 ## Desenvolvimento
 
@@ -80,7 +80,11 @@ Consulte o [contrato da API](docs/API.md) para integrações.
 
 O **código original deste projeto é MIT**. Você pode usar, modificar e distribuir o software conforme a [licença](LICENSE). Conteúdo importado de terceiros não passa a ser MIT por ser usado pelo aplicativo.
 
-As questões vêm da [ENEM API](https://enem.dev), um projeto comunitário baseado em provas do INEP. O repositório do provedor declara GPL-2.0. [Fontes, atribuição e limites do acervo](docs/SOURCES.md) registram a procedência. O Lista Livre não é afiliado ao INEP ou ao MEC.
+Fontes das questões:
+
+- **ENEM**: vem da [ENEM API](https://enem.dev), um projeto comunitário baseado nas provas do INEP. O repositório declara GPL-2.0.
+- **ENCCEJA, ENADE e Revalida**: importados direto dos PDFs oficiais do INEP, sob [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR). O texto é literal, com atribuição em cada questão, e as figuras de terceiros não são reproduzidas ([detalhes](docs/FONTES-PUBLICAS-GOVERNO.md)).
+- **Fuvest, Unicamp, OAB e POSCOMP**: essas fontes **não têm licença aberta**. Vêm de datasets públicos, são importadas por decisão do autor e levam atribuição e marcação em cada questão. Ficam desligadas por padrão (`ENABLED_RESTRICTED_SOURCES`), e quem detém os direitos pode pedir remoção em `/direitos` ([detalhes](docs/FONTES-RESTRITAS.md)). [Fontes, atribuição e limites do acervo](docs/SOURCES.md) registram a procedência. O Lista Livre não é afiliado ao INEP ou ao MEC.
 
 As hashtags temáticas são sugestões automáticas por palavras-chave, não classificação pedagógica oficial. Imagens continuam hospedadas na origem e precisam de internet. Conteúdo com problemas conhecidos é sinalizado; confira a questão antes de distribuir. A impressão aguarda as figuras e informa se alguma não carregou.
 

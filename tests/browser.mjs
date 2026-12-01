@@ -5,13 +5,17 @@ import { mkdtempSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createApp } from "../server/app.mjs";
-if (!existsSync(resolve("data/questions.json"))) {
+// Acervo completo (npm run bank) quando existir; senão, só o snapshot do ENEM.
+const bank = existsSync(resolve("data/bank.json"));
+const dataPath = resolve(bank ? "data/bank.json" : "data/questions.json");
+if (!existsSync(dataPath)) {
   throw new Error("Importe as questões primeiro: npm run import -- 2023");
 }
 const dir = mkdtempSync(join(tmpdir(), "lista-livre-browser-"));
 const app = createApp({
   dbPath: join(dir, "test.sqlite"),
-  dataPath: resolve("data/questions.json"),
+  dataPath,
+  enabledRestricted: ["fuvest", "unicamp", "oab-fgv", "poscomp-sbc"],
 });
 const server = await new Promise((resolve) => {
   const s = app.listen(0, "127.0.0.1", () => resolve(s));
@@ -141,9 +145,46 @@ try {
   );
   await page.getByLabel("Buscar questões").fill("zxqnenhumaquestao999");
   await page.getByText("Nenhuma questão por aqui").waitFor();
+  if (bank) {
+    // Fontes: filtro por prova, selo de restrita e rodapé honesto na folha.
+    await page.getByLabel("Buscar questões").fill("");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const sources = await page
+      .locator("#filter-source option")
+      .allTextContents();
+    assert.ok(
+      sources.some((t) => t.startsWith("Fuvest")),
+      "Filtro com Fuvest",
+    );
+    await page.locator("#filter-source").selectOption("fuvest");
+    const card = page.locator(".question-card").first();
+    await card.locator(".badge.restrita").waitFor();
+    await card.getByRole("button", { name: /Adicionar questão/ }).click();
+    await page.getByRole("button", { name: /Visualizar e imprimir/ }).click();
+    const footer = await page.locator(".print-sheet footer").textContent();
+    assert.match(footer, /sem licença aberta/);
+    assert.match(footer, /\/direitos/);
+    assert.equal(
+      await page.locator(".print-sheet .warning").count(),
+      0,
+      "Aviso de conferência não sai na folha do aluno",
+    );
+    await page.getByRole("button", { name: "Voltar ao editor" }).click();
+  }
+  // H3: exportar a lista em arquivo e importar de volta.
+  const beforeImport = await page.locator(".selected-question").count();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Exportar arquivo" }).click(),
+  ]);
+  const file = join(dir, "lista.json");
+  await download.saveAs(file);
+  await page.locator('.file-actions input[type="file"]').setInputFiles(file);
+  await page.getByText(/Lista importada/).waitFor();
+  assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile e estado vazio.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, selo, rodapé) e exportar/importar lista.",
   );
 } finally {
   await browser.close();

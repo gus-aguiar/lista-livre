@@ -1728,3 +1728,55 @@ body {
   color: var(--muted, #666);
   margin: 0.5rem 0 0;
 }
+
+.file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+.file-actions label {
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.badge.restrita {
+  background: #fff1e0;
+  color: #8a4a00;
+}
+.badge.anulada {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+.badge.conferir {
+  background: #fff8d6;
+  color: #6b5600;
+}
+[data-theme="dark"] .badge.restrita {
+  background: #3d2a12;
+  color: #ffc98a;
+}
+[data-theme="dark"] .badge.anulada {
+  background: #3d1717;
+  color: #ffb3b3;
+}
+[data-theme="dark"] .badge.conferir {
+  background: #3a3412;
+  color: #f1dd84;
+}
+@media (max-width: 600px) {
+  .filters select {
+    width: 100%;
+  }
+}
