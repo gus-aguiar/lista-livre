@@ -166,3 +166,45 @@ test("H4: imagem do ENEM baixada vira /media/enem; ausente continua remota", asy
   assert.deepEqual(q.files, [`/media/enem/${localName(a)}`]);
   assert.equal(q.alternatives[0].file, b);
 });
+
+test("nível derivado da prova e stats que seguem os filtros", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-nivel-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dataPath = join(dir, "bank.json");
+  const ef = {
+    ...enc(1),
+    exam: { nome: "ENCCEJA", nivel: "ensino-fundamental" },
+    discipline: "matematica",
+  };
+  const em = { ...enc(2), exam: { nome: "ENCCEJA", nivel: "ensino-medio" } };
+  const bank = buildBank(
+    [
+      {
+        id: "enem-1",
+        year: 2022,
+        index: 1,
+        discipline: "linguagens",
+        alternatives: [],
+      },
+    ],
+    [{ source: "inep-encceja", items: [ef, em] }],
+  );
+  assert.deepEqual(
+    bank.map((q) => [q.id, q.level]),
+    [
+      ["enem-1", "medio"],
+      ["encceja-x-1", "fundamental"],
+      ["encceja-x-2", "medio"],
+    ],
+  );
+  writeFileSync(dataPath, JSON.stringify(bank));
+  const store = createStore({ dbPath: ":memory:", dataPath });
+  t.after(() => store.close());
+  assert.equal(store.questions({ level: "fundamental" }).total, 1);
+  const st = store.stats({ level: "medio" });
+  assert.deepEqual(st.sources, [
+    { id: "enem-dev", total: 1 },
+    { id: "inep-encceja", total: 1 },
+  ]);
+  assert.deepEqual(st.disciplines, ["ciencias-humanas", "linguagens"]);
+});
