@@ -101,6 +101,14 @@ export function dedupeByText(items) {
   });
 }
 
+// Nível de ensino da questão, para o filtro (derivado da prova).
+export function levelOf(q) {
+  if (q.source === "inep-encceja")
+    return q.exam?.nivel === "ensino-fundamental" ? "fundamental" : "medio";
+  if (["enem-dev", "fuvest", "unicamp"].includes(q.source)) return "medio";
+  return "superior";
+}
+
 let hasEnemImage = () => false;
 export function buildBank(enem, sources) {
   const items = [
@@ -111,6 +119,7 @@ export function buildBank(enem, sources) {
       tags: [...new Set([...(q.tags || []), ...keywordTags(q)])],
     })),
   ];
+  for (const q of items) q.level = levelOf(q);
   const ids = new Set();
   for (const { id } of items) {
     if (ids.has(id)) throw new Error(`ID repetido: ${id}`);

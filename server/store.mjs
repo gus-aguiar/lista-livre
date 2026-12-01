@@ -102,26 +102,54 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     health() {
       return db.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
     },
-    stats() {
+    // Com filtros, as contagens por prova e o menu de áreas acompanham a
+    // seleção atual (o professor não cai em combinação vazia sem saber).
+    stats({ level = "", discipline = "", year = "" } = {}) {
+      const where = (skip) => {
+        const w = [],
+          a = [];
+        if (level && skip !== "level") {
+          w.push("json_extract(payload, '$.level') = ?");
+          a.push(String(level));
+        }
+        if (discipline && skip !== "discipline") {
+          w.push("discipline = ?");
+          a.push(String(discipline));
+        }
+        if (year && skip !== "year") {
+          w.push("year = ?");
+          a.push(Number(year));
+        }
+        return [w.length ? `AND ${w.join(" AND ")}` : "", a];
+      };
+      const [wSrc, aSrc] = where();
+      const [wDisc, aDisc] = where("discipline");
+      const [wYear, aYear] = where("year");
       return {
         total: db.prepare("SELECT COUNT(*) AS n FROM questions").get().n,
         years: db
           .prepare(
-            "SELECT DISTINCT year FROM questions WHERE year IS NOT NULL ORDER BY year DESC",
+            `SELECT DISTINCT year FROM questions WHERE year IS NOT NULL ${wYear} ORDER BY year DESC`,
           )
-          .all()
+          .all(...aYear)
           .map((r) => r.year),
         disciplines: db
           .prepare(
-            "SELECT DISTINCT discipline FROM questions WHERE discipline != '' ORDER BY discipline",
+            `SELECT DISTINCT discipline FROM questions WHERE discipline != '' ${wDisc} ORDER BY discipline`,
+          )
+          .all(...aDisc)
+          .map((r) => r.discipline),
+        levels: db
+          .prepare(
+            "SELECT json_extract(payload, '$.level') AS lv, COUNT(*) AS n FROM questions WHERE lv IS NOT NULL GROUP BY lv",
           )
           .all()
-          .map((r) => r.discipline),
+          .map((r) => ({ id: r.lv, total: r.n })),
         sources: db
           .prepare(
-            "SELECT json_extract(payload, '$.source') AS src, COUNT(*) AS n FROM questions WHERE src IS NOT NULL GROUP BY src ORDER BY n DESC, src",
+            `SELECT json_extract(payload, '$.source') AS src, COUNT(*) AS n FROM questions WHERE src IS NOT NULL ${wSrc} GROUP BY src ORDER BY n DESC, src`,
           )
-          .all()
+          .all(...aSrc)
           .map((r) => ({ id: r.src, total: r.n })),
       };
     },
@@ -130,6 +158,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       discipline = "",
       year = "",
       source = "",
+      level = "",
       page = 1,
       limit = 20,
     } = {}) {
@@ -153,6 +182,10 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       if (discipline) {
         where.push("discipline = ?");
         args.push(String(discipline));
+      }
+      if (level) {
+        where.push("json_extract(payload, '$.level') = ?");
+        args.push(String(level));
       }
       if (source) {
         where.push("json_extract(payload, '$.source') = ?");

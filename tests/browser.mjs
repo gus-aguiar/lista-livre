@@ -156,6 +156,22 @@ try {
       sources.some((t) => t.startsWith("Fuvest")),
       "Filtro com Fuvest",
     );
+    // Nível: ensino fundamental mostra só ENCCEJA EF e o menu de provas acompanha.
+    await page.locator("#filter-level").selectOption("fundamental");
+    await page
+      .locator(".exam-meta", { hasText: "ENCCEJA 2022 EF" })
+      .first()
+      .waitFor();
+    const levelSources = await page
+      .locator("#filter-source option")
+      .allTextContents();
+    assert.deepEqual(
+      levelSources
+        .filter((t) => !t.startsWith("Todas"))
+        .map((t) => t.split(" (")[0]),
+      ["ENCCEJA"],
+    );
+    await page.locator("#filter-level").selectOption("");
     await page.locator("#filter-source").selectOption("fuvest");
     const card = page.locator(".question-card").first();
     await card.locator(".badge.restrita").waitFor();
@@ -195,7 +211,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();

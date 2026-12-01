@@ -172,6 +172,12 @@ function QuestionBody({ q, answers = false, printing = false }) {
     </div>
   );
 }
+const LEVELS = ["fundamental", "medio", "superior"];
+const levelNames = {
+  fundamental: "Ensino fundamental",
+  medio: "Ensino médio",
+  superior: "Ensino superior e profissional",
+};
 const BASIC = new Set([
   "matematica",
   "linguagens",
@@ -236,6 +242,7 @@ function App() {
     [discipline, setDiscipline] = useState(""),
     [year, setYear] = useState(""),
     [source, setSource] = useState(""),
+    [level, setLevel] = useState(""),
     [page, setPage] = useState(1),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -262,17 +269,17 @@ function App() {
     return () => html.classList.remove("preview-open");
   }, [preview]);
   useEffect(() => {
-    api("/stats")
+    api(`/stats?${new URLSearchParams({ level, discipline, year })}`)
       .then(setStats)
       .catch((e) => setError(e.message));
-  }, []);
+  }, [level, discipline, year]);
   useEffect(() => {
     let active = true;
     setLoading(true);
     const t = setTimeout(
       () =>
         api(
-          `/questions?${new URLSearchParams({ q: query, discipline, year, source, page, limit: 12 })}`,
+          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, page, limit: 12 })}`,
         )
           .then((data) => {
             if (active) {
@@ -292,7 +299,7 @@ function App() {
       active = false;
       clearTimeout(t);
     };
-  }, [query, discipline, year, source, page]);
+  }, [query, discipline, year, source, level, page]);
   useEffect(() => {
     localStorage.setItem("lista-livre-draft", JSON.stringify(list));
   }, [list]);
@@ -578,6 +585,26 @@ function App() {
           <div className="filters">
             <SlidersHorizontal size={17} />
             <select
+              id="filter-level"
+              name="level"
+              aria-label="Filtrar por nível"
+              value={level}
+              onChange={(e) => {
+                setLevel(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">Todos os níveis</option>
+              {(stats.levels || [])
+                .slice()
+                .sort((a, b) => LEVELS.indexOf(a.id) - LEVELS.indexOf(b.id))
+                .map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {levelNames[l.id] || l.id}
+                  </option>
+                ))}
+            </select>
+            <select
               id="filter-discipline"
               name="discipline"
               aria-label="Filtrar por área"
@@ -743,6 +770,8 @@ function App() {
                   setQuery("");
                   setDiscipline("");
                   setYear("");
+                  setSource("");
+                  setLevel("");
                   setPage(1);
                 }}
               >
