@@ -1,0 +1,382 @@
+{
+  "idPrefix": "enade-2025-gestao-publica",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "gestao-publica",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Gestão Pública"
+  },
+  "caderno": {
+    "nome": "GESTÃO PÚBLICA - TECNÓLOGO",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_publica_PV_1.pdf",
+    "sha256": "935efbe09ed5d56843c56c1f3cecd8adb8e3bab3022d242c11c81a40c8acfefa"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_publica_GB_1.pdf",
+    "sha256": "264150454dcca0c507cfa4f1be6fb5693bca56a7c029baddd595c9bf01b92936",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 669,
+    "width": 600,
+    "columnSplit": 300
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://oglobo.globo.com/cultura/noticia/2025/02/22/. Acesso em: 27 jun. 2025 (adaptado).",
+      "reviewedSha256": "745af368da63c853bc58ae97b12d76690df3b3a90f38126470b17a29ebf0fbb6"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "91b402036b76858df84c26992516c82a170047b36212eb6554c8b788b62b2cf3"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "229dbe131704591514d333c5aff97ecfa6a75738fd441f330ff2dcfbc9575cee"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "fc1b6e49fa9958f18e482e4e9dac25358187ea8cd727401569485e74d26f405f"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "021314b144d8d8b8e212ec717145bb1e91547f037656ec119c5d31555b0ca658"
+    },
+    "21": {
+      "reviewedSha256": "7207802feac9f3739fdac6a605df7fbc52068426712080e4b25cd02d47878880"
+    },
+    "22": {
+      "reviewedSha256": "9d714a4489d9c35f5065eb755221ed776422d4fffaeaf1adfb73ea8189b6d4ef"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5bb19bc1a9f5c28b2d1cda1a24f1fe01c2b9a09d2446b47e386bc4ccea581812"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "62ca366b50469ce04b46dd523be0897a7e914b38bfd0e109bdb38b2dcbca5d8c"
+    },
+    "25": {
+      "figure": true,
+      "figureThirdParty": "ICMS Educação nos estados: uma análise das novas leis estaduais inspiradas na experiência do Ceará, 2023. Disponível em: https://todospelaeducacao.org.br/monitoramento-de-politicas-publicas/. Acesso em: 07 ago. 2025 (adaptado).",
+      "reviewedSha256": "5193433af2a9e90a85cc532c498440d6df9d671026286c59b0968b9941a14c80"
+    },
+    "26": {
+      "dropLineHashes": ["2f822fdc8dd136a7", "07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 23,
+          "x": 150,
+          "y": 228,
+          "w": 330,
+          "h": 212
+        }
+      ],
+      "reviewedSha256": "69c17572dfbb38d102c0e6d110d6c387f1d5e7f38c748f062b45cd3387855e90"
+    },
+    "27": {
+      "dropLineHashes": [
+        "34e45980ec7feb10",
+        "620915ae84d6ada2",
+        "521bac2c00686155",
+        "58ed92f001a0e061",
+        "3066aea56174dcc0",
+        "a4c8c81bfcd2e9a5",
+        "1ed293b26df6ea2d",
+        "4a938b10d90f5951",
+        "a8e9f09d36bdb502",
+        "654a610eec9729ea",
+        "8dc43b7d78efdfe9",
+        "f954e839727c2db0",
+        "fe037d1630c160df",
+        "65bd9e7b8dc10590",
+        "0b51d2aa2d3f8eac",
+        "8965ed7b7a43b894",
+        "a7cc81c017f927d2",
+        "4f56bd3e3fa47d2d",
+        "93f00aaa6aae3ab1",
+        "43885ddd7140669b"
+      ],
+      "figures": [
+        {
+          "page": 24,
+          "x": 96,
+          "y": 220,
+          "w": 446,
+          "h": 92
+        }
+      ],
+      "reviewedSha256": "dd1476a340484879bdbe7c976c1be01c01c48333a2b790e5aa937edbe8be81df"
+    },
+    "28": {
+      "reviewedSha256": "d077b646463af1a0a4d4b4e317c46e16d6c5bac8d7a736165dfeffc324efc894"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "9a584be538fe6693f6153dd9e7773b211b010f74b6cfc09fcf3a78d7d269f794"
+    },
+    "30": {
+      "figure": true,
+      "figureThirdParty": "Justiça em Números. Disponível em: https://justica-em-numeros.cnj.jus.br/painel-despesas/. Acesso em: 26. jun. 2025 (adaptado).",
+      "reviewedSha256": "c3cf86c22e26a452372d9a2ceb1d109930c66b9e17842fdbd8f7aabd01121623"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1dce1f41a878a3f2570a7f04346b844cd075c9af113a28e46711d541f2e925c8"
+    },
+    "32": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://unale.org.br/o-ciclo-das-politicas-publicas/. Acesso em: 20 jun. 2025 (adaptado).",
+      "reviewedSha256": "4072a56bd8dcd3061c3dbb5d6fa080f2b31e3e781b6b59893af6878c973865f8"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1cf8915c88ad362fa2fd1aa24753a35857c817fb08d3901999c76f69c17dcfea"
+    },
+    "34": {
+      "reviewedSha256": "97d27bb38403634222cc6bc74e52af0b039c9abcd6dbae24d54f9b39cd6c51e3"
+    },
+    "35": {
+      "reviewedSha256": "9ffb9f581aa4107da086cf10de57233ff02eecae48448bb45b2899d20f4be4e3"
+    },
+    "36": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b249b40bcc56638dabc9701a85d9f58e75fbb5548ed3349f7ad6b0fdf976eb87"
+    },
+    "37": {
+      "reviewedSha256": "457b25f6479e3cf84c067c6b1a867c3eefaa66438a7ed4a26b41312923d61e30"
+    },
+    "38": {
+      "reviewedSha256": "a368c417217c06d1b1637380cd8d2a9c68c2bcb338555d12cf087ce2b9ae7cde"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 33,
+          "x": 62,
+          "y": 218,
+          "w": 514,
+          "h": 80
+        }
+      ],
+      "reviewedSha256": "ad09a8975697225957803603d7cb2704f16fc5ef7f02f125e2bab00045379ac6"
+    },
+    "40": {
+      "figure": true,
+      "figureThirdParty": "PELATIERI, P. et al. Terceirização e precarização das condições de trabalho: condições de trabalho e remuneração em atividades tipicamente terceirizadas e contratantes. In: CAMPOS, A. G. (Org.). Terceirização do trabalho no Brasil: novas e distintas perspectivas para o debate. Brasília: Instituto de Pesquisa Econômica Aplicada, 2018. p. 11-31. Gráfico 2, p. 15 (adaptado).",
+      "reviewedSha256": "34185d8603a6a71538253a68f2978cef3940c7296189dc1a869f94f98bc5cf97"
+    },
+    "41": {
+      "dropLineHashes": [
+        "88c10c35a73095f6",
+        "86900bc2634ac0b3",
+        "ae3f25cc194f5f56",
+        "5d75abfbe5831758",
+        "d9e89f12382bfe94",
+        "cb65f053557afd5b",
+        "b1ab1e892617f210",
+        "6e5a6d1a0421b0fc",
+        "1064ea239c26cec2",
+        "dc934fe30a942bca",
+        "f39dda09980ef9a6",
+        "d398b29d3dbbb9bf",
+        "27be334b50d33d2f",
+        "9ec134cfd5e83e82",
+        "a0e12e68c140b976",
+        "99281a0b144cddda",
+        "6557739a67283a8d",
+        "fdb147cb3b0ba9ed",
+        "a57f97de2079be45",
+        "72da55d317fd997b",
+        "10963ac2db22b5b8",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 35,
+          "x": 97,
+          "y": 265,
+          "w": 446,
+          "h": 117
+        }
+      ],
+      "reviewedSha256": "4a58c3571330a77b69726d34e6fa281c7c928703950bfd0fd5843d8bb0a7ddbb"
+    },
+    "42": {
+      "dropLineHashes": [
+        "577af5b519f2c091",
+        "bcd5f939ccc29b12",
+        "cb6d8a0e32b33c85",
+        "93dd6130bd6a21c7",
+        "2e7e76c9653f710a",
+        "bbf3f11cb5b43e70",
+        "ebe4f7cec95634d4",
+        "a13c2f893b37602c",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 36,
+          "x": 168,
+          "y": 200,
+          "w": 300,
+          "h": 96
+        }
+      ],
+      "reviewedSha256": "6ec41dab533749d860b00a67f61268cada9f167cc5929aee25f1ac470ecbd503"
+    },
+    "43": {
+      "dropLineHashes": [
+        "85af6a172556a75d",
+        "a6907476dcc39189",
+        "1c5b7004153d4a6b",
+        "4304ccfa3f662ac5",
+        "2b30d652958a5480",
+        "4ddb87b7a7a7387e",
+        "a430ca51c140e93c",
+        "c5e1fa81bbca6bc4",
+        "023e33504ab909cf",
+        "6557739a67283a8d",
+        "3cd317f2a7ec9a3a",
+        "676d6e289ef4b240",
+        "cb72e611b829971a",
+        "39c4864e6c5afbb0",
+        "fa794443ec7b470f",
+        "d88fb61ec3a7e1c1",
+        "bb5e19fa160a265a",
+        "4b5b3cadf94a2f4f",
+        "486c640762fb6f20",
+        "023e33504ab909cf",
+        "6557739a67283a8d",
+        "39c4864e6c5afbb0",
+        "8f8002e508b7410f",
+        "e14b7a4c48d0f381",
+        "49c11943dc5b88d7",
+        "338b20af4a9a7e2d",
+        "d88fb61ec3a7e1c1",
+        "298cfdf5b5709fa2",
+        "4b5b3cadf94a2f4f",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 37,
+          "x": 140,
+          "y": 304,
+          "w": 358,
+          "h": 147
+        }
+      ],
+      "reviewedSha256": "4a6473657c11bc55adb995496f4c45842e37ce595e7ec486fe2a8e5ca29a6269"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "cfe006b2ccb92ddfa58b77e3294252751380d88b9a4f06d743bccc1fcc0391f5"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "df9a069c5c80fd094e6e67cbd2571a55903f0ed2fa0c6919b22bd832f0778351"
+    }
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "idPrefix": "enade-2025-processos-gerenciais",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "processos-gerenciais",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Processos Gerenciais"
+  },
+  "caderno": {
+    "nome": "Processos Gerenciais - Tecnólogo",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_processos_gerenciais_PV_1.pdf",
+    "sha256": "7804b8d8634de96ef011add6a55e998438f8c1ce09c99a635cc3106604cfdc86"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_processos_gerenciais_GB_1.pdf",
+    "sha256": "ff38778b49e79c8d7b70300e02eaed3ed397658006b69145c121c7cf4c7e51af",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 668,
+    "width": 637,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "2": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "3": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "4": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "5": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "6": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "7": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "8": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "9": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "10": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "11": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "12": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "13": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "14": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "15": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "bf76893d7995e7b175d0d3804cc534f3ca6e8ed536e66b308be6c9dd2e0de2ab"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 16,
+          "x": 74,
+          "y": 250,
+          "w": 490,
+          "h": 128
+        }
+      ],
+      "reviewedSha256": "14553f489edffa659f3c7d4721cf517fc63fe8cbe54cc55437f6eb9c2856e81a"
+    },
+    "19": {
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "20": {
+      "dropLineHashes": [
+        "07d9083515116ee3",
+        "46332f9d834ef8dd",
+        "80bf4cc497b1cb21",
+        "9ff12ae51683b472",
+        "fbad6941071afcb4",
+        "c8ce538bb78ac074",
+        "cc6abd52031b2c87",
+        "45230e25ed4d6df3",
+        "8725c9f1d525dec6"
+      ],
+      "figures": [
+        {
+          "page": 17,
+          "x": 190,
+          "y": 534,
+          "w": 256,
+          "h": 72
+        }
+      ],
+      "reviewedSha256": "58e698f48c3731210a5d47305414c5aeb6100c5e4f1863b2ae08aebd2d65e424"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "22": {
+      "reviewedSha256": "66f9b9d48993aa7992fb124c0f86e85ca82a661c26ef0e79570b872c9770f154"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "9af877000ea71b14e7a16a8b75c3faacdb347c60a57163e6237453fe64d4c7e9"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b0fb77d80eb596fb803bfaa8c3f90f1cf8c645557751f4951f6e268f99a28b0f"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0f88d712321c9166f6337880b7a96eb19b73b6af2dcb318849582903b98d6936"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "e25cf6fad5a5976ef6fe3680a848f4b7942babaab96ffa8daa60f8849407d725"
+    },
+    "27": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 23,
+          "x": 63,
+          "y": 234,
+          "w": 507,
+          "h": 156
+        }
+      ],
+      "reviewedSha256": "4746a4d418c106f576a8972a6ee8b2b27f5db033c7417de90a0c60297ba82d1a"
+    },
+    "28": {
+      "dropLineHashes": [
+        "07d9083515116ee3",
+        "c3995f629af5f388",
+        "7ce5920164a5fd95",
+        "18aa1a352613d1b7",
+        "b1193a1fb93058f0",
+        "bdde4872bab55c9d",
+        "e6f5f2928ea97fa6",
+        "5f9325011fe56935",
+        "1901bb20dd32f7d3",
+        "bf8d6cc4c41a977f",
+        "89d253496821ee96",
+        "99a06bcb254cf2ba",
+        "234d0e73855ae7bf",
+        "3ccce1f4da948035",
+        "f9c014befb622999",
+        "23ec5e7f20a2bcc3"
+      ],
+      "figures": [
+        {
+          "page": 24,
+          "x": 150,
+          "y": 235,
+          "w": 339,
+          "h": 91
+        }
+      ],
+      "reviewedSha256": "0ebda4d35d6e1b4619a416786589408ec7e858807666689498c5ec6d275fb530"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "99128693a80b8e0a3590665b7a0726e6422a4939e1fb76ccb54248c7b942ed9d"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "39abc79da04ea9744079f1981ff81fe268d79193e478567c3f0fd90e072855e9"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "32": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f164770b84af84fa4259b3b0514589a32fb0a7ff3313282b1e7d3ddbd3d1dcd3"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "db2aa1c45075056a9c862b384be057a60a14752f1a3fcdcb703d03f447560333"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0b9292e86e9644a0de1e5f3654a6fdb7795be743d869bad3bcb07e37057364c0"
+    },
+    "35": {
+      "figures": [
+        {
+          "page": 31,
+          "x": 80,
+          "y": 287,
+          "w": 482,
+          "h": 298
+        }
+      ],
+      "reviewedSha256": "76b0746f34db51fb583bc71eefd905d357a4c6810a4ea905e455dc05bdcf5631"
+    },
+    "36": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "e4cc6ed4ba094783fc443e423570a43a02207bcf7904c2d3e31e441ed6cc348e"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "e37810debddb209b481f8283f29aa923b956a69d9995adecbed6c4666dcbd920"
+    },
+    "38": {
+      "reviewedSha256": "cc60e40860e04b9c60cf96fd8d21b0127e40bf287ceb989404c50d2f2720d198"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "8fd272d35b63c0ec6f2c40c7dd0b770ba3f9d46d1a592e3da3e41b3e69f5154b"
+    },
+    "40": {
+      "reviewedSha256": "9c3e463409235224d40686cdb8f0f1da672904f5e234b091464fa13c4c0f61dc"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "aa4df40ef27f35854b23b0214cfe56e36623918d683c1fe09d36a75cb6a18e26"
+    },
+    "42": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "540e4ee90f28d5b3b95850ce1f968989e7747c44955dda7fe1e0b1b00853d86c"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "03e7a11ba80aff033cf75998abbcb784d71ba8371c62c53fea21e832e6ee5302"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 38,
+          "x": 84,
+          "y": 158,
+          "w": 476,
+          "h": 187
+        }
+      ],
+      "reviewedSha256": "2067d9af7ba38983bbdceab59df688f7b4a21802a7fe2eeadc883c593c0aeba2"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    }
+  }
+}

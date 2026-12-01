@@ -1,0 +1,425 @@
+{
+  "idPrefix": "revalida-2024-1-objetiva",
+  "edicao": 2024,
+  "aplicacao": "2024-1",
+  "nivel": "superior",
+  "discipline": "medicina",
+  "exame": {
+    "nome": "Revalida",
+    "source": "inep-revalida",
+    "kind": "revalidacao-diploma",
+    "curso": "Medicina"
+  },
+  "caderno": {
+    "nome": "Prova Objetiva - Edição 2024/1",
+    "url": "https://download.inep.gov.br/revalida/provas_e_gabaritos/2024_1_PV_objetiva_regular.pdf",
+    "sha256": "00303164cbe00d3a0b854bd423d8217ed4f0f334cec0042d7d1ef9c06b81b9ae"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/revalida/provas_e_gabaritos/2024_1_GB_objetiva.pdf",
+    "sha256": "e1b169df124e78c45e96bdde799d100616aaa4adbde1a654742c65b1ef71ea51",
+    "formato": "grade"
+  },
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 100],
+  "crop": {
+    "top": 82,
+    "height": 760,
+    "width": 596,
+    "columnSplit": 300
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas",
+    "24": "duas-colunas",
+    "25": "duas-colunas",
+    "26": "duas-colunas",
+    "27": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "reviewedSha256": "65b2adfa7c5ea95b207935b80c107739593c689375a1f573681204d19f063836"
+    },
+    "2": {
+      "reviewedSha256": "6f1a27ba0506c975154ba3a3cbaf597d986d890830348342370d3c5064e7100e"
+    },
+    "3": {
+      "reviewedSha256": "2fc75f80eec64f1ab5b7ed88b43379444423d43cab5aaff0cace856887468a5e"
+    },
+    "4": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "ffe5cffa6e25bdbc4a969ce6053fcb18c480ad7180686976a26f073cf78b230a"
+    },
+    "5": {
+      "reviewedSha256": "5f2f78e493cf7a9b3ec40de3847640126f564b3d65948f5873d2c49b550fc47a"
+    },
+    "6": {
+      "reviewedSha256": "b6adadaec82a07f96ce80b915e27327a7e2b553a844198af56fdfdeae836ba39"
+    },
+    "7": {
+      "reviewedSha256": "ec793c8f491c5e048a8bf7c4ea2a14c8f88d658d73f1e8c11ef211649958b9a5"
+    },
+    "8": {
+      "reviewedSha256": "7ac5f8c4d58ef60e75db3eff4167e9d14962942cd5ee2bff7899bc3b06a82031"
+    },
+    "9": {
+      "reviewedSha256": "e1ea50be700da841e057b6f5d48f0a51da73c40993ca126180ba7254236716ad"
+    },
+    "10": {
+      "reviewedSha256": "e88d02b7dac78bc4def64cffcd57d14e4a750858c9f68a9b7e0b0e7a054ff569"
+    },
+    "11": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "12": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "13": {
+      "figures": [
+        {
+          "page": 4,
+          "x": 309,
+          "y": 357,
+          "w": 253,
+          "h": 314
+        }
+      ],
+      "reviewedSha256": "8193107167734a6c24fa5e16a1f5ecfe7510e7cafec8d0a330aa11630a90f61e"
+    },
+    "14": {
+      "skip": "bloco em largura total numa página de duas colunas: a extração por coluna corta as linhas"
+    },
+    "15": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF); também recebe linhas da tabela da questão 14"
+    },
+    "16": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "17": {
+      "reviewedSha256": "f21f286a3730517abef94afd5067669afb31ccc452068789ed9aeb11779e2955"
+    },
+    "18": {
+      "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
+    },
+    "19": {
+      "reviewedSha256": "1d65e32bbd11db23bcc3e3e49b4ff2bfc5b6ed0f4b4afb26b44031676ed93b33"
+    },
+    "20": {
+      "figures": [
+        {
+          "page": 6,
+          "x": 309,
+          "y": 585,
+          "w": 254,
+          "h": 45
+        }
+      ],
+      "dropLineHashes": [
+        "8b9dcff9941b177c",
+        "dca192f01e64a648",
+        "420e632813956d37",
+        "d6fc6ae8c9c1623c",
+        "f1f10f8fb09f0f05",
+        "3cf604c9ae4815d1",
+        "a44c8a6613d94e89",
+        "0b104dde4ce6b67c"
+      ],
+      "reviewedSha256": "e77eac869da80014b1e3148ce1efc023b62b636f59d43d56945a5faf6a6be3c3"
+    },
+    "21": {
+      "skip": "tabela achatada pelo pdftotext (com sobrescritos perdidos); não reproduzida"
+    },
+    "22": {
+      "reviewedSha256": "789c71d4a78290221a0adbf750874343730bc7aa13a20dd25de8911f202ec7f4"
+    },
+    "23": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
+    },
+    "24": {
+      "reviewedSha256": "90fba8e7b8c000dcc810be23e98d2ae0d02d43886bb507caea599d39248b55d0"
+    },
+    "25": {
+      "reviewedSha256": "09d1bcdd16a9a5c28389fb822b70e1d1c782be439766c5316866be2169a7ee02"
+    },
+    "26": {
+      "reviewedSha256": "312b512bb2184a7b8a9be1087649e907c3e441b4f2339a64bd9ad752a56f216e"
+    },
+    "27": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "1f504fc65e04be23ebb077b6cabf93c53ff93451b3703ef945f751e019a903b1"
+    },
+    "28": {
+      "reviewedSha256": "015185fda5d9909bd01937a568619a5686cae6c1fc7a4c4e3b0585c111faedc1"
+    },
+    "29": {
+      "skip": "sobrescrito perdido na extração (ex.: mm³, 8ª, 7.º, kg/m²)"
+    },
+    "30": {
+      "reviewedSha256": "ede28999f67e34ccbe16b2d5d64aed89edd8821dca9d284de682041216c8c79b"
+    },
+    "31": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "32": {
+      "skip": "hífen de quebra de linha perdido na extração (palavra unida)"
+    },
+    "33": {
+      "reviewedSha256": "d078468750f12aab6707b8ea1060f6eba5b06f2d721770b2a111c0ffd4b24aa8"
+    },
+    "34": {
+      "reviewedSha256": "28d8d9cc3d1fa43101cf1ce553ec8ada00c30786ebb330ba048c4abd4566481a"
+    },
+    "35": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "7ac160968d6a0df54615b9f833e84c4358402ea2c7f28f26dc673afe1f8ab5c8"
+    },
+    "36": {
+      "skip": "tabela achatada pelo pdftotext (com sobrescritos perdidos); não reproduzida"
+    },
+    "37": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "c2414e753d2ceac61f47b7900d201763209208ada84df32858a03914ece0f79d"
+    },
+    "38": {
+      "skip": "alternativa D em duas linhas: as letras soltas A–D não são reemparelhadas pelo importador"
+    },
+    "39": {
+      "reviewedSha256": "054deb66f5f4b258f2c38043694a8ec7397c9f23cfc46bed520e6e6ca70333eb"
+    },
+    "40": {
+      "reviewedSha256": "aaf83d1d74195d384f46ed70adcb3a8c09c6797533a295034ddc8fe43e52153f"
+    },
+    "41": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "7257073e05f3ac3f9f677ba5b377bef962f9ee8c6ad77bdf8c13a865253a402b"
+    },
+    "42": {
+      "skip": "extração não separa o texto de apoio do comando (parágrafo único)"
+    },
+    "43": {
+      "reviewedSha256": "476dcbb0c24f7588aca13247385b26d5c92ed723aa351bf957faea2b91eb3016"
+    },
+    "44": {
+      "reviewedSha256": "a21ac2f2662ef204b4b4365ec5dce5e09700f8915432f5dad7727620a70d1050"
+    },
+    "45": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "4dd74604f13c823e4bdd589de76c8568bdb6e11eb72c9a87722b549892a7fbac"
+    },
+    "46": {
+      "figures": [
+        {
+          "page": 14,
+          "x": 311,
+          "y": 283,
+          "w": 252,
+          "h": 209
+        }
+      ],
+      "reviewedSha256": "ac7ea78ea469bcf4055a956ddc3c4b089f03da7cd7d8fb2da8fc9ef78bf325e3"
+    },
+    "47": {
+      "skip": "sobrescrito perdido na extração (ex.: mm³, 8ª, 7.º, kg/m²)"
+    },
+    "48": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "30a2df2e5e8cc844ce382ae97ee381181c1244bad0b91e5570906f732b4b8f42"
+    },
+    "49": {
+      "reviewedSha256": "7f995ef55b76517eb9627dc890e8d060798e255a2f6746aec002129db71c3de5"
+    },
+    "50": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "51": {
+      "reviewedSha256": "c3d76f8ba28808a1d38dba4164659578dc11f735a0dfaae8b857554c888d0a17"
+    },
+    "52": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "1332eda807db25ee64b8c818d6ff642662204ae187a3f2fcf67c366f26ec158d"
+    },
+    "53": {
+      "skip": "sobrescrito perdido na extração (ex.: mm³, 8ª, 7.º, kg/m²)"
+    },
+    "54": {
+      "reviewedSha256": "242fb874b02142a155a8ede3859df09f4df91b7f809683c02d31bf8ad150e49a"
+    },
+    "55": {
+      "reviewedSha256": "eb793c6810e7edb81089d2892a379d055e6484127acb5763b6933f56cb6abeb6"
+    },
+    "56": {
+      "reviewedSha256": "eea35ec092e393f411f228d5f588ca40da5e8cd7184a8b2a5fe214cc27c6cb2a"
+    },
+    "57": {
+      "reviewedSha256": "96a87153bb337753959dd71882b9264a3e42889a2892709fd27fa90730b8a587"
+    },
+    "58": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
+    },
+    "59": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "60": {
+      "reviewedSha256": "f54b8681c71275ffcce60f0a61f3f53775a8044489e38472ce62ce8447beffbe"
+    },
+    "61": {
+      "reviewedSha256": "22899f098e63fd019b1305574c78f2b7f97777adae50f0ceaad79971a2e427c2"
+    },
+    "62": {
+      "reviewedSha256": "f2a47a59abc4fadf9f958f50390796accf396fa3fb0d589c5c5a5dd48d535860"
+    },
+    "63": {
+      "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
+    },
+    "64": {
+      "skip": "sobrescrito perdido na extração (ex.: mm³, 8ª, 7.º, kg/m²)"
+    },
+    "65": {
+      "reviewedSha256": "97fa762b35c161ea45d71963b690095116b43a5f90374b5e1445a494cbf23a06"
+    },
+    "66": {
+      "reviewedSha256": "1b12cb4e50725f17bfb9968645053a0c5c7ce7be8ff95e3c2b1b74a51af3e96a"
+    },
+    "67": {
+      "reviewedSha256": "2401a947d4c647285a221e36fb03204e8dbe436c6f7916ab2635fb22b4f72c99"
+    },
+    "68": {
+      "reviewedSha256": "13404c4da33cfdcaceb68d628339e54e0087847ca7a9a73a1de2e47b16d98a63"
+    },
+    "69": {
+      "skip": "bloco em largura total numa página de duas colunas: a extração por coluna corta as linhas"
+    },
+    "70": {
+      "dropLineHashes": [
+        "d615ebc9fa2bddc9",
+        "7b4308d06291e540",
+        "c8fa098d6d90b520",
+        "bcda078962726a46",
+        "4f30d6efb6b650b0",
+        "00449aa699b258fc",
+        "6eb7996ccc45407d",
+        "054d770ec716ad8c",
+        "74bfe4c2afcf028e",
+        "4d7b0f437f0e23bb",
+        "d1dae1024576a946",
+        "a58fd84dd8c376ec"
+      ],
+      "reviewedSha256": "fd07fc8579374ff6f8d048099232b5c764f6a4daf051cd7a42cf5561664750fc"
+    },
+    "71": {
+      "skip": "hífen de quebra de linha perdido na extração (palavra unida)"
+    },
+    "72": {
+      "reviewedSha256": "cb975df215f13f182cd5ff59cb0287961d2d8682d305cefac79b23e5219dd3b7"
+    },
+    "73": {
+      "skip": "extração não separa o texto de apoio do comando (parágrafo único)"
+    },
+    "74": {
+      "reviewedSha256": "fa08778dc7c9b0b68f1837a94b2ce6a1e97c43286dab2f772e3f258d7f6d65ee"
+    },
+    "75": {
+      "reviewedSha256": "d6f25daa8824d5a3955513b2330e0b25d5c396a596de8ba432d3b25b894ec5b0"
+    },
+    "76": {
+      "reviewedSha256": "20adc5947c94f8623e2f932b6220b35fb6faed28b68a306edf4de8688729896e"
+    },
+    "77": {
+      "skip": "tabela achatada pelo pdftotext (com sobrescritos perdidos); não reproduzida"
+    },
+    "78": {
+      "reviewedSha256": "7a1dfd2d5e7c3908ee3c739744b594834ad946b090c0667e5347f2a44ee7634b"
+    },
+    "79": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "cb30bd98458f1ad692bd4502d32f825dcd3e8c3f8f730d74c743ae8f10bd56a5"
+    },
+    "80": {
+      "reviewedSha256": "b32b6c42a39ecbf831cf0f30cd1a64ca32d8780309d96889d3ea7e2635ebeda8"
+    },
+    "81": {
+      "reviewedSha256": "4e65162f921e5ecc377dcc15da68ec903d606647eea4959071140a333f4b6d52"
+    },
+    "82": {
+      "reviewedSha256": "44d5555444c5c97f8313d4f019b5cc194026b37b0240c5e4d4ee4d6ba2c970b0"
+    },
+    "83": {
+      "reviewedSha256": "4e3d87237a3bf581c39c1e90aa85594f0e6972c2804b4331d89dc733d64cd362"
+    },
+    "84": {
+      "reviewedSha256": "94c2e639ac605e8498c8540ceafadca3d90f4c90ed7f2874ff6bcd56c3e9dd67"
+    },
+    "85": {
+      "reviewedSha256": "b8059b1586ff67b97b34ad8e071f795e1aef6f8608e2ae018e6e981256310056"
+    },
+    "86": {
+      "reviewedSha256": "6293f2ac77cae159d5091b5ef42cbde3497897155fee898d8cc80c8458caeb2e"
+    },
+    "87": {
+      "reviewedSha256": "786221a0c3d51c73f12af045b90cc94dafc22f965b3798c701d9a4b2e0db1a16"
+    },
+    "88": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "skip": "subscrito perdido na extração (O₂/HCO₃/PCO₂), mesma regra dos demais cadernos"
+    },
+    "89": {
+      "skip": "extração não separa o texto de apoio do comando (parágrafo único)"
+    },
+    "90": {
+      "skip": "linhas justificadas viram parágrafos de uma palavra na extração (estrutura não confere com o PDF)"
+    },
+    "91": {
+      "skip": "tabela achatada pelo pdftotext (com sobrescritos perdidos); não reproduzida"
+    },
+    "92": {
+      "reviewedSha256": "1f89710b6a1c9d475909bd696627b62ddd6636625a2c79a99e6848d250a137de"
+    },
+    "93": {
+      "reviewedSha256": "e7f1162e17543f7f0b8e736b739e1e682ca06fa226d5164354ae79f88b1f83db"
+    },
+    "94": {
+      "reviewedSha256": "d153b0eb8934f49aac5c6ca5a78fe02722bb111615a439257773758c9fbb66d9"
+    },
+    "95": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "6e5e8c121892ab7ffd086d543f23a5aae52a2d051902020fee69d369677100b8"
+    },
+    "96": {
+      "reviewedSha256": "384426e924a6d151a35ad8d24698b6061aafd02754d687bf84b9c77c6baaec86"
+    },
+    "97": {
+      "reviewedSha256": "da01f9c5fb9f6429585601371069f140aec015d5b84b3c1f0803ad86d1bf92f6"
+    },
+    "98": {
+      "reviewedSha256": "a86efe21f94b426276460e2c204a1c449317161d69d39190543e0538f71df30a"
+    },
+    "99": {
+      "reviewedSha256": "5a61cffacf2d9ed94707499adf7ec9186e594cac008fce68def22a35b0cb639c"
+    },
+    "100": {
+      "reviewedSha256": "991ecde8891b8f8659fe2c1f8bc79eb2272dcf85474d7a860483082cad826231"
+    }
+  }
+}

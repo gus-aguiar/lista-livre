@@ -246,3 +246,93 @@ test("quebras de parágrafo vêm do vão entre blocos do bbox, sem mudar palavra
     "Primeira estrofe\nsegue\n\nSegunda\nsem par",
   );
 });
+
+test("gabarito em grade: ENADE e Revalida, com anuladas", async () => {
+  const { parseGabaritoGrid } = await import("../scripts/import-encceja.mjs");
+  assert.deepEqual(
+    parseGabaritoGrid("Gabarito Definitivo\n 1  2   3\nC  A  ANULADO\n"),
+    { 1: "C", 2: "A", 3: null },
+  );
+  assert.deepEqual(
+    parseGabaritoGrid("Questão  21  22  23\n\nGabarito  C  B  -\n"),
+    { 21: "C", 22: "B", 23: null },
+  );
+  assert.throws(() => parseGabaritoGrid("nada"), /vazio/);
+});
+
+test("itens de lista ganham quebra de linha sem mudar o texto", async () => {
+  const { joinProse, toParagraphs } =
+    await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    joinProse(["Considere:", "• um", "item longo", "I. dois", "a) três"]),
+    "Considere:  \n• um item longo  \nI. dois  \na) três",
+  );
+  assert.equal(toParagraphs(["Uma linha", "outra"])[0].text, "Uma linha outra");
+});
+
+test("faixas: Formação Geral do ENADE com outra disciplina e sem curso", async () => {
+  const { disciplineFor } = await import("../scripts/import-encceja.mjs");
+  const cfg = {
+    discipline: "direito",
+    faixas: [{ de: 1, ate: 15, discipline: "formacao-geral", curso: null }],
+  };
+  assert.deepEqual(disciplineFor(cfg, 3), {
+    discipline: "formacao-geral",
+    curso: null,
+  });
+  assert.deepEqual(disciplineFor(cfg, 16), {
+    discipline: "direito",
+    curso: undefined,
+  });
+});
+
+test("questão discursiva encerra a anterior e não vira questão", () => {
+  const qs = splitQuestions([
+    {
+      page: 1,
+      text: "QUESTÃO 1\nTexto\nA a\nB b\nC c\nD d\nQUESTÃO DISCURSIVA 1\nRedija\nQUESTÃO 2\nOutro",
+    },
+  ]);
+  assert.deepEqual(
+    qs.map((q) => q.number),
+    [1, 2],
+  );
+  assert.ok(!qs[0].lines.includes("Redija"));
+});
+
+test("letras soltas do Revalida são reemparelhadas com os textos", async () => {
+  const { pairBareLetters } = await import("../scripts/import-encceja.mjs");
+  const lines = [
+    "Comando",
+    "",
+    "A",
+    "B",
+    "C",
+    "D",
+    "Um.",
+    "Dois.",
+    "Três.",
+    "Quatro.",
+  ];
+  assert.deepEqual(pairBareLetters(lines), [
+    "Comando",
+    "",
+    "A Um.",
+    "B Dois.",
+    "C Três.",
+    "D Quatro.",
+  ]);
+  // Texto de alternativa em mais de uma linha: não mexe.
+  const long = [
+    "A",
+    "B",
+    "C",
+    "D",
+    "Um",
+    "continua",
+    "Dois.",
+    "Três.",
+    "Quatro.",
+  ];
+  assert.deepEqual(pairBareLetters(long), long);
+});

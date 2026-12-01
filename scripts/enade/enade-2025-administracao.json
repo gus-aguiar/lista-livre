@@ -1,0 +1,407 @@
+{
+  "idPrefix": "enade-2025-administracao",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "administracao",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Administração"
+  },
+  "caderno": {
+    "nome": "Administração - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_administracao_PV_1.pdf",
+    "sha256": "5c5d5f577c5585497b51a12e1caca4b98b045eb7af6eac31fed50c8b6b9b0b1c"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_administracao_GB_1.pdf",
+    "sha256": "9f94afae064f2384dd4b2a5b5019e0adff398a895ae7722bd226a0c7e4d8e791",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 667,
+    "width": 637,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "492b4550bf53250b02de7dfc572847f61114445ee0519ce37648ad8c03676758"
+    },
+    "2": {
+      "titleLines": 1,
+      "reviewedSha256": "07bca3b15f31b2397926c3eec7b71fe1f5d396a42159ec7b868a9586e6b0b1aa"
+    },
+    "3": {
+      "reviewedSha256": "961eaa880809e8bcff7b42b66a834833f9b69e4dc582ca79b12d78a19d49705d"
+    },
+    "4": {
+      "reviewedSha256": "330aea55d37678ea2fbf683a9faefde888bfd6b6d6c5bc780c997e3829444b69"
+    },
+    "5": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b0799bddc170faee7596f4f71db4a39228bb50e8dfa5e49cf986eaa39763e3d3"
+    },
+    "6": {
+      "skip": "extração do pdftotext perde o hífen da URL do crédito na quebra de linha (associado-a-45%)"
+    },
+    "7": {
+      "reviewedSha256": "ecc5df5e11d5bc7899955402b1ca7b472b937b9b535ca4d2e0335c835d2cfe86"
+    },
+    "8": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://gq.globo.com/cultura/. Acesso em: 9 jun. 2025 (adaptado).",
+      "reviewedSha256": "1c4e398c53c84fb8f69d006ef703263552819d02a4494beb01f56a44f264f44d"
+    },
+    "9": {
+      "titleLines": 1,
+      "figure": true,
+      "figureThirdParty": "UNICEF. Pobreza multidimensional na infância e adolescência no Brasil, 2017-2025. Brasília: Unicef, 2025, p. 40. Disponível em: https://www.unicef.org/brazil/. Acesso em: 20 maio 2025 (adaptado).",
+      "reviewedSha256": "9c6e4d4d0b33f7a8d4aaf8e8be1e6e61e22910df26865d069287c0c2eb605128"
+    },
+    "10": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1e28cd023ead9776cdd383c1c8f17fe09490f8ab0a32d089de6efdcadf2f47bf"
+    },
+    "11": {
+      "reviewedSha256": "8fae59d507577561867df77e3e3adf1300ba036335111fb70f26396c4ff6cf73"
+    },
+    "12": {
+      "reviewedSha256": "078158cb3152a4ed0a906abb9e67c16610416f577581dc7cdccd23e5822748f1"
+    },
+    "13": {
+      "reviewedSha256": "754348bb2e249571160484c1d540e606cb014d17494e61e393a32b8a0644562d"
+    },
+    "14": {
+      "skip": "extração do pdftotext perde o hífen da URL do crédito na quebra de linha (com-deficiencia)"
+    },
+    "15": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "IBGE. Dados de Esgotamento Sanitário. Censo 2022. Dados de Mortalidade Infantil, Ministério da Saúde/SVS. Sistema de Informações sobre Mortalidade (SIM), 2022 (adaptado).",
+      "reviewedSha256": "4b9e2578b960b8d4621945315538c3add4606bc8b6a7d0a9909d781a4d3f1475"
+    },
+    "16": {
+      "reviewedSha256": "ec122e492599caca383f6af62a4c5738d5d721658a2aa4accd89e12aa77fbf61"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "857c5ab18aad9dc807ab80744c2eb1249cf67d04c4e813a05cac3cbf31d7861c"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d0a29dece7321be81472acc6575bfe4fa81b1314dd7fc715abfd2e66d8989d55"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "21e35cc0d98fa20b272603d030d295749569e22858d6a017403a70b18893ccc1"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "56c252637eeee55e6aed46aee5f642040f1e57718386179726cdab15e4e0f5f7"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6dde685b90671bbdded2c31d9d754611081cc877ce854b9e3ad369b15255f968"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "ec3d0443a97a3f9c9ed3478f64476bf302829aaed843c490a92cdb78f7fd4ae1"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "98c30fd837c694dd2191971a54356342d62c979780576ddcd94df6bc69ff097c"
+    },
+    "24": {
+      "reviewedSha256": "2af273f3a7c6bb7853532dadd88b0bf53df5cbc2a35002d1142ad0c66395a4a2"
+    },
+    "25": {
+      "figures": [
+        {
+          "page": 23,
+          "x": 100,
+          "y": 517,
+          "w": 437,
+          "h": 91
+        }
+      ],
+      "dropLineHashes": [
+        "b46a4fcc9a4f8bfd",
+        "42480296b1feb98b",
+        "d15f6669ee49ff79",
+        "43bbba906538a602",
+        "820f0fad5264bbfb",
+        "061b79e9d851a679",
+        "796702860e12bdd2",
+        "15a6b59844c46acf",
+        "89f4b60fa027357a",
+        "aea6995618000129"
+      ],
+      "reviewedSha256": "f327a6b1c851fd7073059c255c52b26aa6e59de98ae02f7f0f6a4a0d39d3d4ef"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "fc2322284e4ae1a84b245f436ece2906766dde4467fdbe8db7fbe5aff03d5773"
+    },
+    "27": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6877b3e578418427c02000ab51658f1d24bd9b15a6969e9a03cf2f350580ea34"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "9ab0e9ad9112a8029b3cba3686dc237dd32d553a001a88e186fbef0ca9349d82"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6b325f25a5caa595da196c1881fc74d7a73c6f8c4f4885f532929b97ff2dc3f3"
+    },
+    "30": {
+      "reviewedSha256": "2cd5acde81c46e5eb60e0a7fc7b349db834d860b53d0d766043e1d2a7df5fcf4"
+    },
+    "31": {
+      "reviewedSha256": "d20c194a0a79e8498cf817142a54daec2c31a32e01aa26fbd07c990b3e10ea6e"
+    },
+    "32": {
+      "figures": [
+        {
+          "page": 29,
+          "x": 129,
+          "y": 189,
+          "w": 379,
+          "h": 143
+        }
+      ],
+      "dropLineHashes": [
+        "46332f9d834ef8dd",
+        "3d06bebb99508eda",
+        "3325e02905e40cae",
+        "051c48c9187a60d4",
+        "f39d06c6400d9193",
+        "39753c7123b42860",
+        "2311c29b185ece15",
+        "7d3caadf1eeb01f7",
+        "c8ce538bb78ac074",
+        "a34b0de2bdf74894",
+        "90e350f9c9c03179",
+        "8dcd847095b2a66b",
+        "02cdd78d5dbc22a2",
+        "bcdff3e6b06b78bd",
+        "02cdd78d5dbc22a2",
+        "dca13cfae372649e",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "75f9cb04ad9f617d58dceb56a17f58ae07060c2bf35b0862fd0dff51d7eca2f0"
+    },
+    "33": {
+      "reviewedSha256": "a36ab70d5a929674d1c2b46ef431b06ca3f6e482f1e030aabe2a229c97cbbb45"
+    },
+    "34": {
+      "reviewedSha256": "bbf3ec8838f1e807e4a496aaf4b4b61b6d8b3917bb8fef714ad224cc1c60a70a"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1c51fd0b5e8965ce961bdaf71aa84507802f9efad2ec9831fc556bede94b613a"
+    },
+    "36": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "76fea2f565fca647a10856c59fc04d7e3de01bb28ebcfb6b5bda8f7b0512c193"
+    },
+    "37": {
+      "figures": [
+        {
+          "page": 33,
+          "x": 185,
+          "y": 232,
+          "w": 263,
+          "h": 107
+        }
+      ],
+      "dropLineHashes": [
+        "46332f9d834ef8dd",
+        "96bc0ece1f0942b7",
+        "8597a9b08e910642",
+        "44f641e3be28f10a",
+        "ebddcc6f04e1c9df",
+        "9acde80705ba8941",
+        "5a166edeef4ab62a",
+        "e6a3cf06c5466265",
+        "e7b0bd7304ed1f05",
+        "1e68d7c6107cf40a",
+        "4919c0fad30b7194",
+        "4919c0fad30b7194"
+      ],
+      "reviewedSha256": "c319eacd15f2c3a578c16d05244f5cdee4805fc0432d5d4e1b5526d41f42245b"
+    },
+    "38": {
+      "reviewedSha256": "c9ace9af4437a041212e27d4e8c950620b4613fbe9c4c192d32e5806932c503f"
+    },
+    "39": {
+      "figures": [
+        {
+          "page": 34,
+          "x": 69,
+          "y": 189,
+          "w": 506,
+          "h": 105
+        }
+      ],
+      "dropLineHashes": [
+        "1322ff5dab6d43ea",
+        "c3a7b6e5139f82ba",
+        "da52bb86680ff31b",
+        "b79530ac7caf658b",
+        "ccb244688314d11b",
+        "9e8b5d42691ce6f0",
+        "ad57366865126e55",
+        "6c9daf5cc57cad98",
+        "55f886c15ad8e038",
+        "46ca644978ebffab",
+        "9e8b5d42691ce6f0",
+        "ad57366865126e55",
+        "6c9daf5cc57cad98",
+        "a33ff3d4ba1b5351",
+        "46ca644978ebffab",
+        "9e8b5d42691ce6f0",
+        "ad57366865126e55",
+        "6c9daf5cc57cad98",
+        "ccb244688314d11b",
+        "7b69759630f869f2",
+        "46ca644978ebffab",
+        "dbae772db29058a8",
+        "46ca644978ebffab",
+        "2abaca4911e68fa9",
+        "9e8b5d42691ce6f0",
+        "704eacbfa30c908b",
+        "9e8b5d42691ce6f0",
+        "f8ab99315c1b9cb2",
+        "f0fed4f6e39c57b9",
+        "ad57366865126e55",
+        "9e8b5d42691ce6f0",
+        "c0c3c78d04d36930",
+        "9bdb2af6799204a2",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "2e1fef25620e3dc1807e872a493f64e2785168a5982b5a567dd542638d1e36dd"
+    },
+    "40": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d5efb83f23336a3807148b1cf8adaf97b5df1e1d70b55447755997a8f1c6d1b0"
+    },
+    "41": {
+      "figures": [
+        {
+          "page": 36,
+          "x": 62,
+          "y": 187,
+          "w": 512,
+          "h": 412
+        }
+      ],
+      "reviewedSha256": "fd1eb6fd4c7be9a47ebc83210f75348cba72cd7f08565359a84fa212eee853c0"
+    },
+    "42": {
+      "reviewedSha256": "147ac8117d64b4b58f018ce4835b5734a4030ffccc417712725f46faa928dafc"
+    },
+    "43": {
+      "reviewedSha256": "e999a23f8c6284872138f18c6fdbf40b888a5a9390c948c2600b0f91d7733086"
+    },
+    "44": {
+      "reviewedSha256": "6a1662e97d7965a308a2f4e3ff405d9e409aac9359711b382361e12f570f73c9"
+    },
+    "45": {
+      "figures": [
+        {
+          "page": 39,
+          "x": 62,
+          "y": 427,
+          "w": 514,
+          "h": 123
+        }
+      ],
+      "dropLineHashes": [
+        "91449e388cc46929",
+        "492d31534e1935df",
+        "1161a482d3e06dec",
+        "fcb5f40df9be6bae",
+        "4b68ab3847feda7d",
+        "18f5384d58bcb1bb",
+        "bbeebd879e1dff69",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "ef2d127de37b942b",
+        "4e07408562bedb8b",
+        "ef0a622c30a96a0b",
+        "1d245549cfb3e8b5",
+        "c82ee52b7cbaf971",
+        "3b39f0141a683a8b",
+        "04a2e370e9edad03",
+        "d3929e739b420dbb",
+        "d9df9f4903fbaf97",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "4b227777d4dd1fc6",
+        "4b227777d4dd1fc6",
+        "4b227777d4dd1fc6",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "4e07408562bedb8b",
+        "ef2d127de37b942b",
+        "ef2d127de37b942b",
+        "d4735e3a265e16ee"
+      ],
+      "reviewedSha256": "196809405b9ecd2b0d9bdb267bf026a278abd9fee4955f5e0386a16f083d2227"
+    }
+  }
+}

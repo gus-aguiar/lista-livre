@@ -1,0 +1,281 @@
+{
+  "idPrefix": "enade-2025-design",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "design",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Design"
+  },
+  "caderno": {
+    "nome": "Design - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_design_PV_1.pdf",
+    "sha256": "b2f9255fb8967e78c7ff975b02096e3188d6404b6de7df163c5cf1e70d932f33"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_design_GB_1.pdf",
+    "sha256": "d35b8e274b0d18000ff87552c738c76f87c894c147ab15c09dd13b97067b5314",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 667,
+    "width": 636,
+    "columnSplit": 320
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total",
+    "40": "largura-total",
+    "41": "largura-total",
+    "42": "largura-total",
+    "43": "largura-total",
+    "44": "largura-total",
+    "45": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://gauchazh.clicrbs.com.br. Acesso em: 20 jul. 2025 (adaptado).",
+      "reviewedSha256": "5d09cb704ba5a1d9ac7d2e8e899ce51ae47819b0e2dc4ecf2b87594b48efa282"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "BRENDLER, C. F; TEIXEIRA, F. G.; PIZZATO, G. Z. de A. HERIP - Modelo Humano Digital Paramétrico para análise ergonômica virtual do projeto de produto. Human Factors in Design, Florianópolis, v. 9, n. 18, p. 97–125, 2020 (adaptado).",
+      "reviewedSha256": "56bf2ce2b1a77c56d7a0553a8c74b4137f6335feaf8cd11ea073c2c937864359"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "titleLines": 5,
+      "reviewedSha256": "0e9ba376769edf9ca0b0b8d1838c2a6c949b340369fba81d1a6765509215ca47"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://revistaamazonia.com.br. Acesso em: 24 jun. 2025 (adaptado).",
+      "reviewedSha256": "0b3edc2658303aa8b3f09c58482b28289d83b21801c73d64e61c1d0298b99c2a"
+    },
+    "20": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.proeza.org.br. Acesso em: 20 jun. 2025.",
+      "reviewedSha256": "7c35d275fb88d224ca613a34e512859501dd53a1b91103d88d786aae0eb4d983"
+    },
+    "21": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://designersbrasileiros.com.br. Acesso em: 27 ago. 2025.",
+      "reviewedSha256": "77079602bcc6197bebb0e42f03a6216cad06c21a5fd76062b7e746d35cce28ed"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "24c5b674a1713e472c0c9b203a2eedec023abb4e7d2add863f8562fa658947b8"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2cabde41d682b4e964adf52623f63426b5d6eb4dee3b47955db8cfb4f0c44e1b"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "titleLines": 3,
+      "reviewedSha256": "9a8415df278acbf16836d368878a2d024fc98b18b1a34dc0f59f86c2ff4bc125"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "c27c096d916967a796272b5bde6972516a3381011cfc3646dc0e796894358fd6"
+    },
+    "26": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.archdaily.com.br. Acesso em: 20 jun. 2025.",
+      "reviewedSha256": "f32887f6440d98b62cd08db6024442bc93ad2e080b8e73311ab8081fd9213ef5"
+    },
+    "27": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: http://dx.doi.org/10.5700/rausp1012. Acesso em: 27 ago. 2025 (adaptado).",
+      "reviewedSha256": "f04062ece131c9d5e59d7133d401b697d9759e28f5dfe7447797dffc9b441c89"
+    },
+    "28": {
+      "reviewedSha256": "020293972c1ab809714f7699c4ca00454aa5dd3622a1ed2ff92a27675d593c33"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "titleLines": 3,
+      "reviewedSha256": "53a37b0cf0ab4fcf7a45e38ac4738404363c8b5d4ae926aeca51a1d66115d6ae"
+    },
+    "30": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.cbd.org.br. Acesso em: 20 jun. 2025.",
+      "reviewedSha256": "58af606f690bf8491ddeea24b9cb3b90ad875f4fc6c24c0fb7a64b90bd24915f"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://side-gallery.com. Acesso em: 9 jun. 2025.",
+      "reviewedSha256": "bfb0e8a37a600207f4614c7d660c9e40220424ea8163e0dc219606d4c883a9fb"
+    },
+    "32": {
+      "figure": true,
+      "figureThirdParty": "Cartaz do filme Deus e o Diabo na Terra do Sol, 1964. Designer Rogério Duarte (1939-2016). / Capa do primeiro álbum de Caetano Veloso, 1968. Designer Rogério Duarte (1939-2016).",
+      "reviewedSha256": "f5b67c2f44ea7d04fb477365be1b8b0ec914c832f1566886ac86b4a7ef30f93d"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Figuras 1–4: Disponível em: www.vitruvius.com.br/revistas/read/minhacidade; https://www.orelhao.arq/imagens; https://teoriadodesign.com/georgia-hauner-2/; https://teoriadodesign.com/emilie-chamie/. Acesso em: 25 ago. 2025.",
+      "reviewedSha256": "7745ac0b4f778d190eb31bae5a8da896c66692bb448c7360b07af884dea019a9"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "c7d60da17f34d81583324fc2c382440cb437cade0132ba73c1a8315c0ca139c1"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6e0d77c54e372270ced0a0828f64deaa92cc92d4df2de4ada407f75c510dce97"
+    },
+    "36": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: influxoportal.com. Acesso em: 24 jun. 2025.",
+      "reviewedSha256": "d934b75fdba1b15946eb162547418fb7781f3bd21263621579378a032e693a98"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "titleLines": 3,
+      "reviewedSha256": "99d76c89665a0a4daafc9213d994948f12a4ee121ab84c0ae527e99585badb1f"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "MIMO DESIGN. Ambientes Decorados. Disponível em: https://www.mimodsn.com.br. Acesso em: 17 jun. 2025.",
+      "reviewedSha256": "4c6a1f2c5a23c1b02e415c8b75b0489a974e36020ff377cf42d46c9abc26c4e3"
+    },
+    "39": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.stylourbano.com.br. Acesso em: 17 jun. 2025.",
+      "reviewedSha256": "fd6240b99ad8cb6e8beacafd6238c41fe209b18e8f769a4c7a59b56ea489c112"
+    },
+    "40": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d4aa0ca82d1601e9a9a953e43d4fd4d476f631ed3b37b47b7d0c280f18145438"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: emejr.com.br. Acesso em: 29 jun. 2025.",
+      "reviewedSha256": "dbcc44dd1d1e136c6770e20cfe440f57bd53e998fcda8fe228afbd45e1d9565c"
+    },
+    "42": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.handtalk.me/br. Acesso em: 20 jun. 2025.",
+      "reviewedSha256": "5268ca163e2e9cd91e479c2e1457d93f494cddbc90792c329a9b1a054071f092"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://projetoafro.com. Acesso em: 27 ago. 2025.",
+      "reviewedSha256": "3676c7d3ca53f97c7e7ffedb6d3b31e80180b4216a8c29069b491daa1c8b30bf"
+    },
+    "44": {
+      "figure": true,
+      "figureThirdParty": "TOZZI C. Luta. Acrílica sobre aglomerado, 1101 cm × 1104 cm. Acervo: Museu de Arte Moderna de São Paulo. Disponível em: https://gilmarinho.com. Acesso em: 27 ago. 2025.",
+      "reviewedSha256": "a96377b724696960e25e3f93460ed2c97cfffe67f9c0d0e88ab101a9fef13a9e"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "titleLines": 6,
+      "reviewedSha256": "d43fb52300a21d191cd87aa9dba8ed4d8f63a10324d938fb3314c8af2c018d53"
+    }
+  }
+}

@@ -1,4 +1,5 @@
-// Prova de conceito: transcrição literal de um caderno do ENCCEJA (INEP).
+// Transcrição literal de cadernos do INEP (ENCCEJA, ENADE, Revalida). O
+// exame vem de `config.exame` (padrão: ENCCEJA).
 // Licença do INEP: CC BY-ND 3.0, então o texto não pode ser alterado e exige
 // atribuição. O resultado fica fora do Git (data/sources/) e não é carregado
 // pelo app. Ver docs/FONTES-PUBLICAS-GOVERNO.md.
@@ -18,6 +19,9 @@ const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 export const lineHash = (line) => sha256(line.trim()).slice(0, 16);
 const BARCODE = /^\*[A-Za-z0-9]+\*$/;
 const HEADER = /^QUESTÃO (\d+)$/;
+// Questão discursiva (ENADE/Revalida) não tem alternativas: encerra a questão
+// anterior e é descartada.
+const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // Fim de enunciado de apoio: referência bibliográfica ou de site.
 const CREDIT_START =
   /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
@@ -34,7 +38,8 @@ export function splitQuestions(pages) {
       const line = raw.trimEnd();
       if (BARCODE.test(line.trim())) continue;
       const header = line.trim().match(HEADER);
-      if (header) {
+      if (DISCURSIVE.test(line.trim())) current = null;
+      else if (header) {
         current = { number: Number(header[1]), page, lines: [] };
         questions.push(current);
       } else if (current) current.lines.push(line.trim());
@@ -68,6 +73,34 @@ export function splitAlternatives(lines, letters = ["A", "B", "C", "D"]) {
 
 // Blocos separados por linha em branco viram parágrafos. Prosa é unida com
 // espaço (só quebra de linha do diagramador); verso mantém as quebras.
+// Itens de lista (•, ▪, –, I., II., a)) começam linha nova dentro do
+// parágrafo (quebra de linha do Markdown); o texto não muda.
+export const LIST_ITEM =
+  /^(?:[•▪●◦–]\s|[IVX]{1,4}[.)]\s|[IVX]{1,4}\s[–-]\s|[a-e]\)\s)/;
+export const joinProse = (lines) =>
+  lines.reduce(
+    (text, line, i) =>
+      i === 0 ? line : text + (LIST_ITEM.test(line) ? "  \n" : " ") + line,
+    "",
+  );
+
+// Revalida: alternativas curtas saem com as letras em linhas próprias antes
+// dos textos ("A", "B", "C", "D", "texto A", ...). Com uma linha por
+// alternativa, reemparelha letra e texto; só reordena, nenhum token muda.
+export function pairBareLetters(lines, letters = ["A", "B", "C", "D"]) {
+  const filled = lines.map((l, i) => [l, i]).filter(([l]) => l);
+  for (let k = 0; k + letters.length <= filled.length; k++) {
+    if (!letters.every((L, j) => filled[k + j][0] === L)) continue;
+    const texts = filled.slice(k + letters.length);
+    if (texts.length !== letters.length) return lines;
+    return [
+      ...lines.slice(0, filled[k][1]),
+      ...letters.map((L, j) => `${L} ${texts[j][0]}`),
+    ];
+  }
+  return lines;
+}
+
 export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
   // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
   // (título, ou texto de apoio colado ao comando). Conta-se no corpo inteiro,
@@ -99,12 +132,41 @@ export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
     if (main.length)
       paragraphs.push({
         kind: "text",
-        text: verse && !command ? main.join("  \n") : main.join(" "),
+        text: verse && !command ? main.join("  \n") : joinProse(main),
       });
     if (credit.length)
       paragraphs.push({ kind: "credit", text: credit.join(" ") });
   });
   return paragraphs;
+}
+
+// Gabarito em grade (ENADE: linha de números, linha de letras; Revalida:
+// "Questão 1 2 ..." / "Gabarito B A ..."). "-", "*", "X" e ANULAD* = anulada.
+const ANNULLED = /^(?:-|–|—|\u0336|\*|X|ANULAD[AO])$/i;
+export function parseGabaritoGrid(text) {
+  const answers = {};
+  const rows = text
+    .split("\n")
+    .map((l) =>
+      l
+        .trim()
+        .replace(/^(Questão|Gabarito)\s+/i, "")
+        .split(/\s+/),
+    )
+    .filter((t) => t[0]);
+  for (let i = 0; i + 1 < rows.length; i++) {
+    const nums = rows[i];
+    if (!nums.every((t) => /^\d{1,3}$/.test(t))) continue;
+    const letters = rows[i + 1];
+    if (letters.length !== nums.length) continue;
+    if (!letters.every((t) => /^[A-E]$/.test(t) || ANNULLED.test(t))) continue;
+    nums.forEach((n, k) => {
+      answers[Number(n)] = /^[A-E]$/.test(letters[k]) ? letters[k] : null;
+    });
+    i++;
+  }
+  if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
+  return answers;
 }
 
 export function parseGabarito(text) {
@@ -134,7 +196,31 @@ const squash = (text) => text.normalize("NFC").replace(/\s+/g, "");
 export const containsRun = (haystack, needle) =>
   squash(haystack).includes(squash(needle));
 
+export const ENCCEJA = {
+  nome: "ENCCEJA",
+  source: "inep-encceja",
+  kind: "certificacao",
+  curso: null,
+};
+export const exame = (config) => ({ ...ENCCEJA, ...config.exame });
+
+// Faixas de questões com outra disciplina (ex.: Formação Geral do ENADE,
+// comum a todos os cursos): [{ "de": 1, "ate": 15, "discipline": "formacao-geral" }].
+export function disciplineFor(config, number) {
+  const range = (config.faixas || []).find(
+    (f) => number >= f.de && number <= f.ate,
+  );
+  return range
+    ? { discipline: range.discipline, curso: range.curso ?? null }
+    : { discipline: config.discipline, curso: undefined };
+}
+
 export function buildQuestion(raw, { config, answers, retrievedAt }) {
+  const faixa = disciplineFor(config, raw.number);
+  const ex = {
+    ...exame(config),
+    ...(faixa.curso !== undefined && { curso: faixa.curso }),
+  };
   const review = config.questions?.[raw.number] || {};
   // Cada hash listado remove uma linha; rótulo repetido na figura (ex.: "N"
   // duas vezes) entra repetido na lista.
@@ -153,7 +239,10 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     throw new Error(
       `Questão ${raw.number}: ${dropped} linhas de figura removidas, esperado ${expectedDrop}.`,
     );
-  const { body, alternatives } = splitAlternatives(lines);
+  // A conferência de literalidade usa as linhas já reemparelhadas (mesmos
+  // tokens, ordem de leitura do caderno).
+  const paired = pairBareLetters(lines, config.letters);
+  const { body, alternatives } = splitAlternatives(paired, config.letters);
   const paragraphs = toParagraphs(body, {
     verse: review.verse,
     titleLines: review.titleLines,
@@ -169,7 +258,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     ...paragraphs.map((p) => p.text),
     ...alternatives.flatMap((a) => [a.letter, a.text]),
   ].join("\n");
-  const check = fidelity(transcribed, lines);
+  const check = fidelity(transcribed, paired);
   if (!check.ok)
     throw new Error(
       `Questão ${raw.number} não é literal no token ${check.at}: "${check.got}" ≠ "${check.expected}".`,
@@ -181,7 +270,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const figures = (review.figures || []).map((box, k) => ({
     ...box,
     page: box.page ?? raw.page,
-    url: `/media/encceja/${config.idPrefix}-${raw.number}-${k + 1}.png`,
+    url: `/media/${ex.source.replace(/^inep-/, "")}/${config.idPrefix}-${raw.number}-${k + 1}.png`,
   }));
   if (review.figure && !figures.length)
     warnings.push(
@@ -193,10 +282,10 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const pdfUrl = `${config.caderno.url}#page=${raw.page}`;
   return {
     id: `${config.idPrefix}-${raw.number}`,
-    title: `Questão ${raw.number} - ENCCEJA ${config.edicao}`,
+    title: `Questão ${raw.number} - ${ex.nome} ${config.edicao}`,
     year: config.edicao,
     index: raw.number,
-    discipline: config.discipline,
+    discipline: faixa.discipline,
     context: context.map((p) => p.text).join("\n\n"),
     alternativesIntroduction: intro.text,
     alternatives: alternatives.map((a) => ({
@@ -206,22 +295,22 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     })),
     files: figures.map((f) => f.url),
     figures,
-    tags: [config.discipline, "encceja"],
+    tags: [faixa.discipline, ex.nome.toLowerCase()],
     sourceUrl: pdfUrl,
     language: null,
     qualityWarnings: warnings,
-    source: "inep-encceja",
+    source: ex.source,
     exam: {
-      kind: "certificacao",
+      kind: ex.kind,
       banca: "INEP",
       orgao:
         "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
-      nome: "ENCCEJA",
+      nome: ex.nome,
       edicao: config.edicao,
       aplicacao: config.aplicacao,
       nivel: config.nivel,
       caderno: config.caderno.nome,
-      curso: null,
+      curso: ex.curso,
       cargo: null,
     },
     number: raw.number,
@@ -251,7 +340,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     rights: {
       basis: "licenca:CC-BY-ND-3.0",
       licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
-      attribution: `INEP. ENCCEJA ${config.edicao}, ${config.caderno.nome}, questão ${raw.number}. ${config.caderno.url}`,
+      attribution: `INEP. ${ex.nome} ${config.edicao}, ${config.caderno.nome}, questão ${raw.number}. ${config.caderno.url}`,
       // Material de terceiros não é coberto pela licença do INEP.
       thirdPartyExcerpts: paragraphs
         .filter((p) => p.kind === "credit")
@@ -306,55 +395,72 @@ export function renderFigure(file, { page, x, y, w, h }, target) {
 }
 
 // O modo texto do pdftotext não marca a separação entre parágrafos e
-// estrofes. O -bbox-layout traz cada bloco com sua posição: um vão vertical
-// maior que PARAGRAPH_GAP pontos entre blocos é quebra de parágrafo.
+// estrofes. O -bbox-layout traz cada bloco com sua posição: há quebra quando o
+// vão até o bloco anterior passa do limiar da coluna, max(PARAGRAPH_GAP,
+// 1,6 × vão típico entre linhas + 1). O vão típico é a mediana da entrelinha
+// dentro dos blocos; ele se adapta a cadernos de entrelinha mais folgada
+// (Revalida), onde cada linha vira um bloco.
 export const PARAGRAPH_GAP = 3;
 const entity = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const unescape = (t) =>
   t.replace(/&(amp|lt|gt|quot|apos);/g, (_, e) => entity[e]);
+const median = (v) => {
+  const s = [...v].sort((a, b) => a - b);
+  return s.length ? s[Math.floor((s.length - 1) / 2)] : 0;
+};
 
-// Linhas do -bbox-layout, marcando as que abrem parágrafo (primeira linha de
-// um bloco separado do anterior por um vão maior que PARAGRAPH_GAP). O
-// -bbox-layout ignora o recorte (-x/-y/-W/-H) e devolve a página inteira, então
-// só entram as palavras que tocam `box`.
+// Linhas do -bbox-layout, marcando as que abrem parágrafo. O -bbox-layout
+// ignora o recorte (-x/-y/-W/-H) e devolve a página inteira, então só entram
+// as palavras que tocam `box`.
 export function bboxLines(xml, box) {
   const inside = (x0, y0, x1, y1) =>
     !box ||
     (x1 > box.x && x0 < box.x + box.w && y1 > box.y && y0 < box.y + box.h);
   const lines = [];
-  let prevBottom = null;
-  let block = null;
+  let blockStart = false;
   let line = null;
   for (const m of xml.matchAll(
     /<block[^>]*>|<line[^>]*>|<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g,
   )) {
     if (m[0].startsWith("<block")) {
-      if (block?.bottom != null) prevBottom = block.bottom;
-      block = { bottom: null, started: false };
+      blockStart = true;
       line = null;
     } else if (m[0].startsWith("<line")) line = null;
     else {
       const [x0, y0, x1, y1] = m.slice(1, 5).map(Number);
       if (!inside(x0, y0, x1, y1)) continue;
       if (!line) {
-        line = {
-          words: [],
-          breakBefore:
-            !block.started &&
-            prevBottom !== null &&
-            y0 - prevBottom > PARAGRAPH_GAP,
-        };
-        block.started = true;
+        line = { words: [], top: y0, bottom: y1, blockStart };
+        blockStart = false;
         lines.push(line);
       }
       line.words.push(unescape(m[5]).normalize("NFC"));
-      block.bottom = Math.max(block.bottom ?? y1, y1);
+      line.top = Math.min(line.top, y0);
+      line.bottom = Math.max(line.bottom, y1);
     }
   }
-  return lines.map((l) => ({
-    key: l.words.join(" "),
-    breakBefore: l.breakBefore,
+  // Vão típico = entrelinha dentro de um mesmo bloco; se os blocos têm uma
+  // linha só (Revalida), usa todos os vãos.
+  const gaps = lines.slice(1).map((l, i) => ({
+    g: l.top - lines[i].bottom,
+    inner: !l.blockStart,
   }));
+  const usable = gaps.filter(({ g }) => g > -5 && g < 20);
+  const inner = usable.filter((x) => x.inner);
+  const typical = Math.max(
+    0,
+    median((inner.length >= 3 ? inner : usable).map((x) => x.g)),
+  );
+  const limit = Math.max(PARAGRAPH_GAP, 1.6 * typical + 1);
+  // O vão de um bloco é medido até o fundo mais baixo já visto, para palavra
+  // solta de linha justificada (bloco próprio, vão negativo) não contar.
+  let lowest = null;
+  return lines.map((l) => {
+    const breakBefore =
+      l.blockStart && lowest !== null && l.top - lowest > limit;
+    lowest = Math.max(lowest ?? l.bottom, l.bottom);
+    return { key: l.words.join(" "), breakBefore };
+  });
 }
 
 // Insere linha em branco antes das linhas que abrem parágrafo. Só acrescenta
@@ -470,7 +576,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         await download(config[key].url, config[key].sha256),
       );
     }
-    const answers = parseGabarito(pdftotext(files.gabarito, ["-layout"]));
+    const gabaritoText = pdftotext(files.gabarito, ["-layout"]);
+    const answers =
+      config.gabarito.formato === "grade"
+        ? parseGabaritoGrid(gabaritoText)
+        : parseGabarito(gabaritoText);
     const raws = splitQuestions(extractPages(files.caderno, config));
     const expected = config.expectedNumbers;
     const numbers = raws.map((q) => q.number);
@@ -502,7 +612,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         "-f",
         String(item.provenance.page),
         "-l",
-        String(item.provenance.page),
+        // Questão pode continuar na página seguinte.
+        String(item.provenance.page + 1),
       ]);
       const parts = [
         ...item.context.split("\n\n"),
@@ -534,13 +645,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           `Questão ${item.number}: texto difere do revisado (${reviewed || "sem revisão"}). Revise contra o PDF e atualize reviewedSha256.`,
         );
     }
-    const media = path.join(root, "data/media/encceja");
-    await mkdir(media, { recursive: true });
     for (const item of items)
-      for (const f of item.status === "revisado" ? item.figures : [])
+      for (const f of item.status === "revisado" ? item.figures : []) {
+        await mkdir(path.dirname(path.join(root, "data", f.url)), {
+          recursive: true,
+        });
         renderFigure(files.caderno, f, path.join(root, "data", f.url));
+      }
     const output = {
-      source: "inep-encceja",
+      source: exame(config).source,
       edicao: config.edicao,
       caderno: config.caderno,
       gabarito: config.gabarito,

@@ -112,3 +112,33 @@ CC BY-ND permite copiar e redistribuir o texto literal, inclusive com fim comerc
 Por caderno, o campo `foraDoAcervo` de `data/sources/<idPrefix>.json` lista número, status e motivo.
 
 **Parágrafos e estrofes:** o modo texto do pdftotext não marca a separação entre parágrafos. O importador lê também o `-bbox-layout` e insere a quebra quando há vão vertical maior que 3 pt entre blocos; só acrescenta linhas em branco, então palavras, ordem e `reviewedSha256` não mudam. `titleLines` conta as N primeiras linhas não vazias do corpo. **Limites conhecidos:** parágrafos marcados só por recuo, sem vão, e listas com marcador (•) continuam corridos. O padrão de crédito não reconhece "SOBRENOME JR., X." nem nomes com "E" isolado; essas questões foram excluídas.
+
+## ENADE 2025 e Revalida (2026-12-01)
+
+O mesmo importador (`scripts/import-encceja.mjs`, `npm run import:inep`) cobre ENADE e Revalida, com `config.exame` (nome, `source`, tipo, curso), `faixas` (Formação Geral) e gabarito em grade (`gabarito.formato: "grade"`). As mesmas regras de literalidade, figura do INEP, figura de terceiros e `skip` valem para os três exames.
+
+| Exame      | Cadernos                                                             | No acervo  | Observações                                                                                                                                                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENADE 2025 | 17 cursos, versão 1 de cada caderno (as versões 2 a 5 só embaralham) | 409        | A Formação Geral é revisada uma vez: a do bacharelado no caderno de Administração, a do tecnólogo no de Gestão de RH. Nos outros cursos ela fica com `skip`; conferi que o texto é idêntico (hash) nos 15 cadernos. `build-bank` deduplica por texto. Discursivas ficam fora. |
+| Revalida   | 2024/1, 2024/2 e 2025/1, prova objetiva, gabarito definitivo         | 217 de 300 | 2025/2 fica fora porque só tem gabarito preliminar. As anuladas entram com aviso.                                                                                                                                                                                             |
+
+**Principais motivos de exclusão:**
+
+- hífen de fim de linha perdido em palavra composta ou URL de crédito (o pdftotext junta as partes);
+- índices, expoentes e frações perdidos;
+- linhas justificadas extraídas palavra a palavra;
+- alternativas em imagem;
+- tabelas achatadas que não foram convertidas em figura.
+
+O motivo de cada questão fica em `foraDoAcervo`.
+
+**Próximos:** ENADE 2023 (35 cadernos) e edições anteriores.
+
+## Busca em datasets públicos (2026-12-01)
+
+Busquei em Hugging Face, GitHub e Kaggle (API pública). **Nenhum dataset tem licença válida do dono da prova além do INEP.**
+
+- **Fora:** BLUEX (Fuvest e Unicamp), datasets de OAB/FGV, POSCOMP/SBC e "concursos". A licença declarada (CC BY, MIT, CC0) não vale porque quem publicou não é o dono da prova.
+- **Só repetem o INEP:** os datasets de ENEM e ENADE (maritaca-ai/enem, ENEM-VL no Kaggle). Melhor importar direto do PDF oficial.
+- **Só para conferir gabarito:** o ENEM Official Answer Keys (Kaggle, CC0) e os microdados do ENCCEJA 2022.
+- **Decisão do Gustavo:** pedido formal de licença à SBC para o POSCOMP.

@@ -10,7 +10,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Só fontes cuja licença permite reproduzir o texto (CC BY-ND do INEP).
-export const ALLOWED = new Set(["inep-encceja"]);
+export const ALLOWED = new Set(["inep-encceja", "inep-enade", "inep-revalida"]);
 
 export const ENEM_RIGHTS = {
   basis: "licenca:CC-BY-ND-3.0",
@@ -36,12 +36,35 @@ export function pickSource(file) {
     .map((item) => {
       if (item.source !== file.source || !item.rights?.attribution)
         throw new Error(`Questão ${item.id} sem origem ou atribuição.`);
+      // Questão no acervo precisa de gabarito oficial (ou estar anulada).
+      if (
+        !item.answer?.annulled &&
+        !item.alternatives.some((alt) => alt.isCorrect)
+      )
+        throw new Error(`Questão ${item.id} sem gabarito.`);
       return item;
     });
 }
 
+// A Formação Geral do ENADE se repete em todos os cursos da edição: a mesma
+// questão (mesmo texto revisado) entra uma vez só, a do primeiro caderno.
+export function dedupeByText(items) {
+  const seen = new Set();
+  return items.filter((q) => {
+    const h = q.provenance?.textSha256;
+    if (!h) return true;
+    const key = `${q.source}:${q.year}:${h}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function buildBank(enem, sources) {
-  const items = [...enem.map(tagEnem), ...sources.flatMap(pickSource)];
+  const items = [
+    ...enem.map(tagEnem),
+    ...dedupeByText(sources.flatMap(pickSource)),
+  ];
   const ids = new Set();
   for (const { id } of items) {
     if (ids.has(id)) throw new Error(`ID repetido: ${id}`);

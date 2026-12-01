@@ -1,0 +1,501 @@
+{
+  "idPrefix": "enade-2025-gestao-recursos-humanos",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "gestao-recursos-humanos",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Gestão de Recursos Humanos"
+  },
+  "caderno": {
+    "nome": "Gestão de Recursos Humanos - Tecnólogo",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_recursos_humanos_PV_1.pdf",
+    "sha256": "f7cc95feed70ddfc4a598bd5732dd5b729a654e2ab55b31d236ebdf496380140"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_recursos_humanos_GB_1.pdf",
+    "sha256": "4452aaabca293059d5370e118e112172383977282f73c7441740e308a453919a",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 665,
+    "width": 636,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "duas-colunas",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://diplomatique.org.br/edicao/116-reforma-trabalhista/. Acesso em: 1 jun. 2025.",
+      "reviewedSha256": "f63e589aee8ad6e7f5594ef3f9070acc3b8b75d18e7d594f30019b958e79bab9"
+    },
+    "2": {
+      "reviewedSha256": "b41e6b5d6c3d6706f8818c48003e8e5fb499b31787790b8523ed940dd4b92be9"
+    },
+    "3": {
+      "reviewedSha256": "8fae59d507577561867df77e3e3adf1300ba036335111fb70f26396c4ff6cf73"
+    },
+    "4": {
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito (excesso-de-redes); texto não seria literal"
+    },
+    "5": {
+      "reviewedSha256": "492b4550bf53250b02de7dfc572847f61114445ee0519ce37648ad8c03676758"
+    },
+    "6": {
+      "reviewedSha256": "b787105003245d60fb3215e032f225400ec7e87e4c7c23dffe99971b58027a49"
+    },
+    "7": {
+      "reviewedSha256": "be278744de037138a369658c7da043df735775f98069fb1c50b673b3f762d56f"
+    },
+    "8": {
+      "figures": [
+        {
+          "page": 7,
+          "x": 100,
+          "y": 243,
+          "w": 440,
+          "h": 233
+        }
+      ],
+      "dropLineHashes": ["8aaa2dde57406b2d", "07d9083515116ee3"],
+      "reviewedSha256": "13a3db039d33dd9d1ac2699799168e4d72b5a3165b5a016e52d82bd28f3449de"
+    },
+    "9": {
+      "reviewedSha256": "728077edbe0291f11cf56c430635544cd3bf73c1ae1a2a4b5d842da734689d7b"
+    },
+    "10": {
+      "reviewedSha256": "ad73368f5e486646e781985d315bf3fc63efbd094b2fd18afc3588e64a0eedea"
+    },
+    "11": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "246dbd5d7dc213d27e04d09e1035df517da9692ff8510b7b58d40e7d1caf3a33"
+    },
+    "12": {
+      "reviewedSha256": "7c0a3ecbcb212d40195946be173be4ec3bc67817713ff5126f05c67b1e3416ab"
+    },
+    "13": {
+      "reviewedSha256": "723efce3b81c36c031bb41588248d42ec3052f2af71e94e39ed0aed8a303a311"
+    },
+    "14": {
+      "reviewedSha256": "7fcacd45591ab885197b3e87126f2f2a29954c58a2090c8e57fa8ee4c56e8266"
+    },
+    "15": {
+      "reviewedSha256": "cd5cf3a7095c776cbd7f97203ceee4c33b57cea703a2576bcffc91b7136d0a88"
+    },
+    "16": {
+      "figures": [
+        {
+          "page": 14,
+          "x": 64,
+          "y": 189,
+          "w": 509,
+          "h": 177
+        }
+      ],
+      "dropLineHashes": [
+        "4c08a5d5feb22ce2",
+        "a40d2d878b0b2092",
+        "e9daca354ed6f76d",
+        "9ef3d40a6e575a59",
+        "da027fc753d58db9",
+        "0d8dc6e815b755c9",
+        "e98f56382d3ac272",
+        "65fe75b68272575f",
+        "11f6cd156a0e4e19",
+        "514d22089e4e4ba8",
+        "a76e5378144dea3a",
+        "2601832907f89e73",
+        "96e03fca910c11fa",
+        "9d08e7d21baf2bc4",
+        "55fd3307b3fcaa21",
+        "63f33334d463557b",
+        "fc7cc5b49aad9ebc",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "5674f95025511189fbdf8c064d73d1d5bf7555e2f2661e3c795977343948971d"
+    },
+    "17": {
+      "figures": [
+        {
+          "page": 15,
+          "x": 152,
+          "y": 205,
+          "w": 330,
+          "h": 103
+        },
+        {
+          "page": 15,
+          "x": 64,
+          "y": 350,
+          "w": 466,
+          "h": 186
+        }
+      ],
+      "dropLineHashes": [
+        "4c3578c503c6b431",
+        "4cdfc05008465687",
+        "31002faee73ed07b",
+        "af32d2650239878f",
+        "81ab4b335f99030a",
+        "378d11ed05401c14",
+        "066fadafc59504af",
+        "086bf97e2b6568fd",
+        "e61fe86c657fedf5",
+        "2286f2b6d950f11e",
+        "9ab6fe1a8933fb1c",
+        "1bdb6bd6e5c6e54e",
+        "26558036380d1c04",
+        "5ee39f9a0e4fe6b3",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "79518ad0809862eb5ba7ae2526eea8eff008610453a7fdd93482b132b6b671a6"
+    },
+    "18": {
+      "reviewedSha256": "8198d076d4318575d454340ac8a4b136e8762099707d4a5dcf2139674494f7b0"
+    },
+    "19": {
+      "reviewedSha256": "6ccd30a31ae6d2d9c96cf2bcac88b250bc47b1efdd24edadae62a59add73396e"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "17a46cb062d8af8d086068f474c78e1233dcdc9f76efe99721331bd78eb96e23"
+    },
+    "21": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.metroviarios.org.br/site/avaliacao-de-desempenho-e-assedio-moral-coletivo/. Acesso em 07 jun. 2025 (adaptado).",
+      "reviewedSha256": "c88763b2091493e3abe05ae999e55eb43a2a363be6e48bb6a9f0252f978611eb"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "57ce67b5213409306add4cd5a859b0fa96c033e09d1532df8142ab88986db8d2"
+    },
+    "23": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.adufsj.org.br/noticia/276/. Acesso em: 30 maio 2025.",
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "33d93ef9b53f6b2e39ba97a8974f01e65786b943f11a4fcc414e2b72345d285a"
+    },
+    "24": {
+      "reviewedSha256": "fbca677f969e9b76bebd541b5b5f96e6df5e4edc0187abb532290e32d849e7f4"
+    },
+    "25": {
+      "reviewedSha256": "830d76cb5d25c89209c35e5dac364c898eecfe9b0b0b150146fb58cd13da7857"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6b325f25a5caa595da196c1881fc74d7a73c6f8c4f4885f532929b97ff2dc3f3"
+    },
+    "27": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "63cef28694f929b174a906ec19ec583302ac10a3d78fee7df40e99aab9a1d0a2"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "cd3b66a17df020ddc30bf58968b54c03b46aa81d7356b3847a03527c8ca2ebe2"
+    },
+    "29": {
+      "reviewedSha256": "f72624d9cb69656802974305cdcf7743c7a0ed41eb81901d47306457d0e5c588"
+    },
+    "30": {
+      "reviewedSha256": "2139312a2da99f1671d2c6d108d6d976268448e698ec9c63483cf0ce62e499ec"
+    },
+    "31": {
+      "skip": "tabelas; fim do enunciado e título da tabela extraídos na mesma linha, unidos por caractere invisível (hífen condicional)",
+      "dropLineHashes": ["07d9083515116ee3"]
+    },
+    "32": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito); infográfico",
+      "dropLineHashes": ["07d9083515116ee3"]
+    },
+    "33": {
+      "reviewedSha256": "ae4785c4199c696556ac87585f49a382ed168561b6f58184a4c6dac89c339d55"
+    },
+    "34": {
+      "skip": "caractere invisível (hífen condicional U+00AD) extraído no início do texto"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "9bb9eec9b10334f96cdc47344772ca9086138ffeb34f6d30b8cc8eda8ebcfeca"
+    },
+    "36": {
+      "figures": [
+        {
+          "page": 30,
+          "x": 97,
+          "y": 203,
+          "w": 443,
+          "h": 89
+        }
+      ],
+      "dropLineHashes": [
+        "54489aaa7b408eb2",
+        "b766b3ceb10d8af4",
+        "52fa6a18545afa0e",
+        "077d12b29c0c3399",
+        "4a3e1a2739b14cba",
+        "16e3e3fd4a2fb2ce",
+        "f369cb89fc627e66",
+        "351351c1e7d7cbce",
+        "811786ad1ae74adf",
+        "39fa9ec190eee7b6",
+        "a3b4a3b9f3c3e14d",
+        "b4944c6ff08dc6f4",
+        "da52922d53f76bb6",
+        "624b60c58c9d8bfb",
+        "48449a14a4ff7d79"
+      ],
+      "reviewedSha256": "79bfd6951e80f198a3a3539b528704a4f0d28c732ade64c7adc728425daeb59a"
+    },
+    "37": {
+      "reviewedSha256": "8c981ec94ff5421d2114c32fb6d8e63f433741d6dade53098e8b3ef619a02ba1"
+    },
+    "38": {
+      "figure": true,
+      "figureThirdParty": "@cnvbiografia (assinatura na ilustração; o caderno não traz crédito em texto)",
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "19adfd3d577948abc1effcdce3cd6f2ad86b0ddbecfa3007f766a0b37a775360"
+    },
+    "39": {
+      "figure": true,
+      "figureThirdParty": "GREAT PLACE TO WORK. Melhores empresas para trabalhar™ 2024: Relatório ranking GPTW Brasil. Disponível em: https://d335luupugsy2.cloudfront.net/. Acesso em: 11 jun. 2025 (adaptado).",
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "7fcf9073fbec1485b3872e9e0e3334f786c947a2d1842dd4f0c3b5829d0a6523"
+    },
+    "40": {
+      "figure": true,
+      "figureThirdParty": "LINKEDIN. Global Talent Trends 2024. Disponível em: https://www.linkedin.com/business/talent/blog/talent-strategy/global-recruiting-trends. Acesso em: 26 jun. 2025.",
+      "reviewedSha256": "57094930b67a0cbf5e50fe89cf1c24d24867d255db5983262802643819a529ef"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "a47ec21a464546c1c37ed4780333be913670f3de7d62cf8328ce872b18471323"
+    },
+    "42": {
+      "figures": [
+        {
+          "page": 36,
+          "x": 67,
+          "y": 241,
+          "w": 500,
+          "h": 303
+        }
+      ],
+      "dropLineHashes": [
+        "1322ff5dab6d43ea",
+        "3b422fef135080b2",
+        "03a26106ab1539e2",
+        "e0cf3cd64bffd987",
+        "afbb06194fdc7c9a",
+        "fb5fe3ecb6ec1f4a",
+        "2b9ed54a447233c7",
+        "6c3fc399ecfd9446",
+        "c2cd18fbde596b93",
+        "28369b95669ffdcc",
+        "9898db1642993aa0",
+        "02df22d75a67b264",
+        "dc4f1baa9aa5fd92",
+        "2b10084c69969af2",
+        "89521ce770bece12",
+        "304a33e7cfea25c6",
+        "4299f33abec1bfa2",
+        "76d03504d72eb778",
+        "a4bd7fb95b57a792",
+        "378e6d0317918e9b",
+        "98727a3d4aab7a59",
+        "150e12e2a39ca8a2",
+        "f0c6a28a134e5ea1",
+        "1d540de54508cb22",
+        "1c6a6ea5b321052b",
+        "c6908bb2b6455c2c",
+        "8b4fca9e11762233",
+        "9a980edcd2655437",
+        "9050ae5973f3bae2",
+        "23013d1b3ae1e660",
+        "351351c1e7d7cbce",
+        "22cf7c1efa046136",
+        "80a98617df50f197",
+        "198ddece309be984",
+        "b1cab7b624ead010",
+        "346fce17fd30f45a",
+        "e388de76ce92ccc6",
+        "e9f7b0046cd31022",
+        "bf0147d34b78320b",
+        "a26d97e872e8dcee",
+        "b7a1924c42087954",
+        "6247ffff3658995a",
+        "8f1bf95ff0aca77a",
+        "f5066bec96cb43b3",
+        "0b6a6597ac965c31",
+        "5a01f9bf79f33dac",
+        "543dc1fb723c38fd",
+        "f0b60967f484258f",
+        "736a15873cdbf01b",
+        "e277454067e53ae8",
+        "458e0c6638f4e4d8",
+        "250c4706be37e5f0"
+      ],
+      "reviewedSha256": "8dd2f1e062c3368d8dfd3eda216476d6b7c5e7868876066479e218b4f481ba2b"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6f33f7e46a5c624714ae90faeff7f604955acc080a5ab24f4260b8b1603b611a"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "56ee0830596d0ffbdea3301915a6c68a0be117f72a6797ada6c2c358a12116b2"
+    },
+    "45": {
+      "figures": [
+        {
+          "page": 39,
+          "x": 64,
+          "y": 241,
+          "w": 510,
+          "h": 417
+        }
+      ],
+      "dropLineHashes": [
+        "496eb368e77e5cae",
+        "a284261294a0a8f3",
+        "214b5b846cf3925f",
+        "54b4f1e2c466f3f5",
+        "4c888ecca2cbfd43",
+        "d5447b192a0e1e58",
+        "74a4fa42f63dbee1",
+        "114a84f1396016f9",
+        "76570ea978813b7f",
+        "d997afc918e1f0d7",
+        "a50f6c4e52858307",
+        "81a3c1106d88a3fd",
+        "7d6081f56a09392a",
+        "a5719524f6be4ec9",
+        "114a84f1396016f9",
+        "e459f736bd7b85d3",
+        "114a84f1396016f9",
+        "22c0b82b26f7ec93",
+        "cdf76ac5b9b4ab2b",
+        "d1d5dbec07f1cdd1",
+        "35d5840be203e57c",
+        "b4944c6ff08dc6f4",
+        "811786ad1ae74adf",
+        "22cf7c1efa046136",
+        "69f59c273b6e669a",
+        "ad57366865126e55",
+        "8b940be7fb78aaa6",
+        "2fb3fff1c9d286da",
+        "a9a5b5663be873aa",
+        "ff5a1ae012afa5d4",
+        "624b60c58c9d8bfb",
+        "7ac430018c04dac4",
+        "b4944c6ff08dc6f4",
+        "48449a14a4ff7d79",
+        "f369cb89fc627e66",
+        "8dc8f19a05644436",
+        "ad48ff99415b2f00",
+        "7b69759630f869f2",
+        "0fb5805de6696ef0",
+        "d59eced1ded07f84",
+        "ad48ff99415b2f00",
+        "8722616204217edd",
+        "2b9ae111b14cc547",
+        "35d5840be203e57c",
+        "39fa9ec190eee7b6",
+        "39fa9ec190eee7b6",
+        "88edb1ea79e60c57",
+        "ff5a1ae012afa5d4",
+        "69f59c273b6e669a",
+        "a21855da08cb102d",
+        "d1d5dbec07f1cdd1",
+        "e55618c136f07b71",
+        "48449a14a4ff7d79",
+        "b7a56873cd771f2c",
+        "022c6e47994e422f",
+        "b4944c6ff08dc6f4",
+        "ad57366865126e55",
+        "a46e37632fa6ca51",
+        "da1da0ab7f4c4c8a",
+        "74a4fa42f63dbee1",
+        "f369cb89fc627e66",
+        "69f59c273b6e669a",
+        "54b9bc8236609760",
+        "ad48ff99415b2f00",
+        "b4944c6ff08dc6f4",
+        "349c41201b62db85",
+        "d1d5dbec07f1cdd1",
+        "666598957b57af14",
+        "69f59c273b6e669a",
+        "e629fa6598d73276",
+        "351351c1e7d7cbce",
+        "ad48ff99415b2f00",
+        "ad57366865126e55",
+        "8241649609f88ccd",
+        "df08a20319497489",
+        "1a6562590ef19d10",
+        "f5ca38f748a1d6ea",
+        "68c8dd1b697d5ab9",
+        "39fa9ec190eee7b6",
+        "ff5a1ae012afa5d4",
+        "02d20bbd7e394ad5",
+        "e61612f9c294036a",
+        "624b60c58c9d8bfb",
+        "d829857eb1366e70",
+        "53a881727cdfe1e1",
+        "4a44dc15364204a8",
+        "f5ca38f748a1d6ea",
+        "b7a56873cd771f2c"
+      ],
+      "reviewedSha256": "55d8076bc3784191fe03b3a5494ba6e61908e44acadbd0be25ecbcc639b4e511"
+    }
+  }
+}

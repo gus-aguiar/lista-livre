@@ -1,0 +1,254 @@
+{
+  "idPrefix": "enade-2025-publicidade-e-propaganda",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "publicidade-e-propaganda",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Publicidade e Propaganda"
+  },
+  "caderno": {
+    "nome": "Publicidade e Propaganda - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_publicidade_e_propaganda_PV_1.pdf",
+    "sha256": "1a3ee5ca74211346857d0b967639b953b8632f4e91f22d5c2c4588403e49c7ea"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_publicidade_e_propaganda_GB_1.pdf",
+    "sha256": "81a4f45a1ae34afaf8d4096d56585d6b1b324e10c1a579b38503cb9eb403bf5a",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 668,
+    "width": 637,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "reviewedSha256": "35712cfa70c792f7cc20253ba9a71bb960c430c73ecfc72f0ae2a5f4c3f73de3"
+    },
+    "17": {
+      "reviewedSha256": "dc42afeeeeeb0e9afea7a94712f6768c6bd4702de4c514f084884d579e3f8236"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d00d6a65e4255ccb878888ab3209d3c5834c57eecb0bf40f1f3c96f0e5806658"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4f09bac1ffe7543599af6ae1ef59bf96e9e38f1efde97712a1345050464f4ef3"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "36372bb00def8f632269f6fce377cf4b9e2784df49951ed803cc30a72952f192"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "76edf8af2ea531e3a8b80ddb7e0d80b62fd5df99d8f4cb0bbf990a9e63bc6423"
+    },
+    "22": {
+      "reviewedSha256": "239cebdcf832fc4daa2fba1e92886b1f1ba1ef3140b099275d924bc8d11df1ff"
+    },
+    "23": {
+      "reviewedSha256": "c99cf05a12019fac65fa73e28e9c5377a95a1b001752ee039958c88e79fcc9b2"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.tesa.com. Acesso em: 21 ago. 2025.",
+      "reviewedSha256": "80fbc5d389b4e879bd269125a1a67dc56e6ab0e50971a6b9cfce00f150696ece"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2c81f4b1a31a55b7cdc53d9c3a17c074ff33687fa99c679fadf8011a373c7908"
+    },
+    "26": {
+      "dropLineHashes": [
+        "07d9083515116ee3",
+        "32e7ce97d246f448",
+        "86900bc2634ac0b3",
+        "b3b1ba2b97aa0154",
+        "786601c75a788ac5",
+        "02f24be7b27f69c0",
+        "b2dd25c76d49c7a3",
+        "f3296562c7f9105b",
+        "b2f530c46991311c",
+        "69cdddc8ac99238f",
+        "443d9b443b2991cd",
+        "b73d8cfd31532fb8",
+        "062368cd48903afc",
+        "9545bc9be2c7a3d4"
+      ],
+      "figure": true,
+      "figureThirdParty": "IBGE – INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Tábuas Completas de Mortalidade 2023 e Censo Demográfico 2022. Agência de Notícias e Portal Dados. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 08 set. 2025 (adaptado).",
+      "reviewedSha256": "fe4ee4d4fd97aa55d28f97da98dbcdedd29307e95a79b5f74ed786737595981c"
+    },
+    "27": {
+      "reviewedSha256": "0c76022d7eacb146fcc58a13c7a2ba8a1e95f1cc80c19750b32d958db12a475a"
+    },
+    "28": {
+      "reviewedSha256": "aa5602c553f8a0ebe95d055f7865feb907b9954a956c1d48ee9cfbcb74f8c366"
+    },
+    "29": {
+      "reviewedSha256": "52338f44af9f0a9ead8e15d7789ea72cb55f91a4aea4f7107622d40348f3e404"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d35b663e309eff26ff281dd49336bca7cafc28eed9f253f007ee6d98fbb9b2e3"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "c98072d702b3bea8fb079bd28341a17fde5b8d7ef343c42400a602908d5b57e0"
+    },
+    "32": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "dffcffe17e261351a3892a153da7e867219e94260b38c986c4a921bc2db00810"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.propagandashistoricas.com.br/2014/12/picole-fruttare-kibon-1994.html. Acesso em: 8 set. 2025.",
+      "reviewedSha256": "c908a5e0ab76b3a62a62618fc9b640b988ce693f30eeec0b6126ca406fd09042"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5eef272efdb1ed2267f6f91520bd7033957c1d8b8064ee0d69ae56ab6fa24323"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "letra de música (estrofes) seguida de parágrafo em prosa no texto de apoio: sem verse as estrofes viram prosa; com verse a prosa ganha quebras de linha do diagramador"
+    },
+    "36": {
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "37": {
+      "reviewedSha256": "13febb2e8a4205e9761d3cc9c1ca52cb9f71959e6869e073059a86be11ea7024"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4d437135e9efa27c0ed9b6904d29502cb3197cc21b4f8eadcc743ac7f061a7b7"
+    },
+    "39": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://gecommerce.com.br. Acesso em: 23 jun. 2025 (adaptado).",
+      "reviewedSha256": "935b21adf42d8180605054055e7a08baac364eafcd3c758c3deac5442d88f2dd"
+    },
+    "40": {
+      "reviewedSha256": "f25db14c20b6505c4a8b01bb90a9484ec0b5f0196449e222207b07d05641c0a9"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4c5c8d05fa49af21ea10c9de6613e8ee3ad6568acff75e7b229749b2aa1bcdb5"
+    },
+    "42": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito (leao-de-prata); além disso tem figura de terceiros (Disponível em: https://www.youtube.com. Acesso em: 23 ago. 2025.)"
+    },
+    "43": {
+      "reviewedSha256": "e9283542547e9c510b7044455e75b56dc8ef371070fa69899f6629fa992132d1"
+    },
+    "44": {
+      "reviewedSha256": "47c05440144ebdf816a90f68e4f77a56045f96a34ba7830c74206d4d927d62d7"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f63b4575496f8d495a4200fa0c3282b4c60fdf5a88bc22e8fb06791725fc2152"
+    }
+  }
+}

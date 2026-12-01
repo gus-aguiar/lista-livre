@@ -38,6 +38,7 @@ const exam = (q) =>
     q.exam?.nome || "ENEM",
     q.year,
     { "ensino-fundamental": "EF", "ensino-medio": "EM" }[q.exam?.nivel],
+    q.exam?.curso,
     q.exam?.aplicacao === "reaplicacao-ppl" && "PPL",
   ]
     .filter(Boolean)
@@ -45,12 +46,33 @@ const exam = (q) =>
 const sourceNames = {
   "enem-dev": "ENEM (INEP, via ENEM API)",
   "inep-encceja": "ENCCEJA (INEP)",
+  "inep-enade": "ENADE (INEP)",
+  "inep-revalida": "Revalida (INEP)",
 };
 const names = {
   matematica: "Matemática",
   linguagens: "Linguagens",
   "ciencias-humanas": "Ciências humanas",
   "ciencias-natureza": "Ciências da natureza",
+  "formacao-geral": "Formação geral",
+  administracao: "Administração",
+  "ciencias-contabeis": "Ciências contábeis",
+  "ciencias-economicas": "Ciências econômicas",
+  design: "Design",
+  "design-grafico": "Design gráfico",
+  direito: "Direito",
+  "gestao-comercial": "Gestão comercial",
+  "gestao-financeira": "Gestão financeira",
+  "gestao-publica": "Gestão pública",
+  "gestao-recursos-humanos": "Gestão de RH",
+  jornalismo: "Jornalismo",
+  logistica: "Logística",
+  marketing: "Marketing",
+  "processos-gerenciais": "Processos gerenciais",
+  psicologia: "Psicologia",
+  "publicidade-e-propaganda": "Publicidade e propaganda",
+  "relacoes-internacionais": "Relações internacionais",
+  medicina: "Medicina",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",

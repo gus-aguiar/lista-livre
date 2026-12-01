@@ -1,0 +1,235 @@
+{
+  "idPrefix": "enade-2025-relacoes-internacionais",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "relacoes-internacionais",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Relações Internacionais"
+  },
+  "caderno": {
+    "nome": "Relações Internacionais - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_relacoes_internacionais_PV_1.pdf",
+    "sha256": "c3783c1a269f4d8fd3363b5469f939f7551744818fb2e7f6607b3be7f4ed9df7"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_relacoes_internacionais_GB_1.pdf",
+    "sha256": "235323b0338f6f25d5d51a98c6e5e2cf0043295bb3974d57f5f50a38644cc424",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 668,
+    "width": 637,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "87e691eb0fa195134b466ac58d1c5a9740361b8bfa10ee8905e0835e2c147444"
+    },
+    "17": {
+      "reviewedSha256": "f9a4c5b9ca7a2781a82fb5819e7d5061c0d12fd4638d9053423d18b7ab12e6c6"
+    },
+    "18": {
+      "reviewedSha256": "4cc17d769785ba8358cd5ce5e16c00f27eb0d1c41c1ed3bea84924887c781faf"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "795c429813fa3fe5d5b5484d1a0c02b4d4ad5f4556c5fdb086920b62ff5bf9c0"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5750210612b1879d6c41097f89d5b114909785aaf05643658d2f1f9e7825a713"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "a7e75fd51d4dea957c12630ee9a6d7751df9291d1a41d00ccd72416ed45a41a1"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "bd7f984bbde011f583704540fefbfc7dcb1fad27777cfb76dd64fb8566b28a34"
+    },
+    "23": {
+      "reviewedSha256": "e34608db13e63b8d7678071ee9601175f40d09c8f095627767adfd53cb5d43ea"
+    },
+    "24": {
+      "reviewedSha256": "548923ad47b7ffdde2e5950aec80cb48ec25f9ed8d6056e3fe6213d6a05dec13"
+    },
+    "25": {
+      "figure": true,
+      "figureThirdParty": "Treasury Sanctions Shadow Banking Network Moving Billions for Iran’s Military and Terrorist Partners. U.S. Department of the Treasury, Washington, D.C., 6 jun. 2025. Disponível em: https://home.treasury.gov/news/press-releases/sb0159. Acesso em: 20 jun. 2025 (adaptado).",
+      "reviewedSha256": "06daa3264df4a8fdb82ea9799730e9e9a1b482cb554518de1d95e1b677ed713a"
+    },
+    "26": {
+      "reviewedSha256": "1f74fea00a3447773f35209595dcd97f88e7de14d1b13de9fde49c092dbc8d7c"
+    },
+    "27": {
+      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): países-membros"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "3b9970f09924b05374d63bb05448a84cb4fca5092ca448c8f09e8c3de82a1692"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "BANKSY. 2019. Keep out. Disponível em: https://www.theguardian.com/artanddesign/2019/jun/06/summer-exhibition- review-royal-academy. Acesso em: 29 ago. 2025 (adaptado).",
+      "reviewedSha256": "b03df06a787850a05fd8899504953af7fe3d82dc947f2b2b280f2ec4678fbc7f"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "592298e92fc232259c5e220b40c1c91289d7a65413cb3237b62a3bf44fa7e483"
+    },
+    "31": {
+      "figure": true,
+      "figureThirdParty": "BOLETIM GEOCORRENTE. Edição especial: ZOPACAS. Edição n. 2, ano 7, out. 2021, p. 13 (adaptado).",
+      "reviewedSha256": "0678b7b20ecae54d230f7d9be6267f6adbed78403c6d1059c8be5ce07ccd7811"
+    },
+    "32": {
+      "reviewedSha256": "f281b701709867b68562ef08e217d173e764957326736e8ccc435cf8c9bee4fb"
+    },
+    "33": {
+      "reviewedSha256": "09d53c68e3382f9223af425f6c1ad473d8d8943e837f5993b606d5ae8cf40122"
+    },
+    "34": {
+      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): URL Barreiras-Tecnicas-ao- Comercio-Internacional"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "57fd6969404daee461c313a047d67d3814906a5c467ab9b3550bd36e70c4519d"
+    },
+    "36": {
+      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): mantiveram-se"
+    },
+    "37": {
+      "figure": true,
+      "figureThirdParty": "BUGIATO, C.; ALMEIDA, J. A. Organização do Tratado do Atlântico Norte e a expansão do capitalismo ocidental. Revista Fim do Mundo, v. 1, p. 94-119, 2024.",
+      "reviewedSha256": "e61048a4127f52195afff6a2af55f51faa7ff1c41831e8e9288658feb94ccc50"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "ef2cb956c1c8c2e5d1068030ff4b6da7cc9fb951632e34e8ed73c058c647afce"
+    },
+    "39": {
+      "reviewedSha256": "b1460189fcd48c4873de76ef0f688bd67b6222da3558f225f3dad35d2dac3f14"
+    },
+    "40": {
+      "reviewedSha256": "fa8b1ef921b9b1bd966a8e208bc41419576691ccb36e8c3c05d7c92658a15d31"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "99b66af8238f90d6c14c54b05c1fbee66da10f8b9314a6f4adc35e932ea938ee"
+    },
+    "42": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "hífen de quebra de linha perdido na extração (pdftotext une a palavra): Estados-membros"
+    },
+    "43": {
+      "reviewedSha256": "bf39aef7f25ec07752acb7bff34efb773447497ab91ba8e51e03aab7593ccff5"
+    },
+    "44": {
+      "reviewedSha256": "ff4ec9af1871111d058e490192c3092e9821ffefa03a406b8669670e1c614c34"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f00e5293f5e9df69a47be4968df736a50a21b6fc849465d69619d6d2b4628590"
+    }
+  }
+}
