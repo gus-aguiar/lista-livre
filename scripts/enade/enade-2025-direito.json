@@ -1,0 +1,212 @@
+{
+  "idPrefix": "enade-2025-direito",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "direito",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Direito"
+  },
+  "caderno": {
+    "nome": "Direito - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_direito_PV_1.pdf",
+    "sha256": "a8248a8d598eb3e9aa0b3c3f15c93392255706f4d3b9dce63b01019a6bbb9fc1"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_direito_GB_1.pdf",
+    "sha256": "508575512b6d86f719464f95f513fd8be1ef3696324ef9bca2dac11e904dedb2",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 665,
+    "width": 636,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "reviewedSha256": "adcab65ab6ac49538c764f8de39494ee3a8f6ba7c2b8a1465f3435a7776f65b4"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5fc8e77137901357f7577fe06b7563368d885e0615cfbbec3124331876cf7a16"
+    },
+    "18": {
+      "reviewedSha256": "40a4dde6d18e184f8532cb97869757d0203c0f29de6ad197d672425e5f1e7ad8"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "446886c66503a4a7d65c8d19ce9ecb553e4f33abb33f3c9c832f7979d17f6547"
+    },
+    "20": {
+      "reviewedSha256": "8f4befd204c871dff6abe7592c86709835559e18ca13f0b4c57a5cc784382dfa"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "8147a607e2c77bc5979922b2567c4bd3d70032c8b6fbe7e239f48e4d10e74fbd"
+    },
+    "22": {
+      "reviewedSha256": "2539e0846c6d2bed7eb0098e2eb95fe90d2ac8b0009eb13fe6ac312bcd812697"
+    },
+    "23": {
+      "reviewedSha256": "dbee5d76b599d31c29e2c8c21d38cdf61a12bee23ba05cb0bfe87e529a7eb515"
+    },
+    "24": {
+      "reviewedSha256": "90f3b880d86a518bbac5632396a4a18e078a1800ea26c7bc273c37539a6bb918"
+    },
+    "25": {
+      "reviewedSha256": "123877871ba1e8cabcb661af0acfda433ccf206cdad34f2e8e02a2c354b1d832"
+    },
+    "26": {
+      "reviewedSha256": "62f9950ef84e6d8f4a489f6ec132d29883af2a5aa47cf0b4eff607a8542ed453"
+    },
+    "27": {
+      "skip": "notação (expoente em 250 m²) perdida na extração",
+      "dropLineHashes": ["07d9083515116ee3"]
+    },
+    "28": {
+      "reviewedSha256": "893f7aa01e6a0ea8e96767177ede3ce04ad5ab245124423afc7a2cecedf0e5b9"
+    },
+    "29": {
+      "reviewedSha256": "0d5aad322116c4650050c0998f88d3f4c84c4016f48354b02218fb10c5807e92"
+    },
+    "30": {
+      "reviewedSha256": "fc719a4a5cb46e31c075106c6337042ace26ff44628f9b1ea627974437869d72"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d6fcfd39c82866e67fc457961b63c389abe34afe8f25942b08a822b2a1b4f987"
+    },
+    "32": {
+      "reviewedSha256": "a974735ed0081c0fc48c31d1d7f686649808edcadfdf82d42a1844a280a210db"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "bf9a7807c2cf7408f547e24f4c422d080b54b0c915cd91b5bbced8fb14f83615"
+    },
+    "34": {
+      "reviewedSha256": "2fc2b0e4c9e0aa9f89cdc71e4b139338704edad076693ced1e791310d764506e"
+    },
+    "35": {
+      "reviewedSha256": "d413f3feeca35ac6ecae385343733490bc9f08514a5bb876a28413e369f32866"
+    },
+    "36": {
+      "reviewedSha256": "ad6e8b6e1fae3ff3a07a7e961a592897c8d297fbeeafb4243a9bda58cf54ccc7"
+    },
+    "37": {
+      "reviewedSha256": "6992f01255e0801fae5ff3e59c0195d6480f5ee356ae9053c81a48cbfcc47eca"
+    },
+    "38": {
+      "reviewedSha256": "097c05a7257e81079bf0427a023981800c9881de17a50c0229b516df98ab7c50"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "00b5d0a48fa0e2ffbe7cd55d1c3c383674f57752d4b0c16da8525cc43c2e6e27"
+    },
+    "40": {
+      "reviewedSha256": "bfac5542e60079e643dcd24fc68b2d1e8671709745406b1d1a2aa614977f7fa1"
+    },
+    "41": {
+      "skip": "pdftotext remove o hífen de quebra de linha na URL do crédito (destaca-aumento), texto não literal"
+    },
+    "42": {
+      "reviewedSha256": "918fe6617fac8873bcb78ebc3d4ccfad7c166f83d6b8eeb5055fe927dd9d3a82"
+    },
+    "43": {
+      "reviewedSha256": "17525eb465f89bcceec4559fee081fc8abeb8522812d79ac97316b6753608730"
+    },
+    "44": {
+      "reviewedSha256": "53430c78c2b233ea5efc737b6ac61c749d489f1db18afd6d05b3cba20aedfe73"
+    },
+    "45": {
+      "reviewedSha256": "3b9153626b8f7ab5c5cf53f3034337ffdca37fd63ca6e872aaf7585028486bb8"
+    }
+  }
+}

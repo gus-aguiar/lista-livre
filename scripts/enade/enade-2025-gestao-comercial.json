@@ -1,0 +1,357 @@
+{
+  "idPrefix": "enade-2025-gestao-comercial",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "gestao-comercial",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Gestão Comercial"
+  },
+  "caderno": {
+    "nome": "GESTÃO COMERCIAL - TECNÓLOGO",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_comercial_PV_1.pdf",
+    "sha256": "4bddc6a4cbcf9d0701e96a09016a3ae181c9ac908fecf69fb5a8c9578775d85a"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_comercial_GB_1.pdf",
+    "sha256": "3a341fdeca06edc2644fbf537e50331de089422fe97f785d1a597b74c7bee969",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 669,
+    "width": 600,
+    "columnSplit": 300
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "reviewedSha256": "eb3a4649b560ec6f5c33d9151b0aca9d59a0f881da15cee5aa30ba048999a079"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "af1eb9a76b245f949afd7ea52609dc5bd58febdc3b57e217f931a5efed9fd50f"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "titleLines": 7,
+      "reviewedSha256": "550e3da0b32fb279cbfebd6b6260cbd1bd95b7eabe47c7e6aaa2603a9b78b877"
+    },
+    "19": {
+      "dropLineHashes": [
+        "f397296bb2a67d29",
+        "19eaa3c9760b5dea",
+        "46ac54f69caeabf1",
+        "6e35d6d0b1625a80",
+        "d93f0acc3841f3b6",
+        "dca79b2ab4a2f14b",
+        "8a8de823d5ed3e12",
+        "c2426c7f5e39d12f",
+        "5b1417e2b8cf63ab",
+        "f32df4b6f79813b2",
+        "bf8d6cc4c41a977f",
+        "7e21e97d7c4816cf",
+        "df9ad02a14527685",
+        "aa1311ccdd23c8fa",
+        "89d253496821ee96",
+        "7f4b28abe6f88f45",
+        "8a8de823d5ed3e12",
+        "28b0826d16cbb9d3",
+        "41fe21356ee68adc",
+        "798e8ab91744ec88",
+        "8a8de823d5ed3e12",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 16,
+          "x": 150,
+          "y": 236,
+          "w": 336,
+          "h": 195
+        }
+      ],
+      "reviewedSha256": "a955b742dff401e2c98904d6d501fd2ca253604d9346a03cb976520211805005"
+    },
+    "20": {
+      "dropLineHashes": [
+        "1322ff5dab6d43ea",
+        "559aead08264d579",
+        "df7e70e5021544f4",
+        "3f8000b976b4c842",
+        "c374852c61a7d7de",
+        "7d07dfcb2323b5d3",
+        "53084542a7efcfc7",
+        "281cb9c4ef8d77ff",
+        "bca2d6e7d42250dc",
+        "917b54f0f81b8a56",
+        "b95d84ca3115550b",
+        "a793d510adeab207",
+        "1a1cf797fabe7f95",
+        "1a1cf797fabe7f95",
+        "32db4c01f5351aae",
+        "597fe8f409d1954a",
+        "edaf91766c9e7dcf",
+        "c6195c4056d253b1",
+        "4e2f9b6a4de4e58b",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 17,
+          "x": 122,
+          "y": 258,
+          "w": 396,
+          "h": 92
+        }
+      ],
+      "reviewedSha256": "9178f1780cfbf4ab9306ecd80564eda652689c682b25e1b321260f34a281d28e"
+    },
+    "21": {
+      "reviewedSha256": "2dca34442a3b10dc1da0f357db739a126bf4c8223b2277e39b25ae4c8cbbe542"
+    },
+    "22": {
+      "reviewedSha256": "5dacffd6d56f073a7cdaeb7b9fd9f30b1edca22c98113955cb8402bff56c7139"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://arionaurocartuns.com.br/2024/09/charge-celular-consumo.html. Acesso em: 22 maio 2025.",
+      "reviewedSha256": "791011994c7dcabf20572fb34cdb4010de946b767ba80a9e226c33b4a2a27ff6"
+    },
+    "24": {
+      "reviewedSha256": "db6d6e48dae5fd9f6e1ba50580638ddc5dbfc2211f55bf0248fac1527bfd3a37"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1f1fa538e0be19e6df5807dade3d42728f5d747679fc54580d1b9342507c3886"
+    },
+    "26": {
+      "dropLineHashes": [
+        "ec15cca2a522fc6e",
+        "4602db074b4efaf7",
+        "94926125c2520251",
+        "06672666c8f0218b",
+        "78eee083d1a235e6",
+        "3fa6732d4bf24d43",
+        "dca3e01374afe8e9",
+        "a6c04f5a555dbaca",
+        "448a3958c2ba8ca5",
+        "d9f1aec3ee2e33c4",
+        "0c334e6766250c1f",
+        "8b7b5accc04b9b6f",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 21,
+          "x": 190,
+          "y": 240,
+          "w": 258,
+          "h": 109
+        }
+      ],
+      "reviewedSha256": "089b77e8ab8c4421a3fb6bc3fbc03dcd1a25e5a9f2c1e213a296a58b8e387b5e"
+    },
+    "27": {
+      "reviewedSha256": "5271e43894804f038ca383de5c6f28a471f86fd34cd8fd7471dc6da1d82eae4d"
+    },
+    "28": {
+      "reviewedSha256": "f58187d38955d65ea040133b88ff81fe6a57d62eb693c6e2eb5f18fb4ae697f5"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6ee6eb92b9a49883cf7fb60e789c6301a3057baee8f1e001871d1c7047b62b71"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "409957c0afc63b524f8f2c840858912c75fd0ce747187d61cb180bf5cae764c5"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "74edd7b6fb122c535b3f343e45778cb1e5106849f2e9ca3280250f21c56001ef"
+    },
+    "32": {
+      "dropLineHashes": [
+        "1322ff5dab6d43ea",
+        "d615fbe83c7e4e73",
+        "39bf430151f687f3",
+        "0830046659995125",
+        "a5570e717e992549",
+        "db8ca52d17809e82",
+        "f234a5d958137531",
+        "c7c027de67a92075",
+        "daa9f134af9625fa",
+        "a531d9994c84a653",
+        "78f43515c3a191e9",
+        "a73cd3134df5ee37",
+        "ae9c786bf4690bf9",
+        "914ed300d8823ada",
+        "3a48fe68bf2d8c40",
+        "d74da18c084397aa",
+        "8eaefc31be0133a3",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 26,
+          "x": 143,
+          "y": 280,
+          "w": 351,
+          "h": 91
+        }
+      ],
+      "reviewedSha256": "d9e8dcf474d1acaf4dc3a08037c1d186600708f5f34ff589e3b4b3a19d68a540"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "LAUDON, K. C.; LAUDON, J. P. Sistemas de informação gerenciais: administrando a empresa digital. 17. ed. São Paulo: Bookman, 2023 (adaptado).",
+      "reviewedSha256": "38c906a9d9accf047e9bb2a0f14d0c0bc0f936d5f8e6df2ba53bf263554f0c63"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "51dbc5dfcb85d9f747869bf8a8f017a8abb1735b1c1bd7f163589589da0f49de"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "30bba9e12d5218f53a24c3e84697c8fed8bf9d0fd0b959292d0bd89ece71e15d"
+    },
+    "36": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "de60072b184be0fc120f6f0c9827e3b48caf726e2083db6c5500abf55f02fd1a"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://sebrae.com.br/Sebrae/Portal%20Sebrae/Artigos/Imagens/. Acesso em: 10 maio 2025.",
+      "reviewedSha256": "945e2ec9b118b35836cea1275345eeb082a797b8d2300d8fb97000fc28855590"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "3cab90a62cf018af49ce09b4e446a304f36c987da4f3d68a61f1283de2aea4f0"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4041303317c3e856f04c97e10e271e0c68ac893b487b278bb9f823d0c0dbf517"
+    },
+    "40": {
+      "skip": "crédito: a extração une a URL quebrada no hífen (\"faca-ginsu\" vira \"facaginsu\")"
+    },
+    "41": {
+      "skip": "charge de terceiros (mauricioferro.com.br); crédito com URL quebrada no hífen, que a extração une"
+    },
+    "42": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2319f65aedd30f53958405a64ccd1a5ec6636f03e7663248fbf90b66c6362681"
+    },
+    "43": {
+      "figure": true,
+      "figureThirdParty": "DORNELAS, J. Empreendedorismo, transformando ideias em negócios. 8. ed. São Paulo: Empreende, 2021 (adaptado).",
+      "reviewedSha256": "d15fede6e9b88be970c684531071f1e75824a57a4b584dd11701f831cd16db38"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "3b6d403a8f0f17087033a093fb28536a6aaa62258cdea38121e16ad37add2a72"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0d409a3db62145e193b01ba0b9a8f0c0672211e227efd33536be4334ef4cf3b4"
+    }
+  }
+}

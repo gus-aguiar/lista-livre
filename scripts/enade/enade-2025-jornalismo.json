@@ -1,0 +1,233 @@
+{
+  "idPrefix": "enade-2025-jornalismo",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "jornalismo",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Jornalismo"
+  },
+  "caderno": {
+    "nome": "Jornalismo - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_jornalismo_PV_1.pdf",
+    "sha256": "ae24b2adcc80ee75063efdad8a2bea7215efa89fd17c3045bd3c1f07570f78cf"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_jornalismo_GB_1.pdf",
+    "sha256": "86417f070b857c42c56ab76850e5874a8976dbee208798cd9e5f6db2fcc1850e",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 667,
+    "width": 636,
+    "columnSplit": 320
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "ab066ff250ba065dbedd2aef032ae03dae0b8f66c478746b4134a4bb46c09a07"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f015daa810ffdc13b0bb4bd57dff57366ac29d12befdc445d1bbd288d1f91261"
+    },
+    "18": {
+      "reviewedSha256": "11d9bed9e1ffa062658a9eaf521c3c95ef3c98a58883155092636266e2add003"
+    },
+    "19": {
+      "reviewedSha256": "77ed5a0cbf2ae0d4bdc54646cf0a127524e073173dd7e7a8c05a31e7481272e9"
+    },
+    "20": {
+      "reviewedSha256": "7ac4492838dd1e1b16a06bd7d4059753d95b8052556e1d507cb026cea6ea930b"
+    },
+    "21": {
+      "reviewedSha256": "f9c53df273af77e24cf23c818ad82b8b64960324791288a845a5fd7bbd38df8a"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "12e548a4410880a9fafef4ecfe953e9ba0fbe1c848cfa357ef423c1c2723c2f8"
+    },
+    "23": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6db400889c869cf86e4bfe2f16643eb17d9561dcb2101fb919ce07278d0cb387"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "79f581887b34c5dead78c4d2a5220ca253178461ef14005c856bbc147ab4e177"
+    },
+    "25": {
+      "skip": "quadro (tabela) achatado pela extração; conteúdo de terceiros: NATAL, J.; CARVALHO, G. O direito autoral e a autoridade jornalística em reportagens escritas com inteligência artificial (adaptado)"
+    },
+    "26": {
+      "reviewedSha256": "7278b90b8376b8d947743f823ccad5583be602f7ec8b26d665fbe89b71829cda"
+    },
+    "27": {
+      "reviewedSha256": "15ee42552affbdf4354de8528f73667e790b011521378679f1c005b8232725c1"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6eb5b40b6940b510eb6b6a8f7a55dd5afd504bfe21489dac4749f2dcdb80ebfb"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4a9cd80524819b525a9272d02626942d0397da6e9fdc81c6738e9169485fd745"
+    },
+    "30": {
+      "reviewedSha256": "0e37639840dafae32ac66a3761de3f4d288b76a81b606d27d5525c0b0ad41d22"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b44e74f571cddb8112d8848fe035d3859b7adba6ebf4c5665c78a7677e22826f"
+    },
+    "32": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d261a823d45b59264fc1910af3e52ca1edbf6561be08b574f277d892dba5aacf"
+    },
+    "33": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "51139a5c71410754f48a880d65a3ba33ed65d19549540363cbf83b79200482d8"
+    },
+    "34": {
+      "figure": true,
+      "figureThirdParty": "PALÁCIO DE KENSINGTON. Publicado por The Prince and Princess of Wales. Instagram: @princeandprincessofwales, 11 mar. 2024. Disponível em: https://www.instagram.com/. Acesso em: 11 jun. 2025.",
+      "reviewedSha256": "006e084daca6f1c9f1b6bacac0cc66c218c73b2b513a06084b56f8ddbd395939"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "952cda4051f96a27d2b85fe3e5f7c78798e1cd14615504075fe47862fd21b57f"
+    },
+    "36": {
+      "reviewedSha256": "d06352349786a373bdbe7f44b1928ee3afd6e7cf049e8bfef956b3d5e364f893"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "ddb5f2098c59f68cce03e345d5f82cf4467e2eaf242aeb1e789eef2a746d91c0"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "39": {
+      "reviewedSha256": "bf7ea6e7432d6339037de34b4f035173932352db18681fde784e1cb7de4b4d8a"
+    },
+    "40": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "3bd34aa149e734575b0f83cef6aae48e1a433c647e7bc6285cda067c485a5f67"
+    },
+    "41": {
+      "reviewedSha256": "965596faba5731ba580d7edf375dea2098e2a14a49d24b39715292eea482b353"
+    },
+    "42": {
+      "reviewedSha256": "a1f46df2da713bbbc1e4628b9e7f107598fa3f26e1549531a861c05b3f1b361c"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "a642f2450fd13ca19f577c67adab5382dff4fee6b485230894e3928471dc5dc2"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "e1c855239bab2a9304a227c99e612e77491c474c8649c290f53dcbee76836d71"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1b54a16897a9681831db45757e190da7a522dceb07d1fab15444c954e5641367"
+    }
+  }
+}

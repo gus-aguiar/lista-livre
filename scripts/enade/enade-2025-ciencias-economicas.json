@@ -1,0 +1,342 @@
+{
+  "idPrefix": "enade-2025-ciencias-economicas",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "ciencias-economicas",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Ciências Econômicas"
+  },
+  "caderno": {
+    "nome": "Ciências Econômicas - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_ciencias_economicas_PV_1.pdf",
+    "sha256": "dd53cbe9b17ebe2a284c8aafdf9d7f3905547d05aa0a053e87bd653449ea53c1"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_ciencias_economicas_GB_1.pdf",
+    "sha256": "c49bb6219c9fedcfafe26452711da0feddff3527b6fb919ae4eb5a12c35077ca",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 665,
+    "width": 636,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "213d289b3dac1df81fa690b8b637021e074e92dbe69b4bc647d8394a185b4daf"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "fórmula (fração empilhada) não representada pela extração"
+    },
+    "18": {
+      "reviewedSha256": "32d1614007f9eaa690699bd34d275f51174b3fa0702032a0cf7fd7b0a8cc97cf"
+    },
+    "19": {
+      "reviewedSha256": "92e7cc34a046efadcb7b5f337cf265cae694b85b63f9d816fec6631f2340c673"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "690d81eff5c541d12d770966f98015ff7918183795062d6952f70eeb19e6e997"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "expoentes perdidos na extração da função de produção"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "fórmulas de índices (somatórios/frações) não representadas pela extração"
+    },
+    "23": {
+      "dropLineHashes": [
+        "8d1559c8b3cff03b",
+        "b71e0a358e288338",
+        "11cc00d5cbe0fc73",
+        "9bec1ef2a913f2cc",
+        "ebfe9f2ac01f76ab",
+        "aad9fa193c53ec40",
+        "6321080d9f0f8e30",
+        "95753fe8224a8b89",
+        "5012333d745e9f36",
+        "78e55d97f91d9a80",
+        "350ee74fa4247734",
+        "c3c8b71cdf51b0ef",
+        "d653b016db1da8f5",
+        "2be3d6e5d3a9eb17",
+        "b27b3f756dbe4b69",
+        "e1da677876a782ea",
+        "30f4901f46516eea",
+        "6517f6d7ea6d87a8",
+        "c9646e06cc503789",
+        "55dca63a40d45ead",
+        "0e53b307b923f370",
+        "55dca63a40d45ead",
+        "4f470b7f9a507e65",
+        "55dca63a40d45ead",
+        "9e590e8c02a8dd00",
+        "55dca63a40d45ead",
+        "c073ffac2476a7ef",
+        "73b44d82909a8669",
+        "748b5934e295f842",
+        "83c7000a80419b4a",
+        "5c8d73806d1611b9",
+        "02ab228f33137dfd",
+        "3dc87d542ef34606",
+        "3d5dcbe627e16260",
+        "c3c8b71cdf51b0ef",
+        "b7546fc6cbeab94f",
+        "467b163621577ad6",
+        "df9fdf2988e5c5ed",
+        "7b5b8750f954ba5d",
+        "b5a321afb0cfc1ed",
+        "d065dcc05d7329f4",
+        "57caae7621419a19",
+        "e58e01d1f41f120e",
+        "55dca63a40d45ead"
+      ],
+      "figure": true,
+      "figureThirdParty": "FEENSTRA, R. C., INKLAAR, R.; TIMMER, M.P. The Next Generation of the Penn World Table, American Economic Review, v. 105, n. 10, p. 3150-3182, 2015 (adaptado).",
+      "reviewedSha256": "d91a5f51771c3c35bef7f7c32b2719cec791412dda108eb48d937f9cb5eb7d89"
+    },
+    "24": {
+      "reviewedSha256": "4eeb894857e746973f39cbb1010d5237059111041d83704268def989ec63b660"
+    },
+    "25": {
+      "reviewedSha256": "34bb3049021f70de547748a26c6a3b0e0e365c8f46670f0688bb259d80fc90bd"
+    },
+    "26": {
+      "reviewedSha256": "89585ddf6ba26c2f931dd831c5b9ea2e80534fe01ac8681ef66933e4793c4177"
+    },
+    "27": {
+      "reviewedSha256": "a25c27530c3d21f1f3e1ec75ff31b19f974d87625ad04f5ea547c55af4c8b888"
+    },
+    "28": {
+      "reviewedSha256": "30058a3e0de29cadc28c0c086a90efed81315f65ffc061b324bc4883d5c17c16"
+    },
+    "29": {
+      "reviewedSha256": "84d4c6e065315bf008405d30ab3472b16f8d6e19f35ec5ad00907a72e89faec2"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0870ea54de1a4bbe7d4716e796b71e452e59e852f8eaba9e496424096c6e0307"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "notação (expoente σ²) perdida na extração"
+    },
+    "32": {
+      "dropLineHashes": [
+        "162459d223dc72e5",
+        "2f8cf8a997b3ec5f",
+        "678c9c29c7ec4aa1",
+        "5c62e091b8c0565f",
+        "6b86b273ff34fce1",
+        "8bbc3050f8ccf783",
+        "346571d23d6a6441",
+        "346571d23d6a6441",
+        "d4735e3a265e16ee",
+        "58389dc7cd3a6288",
+        "346571d23d6a6441",
+        "f91560920a112804",
+        "4e07408562bedb8b",
+        "58389dc7cd3a6288",
+        "f662cbc6b175ddf5",
+        "f662cbc6b175ddf5"
+      ],
+      "figures": [
+        {
+          "page": 28,
+          "x": 165,
+          "y": 361,
+          "w": 306,
+          "h": 84
+        }
+      ],
+      "reviewedSha256": "c51c79ffa2154e5edc56eb84e76f5995aa167c3ba424a1cc850d07b2c864e881"
+    },
+    "33": {
+      "skip": "tabela de terceiros (IBGE, PNAD Contínua 2023) e questão dividida entre as páginas 28 e 29 (conferência da página inteira não cobre)"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "500b920e11a3743e1763a50bfa625264a54301d465787be81d1c767a189dabc8"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 31,
+          "x": 178,
+          "y": 160,
+          "w": 272,
+          "h": 185
+        }
+      ],
+      "reviewedSha256": "08507fe4dfc35895949ec3afef35e2b7b28ea84295bbd4bbf639506599bcc625"
+    },
+    "36": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "80ff6f3a14a56332e2965033fec02c3bf05572a7b47d91af9227292b39cc6c14"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2c9e71fd85eea6cb199447925eeb7f3389c9dd04a0b17c2961d7b25802c50068"
+    },
+    "38": {
+      "reviewedSha256": "3199db82f8d2198aa8e1ad43517e43ce6489b37adfc5e5e4291468cba5b534cf"
+    },
+    "39": {
+      "reviewedSha256": "e268b18bc2af2d40146fb2a783ccbe3d4cc2d88531b56714216381b73f8b5225"
+    },
+    "40": {
+      "dropLineHashes": [
+        "07d9083515116ee3",
+        "3aa0391334213be2",
+        "c11e6d05cfb12b7a",
+        "8c1f1046219ddd21",
+        "f775b5c75ec5d94a",
+        "ad57366865126e55",
+        "7ac430018c04dac4",
+        "16dc368a89b428b2",
+        "4c54b73c8c8b1012"
+      ],
+      "figures": [
+        {
+          "page": 35,
+          "x": 127,
+          "y": 244,
+          "w": 384,
+          "h": 86
+        }
+      ],
+      "reviewedSha256": "cf4cb18557879cf31544bd9ba97c490ad8695394eb43e04bede53a396ae3412b"
+    },
+    "41": {
+      "skip": "equação com subscritos perdidos e gráfico"
+    },
+    "42": {
+      "dropLineHashes": [
+        "07d9083515116ee3",
+        "4304ccfa3f662ac5",
+        "2b30d652958a5480",
+        "e12917f90ffa5464",
+        "02ec69011b3a20ee",
+        "c4c00225fea3bcf7",
+        "69f588d02abe0238"
+      ],
+      "figure": true,
+      "figureThirdParty": "IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua - PNADC/T, 1º trimestre de 2025. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/populacao/. Acesso em: 21 maio 2025.",
+      "reviewedSha256": "38b237acf395a900366a70d24e1629f16e460c7f6a6d3866b532f9854b20cc4f"
+    },
+    "43": {
+      "reviewedSha256": "8998c47926cec5d0cdfa243804d61719e0fcb10f905cc60ba9249a633c19d711"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4d7334555a0595295225ca68a2fb8ccf5909dd656fc458a9818fa76efda2ea6a"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "equação com subscritos/expoentes perdidos na extração"
+    }
+  }
+}

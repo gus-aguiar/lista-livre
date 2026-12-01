@@ -1,0 +1,235 @@
+{
+  "idPrefix": "enade-2025-psicologia",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "psicologia",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Psicologia"
+  },
+  "caderno": {
+    "nome": "Psicologia - Bacharelado",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_psicologia_PV_1.pdf",
+    "sha256": "85c186d7f87657f118e0bc4d02fc5352343dedb43a95c8d9a3e912aae5e825d6"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_psicologia_GB_1.pdf",
+    "sha256": "3f8a499b6945a71f31267fefa3717e0df9e0f8dd12d93b011fae196a848ef68c",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 668,
+    "width": 637,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "bd7288ef109282e614e21f71f4a6117ea25116c5af2050cc175ca48205c6959e"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "6b1501a92f09251b947be04393093a0ad8096c13562de8f59b3264ff30f0100c"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "9c68307b055e9fb615c608e019af9e72b9ae21cfa4f1b2cd980372b529377295"
+    },
+    "19": {
+      "reviewedSha256": "285faa8d5e3dfc46e6663bdf99fd099747570c7a40299c2bc5a4072ca92c85e7"
+    },
+    "20": {
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "75de16d137ca2bc55fec8bee0b78b6076d64db266bf4ce6452409080d3daad69"
+    },
+    "22": {
+      "reviewedSha256": "a3904db1c7f01d11ae08b826a8322e5faff3766947930fbb5885195d756457f0"
+    },
+    "23": {
+      "reviewedSha256": "8430f9ef0eba20ebee1c0b35f69af2117910cb07cc2477e7a7eba039439f990e"
+    },
+    "24": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0a4cdb03f9775dcbe733897012a2f763705290c1777407838fa43346861037eb"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "817088a3c6b409a1642db32dd479adfeb238ca1accb384710757caf3f4aa3fc7"
+    },
+    "27": {
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "aaa8e2247bd5c663420a08a9bc3c4072efa08fa4013031ed6f4a85fc307df297"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "de0b6f620ee1394a0b5a3fa62435ee3433e285a2485275a771d0cab4cd9da2a2"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "d1cf64f5f1db824ea5ba708da1e0443d8821482d61a7f43fa92341d050691bca"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "a733fcc2c42d578a8362694acb3b308e88f90c4aa2e213ef908894c9ab535a32"
+    },
+    "32": {
+      "reviewedSha256": "556a87a15ef6b5e890d58598cebab976f36610ecef243d635c4715a3fb5cd2db"
+    },
+    "33": {
+      "reviewedSha256": "317c6938950adf30899e02a70e6117da0d9c7fc4d652f1c9c32809fbd4222a14"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5055e47c075ee25604fe0f8fb71bb4c4ea2974aae91e5a52c9d3eab0ab68d786"
+    },
+    "35": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha em 'Sentindo-se'; texto não seria literal"
+    },
+    "36": {
+      "reviewedSha256": "e99cca56ea0d62eedf31ab13f93340f98d0437579bdb451213e78b24691dfb25"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "38": {
+      "reviewedSha256": "f43824c1735bf79a679f625943740f4cca7b42a22ecc0d452e1ed6a850c4d12d"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2421dd967555480ac9061cf03a57db3859c16c0bb2d4d5756ce0b10225c36a4e"
+    },
+    "40": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "42": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2a64e76bbd61ab20e5054e715082bd8dc685fa6edf7c795c2232771a9447b777"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "extração (pdftotext) remove o hífen de quebra de linha na URL do crédito; texto não seria literal"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1eeab25e4ee73a06835da051450b88d9ccf84270c8306c1abcfea3200ac2928a"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "1fa66c66fc13e9fe5b56bbd3e9c6aa32bfb738219605a6b7b92925316d1fd491"
+    }
+  }
+}

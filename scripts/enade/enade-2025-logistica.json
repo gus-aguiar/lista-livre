@@ -1,0 +1,386 @@
+{
+  "idPrefix": "enade-2025-logistica",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "logistica",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Logística"
+  },
+  "caderno": {
+    "nome": "Logística - Tecnólogo",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_logistica_PV_1.pdf",
+    "sha256": "620034f060c97ec5b6f2f391dd7ab9106314225baaa60f2b73d68f5934082edd"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_logistica_GB_1.pdf",
+    "sha256": "e1b404f964f9510794e29c2360ff0e83e99fbc5be9215ef72a1fb3712ff9af4c",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 665,
+    "width": 636,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "2": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "3": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "4": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "5": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "6": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "7": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "8": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "9": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "10": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "11": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "12": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "13": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "14": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "15": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "16": {
+      "reviewedSha256": "e1deef6beddca40ab046fcac1d8f24342e25cf42c8cc078975627fcff411fbf0"
+    },
+    "17": {
+      "figures": [
+        {
+          "page": 14,
+          "x": 64,
+          "y": 482,
+          "w": 510,
+          "h": 186
+        }
+      ],
+      "reviewedSha256": "ea9235d71c39ec798813467fdd8499d1cbdc68670c7d8e7b0135bcf9ae458e91"
+    },
+    "18": {
+      "reviewedSha256": "9aacf43a70a8cd3266d68d65178ad9e44debddfca07f854a068ae85892de6fe2"
+    },
+    "19": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "3fa6422381ff3bf1f5327bab5a4547bd1db82e2537251d7c81f54333a8b8dad7"
+    },
+    "20": {
+      "figures": [
+        {
+          "page": 16,
+          "x": 64,
+          "y": 290,
+          "w": 510,
+          "h": 218
+        }
+      ],
+      "dropLineHashes": [
+        "419b4ff387a353dc",
+        "a283237deacf265e",
+        "baf7eac6b8158db4",
+        "f7b8538d63d7d335",
+        "8aa28562d259b569",
+        "dc9b6a142710f5a8",
+        "eb580ea267646b12",
+        "a8994e240561cbb6",
+        "c706c1171f3df5d3",
+        "6321d8143cdcb378",
+        "5c7817765b204627",
+        "a076007f04fe40b1",
+        "2900b2e2ba0baabc",
+        "5a8a95b69ab15d0c",
+        "735197da557e725c",
+        "ce2a9f2513721ff6",
+        "11990caf6eb5a627",
+        "d6ae27a9539a0937",
+        "c4f6dbe4d390c57c",
+        "ab1110f287cee3bf",
+        "b8476532a3836fc9",
+        "70a3f0522187b106",
+        "1a55814d0f828d05",
+        "37cc0f9ec3fbf6ff",
+        "ed02b24f91199a06",
+        "aafe82fe9c153edf",
+        "3b79305bdb087e47",
+        "82118e59d3f10e9d",
+        "b5443724fb10be74",
+        "d8e4aec9e50ff5e0",
+        "31e5be8095f15078",
+        "1201e785028c933c",
+        "25f23aa7aba2b940",
+        "28ec263607f4eb25",
+        "b353c62cf8467212",
+        "fc07b2b000e612cd",
+        "80545485f10bbfad",
+        "e929525e4f6a524f",
+        "2d4197bd5c9c8b73",
+        "9b6b9dbc3a7e6c1b",
+        "70f8501ca5594e77",
+        "9550e3d5397ebd4f",
+        "eb91a2986e6020dc",
+        "2ddc888a0727e049",
+        "666598957b57af14",
+        "e6d019f86e5decd7",
+        "582cfd5fce5f764e",
+        "992ea3fc26785e81",
+        "7d4ded6e4583798c",
+        "0e9b39dbcda25cee",
+        "eb6762083df291fa",
+        "71cfab1586ca0e79",
+        "d386a4c603625ca2",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "495828c17e4b1fb12983403976879d3135b8d8ad09f70907c36542447b29c629"
+    },
+    "21": {
+      "figures": [
+        {
+          "page": 17,
+          "x": 74,
+          "y": 183,
+          "w": 490,
+          "h": 290
+        }
+      ],
+      "reviewedSha256": "87201f9716d6062652820c6d692e3753b7625e045250158afde5f31d49fd08a9"
+    },
+    "22": {
+      "reviewedSha256": "249894f474314261d3d043b7604d9529e7717fa9177cb51e2df76513d4300b65"
+    },
+    "23": {
+      "reviewedSha256": "83aa57aab9732d831fe99a2a3386b5215eb122fcfb3eea4e6df2903513aad76e"
+    },
+    "24": {
+      "reviewedSha256": "445eaa018020015dd2f156eef9b935d1f11fd718330e99536f02fc3014458a59"
+    },
+    "25": {
+      "figures": [
+        {
+          "page": 19,
+          "x": 95,
+          "y": 232,
+          "w": 447,
+          "h": 108
+        }
+      ],
+      "dropLineHashes": [
+        "8d1559c8b3cff03b",
+        "155e0e4d86370ba6",
+        "5f0279c3b186fe87",
+        "ac1bfac3adc53587",
+        "7001b11b1d16c640",
+        "b2fac236e77daf06",
+        "04490a0d9d6fed60",
+        "f9a6637d9aa9a3a2",
+        "6b86b273ff34fce1",
+        "d9a847a1a79ab448",
+        "b868b2d3b605f7ab",
+        "f0fefa47ae559411",
+        "04490a0d9d6fed60",
+        "04490a0d9d6fed60",
+        "88064772011a2bcc",
+        "4706b68000f44ff5",
+        "e7f6c011776e8db7",
+        "4e07408562bedb8b",
+        "b5f6dbae04bd764b",
+        "3ccce1f4da948035",
+        "ae1ad2e02f36da68",
+        "04490a0d9d6fed60",
+        "cef7c1d3a621d984",
+        "d4735e3a265e16ee",
+        "d1ce334b6a7f364b"
+      ],
+      "reviewedSha256": "a5cb355a0cea1896ecf337a98d2629af4c502b4c03e3b20d66704c47b6f10aee"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "407db6976fb2ce5b59dcc0cf3dbb0d86fdbaeebbf7ff352269d145b519bbd8c9"
+    },
+    "27": {
+      "titleLines": 8,
+      "reviewedSha256": "d5c7fcf143e01cba38aea5649eea8f1ddcd6973d8d0156d59e52997b31f2387e"
+    },
+    "28": {
+      "figures": [
+        {
+          "page": 20,
+          "x": 76,
+          "y": 580,
+          "w": 485,
+          "h": 87
+        }
+      ],
+      "dropLineHashes": [
+        "1322ff5dab6d43ea",
+        "e875c2609dabc7bd",
+        "78da66c31af815bc",
+        "b5f6932118d26992",
+        "29005e29d6980abb",
+        "251363605a41eb98",
+        "a793d510adeab207",
+        "ff7c103bbe4e1488",
+        "bdc5d8a48c238979",
+        "2df9906bf64f6309",
+        "d23e87f68ea95930",
+        "2df9906bf64f6309",
+        "a793d510adeab207",
+        "ff7c103bbe4e1488",
+        "a793d510adeab207",
+        "693b57caaeec575c",
+        "ad57366865126e55",
+        "d4f85d36757c12f0",
+        "d4f85d36757c12f0",
+        "d4f85d36757c12f0"
+      ],
+      "reviewedSha256": "e6fb76b3ba10532d009099d4bda5041198154eda19a9e6d88a476ccf6737795f"
+    },
+    "29": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f8a06a53382e9372326a43ce7c23a280a7b92f582e056ce368185dcecddb3978"
+    },
+    "30": {
+      "reviewedSha256": "fc0855682c2b27be2d18f3a5b95787e4a0e0eb7b7cf2b8ed524f035bd0c9580e"
+    },
+    "31": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "966ecef2945e00762b0749166e3b836a458bf7a33d470871d686fe095d390ab1"
+    },
+    "32": {
+      "figure": true,
+      "figureThirdParty": "YOUNG, L. Amazon’s New Robotic Warehouse Will Rely Heavily on Human Workers. The Wall Street Journal, New York City, 2004. Disponível em: https://www.wsj.com/articles/. Acesso em: 20 maio 2025 (adaptado).",
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "a76f85743b2c72d364a8a9005239b76dad271e1388512e1af7ef4280733af7ac"
+    },
+    "33": {
+      "reviewedSha256": "0638e142fe1c0495027e022b402829b4aaf6c3149246ae69fb77cb2601578827"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "4fe54d47ba542410a7e1a3f84b90a1e97baad66f241f79dffb0161021ab949ee"
+    },
+    "35": {
+      "skip": "alternativas são modelos de programação linear em várias linhas; a diagramação se perde na extração"
+    },
+    "36": {
+      "figures": [
+        {
+          "page": 26,
+          "x": 80,
+          "y": 238,
+          "w": 490,
+          "h": 275
+        }
+      ],
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "419dffea68d0ac97173a2c2c1f4e1e47e319ce8e2f651c94a7ead71501e51640"
+    },
+    "37": {
+      "figures": [
+        {
+          "page": 27,
+          "x": 120,
+          "y": 330,
+          "w": 400,
+          "h": 275
+        }
+      ],
+      "reviewedSha256": "c9fd52a509ea07e33b83dbb22d8d98d1bc11227fdf9839d16d955e332a2b4534"
+    },
+    "38": {
+      "reviewedSha256": "838212a7278ec78525194b65d39f4a087dc5ebdcb060e80ad6d10d90a6b325bb"
+    },
+    "39": {
+      "reviewedSha256": "e490d91634aaf312233f3887bfe99e320028ff8675bc48dda4fb4539292b8cca"
+    },
+    "40": {
+      "reviewedSha256": "ab722a3fb7a811e6360ec358bb88b4dfaed4aa6cd6baee3e9cd9c8b088ffd133"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "2c4f2fa18669a56bda6e188d37feb9218b8744e0b4e788a5af5d82e2f1cbf267"
+    },
+    "42": {
+      "reviewedSha256": "e5f14f82f4f76fbb46cfced7506347b46fe7be53e069c3736ec3aa84862d487e"
+    },
+    "43": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito: embalagens-corre)"
+    },
+    "44": {
+      "reviewedSha256": "04d75b3c1c9586b2f53b354e57447e0098a0edfd94b649d8ba91c9c7f0c6104f"
+    },
+    "45": {
+      "skip": "índice de fórmula química (CO2) perdido na extração",
+      "dropLineHashes": ["07d9083515116ee3"]
+    }
+  }
+}

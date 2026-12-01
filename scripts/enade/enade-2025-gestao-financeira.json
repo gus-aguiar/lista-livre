@@ -1,0 +1,440 @@
+{
+  "idPrefix": "enade-2025-gestao-financeira",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "gestao-financeira",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Gestão Financeira"
+  },
+  "caderno": {
+    "nome": "GESTÃO FINANCEIRA - TECNÓLOGO",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_financeira_PV_1.pdf",
+    "sha256": "c1cee4c7ad90505a835473caeb9a2dd674f74a1daee7351c22f3be36a812ff3e"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_gestao_financeira_GB_1.pdf",
+    "sha256": "68e2f918567de551f4bd0261f29d285bf6044f681d873c344e6b5219b29c6c95",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 669,
+    "width": 600,
+    "columnSplit": 300
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "2": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "3": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "4": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "5": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "6": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "7": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "8": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "9": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "10": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "11": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "12": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "13": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "14": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "15": {
+      "skip": "formação geral: importada do caderno de Administração"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://diariofiscal.com.br/selic_bcb/. Acesso em: 05 agosto 2025 (adaptado).",
+      "reviewedSha256": "df93572dc501b4a3d9619f360af4394eab05ee009faa4c39c89bc71b7e499295"
+    },
+    "17": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "DUKE. Fica tranquilo! DUKE Charges, 2022. Disponível em: https://www.facebook.com/portalotempo/posts/. Acesso em: 12 maio 2025 (adaptado).",
+      "reviewedSha256": "3a5f193c3256ba9edcc89e22c9ba9791580d2bae63558e3c2dafdea609608ab5"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 16,
+          "x": 95,
+          "y": 258,
+          "w": 485,
+          "h": 352
+        }
+      ],
+      "reviewedSha256": "c9e980191b71921868672cebd820165ea80040944eec57e447aee56bd8f1c23c"
+    },
+    "19": {
+      "skip": "subscritos (X₀, X₁) perdidos na extração"
+    },
+    "20": {
+      "reviewedSha256": "7332f76fe1d56414ea28025093fa8821354ef492b5ef612cc005c4e71f02e1e4"
+    },
+    "21": {
+      "reviewedSha256": "05f399c6418cf27409f91865c378e7a46c034e8f1ff50af82fe849bbb722880f"
+    },
+    "22": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "0181e764e0e7e0021e0cf6d5990ec2fe268d811857edcd28acee67caac8e9f36"
+    },
+    "23": {
+      "reviewedSha256": "e1a153d63cd6a68e6ee55117464a27bf668f7e91e0c01fedd9ca87c6eba040d8"
+    },
+    "24": {
+      "dropLineHashes": [
+        "a9b67eceaf7d8971",
+        "559aead08264d579",
+        "df7e70e5021544f4",
+        "6b23c0d5f35d1b11",
+        "3f39d5c348e5b79d",
+        "8a323dbeb7db8888",
+        "ecbab9d28d4d8458",
+        "7ae419616f929966",
+        "533f64dbdaaf0b22",
+        "79b130bc38e970ed",
+        "a5de3d9e8280dc31",
+        "bd1816b0adb2bf5f",
+        "0c800d73d501e880",
+        "86a6d5b0813ba667",
+        "fc025d9b437d1961",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 19,
+          "x": 142,
+          "y": 532,
+          "w": 356,
+          "h": 92
+        }
+      ],
+      "reviewedSha256": "c7322e1644a61e7682a36b4a35227c8aa0de9806cfd303fcc74828162956506d"
+    },
+    "25": {
+      "dropLineHashes": [
+        "75926f8261ad70eb",
+        "84cc816ee356bf8d",
+        "360a923851145efd",
+        "b2340c650a85e08e",
+        "51fdf0a6914725b1",
+        "ad57366865126e55",
+        "0604cd3138feed20",
+        "27badc983df1780b",
+        "35467fb0f033b434",
+        "1a1cf797fabe7f95",
+        "1a6562590ef19d10",
+        "9ae2bdd7beedc2e7"
+      ],
+      "figures": [
+        {
+          "page": 20,
+          "x": 123,
+          "y": 189,
+          "w": 390,
+          "h": 73
+        }
+      ],
+      "reviewedSha256": "1e2e1fde060d35cf3500158f86a6d38e4e0f83ec38abf75a574f69ca1ea911d8"
+    },
+    "26": {
+      "titleLines": 5,
+      "reviewedSha256": "f1ff024950d7c2389bb022af19e16b3a4494e37deda5e1591b15c5319577ae6f"
+    },
+    "27": {
+      "dropLineHashes": [
+        "cb0647b0dcbbc79e",
+        "5bab74d06059df73",
+        "62a60884b6430215",
+        "f092b5c5b738651c",
+        "c37d067ee9a71952",
+        "7b05eec31e84c2e1",
+        "4ccbcef127b34526",
+        "693627e58857634f",
+        "b44dd45094769cbc",
+        "c46be442fb03c750",
+        "2c7356dcabe96bce",
+        "6330c0633ffee197",
+        "7ac430018c04dac4",
+        "f7220c12f7fe1347",
+        "3a48fe68bf2d8c40",
+        "f7220c12f7fe1347",
+        "68c8dd1b697d5ab9",
+        "e931f3cf9323c1c2",
+        "f16f6e530dda2f73",
+        "c62bc35a53406852",
+        "6330c0633ffee197",
+        "351351c1e7d7cbce",
+        "f7220c12f7fe1347",
+        "2b9ed54a447233c7",
+        "fee164f316ed83e7",
+        "78f43515c3a191e9"
+      ],
+      "figures": [
+        {
+          "page": 21,
+          "x": 150,
+          "y": 276,
+          "w": 338,
+          "h": 160
+        }
+      ],
+      "titleLines": 7,
+      "reviewedSha256": "b7c812726e8ad2e04ad091d7ba3f6cc38f86a2faa6bffdba888e62f3772d5b48"
+    },
+    "28": {
+      "reviewedSha256": "25364cfc8fde3449760331eeff9ecd23d54408dcd5a2fcf9580b2d12b940c692"
+    },
+    "29": {
+      "reviewedSha256": "0d49234d06cbdbf7260ce4c66517ddd185af715470e18b3f0998d6bb8c4b95a4"
+    },
+    "30": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5a58215aa9b07e93abb538fc544c01d74ce4b981271edafbf5590410784626bb"
+    },
+    "31": {
+      "reviewedSha256": "f5ce0fa452ab22851c67ccb4156e3a23c3d0204b0e606359d11c82ebda31fd29"
+    },
+    "32": {
+      "dropLineHashes": [
+        "c977dbe785221d34",
+        "6bc54f13bea593dc",
+        "267c23695b6e8fc2",
+        "23f663630e2f2825",
+        "3c235169fef07945",
+        "4a097de1c4d9d8b5",
+        "8807d0b9fd88df16",
+        "c0887356b15fc543"
+      ],
+      "figures": [
+        {
+          "page": 23,
+          "x": 75,
+          "y": 590,
+          "w": 440,
+          "h": 72
+        }
+      ],
+      "reviewedSha256": "a60d30a6be9fccf85801963189d8abcccef7a94808d8468e36992f5b4ad431cc"
+    },
+    "33": {
+      "dropLineHashes": ["5f41d2b767985d5f"],
+      "figures": [
+        {
+          "page": 24,
+          "x": 90,
+          "y": 276,
+          "w": 440,
+          "h": 296
+        }
+      ],
+      "reviewedSha256": "0a5f9c39326665d190ad2fd27f6136f550e7c0f582af5a0125326fb2c71cb1da"
+    },
+    "34": {
+      "titleLines": 6,
+      "reviewedSha256": "f486639f0e3dab302b6186daa5751fa8dfd75db1fb1aa37bd67ed27a54ff5dd4"
+    },
+    "35": {
+      "reviewedSha256": "beb3773e9e2dbf6d0f42406cf9c12f42283fca8cd1422b376a819f859f8f5cbd"
+    },
+    "36": {
+      "reviewedSha256": "1e3ebbf04901dd5f8c9f3c357e1d5705ba34d59439d1f1b4245396cade2bde38"
+    },
+    "37": {
+      "reviewedSha256": "b4ef4786b0840cf0a68bd11df56eaffd6904fd0a2474bf972af12313d6052544"
+    },
+    "38": {
+      "skip": "expoente perdido na extração (M = C × (1 + i)ⁿ)"
+    },
+    "39": {
+      "dropLineHashes": [
+        "000c910198f7149b",
+        "d438047634eda3ed",
+        "a0f3123f3c4e0613",
+        "6eab029cb53c7bf4",
+        "9cc05059c52ca026",
+        "6c89889d5dde3208",
+        "d486c29b23f3245a",
+        "1ef5c1888b05eb51",
+        "c8fb714714170bc0",
+        "deade7bfff76d8b2",
+        "5dee67358cb511d9",
+        "452f6f4f33fb1ab9",
+        "8c3a385ddbdecee3",
+        "5067f30a53f02829",
+        "13bcf678f7e91aff",
+        "d3ae128aa427afdf",
+        "2ea20e212023cc0e",
+        "66904068a6dd9b3f",
+        "04490a0d9d6fed60",
+        "22ef52f527944c80",
+        "54bfcc016d72bad1",
+        "2cb498516b3d9ba1",
+        "af6d82b83a599aaa",
+        "7dbbc64f5697e3a7",
+        "0a6401cf86b244d0",
+        "2ea20e212023cc0e",
+        "2ea20e212023cc0e",
+        "2ea20e212023cc0e",
+        "2ea20e212023cc0e",
+        "2ea20e212023cc0e",
+        "6a0bce29e414f9b0",
+        "54bfcc016d72bad1",
+        "f9b7464627d5f966",
+        "f9b24b0f75303ab3",
+        "b17efbe4cc00f808",
+        "07d9083515116ee3"
+      ],
+      "figures": [
+        {
+          "page": 28,
+          "x": 70,
+          "y": 242,
+          "w": 497,
+          "h": 234
+        }
+      ],
+      "reviewedSha256": "cb691ef79e2efdb146a77529f333fed5a927f9d77b00709a3a7d45a623ac53e3"
+    },
+    "40": {
+      "reviewedSha256": "4f2f20a5c2fa7e437ccbd8dc08cce395092baf531bb4e9481a3cbf20b5ec89bd"
+    },
+    "41": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "5626cb4114e56a8598bd0b63b84bba173a69b466e6eca8113f7f73ce6c65588a"
+    },
+    "42": {
+      "dropLineHashes": [
+        "737427f180135e6d",
+        "9fe4965db924e2b6",
+        "ebfa5d9584e3e2df",
+        "df9e78a0fc63cd69",
+        "b2f530c46991311c",
+        "90c0e7f5c5178041",
+        "234326aaedff11eb",
+        "88a142832dd186d8",
+        "8cf26e55bf7fa1fd",
+        "ecbab9d28d4d8458",
+        "5ee372012104c504"
+      ],
+      "figures": [
+        {
+          "page": 30,
+          "x": 93,
+          "y": 168,
+          "w": 450,
+          "h": 73
+        }
+      ],
+      "reviewedSha256": "b3b866c77d7ebf59fc87b5e12932325b15c3a21149cdaae62ddd8993e21ab578"
+    },
+    "43": {
+      "skip": "frações e expoentes (1/(1,01)¹ = 0,99) que a extração embaralha"
+    },
+    "44": {
+      "dropLineHashes": [
+        "162459d223dc72e5",
+        "1fc8cce873399812",
+        "2531f8c222ff1796",
+        "f3e0eedb195e3583",
+        "ab661509fdbc3f5a",
+        "a95bffe58bf70d96",
+        "6b8c227e605f7686",
+        "16477f60a8e990c4",
+        "f16f6e530dda2f73",
+        "72bf925ea23765a2",
+        "a9dc9bf82b8a30ea",
+        "6b8c227e605f7686",
+        "351351c1e7d7cbce",
+        "f16f6e530dda2f73",
+        "9884ddfe42b17f08"
+      ],
+      "figures": [
+        {
+          "page": 31,
+          "x": 166,
+          "y": 174,
+          "w": 308,
+          "h": 91
+        }
+      ],
+      "reviewedSha256": "5fe0c49660777936601384d203b583389b8a0d23a6bc20c57ded7579c0e1e2b7"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "c0a7df7c51550bf90e9912e90025ceee66275162e8474ee59787aec17785f66b"
+    }
+  }
+}

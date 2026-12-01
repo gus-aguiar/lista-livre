@@ -15,7 +15,7 @@ const enc = (n, status = "revisado") => ({
   source: "inep-encceja",
   exam: { nome: "ENCCEJA" },
   rights: { attribution: `INEP. ENCCEJA 2022, questão ${n}.` },
-  alternatives: [],
+  alternatives: [{ letter: "A", text: "a", isCorrect: true }],
 });
 
 test("acervo marca a origem do ENEM e só aceita itens revisados de fonte permitida", () => {
@@ -49,6 +49,22 @@ test("acervo marca a origem do ENEM e só aceita itens revisados de fonte permit
   );
 });
 
+test("questão sem gabarito não entra no acervo", () => {
+  const noKey = {
+    ...enc(9),
+    alternatives: [{ letter: "A", isCorrect: false }],
+  };
+  assert.throws(
+    () => pickSource({ source: "inep-encceja", items: [noKey] }),
+    /sem gabarito/,
+  );
+  const annulled = { ...noKey, answer: { annulled: true } };
+  assert.equal(
+    pickSource({ source: "inep-encceja", items: [annulled] }).length,
+    1,
+  );
+});
+
 test("store filtra por fonte e conta questões por fonte", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "lista-bank-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -70,4 +86,20 @@ test("store filtra por fonte e conta questões por fonte", (t) => {
     { id: "inep-encceja", total: 2 },
     { id: "enem-dev", total: 1 },
   ]);
+});
+
+test("Formação Geral repetida entre cursos entra uma vez", async () => {
+  const { dedupeByText } = await import("../scripts/build-bank.mjs");
+  const q = (id, h) => ({
+    id,
+    source: "inep-enade",
+    year: 2025,
+    provenance: { textSha256: h },
+  });
+  assert.deepEqual(
+    dedupeByText([q("adm-1", "x"), q("dir-1", "x"), q("dir-16", "y")]).map(
+      (i) => i.id,
+    ),
+    ["adm-1", "dir-16"],
+  );
 });

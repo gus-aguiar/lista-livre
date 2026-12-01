@@ -1,0 +1,613 @@
+{
+  "idPrefix": "revalida-2025-1-objetiva",
+  "edicao": 2025,
+  "aplicacao": "2025-1",
+  "nivel": "superior",
+  "discipline": "medicina",
+  "exame": {
+    "nome": "Revalida",
+    "source": "inep-revalida",
+    "kind": "revalidacao-diploma",
+    "curso": "Medicina"
+  },
+  "caderno": {
+    "nome": "Prova Objetiva - Edição 2025/1",
+    "url": "https://download.inep.gov.br/revalida/provas_e_gabaritos/2025_1_PV_objetiva_regular.pdf",
+    "sha256": "8f7466dec1b175a3d5e23ec237c7b0f9319244607f5c8b784a3f5eec4a9b7b29"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/revalida/provas_e_gabaritos/2025_1_GB_objetiva_definitivo.pdf",
+    "sha256": "4f9ce7b7da42ca450780e7693bb9027dbd9643faad4216cc1f1612d0f9208dec",
+    "formato": "grade"
+  },
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 100],
+  "crop": {
+    "top": 80,
+    "height": 740,
+    "width": 595,
+    "columnSplit": 291
+  },
+  "layout": {
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas",
+    "24": "duas-colunas",
+    "25": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "figures": [
+        {
+          "page": 2,
+          "x": 30,
+          "y": 244,
+          "w": 259,
+          "h": 135
+        }
+      ],
+      "skip": "subscrito perdido na extração (O2 = O₂)"
+    },
+    "2": {
+      "dropLineHashes": [
+        "cfeccb27450ebe4a",
+        "830c86daac9f93fc",
+        "cb917ad83adc15ae",
+        "a34504c5bf79579a",
+        "f583c818813ed053",
+        "a71bc39fe3f33e42",
+        "3e650f6d2783ca1e",
+        "74d35780a20fbbd1",
+        "09ae8e59ae39f409",
+        "dac9097d7337fe75"
+      ],
+      "figures": [
+        {
+          "page": 2,
+          "x": 30,
+          "y": 589,
+          "w": 258,
+          "h": 59
+        }
+      ],
+      "titleLines": 9,
+      "reviewedSha256": "358e18a7906bbdf5cbd51bedd974d6dd15ba01f69ed5c68dfa184fbba0a6da45"
+    },
+    "3": {
+      "titleLines": 8,
+      "reviewedSha256": "001f2188be5b086fc979a622ac6cf1b75b22fca6f456371d61468f369e5c1247"
+    },
+    "4": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "titleLines": 9,
+      "reviewedSha256": "9110d616d96f1fc32ec456a34f2c25c3aa3bdbda5a7c6c5f19f4b33112e0864e"
+    },
+    "5": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "6": {
+      "skip": "sobrescrito perdido na extração (C13 = C¹³)"
+    },
+    "7": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "8": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "594f5edb2ed659d1efa9575517be33234850165ac08fa3b9f3d242fd4a2145c1"
+    },
+    "9": {
+      "reviewedSha256": "a0385f0bf437deecb9b41e651b8b39f5ac9a0adebb8ed371325a45485503877b"
+    },
+    "10": {
+      "reviewedSha256": "ee2be4e213b24d27055d0abf5abd69cf4c518811c52afd4efae0bfb191882197"
+    },
+    "11": {
+      "skip": "letras soltas com alternativa de várias linhas (não reemparelhável)"
+    },
+    "12": {
+      "reviewedSha256": "41c7e934c632962f1e82a77388af21b051e23f01158d3bb62e26ca1fa9e1b675"
+    },
+    "13": {
+      "reviewedSha256": "89776b2d7d36b555c911aaba4723b54f8ef16e2c47c0c0a43110534cfef8d0b5"
+    },
+    "14": {
+      "skip": "alternativa A extraída com palavras fora de ordem (linha justificada)"
+    },
+    "15": {
+      "reviewedSha256": "3369f0814412821a9843690457037909cb2ee384e2282d94a3d22d9df0e8ab3a"
+    },
+    "16": {
+      "reviewedSha256": "2ed68c01665ae5f8051a5df2aeef80d0a9ba7db11e3c5bfde3ad1ddf96112d28"
+    },
+    "17": {
+      "titleLines": 6,
+      "reviewedSha256": "df5f9f138aa94418cf15f78e687f4b46366120a9f870651ebaf2dff3f723cf9c"
+    },
+    "18": {
+      "titleLines": 4,
+      "reviewedSha256": "2c131dd1cda5472fdf972fa6ca71cfb1729afdd06ffb462407ed32e0a22bf5a0"
+    },
+    "19": {
+      "titleLines": 10,
+      "reviewedSha256": "0df7499f25883ae6af8d002dad3c8a4b6ac03c9ed764b34b088dbc88c2af111e"
+    },
+    "20": {
+      "reviewedSha256": "03b91753ebc4c0f4a4fa5d57ebe76a66924eae520dbe24b2ba7cbb29f630ac78"
+    },
+    "21": {
+      "dropLineHashes": [
+        "05036659be9b11f1",
+        "40484389d13b3e66",
+        "f2e8af96c8b67dd1",
+        "c423ba528d85f157",
+        "0c985dcc122876dc",
+        "8d3d03713b5dd302",
+        "166512fe558c3eb0",
+        "b2f530c46991311c",
+        "b2f530c46991311c",
+        "22452b43ba375af9",
+        "016e2832be6e2b69",
+        "c404e24ab44cabc5",
+        "7e2dbc4cf1b6e375",
+        "63a736741da02024",
+        "5cec11ff2874756e",
+        "5cec11ff2874756e",
+        "849dadab3b1196eb",
+        "82754ccaf8d8db1c",
+        "dc5af3991520433d",
+        "4c54de959c2213ca",
+        "2656565aa7a89ba9",
+        "474b8d64358b1224",
+        "91e02cc2834e9be8",
+        "91e02cc2834e9be8",
+        "3e9f55e88ff39732"
+      ],
+      "figures": [
+        {
+          "page": 6,
+          "x": 30,
+          "y": 547,
+          "w": 258,
+          "h": 129
+        }
+      ],
+      "reviewedSha256": "c32d2dcedef43fa39f95bd1234e2ee148945fffbf807f5020ce9378338939ae8"
+    },
+    "22": {
+      "reviewedSha256": "a7776a305f73bcba0619d89df6ca55cb1cbb10372bb6ab3bda7e753a969c8134"
+    },
+    "23": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "4bd7ff96a66ba0e94bedbbf46ac88fad7cfc47af70953136187a1e052a812468"
+    },
+    "24": {
+      "skip": "linhas justificadas extraídas palavra a palavra (tabela e alternativas desalinhadas)"
+    },
+    "25": {
+      "reviewedSha256": "714c0ec135dd28d24985f311f55ade6beb6da30c644650006a680db2663ff904"
+    },
+    "26": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "27": {
+      "skip": "hífen de palavra composta perdido na quebra de linha (ântero-superior)"
+    },
+    "28": {
+      "skip": "parágrafo falso após a primeira linha (entrelinha dupla)"
+    },
+    "29": {
+      "dropLineHashes": [
+        "cfeccb27450ebe4a",
+        "a71bc39fe3f33e42",
+        "cb917ad83adc15ae",
+        "6810f353e6919ffc",
+        "830c86daac9f93fc",
+        "353b5cac1339b75c",
+        "17e36e8d36d073a8",
+        "2a4e5287eb71392b",
+        "f583c818813ed053",
+        "5c00d0180144e7a1",
+        "ef4f133942efaf00",
+        "52226faa6c60377e",
+        "86872fa4d9021246",
+        "99d959e6a2dfcd44",
+        "cfeccb27450ebe4a",
+        "a71bc39fe3f33e42",
+        "6c5c691dbd0275a7",
+        "00c535b1e8ed6730",
+        "18a90d31ffc3c5dd",
+        "0dce8c5423492101",
+        "19b10bcb22e531ab",
+        "646bcb90ff58bbdf",
+        "35e752f620f83d94",
+        "cbb1b329de66fc60",
+        "aa4080adf7b8c727",
+        "7daa94747816ac6e",
+        "b01f55c987620817",
+        "66e4ce13d1310fa3",
+        "b9923dd30caf18e3"
+      ],
+      "figures": [
+        {
+          "page": 8,
+          "x": 308,
+          "y": 265,
+          "w": 257,
+          "h": 157
+        },
+        {
+          "page": 8,
+          "x": 308,
+          "y": 475,
+          "w": 257,
+          "h": 107
+        }
+      ],
+      "reviewedSha256": "259559e45fb0f445a509c4631dd34d3b99b698f6fcf68094e3a37b31c90937b0"
+    },
+    "30": {
+      "reviewedSha256": "b54a5586692e2f95d3861875cdd3970b885668e7f046eed320d01f8c02937a46"
+    },
+    "31": {
+      "reviewedSha256": "bd3463e0fefa30eaf72b4162fe6de51d2e6c09e0fea803a0748fb3e489fb35d9"
+    },
+    "32": {
+      "skip": "letras soltas com alternativa de várias linhas (não reemparelhável)"
+    },
+    "33": {
+      "reviewedSha256": "2975f4ff9fd02af0795eacfdc0c49d3ea5890f79ccdb0f346f0741b01bbfe458"
+    },
+    "34": {
+      "reviewedSha256": "28a648d7a26b4e8dc3f53361be1bf4bb08391659988eb8009c89f95fe712e21f"
+    },
+    "35": {
+      "reviewedSha256": "986b128e49f9355302f261f37b474c33b3fd33ee7ef4f18193979df26e74ed76"
+    },
+    "36": {
+      "reviewedSha256": "50479116ed85b8c17f526715477923ea9b016289455b0ac36f763dd7f3ec53ae"
+    },
+    "37": {
+      "reviewedSha256": "d47c0676bec4224e5abbb492eb282f13935d767ed5d717e651f031da3b0e5211"
+    },
+    "38": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "d0ccb8c86662d1c935b0413ab7edc58f026e7e4b758b769104a7aabec69e319a"
+    },
+    "39": {
+      "reviewedSha256": "b76a57c41f2903f715e31bfd7e2397d1e77943ae75a68a914239e1013d25505d"
+    },
+    "40": {
+      "skip": "hífen de palavra composta perdido na quebra de linha (anti-inflamatório)"
+    },
+    "41": {
+      "titleLines": 10,
+      "reviewedSha256": "949f32fc8bbe384e2cd8d59ca68ace1eee85bf4d93f1b8b7fe94a546e31638c3"
+    },
+    "42": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "1f4bb2dfe781c61801fe32308caf6fe418fe9b951009da26fc36ec7885d95216"
+    },
+    "43": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "44": {
+      "reviewedSha256": "47e6765712586cb88900650a4a4eb4633cc2eeb274d8df172ec9649c8a5295c4"
+    },
+    "45": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "46": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "47": {
+      "dropLineHashes": [
+        "cfeccb27450ebe4a",
+        "a71bc39fe3f33e42",
+        "cb917ad83adc15ae",
+        "ba387077d4639712",
+        "830c86daac9f93fc",
+        "dfb2995bebc383b9",
+        "a34504c5bf79579a",
+        "704eb07d61b2202b"
+      ],
+      "figures": [
+        {
+          "page": 13,
+          "x": 30,
+          "y": 245,
+          "w": 257,
+          "h": 103
+        }
+      ],
+      "reviewedSha256": "595daba9454830d5e8cdbe5dc11421e7b3b46d0a7a9082b593d172dce7d9a667"
+    },
+    "48": {
+      "reviewedSha256": "f52e7869d52dbca865dc04875c0c58d69574f50633274f22f7d0176eab9c2e1e"
+    },
+    "49": {
+      "reviewedSha256": "b7874936d448d334a00b2b426b5d11fa638c698650d8a3ec578cc0e72d5f8511"
+    },
+    "50": {
+      "reviewedSha256": "7db0f47643974810426ddaa376193c15e4207fae9255d6df46588bcdd2b2ad17"
+    },
+    "51": {
+      "dropLineHashes": [
+        "cfeccb27450ebe4a",
+        "bef1d9ed20f82482",
+        "5c5857b3ccf90b32",
+        "00c535b1e8ed6730",
+        "b01f55c987620817",
+        "df49b65a96b37ac5",
+        "018bbad939e07bd0",
+        "61be2af2e0d66e7c",
+        "a71bc39fe3f33e42",
+        "4c98006b8df9b9b7",
+        "5a9739921d238f61",
+        "75e7cf56a29769ac",
+        "05a05a0c714f3339",
+        "6d28db2d208a69a3",
+        "505b8901749559f1",
+        "30c0ffb65a3eb293",
+        "0962c6901c191901",
+        "116195543d1edc07",
+        "3973e022e93220f9"
+      ],
+      "figures": [
+        {
+          "page": 14,
+          "x": 30,
+          "y": 258,
+          "w": 258,
+          "h": 101
+        }
+      ],
+      "reviewedSha256": "0b3f9a9d80e64bbcd6376e549f30ca3d397cea4c458cf24b97b118e1aa43a186"
+    },
+    "52": {
+      "titleLines": 13,
+      "reviewedSha256": "431b64272fc43dbf32e1e03d6eab4a834d0d634e8c438e052e940fb2992671cf"
+    },
+    "53": {
+      "dropLineHashes": [
+        "a58fd84dd8c376ec",
+        "cfeccb27450ebe4a",
+        "a71bc39fe3f33e42",
+        "e98129978f7ed46b",
+        "82b5afe4728f03bf",
+        "58bf4682555d376a",
+        "585db6fe85988d42",
+        "6761c6ad1e28f474",
+        "0bfefc2d7c296184",
+        "19b10bcb22e531ab",
+        "1a947cdf6cf6f37f",
+        "11ccd5dabe25b9fb",
+        "b01f55c987620817",
+        "10488b50509e6a73",
+        "6c5c691dbd0275a7",
+        "0885ac0397e7403c",
+        "000e9a5e5d38d607",
+        "80802bdeb721cec3",
+        "f36a1bef21a1ca06",
+        "6dadc695a32536f0"
+      ],
+      "figures": [
+        {
+          "page": 14,
+          "x": 308,
+          "y": 239,
+          "w": 257,
+          "h": 116
+        }
+      ],
+      "reviewedSha256": "65f824c63b7458e7a089f5907f15eaabaa12e10fe14cab7fce04e8498f7d734a"
+    },
+    "54": {
+      "dropLineHashes": [
+        "cfeccb27450ebe4a",
+        "19b10bcb22e531ab",
+        "00c535b1e8ed6730",
+        "bef1d9ed20f82482",
+        "b01f55c987620817",
+        "a71bc39fe3f33e42",
+        "677accc2617c3ca1",
+        "18a90d31ffc3c5dd",
+        "e2e9bdc65cc3ed7f",
+        "c978257f0632832c",
+        "6c5c691dbd0275a7",
+        "d29db136a313f1c9",
+        "40c587490277eb1c",
+        "95cb5e2ac9bf01cd",
+        "d920d65f5562f3d3"
+      ],
+      "figures": [
+        {
+          "page": 15,
+          "x": 30,
+          "y": 312,
+          "w": 258,
+          "h": 61
+        }
+      ],
+      "reviewedSha256": "c948002e407990f9d600d83c4a64bce82b49a35010d272e2573251b14abc3273"
+    },
+    "55": {
+      "titleLines": 7,
+      "reviewedSha256": "9f58e1eb9c1ed7c2e946c81d7b47cabf33160b306928f6bdfdb385ab46763558"
+    },
+    "56": {
+      "reviewedSha256": "1b30bbd244ce1a960305a2f06e18de7784c87bf8ba187e241428f471ae9e8493"
+    },
+    "57": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "a89838b687727497cd04b201e735f09eaefe5a5edb665ac8f7c41a75dac1b4de"
+    },
+    "58": {
+      "skip": "alternativa A extraída com palavras fora de ordem (linha justificada)"
+    },
+    "59": {
+      "reviewedSha256": "f4c93913f4a7a86c968cc45793a0bcdf1f16a70b841032780edfef5fd1d17161"
+    },
+    "60": {
+      "reviewedSha256": "b3e02c80b332ee7962e2f645be845b382ad6c875a0fd8e2ea67033f46cdfb09e"
+    },
+    "61": {
+      "reviewedSha256": "0881ccc9d5d12d4ae82f5353990ad72f854bf68102171cf6c4c6294abcb47643"
+    },
+    "62": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "63": {
+      "titleLines": 7,
+      "reviewedSha256": "6347d70a6c3dd27d79043c4f5b1acb4a2a6c294391088a32e075f78a2d3c2e2d"
+    },
+    "64": {
+      "reviewedSha256": "9837f8c47878c14e53893c03c8dc7cd774e5c5a87c8d7e9ac3038b842260215e"
+    },
+    "65": {
+      "reviewedSha256": "ff31b09c195d5408fb92da1157c964a066f3afc581808ab0a06413011e89ece4"
+    },
+    "66": {
+      "titleLines": 10,
+      "reviewedSha256": "94c6c9da94706c43e4f936d39a13e8fc2076929e251c6455fd5650facd82dd8d"
+    },
+    "67": {
+      "titleLines": 8,
+      "reviewedSha256": "cba3131aeff359176a1e34f3b9d2a11c085b1a4c47c00376374273f29bcbf2d9"
+    },
+    "68": {
+      "titleLines": 5,
+      "reviewedSha256": "4088c8328a310c922ac01e270a95ad147fcac8d94680bcccade840a078fddad6"
+    },
+    "69": {
+      "skip": "alternativa D extraída com palavras fora de ordem (linha justificada)"
+    },
+    "70": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "71": {
+      "reviewedSha256": "59b8029ed75bb6e166bd2b7ab7d752f91529aa5026e5faade349f56d4694ac44"
+    },
+    "72": {
+      "reviewedSha256": "f93294dc7cb4f53bcf70a90243c5fca4058b0579c0d8343045dfcb7a7b151305"
+    },
+    "73": {
+      "reviewedSha256": "666a6576e8a77192dedae2855af0d7715a23021e9c55016ecd7f79b5b6eb8669"
+    },
+    "74": {
+      "reviewedSha256": "014cf5be353033339a577454dc7403b8873e4c10f223c990e6fdeef66dee0689"
+    },
+    "75": {
+      "reviewedSha256": "b260cded90a699e310d0b92e1a1c9c1c4ceb25c8ed35af498c024ebbda1094f1"
+    },
+    "76": {
+      "figures": [
+        {
+          "page": 20,
+          "x": 30,
+          "y": 225,
+          "w": 258,
+          "h": 173
+        }
+      ],
+      "reviewedSha256": "64a082c34001bb0a1c1c61b345eb2f32532a1e341cdb588ae7c664569afe0e35"
+    },
+    "77": {
+      "reviewedSha256": "b5f6f65c822b91576dc7ea14c500588e581de6f67ce161134d5866768bffab67"
+    },
+    "78": {
+      "reviewedSha256": "647b68d0e6a5d3add2f1e7866dc8e540313e72bef7cf89a5ca9e03d31f17abf5"
+    },
+    "79": {
+      "skip": "ordinal sobrescrito perdido na extração (2º → 2o)"
+    },
+    "80": {
+      "reviewedSha256": "50c24bd8b3827d103917c02a681c5622bc20433ab7c1ad16d36949324ecda1b5"
+    },
+    "81": {
+      "skip": "alternativas B e D extraídas com palavras fora de ordem (linha justificada)"
+    },
+    "82": {
+      "reviewedSha256": "81b48e127edf40036194e4220f656d27b3d090fc379b0487321eb7561355e502"
+    },
+    "83": {
+      "skip": "tabelas achatadas e hífen de palavra composta perdido (deve-se)"
+    },
+    "84": {
+      "reviewedSha256": "ebc0bb34065e95ef0d4df1987a78e77a9a6f397cceb1a944898bb74904fa8372"
+    },
+    "85": {
+      "reviewedSha256": "5c7b4ecb1c71d2fb60b07a1383b2b77c267eca567a3b0b126fefca651967281d"
+    },
+    "86": {
+      "skip": "letras soltas com alternativa de várias linhas (não reemparelhável)"
+    },
+    "87": {
+      "titleLines": 7,
+      "reviewedSha256": "baea04bb1a64fad379188e2c5c199701624240b2d69f19870f8889a2ee51bb73"
+    },
+    "88": {
+      "titleLines": 4,
+      "reviewedSha256": "623c752cb04f0675e7fdd71a14fd26e741138377f7786c9d358a1cc872b4b893"
+    },
+    "89": {
+      "titleLines": 7,
+      "reviewedSha256": "aff0fe281eb8ca3a93835cbecda955f56e272fddb48a4762b22f17930ac7d785"
+    },
+    "90": {
+      "titleLines": 6,
+      "reviewedSha256": "5a8653c947bf106fdf2e80c8480864705ed45e714b144a0690cee66e0816ec0c"
+    },
+    "91": {
+      "titleLines": 10,
+      "reviewedSha256": "501f0ae94f92c2aaa19f1493fe782047ade7d131806a94ef237653d1f1b53a6b"
+    },
+    "92": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "93": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "94": {
+      "reviewedSha256": "5c5c0c93fe6ff1a0a44125a48bb7fdee41bea04725e3b5f2944ebdcbfea3659c"
+    },
+    "95": {
+      "reviewedSha256": "6cb3142469fa194d20949bcdd6115fef478f7262bab7ad9d979a55c7a9e9b150"
+    },
+    "96": {
+      "reviewedSha256": "33240d0d2e7cdc2b477ba944b469c1adc0c7b01af9ede17a442177a30f4fb285"
+    },
+    "97": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "d4569948451320812e144814706ded77c5747b7e87308584e15202d181210e86"
+    },
+    "98": {
+      "skip": "linha justificada extraída palavra a palavra (parágrafos falsos)"
+    },
+    "99": {
+      "reviewedSha256": "b550563931cfdddc1f57b9b9d24ef2757ba56447ff55a62305982af89f54fcc6"
+    },
+    "100": {
+      "dropLineHashes": ["a58fd84dd8c376ec"],
+      "reviewedSha256": "36a7387025bfeeb0434c0923062ca3897cadc1f3e4ecb19b580e8c7b6fa0349f"
+    }
+  }
+}

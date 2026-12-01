@@ -1,0 +1,278 @@
+{
+  "idPrefix": "enade-2025-design-grafico",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "design-grafico",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Design Gráfico"
+  },
+  "caderno": {
+    "nome": "Design Gráfico - Tecnólogo",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_design_grafico_PV_1.pdf",
+    "sha256": "d3cc82ace90054cbd928d047a8dd401edb43d6d9f89b7354a734942be533037a"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_designer_grafico_GB_1.pdf",
+    "sha256": "04db5469be9557000272ca25fe6c19156dc6db4f2f54d2a8fd6c239e5f6214b3",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 667,
+    "width": 636,
+    "columnSplit": 320
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "duas-colunas",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total",
+    "40": "largura-total",
+    "41": "largura-total",
+    "42": "largura-total",
+    "43": "largura-total",
+    "44": "largura-total",
+    "45": "largura-total",
+    "46": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://diplomatique.org.br/edicao/116-reforma-trabalhista/. Acesso em: 1 jun. 2025.",
+      "reviewedSha256": "f63e589aee8ad6e7f5594ef3f9070acc3b8b75d18e7d594f30019b958e79bab9"
+    },
+    "2": {
+      "reviewedSha256": "b41e6b5d6c3d6706f8818c48003e8e5fb499b31787790b8523ed940dd4b92be9"
+    },
+    "3": {
+      "reviewedSha256": "8fae59d507577561867df77e3e3adf1300ba036335111fb70f26396c4ff6cf73"
+    },
+    "4": {
+      "skip": "URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "5": {
+      "reviewedSha256": "492b4550bf53250b02de7dfc572847f61114445ee0519ce37648ad8c03676758"
+    },
+    "6": {
+      "reviewedSha256": "b787105003245d60fb3215e032f225400ec7e87e4c7c23dffe99971b58027a49"
+    },
+    "7": {
+      "reviewedSha256": "be278744de037138a369658c7da043df735775f98069fb1c50b673b3f762d56f"
+    },
+    "8": {
+      "dropLineHashes": ["8aaa2dde57406b2d", "07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 7,
+          "x": 115,
+          "y": 242,
+          "w": 410,
+          "h": 236
+        }
+      ],
+      "reviewedSha256": "13a3db039d33dd9d1ac2699799168e4d72b5a3165b5a016e52d82bd28f3449de"
+    },
+    "9": {
+      "reviewedSha256": "728077edbe0291f11cf56c430635544cd3bf73c1ae1a2a4b5d842da734689d7b"
+    },
+    "10": {
+      "reviewedSha256": "ad73368f5e486646e781985d315bf3fc63efbd094b2fd18afc3588e64a0eedea"
+    },
+    "11": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "246dbd5d7dc213d27e04d09e1035df517da9692ff8510b7b58d40e7d1caf3a33"
+    },
+    "12": {
+      "reviewedSha256": "7c0a3ecbcb212d40195946be173be4ec3bc67817713ff5126f05c67b1e3416ab"
+    },
+    "13": {
+      "reviewedSha256": "723efce3b81c36c031bb41588248d42ec3052f2af71e94e39ed0aed8a303a311"
+    },
+    "14": {
+      "reviewedSha256": "7fcacd45591ab885197b3e87126f2f2a29954c58a2090c8e57fa8ee4c56e8266"
+    },
+    "15": {
+      "reviewedSha256": "cd5cf3a7095c776cbd7f97203ceee4c33b57cea703a2576bcffc91b7136d0a88"
+    },
+    "16": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "figura de terceiros (capas; Disponível em: jornalnota.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "17": {
+      "reviewedSha256": "8cd82b60d36091222f2ab082d615dbb35e50cac97481f9ad0462755235c036f7"
+    },
+    "18": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b28bff99bb944dc0b3528d1abccc83102e8c05e1e6dca8f37cfa8f7da27d8f34"
+    },
+    "19": {
+      "skip": "figura de terceiros (embalagens; Disponível em: g1.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "20": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "c8f70865964d4cadf51fbc0df208b689a6ecce3f315eca17922765d1a73067db"
+    },
+    "21": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://doodles.google/doodle/mexico-independence-day-2024/. Acesso em: 25 jun. 2025. / Disponível em: https://doodles.google/doodle/indonesia-independence-day-2024/. Acesso em: 25 jun. 2025.",
+      "reviewedSha256": "7af1c232846805892a62cb400bae844ac11f50362635b1b7f4f9bbb618009449"
+    },
+    "22": {
+      "skip": "figura de terceiros (Disponível em: matthewreinhart.com) com rótulos de formato extraídos fora de ordem; não confere com a página"
+    },
+    "23": {
+      "skip": "expoente (m²) perdido na extração; figura de terceiros (Disponível em: instagram.com)"
+    },
+    "24": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.frimesa.com.br/upload/image/product/doces-tradicional. Acesso em: 17 jun. 2025 (adaptado).",
+      "reviewedSha256": "af8d05b343f99ba4288160a9e59d0577833e798ad8e0c33e68b87de69cf31def"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "WHEELER, A. Designing brand identity: an essential guide for the whole branding team. John Wiley & Sons, 2009 (adaptado).",
+      "reviewedSha256": "fec5bf958e59a61d3e68068822f1005f7fd859f7131b4dff053b2ff0f32823e9"
+    },
+    "26": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "834009a6e0c78b3cad532b5d0a8b065d6450e67bdf89229b491b6c25c4b612d0"
+    },
+    "27": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "GARRETT, J. J. The elements of user experience: user-centered design for the web and beyond. 2. ed. Berkeley: New Riders, 2011, p. 22 (adaptado).",
+      "reviewedSha256": "0a80b4f1a6aa7783ccf70a430c6d9a3aba2fc22d92a6d439a3ff3360881d3f1f"
+    },
+    "28": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.behance.net/gallery/148600639/AFOJO-Associacao-Agroecologica-do-Fojo. Acesso em: 07 jun. 2025 (adaptado).",
+      "reviewedSha256": "e33165801f1bd7ac08f743fe07d7178c990a09fe2561597dbed8af46419f45a8"
+    },
+    "29": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.instagram.com/p/DFa-Y0pSck4/?img_index=1. Acesso em: 18 jun. 2025 (adaptado).",
+      "reviewedSha256": "1ff1f02763eb24e46d6bc3bc90725964dee47b452d699d65a6a3443ee409efa0"
+    },
+    "30": {
+      "reviewedSha256": "892f70b82a431ee205d897bb4681412f490841a36bfb16043748a7d97e0d3e98"
+    },
+    "31": {
+      "skip": "figura de terceiros (Disponível em: folha.uol.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "32": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "951e8ec7e695c0df7506ef0630e8e26b7737390496c0a69e446eda00e4f70585"
+    },
+    "33": {
+      "skip": "figura de terceiros (Disponível em: veja.abril.com.br; aeroin.net) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "34": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "expoente (250g/m²) perdido na extração"
+    },
+    "35": {
+      "skip": "figura de terceiros (Disponível em: mcb.org.br; textosdoberg.wordpress.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "36": {
+      "skip": "figura de terceiros (Disponível em: macmagazine.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "37": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "f0042df4b80785b0e971c2695301f3fde29ecbb5b5f242cd1c62ace33f6fdde8"
+    },
+    "38": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "47c6ec8d7713c3d4366e43e85fb818bb95a3dfad7b1c03144804d518e5c1b3a6"
+    },
+    "39": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figures": [
+        {
+          "page": 39,
+          "x": 222,
+          "y": 208,
+          "w": 196,
+          "h": 218
+        }
+      ],
+      "reviewedSha256": "514b6eab23104cff3b716c77ce744241b93c401a38cede23e5b780e3ecd8c85f"
+    },
+    "40": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "figura de terceiros (Disponível em: proceedings.blucher.com.br) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "41": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.instagram.com/p/DFIZx8_RSV1/. Acesso em: 20 jun 2025.",
+      "reviewedSha256": "2d5c56c170758b9a80d09f8ccfd186cc0b0fb2629cb24adbac38dd3c169a552a"
+    },
+    "42": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.educasusaps.medicina.ufmg.br. Acesso em: 5 ago. 2025 (adaptado).",
+      "reviewedSha256": "14576f2c576b5bf998d9571d2f560c55c2c971336b33cf91f64d344c6a16992c"
+    },
+    "43": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "figura de terceiros (Disponível em: tellus.org.br; epocanegocios.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "44": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "skip": "figura de terceiros (Disponível em: g1.globo.com) e URL do crédito quebrada após hífen; a extração remove o hífen e o texto deixa de ser literal"
+    },
+    "45": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://www.slideshare.net/slideshow/tipografia-vernacular-fonte-cabelelera/15147860#20. Acesso em: 11 jun. 2025.",
+      "reviewedSha256": "e68a03b9995c85740cdce7f16508ed05500d2a60e4b120df1eb51c8167b554f1"
+    }
+  }
+}

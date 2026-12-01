@@ -1,0 +1,273 @@
+{
+  "idPrefix": "enade-2025-marketing",
+  "edicao": 2025,
+  "aplicacao": "regular",
+  "nivel": "superior",
+  "discipline": "marketing",
+  "exame": {
+    "nome": "ENADE",
+    "source": "inep-enade",
+    "kind": "avaliacao-superior",
+    "curso": "Marketing"
+  },
+  "caderno": {
+    "nome": "Marketing - Tecnólogo",
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_marketing_PV_1.pdf",
+    "sha256": "3d4e01e1ad8f730092d27e39d56e4fcf2706feb8127e4e4a81c0e951ba4efb18"
+  },
+  "gabarito": {
+    "url": "https://download.inep.gov.br/enade/provas_e_gabaritos/2025_marketing_GB_1.pdf",
+    "sha256": "231e71d4fb7a443d7159fa603b2eb81e8b48e078e9c792b18286eb950d59b40a",
+    "formato": "grade"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "formacao-geral",
+      "curso": null
+    }
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "expectedNumbers": [1, 45],
+  "crop": {
+    "top": 108,
+    "height": 665,
+    "width": 636,
+    "columnSplit": 318
+  },
+  "layout": {
+    "2": "largura-total",
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "2": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "3": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "4": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "5": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "6": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "7": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "8": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "9": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "10": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "11": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "12": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "13": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "14": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "15": {
+      "skip": "formação geral (tecnólogo): difere da do caderno de Administração (bacharelado); não revisada neste caderno"
+    },
+    "16": {
+      "reviewedSha256": "db32bf6818a048e7144536d79bb76dbdfb6333b769fd27089189782f78a173bb"
+    },
+    "17": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "18": {
+      "reviewedSha256": "069f669882ca81b70c3d9fb594fb985651adf219424b451d93269e71ed56f0c5"
+    },
+    "19": {
+      "reviewedSha256": "be2b4633f2406d5644152f30e88f09bdeb83c89b31ae12efe7e2a01ee7de1e37"
+    },
+    "20": {
+      "figures": [
+        {
+          "page": 16,
+          "x": 86,
+          "y": 222,
+          "w": 467,
+          "h": 250
+        }
+      ],
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "b9b7cb80dd2b873bcac443aa64f328565d6d9ef328db67deb15a52118aa89546"
+    },
+    "21": {
+      "reviewedSha256": "96754a2a0709db090b19a5026d42fee6bb6daa26c44b81c87d1d886a90da95af"
+    },
+    "22": {
+      "reviewedSha256": "bd08ea44059c2804310514443ddfef58c15f954dbab961e370c08092d662d920"
+    },
+    "23": {
+      "reviewedSha256": "4acae7b968bf14c55445f034403c23326b78e2f862b9f745662a0849ca27a96c"
+    },
+    "24": {
+      "reviewedSha256": "6635cdf600c5a51bb0c12c37586d5f91c0f346d1dbf0d032fb3cec81aaa62b8b"
+    },
+    "25": {
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "806aa1789c9263c11e4eba15328eda3b17632626b091be3ae04cb60823009efd"
+    },
+    "26": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "27": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "28": {
+      "figure": true,
+      "figureThirdParty": "Disponível em: https://globalbot.com.br/blog/atendimento-omnichannel/. Acesso em: 29 jul. 2025 (adaptado).",
+      "dropLineHashes": ["07d9083515116ee3"],
+      "reviewedSha256": "02047dfa4f688314a8d5a1e756d91c10b2079cb9098ba1d3aa9c57bb7f1f44db"
+    },
+    "29": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)",
+      "dropLineHashes": ["07d9083515116ee3"]
+    },
+    "30": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "31": {
+      "reviewedSha256": "c42161563b0080d4f7f0195aed000dddc7713c08aefcfea18d024f2cbdadedcc"
+    },
+    "32": {
+      "reviewedSha256": "b7809a2e6dff9dba102646577d89d3aa8cf173ddee981c7ec3f8be5eef368976"
+    },
+    "33": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "34": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "35": {
+      "reviewedSha256": "ed040a80b0ebd52a8bd4047ea1eb1305c5dd06de9105dc315a31148805c3e254"
+    },
+    "36": {
+      "figure": true,
+      "figureThirdParty": "MINTZBERG, H.; AHLSTRAND, B.; LAMPEL, J. Safári de estratégia: um roteiro pela selva do planejamento estratégico. Porto Alegre: Bookman, 2000. p. 83-84 (adaptado).",
+      "dropLineHashes": [
+        "20ee8426d4998075",
+        "4e8d9f58ba499a43",
+        "784440852bd7f56c",
+        "fa31811d96155bd5",
+        "a3648084bc92d5bf",
+        "160a9d8bb491ae50",
+        "f6f99d4663349861",
+        "1e2696eb71a6a4ad",
+        "aaa654f48ec7524b",
+        "a3648084bc92d5bf",
+        "a9c99e7ad23ff78a",
+        "d489b41f20360fad",
+        "1e2696eb71a6a4ad",
+        "9e43cc39769f92fe",
+        "fa31811d96155bd5",
+        "07d9083515116ee3"
+      ],
+      "reviewedSha256": "5ae74db30ce0e701f2346f27ab212f91178904ee93e53935084ca8bd141a7eb9"
+    },
+    "37": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)",
+      "dropLineHashes": ["07d9083515116ee3"]
+    },
+    "38": {
+      "reviewedSha256": "b345a9dc2bfca475c2277ca496a4a03305f9924a4df738cd36844bf61ed44cf9"
+    },
+    "39": {
+      "reviewedSha256": "41f228e7df3922b397451f6fe818979c96b19f8a979ed86f7bf3140d59cbc401"
+    },
+    "40": {
+      "figures": [
+        {
+          "page": 29,
+          "x": 64,
+          "y": 204,
+          "w": 510,
+          "h": 73
+        }
+      ],
+      "dropLineHashes": [
+        "f2536f5b3f1d03a1",
+        "ad163ec811f4e5f0",
+        "ce178441abdab510",
+        "a142db78ab2dfe54",
+        "9a1d32db0fce030a",
+        "e8eaf15d623476b0",
+        "25d5a8921d3c3a06",
+        "f84c67206f0fefa1",
+        "8a48d836e5d4c50a",
+        "be3cbb46f2b6b17c",
+        "30577900a8168f9a",
+        "c082009f98e1cf5f",
+        "8a70cbea0698366e",
+        "0f154aaf4e81fa18",
+        "30577900a8168f9a",
+        "02dfc6e289d93a19",
+        "bba8a9f2e4879fb9",
+        "5ba3124755e10333",
+        "25d5a8921d3c3a06",
+        "0b41028676848984"
+      ],
+      "reviewedSha256": "14018c26ee7cb0a2c657675212c8fa7b1b131c4ab4b71e3a39f4645122297df1"
+    },
+    "41": {
+      "reviewedSha256": "ce3da07073cae3d43782d78be4d1cc2ce3b0acea890006f628c37f6afc8a26a2"
+    },
+    "42": {
+      "reviewedSha256": "1d94d97370dd75a2684a936eec7996043875697bc26bbd4459f13d4ca1566e23"
+    },
+    "43": {
+      "skip": "hífen de quebra de linha perdido na extração (URL do crédito)"
+    },
+    "44": {
+      "reviewedSha256": "38ae612fcd3763981c70544dc27764455d91b31f4b5362793bd0347d6d85b8be"
+    },
+    "45": {
+      "reviewedSha256": "7a56ce8f638c82b6a1a55bf829f9c7803bdc9ce427af7aeb3477c1488893fc46"
+    }
+  }
+}
