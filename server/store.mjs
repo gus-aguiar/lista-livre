@@ -20,7 +20,8 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     CREATE TABLE IF NOT EXISTS questions (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, payload TEXT NOT NULL);
     CREATE VIRTUAL TABLE IF NOT EXISTS question_search USING fts5(id UNINDEXED, text, tokenize='unicode61 remove_diacritics 2');
     CREATE INDEX IF NOT EXISTS questions_filter ON questions(discipline, year);
-    CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);`);
+    CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
   if (existsSync(dataPath)) {
     const stat = statSync(dataPath);
     const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}`;
@@ -81,7 +82,21 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
   // owner === undefined means single-user mode: no scoping.
   const scope = (owner) =>
     owner === undefined ? ["", []] : [" AND owner IS ?", [owner]];
+  // H9: contagem agregada por dia e evento; nada que identifique o visitante.
+  const bump = db.prepare(
+    "INSERT INTO metrics (day, event, n) VALUES (?, ?, 1) ON CONFLICT(day, event) DO UPDATE SET n = n + 1",
+  );
   return {
+    count(event) {
+      bump.run(new Date().toISOString().slice(0, 10), event);
+    },
+    metrics(days = 30) {
+      return db
+        .prepare(
+          "SELECT day, event, n FROM metrics WHERE day >= date('now', ?) ORDER BY day, event",
+        )
+        .all(`-${Math.max(1, Math.min(365, Number(days) || 30))} days`);
+    },
     enabledRestricted: enabled,
     close: () => db.close(),
     health() {

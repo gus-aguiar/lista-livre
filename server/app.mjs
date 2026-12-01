@@ -78,6 +78,9 @@ export function createApp(options = {}) {
     app.use("/api/lists", (req, res, next) =>
       req.method === "GET" ? next() : limiter(req, res, next),
     );
+    app.use("/api/metrics", (req, res, next) =>
+      req.method === "GET" ? next() : limiter(req, res, next),
+    );
     const purge = () =>
       store.purgeListsBefore(
         new Date(Date.now() - demo.ttlHours * 3600 * 1000).toISOString(),
@@ -94,13 +97,25 @@ export function createApp(options = {}) {
       ? res.json(list)
       : res.status(404).json({ error: "Lista não encontrada." });
   });
+  // H9: só eventos conhecidos, só contagem agregada (sem IP, cookie ou id).
+  const EVENTS = new Set(["impressao", "docx"]);
+  app.post("/api/metrics/:event", (req, res) => {
+    if (!EVENTS.has(req.params.event)) return res.status(404).end();
+    store.count(req.params.event);
+    res.status(204).end();
+  });
+  app.get("/api/metrics", (req, res) =>
+    res.json(store.metrics(req.query.days)),
+  );
   app.post("/api/lists", (req, res) => {
     if (demo && store.countLists(req.visitor) >= demo.maxLists)
       return res.status(409).json({
         error: `Limite de ${demo.maxLists} listas na demonstração. Exclua uma para criar outra.`,
       });
     try {
-      res.status(201).json(store.saveList(req.body, undefined, owner(req)));
+      const list = store.saveList(req.body, undefined, owner(req));
+      store.count("lista-criada");
+      res.status(201).json(list);
     } catch (error) {
       res.status(400).json({ error: error.message });
     }

@@ -403,6 +403,34 @@ function App() {
       setBusy(false);
     }
   }
+  async function exportDocx() {
+    setBusy(true);
+    try {
+      track("docx");
+      const { buildDocx } = await import("./docxExport.js");
+      const blob = await buildDocx({
+        list,
+        questions: picked,
+        answers,
+        label: (q) =>
+          [exam(q), areaLabel(q), `Questão ${q.index}`]
+            .filter(Boolean)
+            .join(" · "),
+        footer: printFooter(picked),
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName(list).replace(/\.lista-livre\.json$/, ".docx");
+      a.click();
+      URL.revokeObjectURL(url);
+      setNotice("Arquivo .docx baixado.");
+    } catch (e) {
+      setError("Não foi possível gerar o .docx: " + e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
   function exportList() {
     const blob = new Blob([toFile(list)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -453,8 +481,12 @@ function App() {
       setError(e.message);
     }
   }
+  // H9: contagem agregada no próprio servidor; falha não atrapalha o uso.
+  const track = (event) =>
+    fetch("/api/metrics/" + event, { method: "POST" }).catch(() => {});
   async function printList() {
     setBusy(true);
+    track("impressao");
     try {
       await document.fonts.ready;
       const images = [...document.querySelectorAll(".print-sheet img")];
@@ -1112,6 +1144,10 @@ function App() {
               />{" "}
               Incluir gabarito separado
             </label>
+            <button disabled={busy} onClick={exportDocx}>
+              <FileText size={17} />
+              Baixar .docx
+            </button>
             <button className="primary" disabled={busy} onClick={printList}>
               <Printer size={17} />
               Imprimir / salvar PDF

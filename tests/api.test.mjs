@@ -96,3 +96,46 @@ test("imagens de fonte restrita só saem com a fonte habilitada", async (t) => {
   assert.equal(await fuvest("fuvest-2024-1-0.png"), 200);
   assert.equal(await fuvest("unicamp-2024-1-0.png"), 404);
 });
+
+test("métricas agregadas: só eventos conhecidos, sem identificar visitante", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-metrics-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(
+    join(dir, "bank.json"),
+    JSON.stringify([{ id: "q1", year: 2024, alternatives: [] }]),
+  );
+  const app = createApp({
+    dataPath: join(dir, "bank.json"),
+    dbPath: join(dir, "m.sqlite"),
+  });
+  const server = await new Promise((r) => {
+    const s = app.listen(0, "127.0.0.1", () => r(s));
+  });
+  t.after(async () => {
+    await new Promise((r) => server.close(r));
+    app.locals.store.close();
+  });
+  const base = `http://127.0.0.1:${server.address().port}/api`;
+  assert.equal(
+    (await fetch(`${base}/metrics/impressao`, { method: "POST" })).status,
+    204,
+  );
+  assert.equal(
+    (await fetch(`${base}/metrics/qualquer`, { method: "POST" })).status,
+    404,
+  );
+  await fetch(`${base}/lists`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ title: "x", questionIds: ["q1"] }),
+  });
+  const rows = await (await fetch(`${base}/metrics`)).json();
+  assert.deepEqual(
+    rows.map((r) => [r.event, r.n]),
+    [
+      ["impressao", 1],
+      ["lista-criada", 1],
+    ],
+  );
+  assert.deepEqual(Object.keys(rows[0]).sort(), ["day", "event", "n"]);
+});

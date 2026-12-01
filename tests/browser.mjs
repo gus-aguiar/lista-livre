@@ -161,6 +161,17 @@ try {
     await card.locator(".badge.restrita").waitFor();
     await card.getByRole("button", { name: /Adicionar questão/ }).click();
     await page.getByRole("button", { name: /Visualizar e imprimir/ }).click();
+    // H10: .docx gerado no navegador, com o texto das questões.
+    const [docx] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Baixar .docx" }).click(),
+    ]);
+    const docxPath = join(dir, "lista.docx");
+    await docx.saveAs(docxPath);
+    const { readFileSync } = await import("node:fs");
+    const bytes = readFileSync(docxPath);
+    assert.equal(bytes.subarray(0, 2).toString(), "PK", "docx é um zip");
+    assert.ok(bytes.includes(Buffer.from("word/document.xml")));
     const footer = await page.locator(".print-sheet footer").textContent();
     assert.match(footer, /sem licença aberta/);
     assert.match(footer, /\/direitos/);
@@ -184,7 +195,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, selo, rodapé) e exportar/importar lista.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
