@@ -82,6 +82,7 @@ const sourceNames = {
   "cebraspe-inss": "INSS (Cebraspe)",
   "cebraspe-prf": "PRF (Cebraspe)",
   "cebraspe-tse": "Justiça Eleitoral (Cebraspe)",
+  "cebraspe-stj": "STJ (Cebraspe)",
   "cebraspe-pf": "PF (Cebraspe)",
 };
 const names = {
@@ -122,6 +123,8 @@ const names = {
   "direito-penal": "Direito penal",
   "legislacao-penal-especial": "Legislação penal especial",
   "direitos-humanos": "Direitos humanos",
+  "legislacao-institucional": "Legislação institucional",
+  sustentabilidade: "Sustentabilidade",
   "direito-penal-e-processual-penal": "Direito penal e processual penal",
   estatistica: "Estatística",
   contabilidade: "Contabilidade",
