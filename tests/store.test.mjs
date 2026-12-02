@@ -215,3 +215,44 @@ test("atualizar acervo reindexa pesquisa sem apagar listas já salvas", (t) => {
     reopened.close();
   }
 });
+
+test("assunto ignora nome de prova; nível e área acompanham os filtros", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dataPath = join(dir, "q.json");
+  writeFileSync(
+    dataPath,
+    JSON.stringify([
+      {
+        id: "a",
+        year: 2022,
+        discipline: "direito-penal",
+        level: "superior",
+        exam: { banca: "Cebraspe", nome: "INSS" },
+        tags: ["direito-penal", "inss", "banco do brasil 01/2022", "cidadania"],
+      },
+      {
+        id: "b",
+        year: 2023,
+        discipline: "matematica",
+        level: "fundamental",
+        tags: ["funcoes"],
+      },
+    ]),
+  );
+  const store = createStore({ dataPath, dbPath: join(dir, "db.sqlite") });
+  t.after(() => store.close());
+  assert.deepEqual(
+    store
+      .stats()
+      .assuntos.map((a) => a.id)
+      .sort(),
+    ["cidadania", "funcoes"],
+  );
+  assert.deepEqual(store.stats({ discipline: "direito-penal" }).levels, [
+    { id: "superior", total: 1 },
+  ]);
+  assert.deepEqual(store.stats({ level: "fundamental" }).disciplines, [
+    "matematica",
+  ]);
+});
