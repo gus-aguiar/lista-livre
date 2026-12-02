@@ -84,6 +84,8 @@ const sourceNames = {
   "cebraspe-tse": "Justiça Eleitoral (Cebraspe)",
   "cebraspe-stj": "STJ (Cebraspe)",
   "cebraspe-pf": "PF (Cebraspe)",
+  "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
+  "cesgranrio-caixa": "Caixa (Cesgranrio)",
 };
 const names = {
   matematica: "Matemática",
