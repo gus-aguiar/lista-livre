@@ -16,10 +16,9 @@ Ligadas pelo Gustavo em 2026-12-01 (7395 questões). Ver `docs/FONTES-RESTRITAS.
 - **Hoje:** `/direitos` aponta para uma issue pública no GitHub (modelo `remocao.md`).
 - **Decidir:** se quer também um e-mail de contato na página. Não pus nenhum e-mail seu.
 
-## 4. Concursos (Cebraspe, FGV, FCC, Vunesp)
+## 4. ~~Concursos (Cebraspe, FGV, FCC, Vunesp)~~ (resolvido)
 
-- **Situação:** não existe dataset utilizável. Importar exigiria raspar os PDFs das bancas, o que é ação em site de terceiros, com risco maior que o dos vestibulares.
-- **Decidir:** se quer isso mesmo ou se prefere esperar as respostas aos pedidos.
+O Gustavo decidiu importar a partir dos PDFs oficiais (2026-12-01). Os passos 1 e 2 já estão em produção (ver `docs/ROADMAP-ACERVO.md`). As fontes que bloqueiam o acesso automatizado estão no item 11.
 
 ## 5. Monitor de uptime (UptimeRobot)
 
@@ -48,3 +47,21 @@ O processo é o mesmo: uma config revisada por caderno. Diga se quer priorizar.
 ## 10. Métricas (H9)
 
 `GET /api/metrics` é público e só mostra contagem agregada. Se preferir que fique restrito, dá para pôr atrás de um token.
+
+## 11. Fontes bloqueadas: Unicamp, UERJ, Vunesp, FCC e Quadrix
+
+Não raspamos nenhuma delas: o robots.txt proíbe, ou o servidor responde 403 ao nosso User-Agent, ou o arquivo fica atrás de login. Não burlamos nada disso. Os caminhos legais abaixo **ainda não foram verificados** um a um. Cada um precisa de uma decisão sua e, em alguns casos, de uma ação sua.
+
+| Fonte                                                  | Bloqueio                                                  | Alternativas legais                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unicamp (Comvest)                                      | robots.txt `Disallow: /`                                  | (a) Pedir autorização à Comvest e a liberação do nosso User-Agent no robots (rascunho em `PEDIDOS-AUTORIZACAO.md`). (b) Baixar à mão: uma pessoa baixando poucos PDFs para revisão não é robô. A config e a conferência seguem iguais. (c) As 681 questões do BLUEX já estão no acervo.                                                                  |
+| UERJ (DSEA)                                            | robots.txt `Disallow: /`                                  | (a) Pedido de autorização (rascunho pronto). (b) Pedido via LAI ao e-SIC do Estado do RJ: a UERJ é autarquia estadual e o caderno aplicado é documento público. (c) Baixar à mão, como na Unicamp.                                                                                                                                                       |
+| Vunesp (Unesp, TJ-SP, SEDUC-SP, PM/PC-SP, prefeituras) | 403 ao nosso User-Agent e área do candidato               | (a) **Espelho oficial do órgão contratante:** tribunais, câmaras e prefeituras às vezes publicam cadernos e gabaritos no próprio portal ou no Diário Oficial. É preciso conferir órgão por órgão e respeitar o robots de cada portal. (b) Pedido via LAI ao órgão contratante (TJ-SP, SEDUC-SP), que é ente público. (c) Pedido de autorização à Vunesp. |
+| FCC (TRTs, TRF-3, SEFAZ-SP, DPE-SP)                    | robots.txt bloqueia `/concursos/` e `*.pdf`               | (a) Espelho oficial nos portais dos tribunais contratantes (páginas de concurso dos TRTs e do TRF-3), um por um, respeitando o robots. (b) LAI ao tribunal contratante: o caderno é documento do concurso público. (c) Pedido de autorização à FCC.                                                                                                      |
+| Quadrix (SEEDF, conselhos profissionais)               | host `anexos.cdn.selecao.net.br` com robots `Disallow: /` | (a) Espelho no portal do contratante (SEEDF, conselhos), respeitando o robots. (b) LAI à SEEDF. (c) Pedido de autorização à Quadrix.                                                                                                                                                                                                                     |
+
+**Decidir:**
+
+1. Se autoriza o download manual (b) para Unicamp e UERJ.
+2. Se quer enviar os pedidos via LAI. O envio exige o seu login no Fala.BR ou no e-SIC estadual; os textos posso preparar.
+3. Se a gente deve levantar os espelhos oficiais dos órgãos contratantes. Isso é pesquisa, e cada portal tem o próprio robots e os próprios termos.
