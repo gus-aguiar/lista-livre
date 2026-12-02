@@ -15,7 +15,12 @@ import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { fetchOficial } from "./fetch-oficial.mjs";
-import { tokens, joinHyphenated, disciplineFor } from "./import-encceja.mjs";
+import {
+  tokens,
+  joinHyphenated,
+  disciplineFor,
+  forDisplay,
+} from "./import-encceja.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
@@ -205,8 +210,8 @@ export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
       number: n,
       discipline: faixa.discipline,
       format: "certo-errado",
-      context: ctx,
-      alternativesIntroduction: statement,
+      context: forDisplay(ctx),
+      alternativesIntroduction: forDisplay(statement),
       alternatives: CE.map((a) => ({
         ...a,
         file: null,
