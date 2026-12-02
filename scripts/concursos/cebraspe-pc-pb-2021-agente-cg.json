@@ -1,0 +1,153 @@
+{
+  "idPrefix": "cebraspe-pc-pb-2021-agente-cg",
+  "edicao": 2022,
+  "aplicacao": "20/02/2022",
+  "nivel": "superior",
+  "cargo": "Agente de Investigação (cargo 3: B02)",
+  "exame": {
+    "nome": "PC-PB",
+    "source": "cebraspe-pc-pb",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado da Paraíba (PC-PB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo de Agente de Investigação",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/629_PC_PB_CG1_01.PDF",
+    "sha256": "73f26810ab5badc0c9d37b879b2ddd278083183864d5b12108e023a874e37168"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/GAB_DEFINITIVO_629_PC_PB_CG1_01_VF.PDF",
+    "sha256": "4273bb77f475b03dbe376d4b2d35794e1efea03370a2fdf5b0d09914ea9560be",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^\\S*629\\S*_01N\\d+",
+    "^CEBRASPE – PC/PB – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- PROVAS OBJETIVAS -",
+    "^-- CONHECIMENTOS",
+    "^-- CONHECIMEN$",
+    "^NTOS GERAIS --$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 176,
+        "h": 634
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 176,
+        "h": 634
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "trechosNaPagina": 3,
+  "questions": {
+    "1": {
+      "reviewedSha256": "7bc0aaf41f413e621159e2485baa8ddfd7357383c33282b15247b7303ad5d76f"
+    },
+    "2": {
+      "reviewedSha256": "2393fb12072fc66f2bb11a7b36a6e67b36664c892b3600de264e9fbcdd201ad2"
+    },
+    "3": {
+      "reviewedSha256": "0592d674ab1a443a0b93d73b6992da553b589b82ce6548ae6f9e844efcb05425"
+    },
+    "4": {
+      "reviewedSha256": "8f366d488ef16d4ae907425263354e2f3fb7ed9f8707fbb59c2a0dc42af49b44"
+    },
+    "5": {
+      "reviewedSha256": "206d18f1f0f72bcb5c79b88f4ddd05af3ea101a1126c5a88cc4d3e958b40b579"
+    },
+    "6": {
+      "reviewedSha256": "11f4a0b28ec5b6ac3a18a24f352b722b3a97308cb785ff80ea5ba5961df2d3d4"
+    },
+    "7": {
+      "reviewedSha256": "49452284b3f1e8d1b6372f7e0ba397b018a556e48f2bb81b409d41237c3fb5f6"
+    },
+    "8": {
+      "reviewedSha256": "048965a62e59f1f1892020f270d1346ae092374ca53bee818f76573c8b9beeed"
+    },
+    "9": {
+      "reviewedSha256": "08c8a829ce6307a16e6423c1900c6325fec79d4e66137062c8ce73e7644a8bfe"
+    },
+    "10": {
+      "skip": "tabela de dados que a extração desmonta"
+    },
+    "11": {
+      "skip": "tabela-verdade que a extração desmonta"
+    },
+    "12": {
+      "skip": "estatística com símbolos (média amostral, desvio padrão, variáveis indexadas) que somem na extração"
+    },
+    "13": {
+      "skip": "estatística com símbolos (média amostral, desvio padrão, variáveis indexadas) que somem na extração"
+    },
+    "14": {
+      "skip": "estatística com símbolos (média amostral, desvio padrão, variáveis indexadas) que somem na extração"
+    },
+    "15": {
+      "reviewedSha256": "a06a9d39bc15de9a0d8ca8ae38bc0454439034798c60fbb68ab10739fc450324"
+    },
+    "16": {
+      "reviewedSha256": "4f5c91eea7d926bead0dc6f675f22ef4af9b9dfe3d3918556631168b2ed4ab39"
+    },
+    "17": {
+      "reviewedSha256": "92a81f26bfd20c66c64f93db3e62854ee6d9a34be9a71dbc72b2c2dff4b49830"
+    },
+    "18": {
+      "reviewedSha256": "3c0014222210c7e8344421107191c8a62cb66ae397f15cb8d0742031e132b0b6"
+    },
+    "19": {
+      "reviewedSha256": "8ae3faa82e0806dc22d50b7842fae6f409a3a95b66ee706a0d34a4f8911847d1"
+    },
+    "20": {
+      "reviewedSha256": "61bdfaa5a6f138106af9e34576db8fb9c4b37393ba2d186855d5db1e811fb350"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 6
+    }
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 8,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 9,
+      "ate": 14,
+      "discipline": "raciocinio-logico-e-estatistica"
+    },
+    {
+      "de": 15,
+      "ate": 20,
+      "discipline": "direito-e-legislacao"
+    }
+  ]
+}
