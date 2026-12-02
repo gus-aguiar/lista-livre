@@ -24,7 +24,10 @@ export const FACETS = {
 // Tags que não são assunto: área e nome de prova/banca.
 const NOT_ASSUNTO =
   /^(?:enem|encceja|enade|revalida|fuvest|unicamp|oab|poscomp|cebraspe|cesgranrio|fgv|upe)$/;
-const ASSUNTO_EXCLUDE = (tag) => NOT_ASSUNTO.test(tag) || tag.length < 3;
+// Hashtag de assunto é kebab-case sem espaço, barra nem dígito; nome de prova
+// ("banco do brasil 01/2022", "ssa 1") tem.
+const ASSUNTO_EXCLUDE = (tag) =>
+  NOT_ASSUNTO.test(tag) || tag.length < 3 || /[\s/\d]/.test(tag);
 
 // WHERE dos filtros recebidos; `skip` deixa um filtro de fora (para contar as
 // opções do próprio menu).
@@ -141,11 +144,11 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     // conta só o que sobra com os OUTROS filtros aplicados: o professor não cai
     // em combinação vazia sem saber.
     stats(params = {}) {
-      const values = (facet, select, extra = "") => {
+      const values = (facet, select, extra = "", cond = "") => {
         const [clause, args] = filterWhere(params, facet);
         return db
           .prepare(
-            `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
+            `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} ${cond} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
           )
           .all(...args);
       };
@@ -165,12 +168,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         disciplines: values("discipline", "discipline")
           .map((r) => r.v)
           .sort(),
-        levels: db
-          .prepare(
-            "SELECT json_extract(payload, '$.level') AS lv, COUNT(*) AS n FROM questions WHERE lv IS NOT NULL GROUP BY lv",
-          )
-          .all()
-          .map((r) => ({ id: r.lv, total: r.n })),
+        levels: withTotal(values("level", FACETS.level)),
         sources: withTotal(values("source", FACETS.source)),
         bancas: withTotal(values("banca", FACETS.banca)),
         orgaos: withTotal(values("orgao", FACETS.orgao)),
@@ -182,6 +180,8 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
             "assunto",
             "t.value",
             ", json_each(questions.payload, '$.tags') AS t",
+            // A tag com o nome da própria prova ("inss") não é assunto.
+            "AND t.value != lower(coalesce(json_extract(questions.payload, '$.exam.nome'), ''))",
           ).filter((r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v)),
         ).slice(0, 80),
       };

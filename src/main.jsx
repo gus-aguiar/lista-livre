@@ -695,6 +695,9 @@ function App() {
               }}
             >
               <option value="">Todos os níveis</option>
+              {level && !(stats.levels || []).some((l) => l.id === level) && (
+                <option value={level}>{levelNames[level] || level}</option>
+              )}
               {(stats.levels || [])
                 .slice()
                 .sort((a, b) => LEVELS.indexOf(a.id) - LEVELS.indexOf(b.id))
@@ -715,6 +718,12 @@ function App() {
               }}
             >
               <option value="">Todas as áreas</option>
+              {/* Filtro ativo que zerou com os outros continua visível. */}
+              {discipline && !stats.disciplines.includes(discipline) && (
+                <option value={discipline}>
+                  {names[discipline] || discipline}
+                </option>
+              )}
               {[
                 ["Educação básica", (d) => BASIC.has(d)],
                 ["Ensino superior e profissional", (d) => !BASIC.has(d)],
@@ -739,6 +748,9 @@ function App() {
               }}
             >
               <option value="">Todos os anos</option>
+              {year && !stats.years.map(String).includes(String(year)) && (
+                <option value={year}>{year}</option>
+              )}
               {stats.years.map((y) => (
                 <option key={y}>{y}</option>
               ))}
@@ -754,6 +766,12 @@ function App() {
               }}
             >
               <option value="">Todas as provas</option>
+              {source &&
+                !(stats.sources || []).some((x) => x.id === source) && (
+                  <option value={source}>
+                    {sourceNames[source] || source}
+                  </option>
+                )}
               {(stats.sources || []).map((s) => (
                 <option key={s.id} value={s.id}>
                   {sourceNames[s.id] || s.id} ({s.total})
