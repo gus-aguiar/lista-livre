@@ -291,50 +291,184 @@
       "reviewedSha256": "43f4ec91d07d9aecbf075d7fd864cb7b8c5007e08b4d3d8aca6d10a8145d01bc"
     },
     "31": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 25.4,
+          "w": 272,
+          "h": 210.7
+        }
+      ],
+      "reviewedSha256": "1373c7cd2a028e3dde07f1e1844ec21d384240ff0848e1e3dfe7c6816234ebf3"
     },
     "32": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 236.2,
+          "w": 272,
+          "h": 184.5
+        }
+      ],
+      "reviewedSha256": "a7621dc20fa762eb14c2457ffd6cbb128a01f3785a71fdc6691b8be517cf204c"
     },
     "33": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 420.7,
+          "w": 272,
+          "h": 372.3
+        }
+      ],
+      "reviewedSha256": "329f307e2f108a9b6ce235b8cd65cfc0931eaad787b5e88d994208c8393ded6d"
     },
     "35": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 302,
+          "y": 254.9,
+          "w": 287,
+          "h": 148.9
+        }
+      ],
+      "reviewedSha256": "d29da75b1ed0f7d9b05aa76f3e359f7aae3d0d5bdde42d3fd2b9fd47242522e0"
     },
     "36": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 302,
+          "y": 403.9,
+          "w": 287,
+          "h": 389.1
+        }
+      ],
+      "reviewedSha256": "c6e48ee14c2590612def58bf6cfd2a18afc756af67ec1e750dfd05cc9a71fe8a"
     },
     "37": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 25.4,
+          "w": 272,
+          "h": 205.9
+        }
+      ],
+      "reviewedSha256": "266784c10ea224a50f1e824e05217f04f1dd766a92731572fb34692fe8bbcb24"
     },
     "38": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 231.4,
+          "w": 272,
+          "h": 170.4
+        }
+      ],
+      "reviewedSha256": "e6238fbfb67abf309b355d38f8f6b674546b2ad1e73b959a90e2d1c04d3af63a"
     },
     "39": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 401.8,
+          "w": 272,
+          "h": 391.2
+        }
+      ],
+      "reviewedSha256": "4d138fb70bc8cd035f9acaabccde6f1cc5b9e096fe6c0dd5e7d3340275f7ef55"
     },
     "40": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 302,
+          "y": 25.4,
+          "w": 287,
+          "h": 273.9
+        }
+      ],
+      "reviewedSha256": "1db511b4090f5d37addcc4b794307ddb4b1dcddb9d07927784754c99f361e177"
     },
     "47": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 22,
+          "x": 302,
+          "y": 25.4,
+          "w": 287,
+          "h": 767.6
+        }
+      ],
+      "reviewedSha256": "0340cb4da04324ea1c85eda9259f0a13a36650840ca3dfca487414c691b798a6"
     },
     "48": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 24,
+          "y": 25.4,
+          "w": 272,
+          "h": 347.4
+        }
+      ],
+      "reviewedSha256": "eb66fa0e9e4cc73b390044b4c644ce8ed29e7c23fe72a0f83ba46625d2ed0c31"
     },
     "49": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 24,
+          "y": 372.9,
+          "w": 272,
+          "h": 420.1
+        }
+      ],
+      "reviewedSha256": "ab4245f6b0142ee9be04878e19a29c6dec593083f44700ebb92ecde6d81f3db1"
     },
     "50": {
-      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 302,
+          "y": 25.4,
+          "w": 287,
+          "h": 767.6
+        }
+      ],
+      "reviewedSha256": "9b6e226576aec4e1b623cd0deeb0a254b6dc733093f99a037c397de809ce861f"
     },
     "44": {
-      "figure": true,
-      "reviewedSha256": "5049cbc487aaa28e75b7533a5a82fe5bd32fdede2ae339d03f4720e353405c8d"
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 302,
+          "y": 25.4,
+          "w": 287,
+          "h": 767.6
+        }
+      ],
+      "reviewedSha256": "851bad13d78f1ec39d851cee41581c4d9cf8ce2026ea6744d08c2f6ab92738a6"
     },
     "45": {
-      "skip": "equações químicas (I), (II) e (III) em imagem; o texto da página não as traz"
+      "imageOnly": [
+        {
+          "page": 22,
+          "x": 24,
+          "y": 25.4,
+          "w": 272,
+          "h": 334.1
+        }
+      ],
+      "reviewedSha256": "f525360196eaa023d83b7f79b94ba4d9274794816e14004ad1465af3dddbcdcf"
     },
     "4": {
       "reviewedSha256": "8bfd342632e9875585c490b9f82f6b47c4d0c4f3dfa4d1252d8bc337d4dfadcf"
