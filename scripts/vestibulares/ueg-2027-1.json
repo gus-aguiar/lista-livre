@@ -1,0 +1,452 @@
+{
+  "idPrefix": "ueg-2027-1",
+  "edicao": 2027,
+  "aplicacao": "vestibular-2027-1",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "Vestibular UEG 2027/1",
+    "source": "ueg",
+    "kind": "vestibular",
+    "banca": "Núcleo de Seleção/UEG",
+    "orgao": "Universidade Estadual de Goiás",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Caderno de Provas Objetiva e de Redação",
+    "url": "https://www.nucleodeselecao.ueg.br/pdfs/processos/395/provas/Caderno_prova_Vestibular_UEG_2027_1.pdf",
+    "sha256": "858a88e4e9dfff2abf185ca76549db88b4a4fb65d58ed6f96301fa7263a551bf"
+  },
+  "gabarito": {
+    "url": "https://www.nucleodeselecao.ueg.br/pdfs/processos/395/PS%202027-1_UEG_Gabarito_Oficial_Definitivo_Espanhol-%20Ingles.pdf",
+    "sha256": "2ac96d2505fab52bec04349b69a71a8284dc6f91e136f4fd736130d8afda2e6f",
+    "formato": "transcrito",
+    "transcricao": "Gabarito Oficial Definitivo (29/10/2026). A grade tem a opção Espanhol/Inglês nas questões 1 a 4 e colunas desalinhadas no texto do PDF: transcrito da página renderizada e conferido com a camada de texto. Legenda: * = anulada (14 e 35, marcadas X); ** = alterada após recurso, já com a letra definitiva (22: C→D; 25: A→D; 30: B→A).",
+    "respostas": {
+      "1-es": "E",
+      "2-es": "B",
+      "3-es": "C",
+      "4-es": "A",
+      "1-en": "A",
+      "2-en": "D",
+      "3-en": "B",
+      "4-en": "E",
+      "5": "B",
+      "6": "D",
+      "7": "C",
+      "8": "E",
+      "9": "A",
+      "10": "A",
+      "11": "D",
+      "12": "B",
+      "13": "E",
+      "14": null,
+      "15": "A",
+      "16": "B",
+      "17": "E",
+      "18": "A",
+      "19": "D",
+      "20": "D",
+      "21": "B",
+      "22": "D",
+      "23": "C",
+      "24": "D",
+      "25": "D",
+      "26": "E",
+      "27": "C",
+      "28": "A",
+      "29": "E",
+      "30": "A",
+      "31": "D",
+      "32": "A",
+      "33": "C",
+      "34": "E",
+      "35": null,
+      "36": "A",
+      "37": "C",
+      "38": "B",
+      "39": "D",
+      "40": "A",
+      "41": "E",
+      "42": "D",
+      "43": "A",
+      "44": "C",
+      "45": "E",
+      "46": "B",
+      "47": "D",
+      "48": "C",
+      "49": "A",
+      "50": "D",
+      "51": "B",
+      "52": "C"
+    }
+  },
+  "expectedNumbers": [1, 52],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^Questões de (\\d+) a (?<ate>\\d+) \\(Opção (?<variante>Espanhol|Inglês)\\)$",
+  "variantes": {
+    "Espanhol": "es",
+    "Inglês": "en"
+  },
+  "textoBase": "(?:quest(?:ão|ões)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|y|a)\\s+(\\d+))?",
+  "ignorar": [
+    "^Vestibular UEG 2027/1\\s+Caderno de Provas Objetiva e de Redação$",
+    "^Vestibular UEG 2027/1$",
+    "^Caderno de Provas Objetiva e de Redação$",
+    "^Prova Objetiva$",
+    "^Espaço para rascunho$",
+    "^\\d{2}$"
+  ],
+  "letters": ["a)", "b)", "c)", "d)", "e)"],
+  "crop": {
+    "top": 45,
+    "height": 755,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "3": "largura-total",
+    "4": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 45,
+        "h": 180
+      },
+      {
+        "x": 0,
+        "w": 295,
+        "y": 225,
+        "h": 230
+      },
+      {
+        "x": 295,
+        "w": 300,
+        "y": 225,
+        "h": 25
+      },
+      {
+        "x": 0,
+        "w": 595,
+        "y": 455,
+        "h": 33
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 488,
+        "h": 300
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 488,
+        "h": 300
+      }
+    ],
+    "5": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 45,
+        "h": 370
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 415,
+        "h": 330
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 415,
+        "h": 330
+      }
+    ],
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total"
+  },
+  "questions": {
+    "5": {
+      "figure": true,
+      "reviewedSha256": "9eeaa221840804e01fdeb4af78f814092558c9a84d7d84488b791a0e135ca96e"
+    },
+    "11": {
+      "figure": true,
+      "reviewedSha256": "a3597ca74589ccf70e524395f2315b882c129f30b8e05d02c60fe42a9a4eb360"
+    },
+    "13": {
+      "skip": "depende de figura (imagem ao lado do texto); a extração mistura legenda e texto"
+    },
+    "15": {
+      "figure": true,
+      "reviewedSha256": "2a196940866ffec91380aafab7b61157b5f7444d9d08873d28e08e39bf75702b"
+    },
+    "18": {
+      "figure": true,
+      "reviewedSha256": "2d945782abb58aad5813c2dcd88a8fec58e426108be71f255639c8e9afe0fd2d"
+    },
+    "22": {
+      "figure": true,
+      "reviewedSha256": "224e13a4f8b4471a04406b25aad46e9017a8afc6cdeef5f11c56b6f7b99644a6"
+    },
+    "34": {
+      "figure": true,
+      "reviewedSha256": "36af9694ae82285d4ee4f10737da679f5f813b4b9e3b9cebd7d8bc82358fbf78"
+    },
+    "44": {
+      "figure": true,
+      "reviewedSha256": "580937f6b711a5d3b5203d6592ae9645fc7c2a3a718becf5ee9361a1863b3253"
+    },
+    "45": {
+      "skip": "depende de figura (imagem ao lado do texto); a extração mistura legenda e texto"
+    },
+    "46": {
+      "figure": true,
+      "reviewedSha256": "ece166a3b1efb71d328791a1bbb5d187c8c624384829e084268d9f736234c423"
+    },
+    "14": {
+      "skip": "funções trigonométricas e gráfico: a extração perde frações e a ordem dos termos"
+    },
+    "17": {
+      "skip": "figura no plano cartesiano com equações; a extração duplica e embaralha o enunciado"
+    },
+    "20": {
+      "skip": "gráfico e expressões matemáticas que a extração não preserva"
+    },
+    "26": {
+      "skip": "figura geométrica; a extração duplica e embaralha o enunciado"
+    },
+    "37": {
+      "skip": "notação de nuclídeo (índices) e configurações eletrônicas que a extração não preserva"
+    },
+    "38": {
+      "skip": "fórmulas estruturais em imagem; a extração duplica o enunciado"
+    },
+    "1-es": {
+      "verse": true,
+      "reviewedSha256": "885c217ba1802a4cbd4833a6b7e845fc699262c1524f315be688a9ba7e9076f5"
+    },
+    "2-es": {
+      "verse": true,
+      "reviewedSha256": "ffc4c80d8f9e6a9cc67e483545b011731ac3e590df75b878fab544ae46db917e"
+    },
+    "3-en": {
+      "verse": true,
+      "reviewedSha256": "7d1d0dcb5634e7a0364fbf5964818a8ab129ae1850a317a7979d3b53ef9cd8fc"
+    },
+    "4-en": {
+      "verse": true,
+      "reviewedSha256": "134592bfc7d1152ad2228a6db85f0dd31882263245874297581f3bb229d389f7"
+    },
+    "40": {
+      "verse": true,
+      "reviewedSha256": "9fc7e5d9cb40be4790cff9917fb5ef566babd68c33c014ee0c4828f7ae2ec008"
+    },
+    "2-en": {
+      "figure": true,
+      "reviewedSha256": "05325e0c1aafc63436216157582a1a246adbcb20cfd0f890564e71fa4761c4d9"
+    },
+    "31": {
+      "skip": "tabela de resultados: a extração perde a estrutura e a coluna de estabilidade"
+    },
+    "27": {
+      "skip": "notação científica: a extração perde os expoentes (10^24 vira 1024)"
+    },
+    "3-es": {
+      "reviewedSha256": "503125adfeb03cb601967b89bbfe99b8f86a5308b343eccd7fc5a2875723231e"
+    },
+    "4-es": {
+      "reviewedSha256": "e43c6e7acee8bab9f5016cfaee09d30ba0d6da656176d1f1b57c2e8c4563d3d1"
+    },
+    "1-en": {
+      "reviewedSha256": "f60f2a83b13ed8bc8ee7c9e6d754ad283aedf8cbb5c58753e3ec4aba288e253f"
+    },
+    "6": {
+      "reviewedSha256": "74c8f60310db0e33d819b7eedcdc9ee8a24dd7fc69ff53286429320009f4b2ff"
+    },
+    "7": {
+      "reviewedSha256": "2961c216d6660594f094242d29cad5ab5070c83e4b4f49cddff854034e6aaeec"
+    },
+    "8": {
+      "reviewedSha256": "9bf96aa6230e875265dba0c953bf01df0ce09574473506e92477fa4676ea5b69"
+    },
+    "9": {
+      "reviewedSha256": "898d882971c63a14faba11ea0b6f8430fc320778717847f40e0606ac556f1f91"
+    },
+    "10": {
+      "reviewedSha256": "0ce07b5d75740938a0d600b16d566e3cfd0bca10c136f11e5eaa886053f07444"
+    },
+    "12": {
+      "reviewedSha256": "ca1aae7ef3e5459e4cb464ab69786e61360e490306c792152e11c2bd3b68bf62"
+    },
+    "16": {
+      "reviewedSha256": "5ecb66df14c8bc5bfcf3a69e74c36ad81db2f64710b7831a282d9a2397961505"
+    },
+    "19": {
+      "reviewedSha256": "64840fc20057073667b88adba367569bcc01dead5dbf60e24258baf8969a88a2"
+    },
+    "21": {
+      "reviewedSha256": "ea12da2ab57ea062ffa470ef37921e404f192f114741873cf975292570c5aefd"
+    },
+    "23": {
+      "reviewedSha256": "c8758254e7367b68ee346d9d686713b3946d44fa06daa502238efb2adbb5201f"
+    },
+    "24": {
+      "reviewedSha256": "098106f3e41bbb5035a393ea1eeec9845c08556de009c9e523547b8b7611f8c9"
+    },
+    "25": {
+      "reviewedSha256": "202426ce3e48af557dc63c0d963a399c1f6684e612923006da3ca97a0b8e6094"
+    },
+    "28": {
+      "reviewedSha256": "3d0b39369265170fd999554098ef4ba0fc63098c56e6ebd917d523e370c60a7f"
+    },
+    "29": {
+      "reviewedSha256": "5f082d0f1fba03ffe3150ffdd43de38d23ab9ae5c5cbf98a05cde3f8d0d4e917"
+    },
+    "30": {
+      "reviewedSha256": "abdcae423e449b83c3c2130565dfca244f8dc1df11f2b1b396c4bf55b4a785b6"
+    },
+    "32": {
+      "reviewedSha256": "205fe1ece052949fa395740615bd8cd7390ab1adff44f77a221acac7b7928123"
+    },
+    "33": {
+      "reviewedSha256": "6c3bc8b40354d78d47bae36ccca548fe3c1f3f169ab0802adafa633407e0ef14"
+    },
+    "35": {
+      "reviewedSha256": "39fb5ee33e4cd2552ae0f72854af6a0934a30779d103db17d58c916b109a5f20"
+    },
+    "36": {
+      "reviewedSha256": "0efac3e0cd95d8dcc31ff0917aa9f0996ec15eafa38dbc04706bc78a043366a4"
+    },
+    "39": {
+      "reviewedSha256": "30ac1ce1d065e040854ba7b8683e2a579436c6a0b597cdad73cfbee6b058e5d0"
+    },
+    "41": {
+      "reviewedSha256": "6e0bd36d72057e6a12b340b0a08be9e196912e84c3d5a8dd4b1d033a18bd4e76"
+    },
+    "42": {
+      "reviewedSha256": "1d4fba96cb7314f1e6fa25e0b1b43595f945e5f38ec804a12985c99be571f4dd"
+    },
+    "43": {
+      "reviewedSha256": "2f43d18efbd326ad796400a022fae4bbff2c55c7adf964993b8d125a5d5a537c"
+    },
+    "47": {
+      "reviewedSha256": "51616bc3991016ace116432b747e55249362426e3e7d16db3358f40de8411b4c"
+    },
+    "48": {
+      "reviewedSha256": "cd614974d2914f0279e808e7da06c9c6528ba37f4858a7ddd4d452db19e7a0bd"
+    },
+    "49": {
+      "reviewedSha256": "051999f3ec88e7b1443a4b005b8e978c08b9ef4344c50fe56bf18fdc5ee6dbcf"
+    },
+    "50": {
+      "reviewedSha256": "54100cedb600305b0a666b1b725b635338e283e61825025ffbd4c85fe2416d26"
+    },
+    "51": {
+      "reviewedSha256": "46da17c590b713646a351f6eae13127b33e961d5d9b5783c2565def5d5daf9dc"
+    },
+    "52": {
+      "reviewedSha256": "884bc034ee64728d1da1e1c22abd3814a1546bec141abd0a9fb2a65ce8bd29d0"
+    }
+  },
+  "limparPagina": [
+    "\\f",
+    "^Vestibular UEG 2027/1\\s+Caderno de Provas Objetiva e de Redação$",
+    "^\\d{1,2}$",
+    "^Espaço para rascunho$"
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 4,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 5,
+      "ate": 9,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 10,
+      "ate": 11,
+      "discipline": "arte"
+    },
+    {
+      "de": 12,
+      "ate": 12,
+      "discipline": "literatura"
+    },
+    {
+      "de": 13,
+      "ate": 13,
+      "discipline": "arte"
+    },
+    {
+      "de": 14,
+      "ate": 26,
+      "discipline": "matematica"
+    },
+    {
+      "de": 27,
+      "ate": 30,
+      "discipline": "fisica"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "biologia"
+    },
+    {
+      "de": 36,
+      "ate": 39,
+      "discipline": "quimica"
+    },
+    {
+      "de": 40,
+      "ate": 44,
+      "discipline": "historia"
+    },
+    {
+      "de": 45,
+      "ate": 48,
+      "discipline": "geografia"
+    },
+    {
+      "de": 49,
+      "ate": 49,
+      "discipline": "sociologia"
+    },
+    {
+      "de": 50,
+      "ate": 50,
+      "discipline": "filosofia"
+    },
+    {
+      "de": 51,
+      "ate": 51,
+      "discipline": "sociologia"
+    },
+    {
+      "de": 52,
+      "ate": 52,
+      "discipline": "filosofia"
+    }
+  ]
+}

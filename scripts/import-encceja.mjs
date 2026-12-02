@@ -94,8 +94,14 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       if (section) {
         current = null;
         orphan = null;
-        variant = variantes[section[2]] ?? null;
+        variant = variantes[section.groups?.variante ?? section[2]] ?? null;
         if (section[1] !== undefined) last = Number(section[1]) - 1;
+        // Grupo nomeado `ate` ("Questões de 1 a 4 (Opção Inglês)"): depois
+        // da última questão da opção, volta para a prova comum.
+        faixaVariante =
+          variant && section.groups?.ate
+            ? { ate: Number(section.groups.ate) }
+            : null;
         continue;
       }
       let head = trimmed.match(header);
@@ -397,8 +403,9 @@ export function parseGabaritoColunas(text, segunda) {
   return answers;
 }
 
-// Gabarito transcrito na config (o PDF não tem texto extraível: fonte Type 3
-// sem mapa Unicode). `respostas`: { "1": ["27", "01-02-08-16"], "11-en": null }.
+// Gabarito transcrito na config (UEM: o PDF não tem texto extraível; UEG: a
+// grade tem colunas desalinhadas e legenda de anuladas/alteradas).
+// `respostas`: { "1": ["27", "01-02-08-16"], "2": "D", "11-en": null }.
 // A soma tem de bater com as proposições listadas, o que pega erro de
 // transcrição.
 export function gabaritoTranscrito({ respostas }) {
@@ -406,6 +413,14 @@ export function gabaritoTranscrito({ respostas }) {
   for (const [key, value] of Object.entries(respostas)) {
     if (value === null) {
       answers[key] = null;
+      continue;
+    }
+    // Objetiva comum (UEG): a letra definitiva ("D"), já com a alteração
+    // pós-recurso aplicada.
+    if (typeof value === "string") {
+      if (!/^[A-E]$/.test(value))
+        throw new Error(`Gabarito ${key}: letra inválida "${value}".`);
+      answers[key] = value;
       continue;
     }
     const [soma, lista] = value;
