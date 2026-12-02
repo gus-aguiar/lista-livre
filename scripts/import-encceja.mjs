@@ -30,17 +30,19 @@ export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
 
 // Separa o texto extraído em questões; cada linha guarda a página de origem.
-export function splitQuestions(pages) {
+// Bancas fora do INEP numeram de outro jeito ("Questão 01", "01 -"): a config
+// pode trocar o cabeçalho com `header` (regex com o número no grupo 1).
+export function splitQuestions(pages, header = HEADER) {
   const questions = [];
   let current = null;
   for (const { page, text } of pages)
     for (const raw of text.split("\n")) {
       const line = raw.trimEnd();
       if (BARCODE.test(line.trim())) continue;
-      const header = line.trim().match(HEADER);
+      const head = line.trim().match(header);
       if (DISCURSIVE.test(line.trim())) current = null;
-      else if (header) {
-        current = { number: Number(header[1]), page, lines: [] };
+      else if (head) {
+        current = { number: Number(head[1]), page, lines: [] };
         questions.push(current);
       } else if (current) current.lines.push(line.trim());
     }
@@ -215,6 +217,29 @@ export function disciplineFor(config, number) {
     : { discipline: config.discipline, curso: undefined };
 }
 
+// Prova sem licença aberta (exame.restricted): entra por decisão do autor,
+// marcada como restrita e com atribuição à banca. Ver docs/FONTES-RESTRITAS.md.
+export function rightsFor(ex, config, number, paragraphs) {
+  const thirdPartyExcerpts = paragraphs
+    .filter((p) => p.kind === "credit")
+    .map((p) => ({ credito: p.text }));
+  const ref = `${ex.nome} ${config.edicao}, ${config.caderno.nome}, questão ${number}. ${config.caderno.url}`;
+  if (ex.restricted)
+    return {
+      restricted: true,
+      basis: "sem-licenca:decisao-do-autor",
+      attribution: `${ex.banca}${ex.orgao ? ` / ${ex.orgao}` : ""}. ${ref}`,
+      thirdPartyExcerpts,
+    };
+  return {
+    basis: "licenca:CC-BY-ND-3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
+    attribution: `INEP. ${ref}`,
+    // Material de terceiros não é coberto pela licença do INEP.
+    thirdPartyExcerpts,
+  };
+}
+
 export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const faixa = disciplineFor(config, raw.number);
   const ex = {
@@ -305,8 +330,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     source: ex.source,
     exam: {
       kind: ex.kind,
-      banca: "INEP",
+      banca: ex.banca ?? "INEP",
       orgao:
+        ex.orgao ??
         "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
       nome: ex.nome,
       edicao: config.edicao,
@@ -314,7 +340,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       nivel: config.nivel,
       caderno: config.caderno.nome,
       curso: ex.curso,
-      cargo: null,
+      cargo: config.cargo ?? null,
     },
     number: raw.number,
     answer: {
@@ -340,15 +366,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       method: "pdftotext-por-coluna+fidelidade-de-tokens+revisao-manual",
       textSha256: sha256(tokens(transcribed).join(" ")),
     },
-    rights: {
-      basis: "licenca:CC-BY-ND-3.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
-      attribution: `INEP. ${ex.nome} ${config.edicao}, ${config.caderno.nome}, questão ${raw.number}. ${config.caderno.url}`,
-      // Material de terceiros não é coberto pela licença do INEP.
-      thirdPartyExcerpts: paragraphs
-        .filter((p) => p.kind === "credit")
-        .map((p) => ({ credito: p.text })),
-    },
+    rights: rightsFor(ex, config, raw.number, paragraphs),
   };
 }
 
@@ -615,7 +633,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)
         : parseGabarito(gabaritoText);
-    const raws = splitQuestions(extractPages(files.caderno, config));
+    const raws = splitQuestions(
+      extractPages(files.caderno, config),
+      config.header ? new RegExp(config.header) : undefined,
+    );
     const expected = config.expectedNumbers;
     const numbers = raws.map((q) => q.number);
     if (

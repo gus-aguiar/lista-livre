@@ -349,3 +349,34 @@ test("hífen real no fim da linha junta a palavra seguinte sem espaço", async (
   assert.equal(joinHyphenated("texto -\nsegue"), "texto -\nsegue");
   assert.equal(joinHyphenated("fim-\n\ncomeço"), "fim-\n\ncomeço");
 });
+
+test("prova restrita: atribuição à banca e marca de restrita", async () => {
+  const { rightsFor, splitQuestions } =
+    await import("../scripts/import-encceja.mjs");
+  const r = rightsFor(
+    {
+      nome: "SSA 1",
+      banca: "UPE",
+      orgao: "Universidade de Pernambuco",
+      restricted: true,
+    },
+    { edicao: 2026, caderno: { nome: "1º dia", url: "https://x/p.pdf" } },
+    7,
+    [{ kind: "credit", text: "AUTOR. Livro." }],
+  );
+  assert.equal(r.restricted, true);
+  assert.equal(r.basis, "sem-licenca:decisao-do-autor");
+  assert.match(
+    r.attribution,
+    /^UPE \/ Universidade de Pernambuco\. SSA 1 2026, 1º dia, questão 7/,
+  );
+  assert.equal(r.thirdPartyExcerpts.length, 1);
+  const qs = splitQuestions(
+    [{ page: 1, text: "Questão 01\nTexto\nQuestão 02\nOutro" }],
+    /^Questão (\d+)$/,
+  );
+  assert.deepEqual(
+    qs.map((q) => q.number),
+    [1, 2],
+  );
+});
