@@ -11,6 +11,44 @@ export const normalize = (value) =>
 // enabledRestricted: fontes restritas (rights.restricted) que podem ser
 // indexadas. As demais restritas nem entram no banco: não aparecem em busca,
 // estatística, questão por id nem lista.
+// Filtros da busca: cada um é uma expressão SQL sobre a linha de questions.
+export const FACETS = {
+  level: "json_extract(payload, '$.level')",
+  discipline: "discipline",
+  year: "year",
+  source: "json_extract(payload, '$.source')",
+  banca: "json_extract(payload, '$.exam.banca')",
+  orgao: "json_extract(payload, '$.exam.orgao')",
+  cargo: "json_extract(payload, '$.exam.cargo')",
+};
+// Tags que não são assunto: área e nome de prova/banca.
+const NOT_ASSUNTO =
+  /^(?:enem|encceja|enade|revalida|fuvest|unicamp|oab|poscomp|cebraspe|cesgranrio|fgv|upe)$/;
+// Hashtag de assunto é kebab-case sem espaço, barra nem dígito; nome de prova
+// ("banco do brasil 01/2022", "ssa 1") tem.
+const ASSUNTO_EXCLUDE = (tag) =>
+  NOT_ASSUNTO.test(tag) || tag.length < 3 || /[\s/\d]/.test(tag);
+
+// WHERE dos filtros recebidos; `skip` deixa um filtro de fora (para contar as
+// opções do próprio menu).
+export function filterWhere(params = {}, skip) {
+  const w = [];
+  const a = [];
+  for (const [key, expr] of Object.entries(FACETS)) {
+    const value = params[key];
+    if (!value || key === skip) continue;
+    w.push(`${expr} = ?`);
+    a.push(key === "year" ? Number(value) : String(value));
+  }
+  if (params.assunto && skip !== "assunto") {
+    w.push(
+      "EXISTS (SELECT 1 FROM json_each(questions.payload, '$.tags') WHERE value = ?)",
+    );
+    a.push(String(params.assunto));
+  }
+  return [w.length ? `AND ${w.join(" AND ")}` : "", a];
+}
+
 export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
   const enabled = new Set(enabledRestricted);
   if (dbPath !== ":memory:") mkdirSync(dirname(dbPath), { recursive: true });
@@ -102,100 +140,71 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     health() {
       return db.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
     },
-    // Com filtros, as contagens por prova e o menu de áreas acompanham a
-    // seleção atual (o professor não cai em combinação vazia sem saber).
-    stats({ level = "", discipline = "", year = "" } = {}) {
-      const where = (skip) => {
-        const w = [],
-          a = [];
-        if (level && skip !== "level") {
-          w.push("json_extract(payload, '$.level') = ?");
-          a.push(String(level));
-        }
-        if (discipline && skip !== "discipline") {
-          w.push("discipline = ?");
-          a.push(String(discipline));
-        }
-        if (year && skip !== "year") {
-          w.push("year = ?");
-          a.push(Number(year));
-        }
-        return [w.length ? `AND ${w.join(" AND ")}` : "", a];
+    // Com filtros, cada menu (área, ano, prova, banca, órgão, cargo, assunto)
+    // conta só o que sobra com os OUTROS filtros aplicados: o professor não cai
+    // em combinação vazia sem saber.
+    stats(params = {}) {
+      const values = (facet, select, extra = "", cond = "") => {
+        const [clause, args] = filterWhere(params, facet);
+        return db
+          .prepare(
+            `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} ${cond} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
+          )
+          .all(...args);
       };
-      const [wSrc, aSrc] = where();
-      const [wDisc, aDisc] = where("discipline");
-      const [wYear, aYear] = where("year");
+      // Tag igual a uma área (ex.: "matematica") não é assunto.
+      const areas = new Set(
+        db
+          .prepare("SELECT DISTINCT discipline FROM questions")
+          .all()
+          .map((r) => r.discipline),
+      );
+      const withTotal = (rows) => rows.map((r) => ({ id: r.v, total: r.n }));
       return {
         total: db.prepare("SELECT COUNT(*) AS n FROM questions").get().n,
-        years: db
-          .prepare(
-            `SELECT DISTINCT year FROM questions WHERE year IS NOT NULL ${wYear} ORDER BY year DESC`,
-          )
-          .all(...aYear)
-          .map((r) => r.year),
-        disciplines: db
-          .prepare(
-            `SELECT DISTINCT discipline FROM questions WHERE discipline != '' ${wDisc} ORDER BY discipline`,
-          )
-          .all(...aDisc)
-          .map((r) => r.discipline),
-        levels: db
-          .prepare(
-            "SELECT json_extract(payload, '$.level') AS lv, COUNT(*) AS n FROM questions WHERE lv IS NOT NULL GROUP BY lv",
-          )
-          .all()
-          .map((r) => ({ id: r.lv, total: r.n })),
-        sources: db
-          .prepare(
-            `SELECT json_extract(payload, '$.source') AS src, COUNT(*) AS n FROM questions WHERE src IS NOT NULL ${wSrc} GROUP BY src ORDER BY n DESC, src`,
-          )
-          .all(...aSrc)
-          .map((r) => ({ id: r.src, total: r.n })),
+        years: values("year", "year")
+          .map((r) => r.v)
+          .sort((x, y) => y - x),
+        disciplines: values("discipline", "discipline")
+          .map((r) => r.v)
+          .sort(),
+        levels: withTotal(values("level", FACETS.level)),
+        sources: withTotal(values("source", FACETS.source)),
+        bancas: withTotal(values("banca", FACETS.banca)),
+        orgaos: withTotal(values("orgao", FACETS.orgao)),
+        cargos: withTotal(values("cargo", FACETS.cargo)),
+        // Assunto = hashtag por palavra-chave (scripts/tags.mjs), sem as tags
+        // que só repetem área ou banca.
+        assuntos: withTotal(
+          values(
+            "assunto",
+            "t.value",
+            ", json_each(questions.payload, '$.tags') AS t",
+            // A tag com o nome da própria prova ("inss") não é assunto.
+            "AND t.value != lower(coalesce(json_extract(questions.payload, '$.exam.nome'), ''))",
+          ).filter((r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v)),
+        ).slice(0, 80),
       };
     },
-    questions({
-      q = "",
-      discipline = "",
-      year = "",
-      source = "",
-      level = "",
-      page = 1,
-      limit = 20,
-    } = {}) {
+    questions({ q = "", page = 1, limit = 20, ...params } = {}) {
       const parsedPage = Math.max(1, Math.floor(Number(page)) || 1);
       const parsedLimit = Math.min(
         100,
         Math.max(1, Math.floor(Number(limit)) || 20),
       );
       const terms = normalize(q).match(/[\p{L}\p{N}]+/gu) || [];
-      const where = [],
-        args = [];
+      const [filters, args] = filterWhere(params);
+      const where = [];
       if (terms.length) {
         where.push("id IN (SELECT id FROM question_search WHERE text MATCH ?)");
-        args.push(
+        args.unshift(
           terms
             .slice(0, 30)
             .map((t) => `"${t}"*`)
             .join(" AND "),
         );
       }
-      if (discipline) {
-        where.push("discipline = ?");
-        args.push(String(discipline));
-      }
-      if (level) {
-        where.push("json_extract(payload, '$.level') = ?");
-        args.push(String(level));
-      }
-      if (source) {
-        where.push("json_extract(payload, '$.source') = ?");
-        args.push(String(source));
-      }
-      if (year) {
-        where.push("year = ?");
-        args.push(Number(year));
-      }
-      const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
+      const clause = `WHERE 1=1 ${where.map((w) => `AND ${w}`).join(" ")} ${filters}`;
       const total = db
         .prepare(`SELECT COUNT(*) AS n FROM questions ${clause}`)
         .get(...args).n;

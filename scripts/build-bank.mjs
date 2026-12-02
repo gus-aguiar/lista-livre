@@ -70,6 +70,16 @@ export function tagEnem(item) {
   return {
     ...item,
     source: item.source || "enem-dev",
+    // Taxonomia dos filtros (banca/órgão): o ENEM é aplicado pelo INEP.
+    exam: item.exam || {
+      kind: "vestibular",
+      banca: "INEP",
+      orgao:
+        "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
+      nome: "ENEM",
+      edicao: item.year,
+      cargo: null,
+    },
     rights: item.rights || {
       ...ENEM_RIGHTS,
       attribution: `INEP. ENEM ${item.year}, questão ${item.index}. Texto via ENEM API (enem.dev).`,

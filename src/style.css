@@ -256,7 +256,8 @@ h1 span {
   padding: 8px 27px 8px 10px;
   background: white;
   font-size: 11px;
-  max-width: 100%;
+  max-width: min(100%, 260px);
+  text-overflow: ellipsis;
 }
 .source-pill {
   font-size: 10px;

@@ -72,7 +72,83 @@ test("filtros, paginação e estatísticas", (t) => {
     disciplines: ["Biologia", "Matemática"],
     levels: [],
     sources: [],
+    bancas: [],
+    orgaos: [],
+    cargos: [],
+    assuntos: [
+      { id: "exponencial", total: 2 },
+      { id: "ecologia", total: 1 },
+      { id: "geometria", total: 1 },
+    ],
   });
+  // Assunto filtra a busca, e cada menu conta com os outros filtros.
+  assert.deepEqual(
+    store
+      .questions({ assunto: "exponencial" })
+      .items.map((q) => q.id)
+      .sort(),
+    ["q1", "q2"],
+  );
+  assert.deepEqual(store.stats({ assunto: "exponencial" }).disciplines, [
+    "Biologia",
+    "Matemática",
+  ]);
+  assert.deepEqual(store.stats({ discipline: "Biologia" }).assuntos, [
+    { id: "ecologia", total: 1 },
+    { id: "exponencial", total: 1 },
+  ]);
+});
+
+test("filtros por banca, órgão e cargo", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dataPath = join(dir, "q.json");
+  const exam = (banca, orgao, cargo) => ({
+    kind: "concurso",
+    banca,
+    orgao,
+    cargo,
+  });
+  writeFileSync(
+    dataPath,
+    JSON.stringify([
+      {
+        id: "a",
+        year: 2022,
+        discipline: "d",
+        exam: exam("Cebraspe", "INSS", "Técnico"),
+        tags: [],
+      },
+      {
+        id: "b",
+        year: 2021,
+        discipline: "d",
+        exam: exam("Cebraspe", "PF", "Agente"),
+        tags: [],
+      },
+      {
+        id: "c",
+        year: 2021,
+        discipline: "d",
+        exam: exam("Cesgranrio", "Banco do Brasil", "Escriturário"),
+        tags: [],
+      },
+    ]),
+  );
+  const store = createStore({ dataPath, dbPath: join(dir, "db.sqlite") });
+  t.after(() => store.close());
+  assert.equal(store.questions({ banca: "Cebraspe" }).total, 2);
+  assert.equal(store.questions({ banca: "Cebraspe", orgao: "PF" }).total, 1);
+  assert.equal(store.questions({ cargo: "Escriturário" }).items[0].id, "c");
+  const s = store.stats({ banca: "Cebraspe" });
+  assert.deepEqual(s.orgaos.map((o) => o.id).sort(), ["INSS", "PF"]);
+  assert.deepEqual(
+    s.bancas.map((b) => [b.id, b.total]),
+    [
+      ["Cebraspe", 2],
+      ["Cesgranrio", 1],
+    ],
+  );
 });
 test("listas persistem após reabrir banco e mantêm ordem de questões", (t) => {
   const { store, dataPath, dbPath } = fixture(t);
@@ -138,4 +214,45 @@ test("atualizar acervo reindexa pesquisa sem apagar listas já salvas", (t) => {
   } finally {
     reopened.close();
   }
+});
+
+test("assunto ignora nome de prova; nível e área acompanham os filtros", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dataPath = join(dir, "q.json");
+  writeFileSync(
+    dataPath,
+    JSON.stringify([
+      {
+        id: "a",
+        year: 2022,
+        discipline: "direito-penal",
+        level: "superior",
+        exam: { banca: "Cebraspe", nome: "INSS" },
+        tags: ["direito-penal", "inss", "banco do brasil 01/2022", "cidadania"],
+      },
+      {
+        id: "b",
+        year: 2023,
+        discipline: "matematica",
+        level: "fundamental",
+        tags: ["funcoes"],
+      },
+    ]),
+  );
+  const store = createStore({ dataPath, dbPath: join(dir, "db.sqlite") });
+  t.after(() => store.close());
+  assert.deepEqual(
+    store
+      .stats()
+      .assuntos.map((a) => a.id)
+      .sort(),
+    ["cidadania", "funcoes"],
+  );
+  assert.deepEqual(store.stats({ discipline: "direito-penal" }).levels, [
+    { id: "superior", total: 1 },
+  ]);
+  assert.deepEqual(store.stats({ level: "fundamental" }).disciplines, [
+    "matematica",
+  ]);
 });
