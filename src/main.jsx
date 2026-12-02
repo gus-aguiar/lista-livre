@@ -112,6 +112,7 @@ const names = {
   "direito-administrativo": "Direito administrativo",
   informatica: "Informática",
   "raciocinio-logico": "Raciocínio lógico",
+  "direito-previdenciario": "Direito previdenciário",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
