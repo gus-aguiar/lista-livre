@@ -24,8 +24,10 @@ const HEADER = /^QUESTÃO (\d+)$/;
 // anterior e é descartada.
 const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // Fim de enunciado de apoio: referência bibliográfica ou de site.
+// Algarismo romano seguido de ponto ("II. A placenta…") abre proposição,
+// não crédito.
 const CREDIT_START =
-  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
+  /^(?:(?![IVXL]+\. )[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
 
 export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
@@ -386,11 +388,20 @@ const ANSWER = /^(?:[A-E]|NULA|ANULAD[AO]|\*)$/i;
 export function parseGabaritoColunas(text, segunda) {
   const answers = {};
   for (const line of text.split("\n")) {
+    const seen = new Set();
     const t = line.trim().split(/\s+/);
     for (let i = 0; i < t.length; i++) {
       if (!/^\d{1,3}$/.test(t[i]) || !ANSWER.test(t[i + 1] ?? "")) continue;
       const n = Number(t[i]);
       const value = (x) => (/^[A-E]$/.test(x) ? x : null);
+      // Udesc: a opção de língua repete o número na mesma linha ("29 E   29 B"):
+      // a segunda ocorrência vai para a variante `segunda`.
+      if (segunda && seen.has(n)) {
+        answers[`${n}-${segunda}`] = value(t[i + 1]);
+        i++;
+        continue;
+      }
+      seen.add(n);
       answers[n] = value(t[i + 1]);
       if (ANSWER.test(t[i + 2] ?? "") && segunda) {
         answers[`${n}-${segunda}`] = value(t[i + 2]);
@@ -933,7 +944,18 @@ export function extractPages(file, config) {
       const lines = bboxLines(pdftotext(file, ["-bbox-layout", ...args]), box);
       pages.push({
         page: Number(page),
-        text: withParagraphBreaks(pdftotext(file, args), lines),
+        // layoutTexto (Udesc): o modo padrão espalha a caixinha "A. (   )" em
+        // linhas soltas; o -layout mantém a linha, e só os espaços repetidos
+        // viram um (nenhum token muda).
+        text: withParagraphBreaks(
+          config.layoutTexto
+            ? pdftotext(file, ["-layout", ...args])
+                .split("\n")
+                .map((l) => l.trim().replace(/\s+/g, " "))
+                .join("\n")
+            : pdftotext(file, args),
+          lines,
+        ),
         // Faixa pode desligar a continuação ({ continua: false }) quando abre
         // com título ("Texto 6") rente à margem.
         continua: b.continua ?? Boolean(lines.continua),
@@ -1020,10 +1042,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // gabarito.paginas: [de, ate] quando o PDF traz várias versões do
     // caderno (Cesgranrio: uma página por "Gabarito N").
     const [gde, gate] = config.gabarito.paginas ?? [];
-    const gabaritoText = pdftotext(files.gabarito, [
+    const gabaritoFull = pdftotext(files.gabarito, [
       "-layout",
       ...(gde ? ["-f", String(gde), "-l", String(gate ?? gde)] : []),
     ]);
+    // gabarito.trecho: { de, ate } (regex) recorta a parte do PDF que é deste
+    // caderno (Udesc: matutino e vespertino na mesma página).
+    const trecho = config.gabarito.trecho;
+    const gabaritoText = trecho
+      ? gabaritoFull.slice(
+          gabaritoFull.search(new RegExp(trecho.de)),
+          trecho.ate ? gabaritoFull.search(new RegExp(trecho.ate)) : undefined,
+        )
+      : gabaritoFull;
+    if (trecho && gabaritoFull.search(new RegExp(trecho.de)) < 0)
+      throw new Error(`Trecho do gabarito não encontrado: ${trecho.de}`);
     const answers =
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)

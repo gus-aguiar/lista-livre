@@ -1,0 +1,273 @@
+{
+  "idPrefix": "udesc-2026-1-vespertino",
+  "edicao": 2026,
+  "aplicacao": "2026-1-vespertino",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "Vestibular Udesc 2026/1",
+    "source": "udesc",
+    "kind": "vestibular",
+    "banca": "Udesc",
+    "orgao": "Universidade do Estado de Santa Catarina",
+    "restricted": true
+  },
+  "discipline": "fisica",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "fisica"
+    },
+    {
+      "de": 15,
+      "ate": 28,
+      "discipline": "quimica"
+    },
+    {
+      "de": 29,
+      "ate": 37,
+      "discipline": "historia"
+    },
+    {
+      "de": 38,
+      "ate": 39,
+      "discipline": "filosofia"
+    },
+    {
+      "de": 40,
+      "ate": 48,
+      "discipline": "geografia"
+    },
+    {
+      "de": 49,
+      "ate": 50,
+      "discipline": "sociologia"
+    }
+  ],
+  "caderno": {
+    "nome": "Prova Vespertino (Física, Química, História, Filosofia, Geografia, Sociologia)",
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Prova_Vespertino_2026_01_17645470086405_21194.pdf",
+    "sha256": "cbcb4b34fa96031c64aebb033dd57b55badeedb6ab401d2df85ee08b887dbe1d"
+  },
+  "gabarito": {
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Gabarito_Oficial_176547447291_21194.pdf",
+    "sha256": "26e69110d8cf229f7b12af964c1848296e8751c24f23f6d29a93a99b762daf73",
+    "formato": "colunas",
+    "trecho": {
+      "de": "Período Vespertino"
+    },
+    "preliminar": {
+      "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Gabarito_Preliminar_17645470229194_21194.pdf",
+      "sha256": "dfdc302f6bf303e38b6e6615e9b4034057d1a17e18608f983e404d53e9337315"
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(?:Questão|Question|Cuestión) (\\d{2})$",
+  "secao": "^(?:FÍSICA|QUÍMICA|HISTÓRIA|FILOSOFIA|GEOGRAFIA|SOCIOLOGIA)(?: \\(\\d{1,2} questões\\))?$",
+  "ignorar": [
+    "^\\(\\d{1,2} questões\\)$",
+    "^Vestibular 2026\\.1$",
+    "^Formulário pp\\. \\d+ e \\d+\\.$",
+    "^\\d{1,2}$",
+    "^Formulário pp?\\. [0-9]+(?: e [0-9]+)?\\.$",
+    "^Tabela periódica p\\. [0-9]+\\.$"
+  ],
+  "letters": ["A. ( )", "B. ( )", "C. ( )", "D. ( )", "E. ( )"],
+  "crop": {
+    "top": 80,
+    "height": 670,
+    "width": 581,
+    "columnSplit": 290
+  },
+  "layout": {
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total"
+  },
+  "textoBase": "(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:(?:,\\s*\\d+)*,?\\s+(?:e|y|and|a|to)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "89825a202186bbb88e90dd43ef9b1748fcdf1aeeb613f2d02ddf3c02afd38750"
+    },
+    "2": {
+      "figure": true,
+      "reviewedSha256": "5188c3596421b68682d9a2f2918b0a359eb0f634f3382cdcd8fa7cbb8604ee19"
+    },
+    "3": {
+      "reviewedSha256": "45a16e998206b0cdff5b825c31fc3ca93388be27a2bdb7447862ce98c0e6c9bd"
+    },
+    "4": {
+      "figure": true,
+      "reviewedSha256": "a5743fdc281f7d4ecd11a1e12c0c3df34b67bac8d27a7283e6888abb0cc7573f"
+    },
+    "5": {
+      "reviewedSha256": "b07b1cff03dba4d7c9cacdce34910f3f16ee9950ae7648438b37c3ced9464eb1"
+    },
+    "6": {
+      "reviewedSha256": "e43e6615623458c95300f22eb92b009e71b03a15ad65a79140c620d86c539153"
+    },
+    "7": {
+      "reviewedSha256": "8b20dc32f87776df9067638e65214eef815236724416df2ed781cd4abe9596f5"
+    },
+    "8": {
+      "reviewedSha256": "c7bb71b6d0d38aa270aa7ee9423bf5cb0fe07654a36522f3c94bf4d049aa57a3"
+    },
+    "9": {
+      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+    },
+    "10": {
+      "reviewedSha256": "aee41e84b1d46b2e72dfecfe49e1e87555b78fccde2755cf7e223796b092d74b"
+    },
+    "11": {
+      "figure": true,
+      "reviewedSha256": "92ac3cb9ac1fce0b6508d3a8c32cf74bbc63b0fbf8dcb5c05e7a7696c8dcbf4e"
+    },
+    "12": {
+      "reviewedSha256": "9fbab00827752701b7b879368fbecd76e8b6868d26049d432465986143beb2b2"
+    },
+    "13": {
+      "reviewedSha256": "0c79c61078a05fa3c5bab45427719f37e92ef468453a59b46042aff09fc06d51"
+    },
+    "14": {
+      "figure": true,
+      "reviewedSha256": "d55e7f8b76d211d4a65b371f9db7a7b17ec42bc54820dcdcd26bdd6513eadf2d"
+    },
+    "15": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "16": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "17": {
+      "reviewedSha256": "3b664246cb574c8c26231362b8ecd5c4786db30f92da3e7c6cb73285ce7fdc31"
+    },
+    "18": {
+      "reviewedSha256": "e64ae125d334cf138249801a4abf30534e3946847330805f62c4eb5aaeb6380a"
+    },
+    "19": {
+      "reviewedSha256": "d0df8fc3455a23f73e948bc49898c5a670e36e5ad92366e36d810b008c082dae"
+    },
+    "20": {
+      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+    },
+    "21": {
+      "reviewedSha256": "510e618d4f322dc607b5ab735ffe2a08e6bfb91a0df1b603a392778d2695ef4e"
+    },
+    "22": {
+      "skip": "cargas de íons em sobrescrito saem erradas no texto do PDF (\"Na2+\")"
+    },
+    "23": {
+      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+    },
+    "24": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "25": {
+      "reviewedSha256": "8d53e7e63fef0e6faee64d7d8b71e413b111c3d4962090134a1ec86be8beb1e1"
+    },
+    "26": {
+      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+    },
+    "27": {
+      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+    },
+    "28": {
+      "reviewedSha256": "ab101e9fbe0df0782d008622cd7d45e433dfd8bd172d7eef60dfe6c40e2c7d4a"
+    },
+    "29": {
+      "reviewedSha256": "a50aab181f777d090b3f148e49ac7a5bbf0d21628355176ad38d7efaea8951af"
+    },
+    "30": {
+      "reviewedSha256": "ff3a214e4be42a415af8fc5d4ff98b7e399cb14bacfb0dba89d650dcee239c8b"
+    },
+    "31": {
+      "figure": true,
+      "reviewedSha256": "ac592e55e1d905f3ac1646268f4ce86c956ce826b80dd0dce6c2b48afad8df50"
+    },
+    "32": {
+      "reviewedSha256": "0b2fd435207da6045a79a17705752406bd66da1f063b324a549ed45124f6ab94"
+    },
+    "33": {
+      "reviewedSha256": "ce0bf023e2a137a5db313819a86343216aecd104feefe0cebbf289d24bf2a883"
+    },
+    "34": {
+      "reviewedSha256": "62287f336dc77e037d538336bf76f75b826b2381259901b7cc9c6e129633af55"
+    },
+    "35": {
+      "reviewedSha256": "28f473591f1076af2af45807a6f43e089d6c489e5a5f65956c56fdce12f20975"
+    },
+    "36": {
+      "reviewedSha256": "241ff09f5c0696c5c16aead8a14d75bb81f6c3ded869990b473e56db32aea5db"
+    },
+    "37": {
+      "verse": true,
+      "reviewedSha256": "1eb3a5194dfae2af16797c030e68fac2542eca82c43f39032398013aac564d86"
+    },
+    "38": {
+      "reviewedSha256": "4ba5e644e8f830718e913ac758a6714fd8573cce5251a5cc0b0fce7c37a2778e"
+    },
+    "39": {
+      "reviewedSha256": "f7901909c41aefcdf050b9f946471cc24db266a3943b8205eacfb85d75e3f0b1"
+    },
+    "40": {
+      "reviewedSha256": "fc34e5d4a80f13fe5286f9e1b3a6c6571a8734c632578c5c18cd853cde54a1c8"
+    },
+    "41": {
+      "reviewedSha256": "80f2b5fa11cb968f96bfb627e15b954509dd1317c5300199a1b2765e9550032a"
+    },
+    "42": {
+      "figure": true,
+      "reviewedSha256": "407fef95153fd1432ba0bb2bfe1ff0f5c3aae812495653395c3dfcc52ce595c5"
+    },
+    "43": {
+      "reviewedSha256": "82c1dafbf40893ee9d38930b594b12bae053e2ada5ab1aa7a11db622fa3ca52b"
+    },
+    "44": {
+      "reviewedSha256": "e802d5d207e22110ea8d414f7774c854d73dfdd1edffbdb261c8dc4cad8af02b"
+    },
+    "45": {
+      "reviewedSha256": "d1fd83556faac16ddd245e53f78bd1bd71dfabe621dcbd40d82ccb6e2230f415"
+    },
+    "46": {
+      "reviewedSha256": "3e27dc850a66035fddc8353b3f68f24307939adb626a580a176e0d4abd32bc50"
+    },
+    "47": {
+      "reviewedSha256": "8a17a7b2da772d684c2b67cd3ef67e87a8d987cc079e388ff0e30a004afa59c7"
+    },
+    "48": {
+      "reviewedSha256": "30e2adf7ba12ec260754d41dac99ff878eba65c6b110cbd9838c33be5e66779f"
+    },
+    "49": {
+      "skip": "o rótulo dos textos tem texto oculto duplicado no PDF (\"TEXTO Texto 11\"), e a questão depende desses rótulos"
+    },
+    "50": {
+      "skip": "o rótulo dos textos tem texto oculto duplicado no PDF (\"TEXTO Texto 11\"), e a questão depende desses rótulos"
+    }
+  },
+  "layoutTexto": true,
+  "trechosNaPagina": 3
+}

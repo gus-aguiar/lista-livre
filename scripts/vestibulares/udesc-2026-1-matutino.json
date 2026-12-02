@@ -1,0 +1,623 @@
+{
+  "idPrefix": "udesc-2026-1-matutino",
+  "edicao": 2026,
+  "aplicacao": "2026-1-matutino",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "Vestibular Udesc 2026/1",
+    "source": "udesc",
+    "kind": "vestibular",
+    "banca": "Udesc",
+    "orgao": "Universidade do Estado de Santa Catarina",
+    "restricted": true
+  },
+  "discipline": "matematica",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "matematica"
+    },
+    {
+      "de": 15,
+      "ate": 28,
+      "discipline": "biologia"
+    },
+    {
+      "de": 29,
+      "ate": 36,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 37,
+      "ate": 50,
+      "discipline": "lingua-portuguesa"
+    }
+  ],
+  "caderno": {
+    "nome": "Prova Matutino (Matemática, Biologia, Língua Estrangeira, Língua Portuguesa e Literatura)",
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Prova_Matutino_2026_01_1764546991821_21194.pdf",
+    "sha256": "9005018b5b35f40957ad8b6ad6b32065f2af7d5a1aaa75d03845e84126430fd3"
+  },
+  "gabarito": {
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Gabarito_Oficial_176547447291_21194.pdf",
+    "sha256": "26e69110d8cf229f7b12af964c1848296e8751c24f23f6d29a93a99b762daf73",
+    "formato": "colunas",
+    "trecho": {
+      "de": "Período Matutino",
+      "ate": "Período Vespertino"
+    },
+    "preliminar": {
+      "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/21194/Gabarito_Preliminar_17645470229194_21194.pdf",
+      "sha256": "dfdc302f6bf303e38b6e6615e9b4034057d1a17e18608f983e404d53e9337315"
+    },
+    "segunda": "es"
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(?:Questão|Question|Cuestión) (\\d{2})$",
+  "secao": "^(?:(?:MATEMÁTICA|BIOLOGIA|LÍNGUA ESTRANGEIRA|LÍNGUA PORTUGUESA E LITERATURA BRASILEIRA)(?: \\(\\d{1,2} questões\\))?|()(Inglês|Espanhol)(?: \\(\\d{1,2} questões\\))?)$",
+  "ignorar": [
+    "^\\(\\d{1,2} questões\\)$",
+    "^Vestibular 2026\\.1$",
+    "^Formulário pp\\. \\d+ e \\d+\\.$",
+    "^\\d{1,2}$"
+  ],
+  "letters": ["A. ( )", "B. ( )", "C. ( )", "D. ( )", "E. ( )"],
+  "crop": {
+    "top": 80,
+    "height": 670,
+    "width": 581,
+    "columnSplit": 290
+  },
+  "layout": {
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 29
+      },
+      {
+        "x": 78,
+        "w": 503,
+        "y": 109,
+        "h": 641
+      }
+    ],
+    "28": [
+      {
+        "x": 78,
+        "w": 503,
+        "y": 80,
+        "h": 90
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 170,
+        "h": 150
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 320,
+        "h": 145
+      },
+      {
+        "x": 61,
+        "w": 520,
+        "y": 464,
+        "h": 89
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 553,
+        "h": 197
+      }
+    ],
+    "29": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 6
+      },
+      {
+        "x": 79,
+        "w": 502,
+        "y": 85,
+        "h": 528
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 613,
+        "h": 137
+      }
+    ],
+    "30": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 6
+      },
+      {
+        "x": 81,
+        "w": 500,
+        "y": 85,
+        "h": 277
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 362,
+        "h": 13
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 374,
+        "h": 151
+      },
+      {
+        "x": 78,
+        "w": 503,
+        "y": 524,
+        "h": 226
+      }
+    ],
+    "31": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 5
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 85,
+        "h": 265
+      },
+      {
+        "x": 61,
+        "w": 520,
+        "y": 350,
+        "h": 220
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 570,
+        "h": 14
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 584,
+        "h": 166
+      }
+    ],
+    "32": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 6
+      },
+      {
+        "x": 61,
+        "w": 520,
+        "y": 85,
+        "h": 208
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 293,
+        "h": 261
+      },
+      {
+        "x": 61,
+        "w": 520,
+        "y": 554,
+        "h": 156
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 710,
+        "h": 40
+      }
+    ],
+    "33": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 5
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 85,
+        "h": 156
+      },
+      {
+        "x": 82,
+        "w": 499,
+        "y": 240,
+        "h": 311
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 550,
+        "h": 200
+      }
+    ],
+    "34": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 6
+      },
+      {
+        "x": 78,
+        "w": 503,
+        "y": 85,
+        "h": 310
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 394,
+        "h": 356
+      }
+    ],
+    "35": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 6
+      },
+      {
+        "x": 82,
+        "w": 499,
+        "y": 85,
+        "h": 253
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 337,
+        "h": 180
+      },
+      {
+        "x": 79,
+        "w": 502,
+        "y": 517,
+        "h": 233
+      }
+    ],
+    "36": [
+      {
+        "x": 0,
+        "w": 581,
+        "y": 80,
+        "h": 77
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 156,
+        "h": 195
+      },
+      {
+        "x": 0,
+        "w": 581,
+        "y": 351,
+        "h": 399
+      }
+    ]
+  },
+  "textoBase": "(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:(?:,\\s*\\d+)*,?\\s+(?:e|y|and|a|to)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "7e373850baaad34beb1f86c0a7957d8b29ac69adca831e3944fb645233032c6a"
+    },
+    "2": {
+      "figure": true,
+      "reviewedSha256": "93f6a31050e58cc49449a8ff4b07036872a8f1a06dc0f1b5e9164594fa6a654c"
+    },
+    "3": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "4": {
+      "reviewedSha256": "6b000a4c40f0462e7247001029644b992236cf53a9a62f2c2977e1c8faf74cc7"
+    },
+    "5": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "6": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "7": {
+      "reviewedSha256": "e74e043aa9a4df8f54d85b18b6e09e360847e1d458db93874e405a1e66ea23b1"
+    },
+    "8": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "9": {
+      "figure": true,
+      "reviewedSha256": "fb80b2dc5b8ddf43d77c88fac4c4fcd8d5409895954c3bb4c80da709c0bc30e5"
+    },
+    "10": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "11": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "12": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "13": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "14": {
+      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+    },
+    "15": {
+      "reviewedSha256": "f937391ad8129e680a805a6ff88de91738866e53a519dc0adea02f8a776edfaf"
+    },
+    "16": {
+      "reviewedSha256": "41995b0c227832f6411d2ee4e1e712471e20fcdce229511e7852cc62a7ba8c28"
+    },
+    "17": {
+      "figure": true,
+      "reviewedSha256": "4e0424bf7d51d6b0179aa02c5904a0aa992c338b7fcfb7b09b6447fd0b570b40"
+    },
+    "18": {
+      "reviewedSha256": "1dfb18b511e14c4bedbd00c83412151aa4e4da3a2e0e616441c275bef9b273e9"
+    },
+    "19": {
+      "reviewedSha256": "bbac1944b04228c46bb039fe3baba5d3f085f42434928a6f6cea8a3fa59ddce2"
+    },
+    "20": {
+      "figure": true,
+      "reviewedSha256": "828434dc3993a3c3d2e0a985f8cbe155af3439141247980e05a586c5a849baba"
+    },
+    "21": {
+      "figure": true,
+      "reviewedSha256": "7604f091fc890dbcd5cb2324fc320a893da52c0bc01824dc305b572927f363f2"
+    },
+    "22": {
+      "reviewedSha256": "d9d1b9d35d7c8371a445661ff59d1b0cb395b7dbcbc4d620aacdf6746ad084e4"
+    },
+    "23": {
+      "reviewedSha256": "e7eacf5dca97e5159eed0c6c8d87c5afdebdc94af8fc7641fee77c02b1a90c91"
+    },
+    "24": {
+      "reviewedSha256": "97d430dc5f89998526030c77e863f21691df8fc3ac622b3f21010981d883760f"
+    },
+    "25": {
+      "reviewedSha256": "0e3cdf6a482987762e716a7648593bcfd832c47d9ceacf392cf4b03c7e8dad0a"
+    },
+    "26": {
+      "reviewedSha256": "69e7b8698ca9ee51615e88fe359eb564729d3417dce40512ceeedc679a1e68a3"
+    },
+    "27": {
+      "reviewedSha256": "de7d3644ef64e14d47745062e78cd82514e745cd12dd7848f814ae3aa4fbdb41"
+    },
+    "28": {
+      "reviewedSha256": "965c6b89193c8c0c2bc3a9916925b386e494e53aef5b5dd932b6d06ae81463d5"
+    },
+    "29": {
+      "reviewedSha256": "2aba0c9d24753da3a04e1b9a7a281dc613dc59bcdcbfd6efb3fc18a570a0303d"
+    },
+    "29-es": {
+      "reviewedSha256": "65ab01777a9981154ac78bbaee0a95fa35535ca1e88a3688b74f4e0e21ce4848"
+    },
+    "30": {
+      "reviewedSha256": "d93314292fd1b41d84ad9fd41c438e3a7620d4b5612683a7ee348821efb17b37"
+    },
+    "30-es": {
+      "reviewedSha256": "af20aeda339ca7839789719f781a4e1d0b2d01f892b8b4c799d0b8562b9cecc6"
+    },
+    "31": {
+      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+    },
+    "31-es": {
+      "reviewedSha256": "62163130f22bce4587d9bf776f122f8072c2075cb207231682d29ee507325a09"
+    },
+    "32": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "32-es": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "33": {
+      "reviewedSha256": "d159b28d01834cbddb716c5d9659d81e05a88099889f209ef804cdb269cce2aa"
+    },
+    "33-es": {
+      "reviewedSha256": "a1a095e9828414d28ed2eae15b918adcd86622d501eef21de0f9742d481d6056"
+    },
+    "34": {
+      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+    },
+    "34-es": {
+      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+    },
+    "35": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "35-es": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "36": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "36-es": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "37": {
+      "reviewedSha256": "d2bfe388082eb4e8c049a0a606a806d7aad15feb87f86254766c187b77ebe912"
+    },
+    "38": {
+      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+    },
+    "39": {
+      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+    },
+    "40": {
+      "reviewedSha256": "c35ef8c82ca5991fef24263af1235567e4e2bcbe6d0790fb17dadd25846903bb"
+    },
+    "41": {
+      "figure": true,
+      "reviewedSha256": "5172b48997c4fb20f54fcc4e1151aa9195190f46fd2cebbff563ddf8e9c2d124"
+    },
+    "42": {
+      "reviewedSha256": "e7f85d9c03a6764ceea58139fe2aaa20eb270f74858db504c318bc2aa1954c38"
+    },
+    "43": {
+      "figure": true,
+      "reviewedSha256": "4d044a6b74bca6eda9ac2eedae8a3048aff691b9b273b32bf4701a0a05e2b2c4"
+    },
+    "44": {
+      "skip": "Textos 8 e 9 em colunas lado a lado; a extração intercala os dois"
+    },
+    "45": {
+      "figure": true,
+      "reviewedSha256": "ea933e874c93019c67fd67fc50424c6ee54187754e7750bc2a633d459cd47aff"
+    },
+    "46": {
+      "reviewedSha256": "f1f11710bbfca9dbd76b6bfbd687b9596512fdb0c124f5290828e9d305f64165"
+    },
+    "47": {
+      "verse": true,
+      "reviewedSha256": "28c7e5975c466edb870e70660297a2bf6636c3b0199ee07fb014be0ceec50f63"
+    },
+    "48": {
+      "reviewedSha256": "f7dc15460030cf78c4d034ff4c9f9fed1ebdae4b3fecf23c0b1aa63c647742a7"
+    },
+    "49": {
+      "reviewedSha256": "881b8f17532a851da57912bff471584c06f3445f77396df0ebf0a9f584b58422"
+    },
+    "50": {
+      "skip": "tabela de duas colunas (COLUNA 1 / COLUNA 2); a extração intercala as colunas"
+    }
+  },
+  "variantes": {
+    "Espanhol": "es"
+  },
+  "faixasTextoBase": [
+    {
+      "de": 18,
+      "ate": 18
+    },
+    {
+      "de": 23,
+      "ate": 23
+    },
+    {
+      "de": 25,
+      "ate": 25
+    },
+    {
+      "de": 27,
+      "ate": 27
+    },
+    {
+      "de": 29,
+      "ate": 31
+    },
+    {
+      "de": 32,
+      "ate": 34
+    },
+    {
+      "de": 35,
+      "ate": 36
+    },
+    {
+      "de": 33,
+      "ate": 36
+    },
+    {
+      "de": 37,
+      "ate": 38
+    },
+    {
+      "de": 39,
+      "ate": 39
+    },
+    {
+      "de": 40,
+      "ate": 40
+    },
+    {
+      "de": 41,
+      "ate": 41
+    },
+    {
+      "de": 42,
+      "ate": 42
+    },
+    {
+      "de": 43,
+      "ate": 43
+    },
+    {
+      "de": 44,
+      "ate": 44
+    },
+    {
+      "de": 45,
+      "ate": 45
+    },
+    {
+      "de": 46,
+      "ate": 46
+    },
+    {
+      "de": 47,
+      "ate": 47
+    },
+    {
+      "de": 48,
+      "ate": 48
+    },
+    {
+      "de": 49,
+      "ate": 49
+    }
+  ],
+  "layoutTexto": true,
+  "trechosNaPagina": 3
+}

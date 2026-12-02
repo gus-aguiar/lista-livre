@@ -26,6 +26,7 @@ export const RESTRICTED = new Set([
   "uem",
   "ueg",
   "uel",
+  "udesc",
   // Acervo amplo (docs/ROADMAP-ACERVO.md): PDFs oficiais conferidos.
   "cebraspe-inss",
   "cebraspe-prf",

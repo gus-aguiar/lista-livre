@@ -608,3 +608,36 @@ test("faixa com continua: false não emenda na faixa anterior", async () => {
   assert.ok(!raws[0].lines.includes("Texto 6"));
   assert.equal(raws[1].lines[0], "Texto 6");
 });
+
+test("Udesc: gabarito com número repetido na linha vai para a variante", async () => {
+  const { parseGabaritoColunas } =
+    await import("../scripts/import-encceja.mjs");
+  const text = " 29  E    29  B    37  D\n  12  Anulada\n";
+  assert.deepEqual(parseGabaritoColunas(text, "es"), {
+    29: "E",
+    "29-es": "B",
+    37: "D",
+    12: null,
+  });
+  // Sem variante, o comportamento antigo continua (UPE).
+  assert.deepEqual(parseGabaritoColunas(" 7 D  29 NULA\n"), {
+    7: "D",
+    29: null,
+  });
+});
+
+test("crédito: algarismo romano com ponto abre proposição, não crédito", async () => {
+  const { toParagraphs } = await import("../scripts/import-encceja.mjs");
+  const out = toParagraphs([
+    "I. Primeira proposição.",
+    "",
+    "II. Segunda proposição.",
+    "SILVA, A. Livro inventado. Cidade: Editora, 2020.",
+    "",
+    "Assinale a alternativa correta.",
+  ]);
+  assert.deepEqual(
+    out.map((p) => p.kind),
+    ["text", "text", "credit", "text"],
+  );
+});

@@ -91,6 +91,7 @@ const sourceNames = {
   uem: "UEM",
   ueg: "UEG",
   uel: "UEL",
+  udesc: "Udesc",
 };
 const names = {
   matematica: "Matemática",
