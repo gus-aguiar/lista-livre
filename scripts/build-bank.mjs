@@ -25,6 +25,7 @@ export const RESTRICTED = new Set([
   // Acervo amplo (docs/ROADMAP-ACERVO.md): PDFs oficiais conferidos.
   "cebraspe-inss",
   "cebraspe-prf",
+  "cebraspe-tse",
 ]);
 
 export const ENEM_RIGHTS = {

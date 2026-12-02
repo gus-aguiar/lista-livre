@@ -81,6 +81,7 @@ const sourceNames = {
   "poscomp-sbc": "POSCOMP (SBC)",
   "cebraspe-inss": "INSS (Cebraspe)",
   "cebraspe-prf": "PRF (Cebraspe)",
+  "cebraspe-tse": "Justiça Eleitoral (Cebraspe)",
 };
 const names = {
   matematica: "Matemática",

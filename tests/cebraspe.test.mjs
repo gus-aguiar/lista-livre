@@ -87,3 +87,52 @@ test("item vira questão certo/errado restrita com atribuição à banca", () =>
     /^Cebraspe \/ INSS\. INSS 2022, CB, item 1/,
   );
 });
+
+test("comando que cita texto rotulado recebe o texto", () => {
+  const blocks = [
+    {
+      kind: "context",
+      lines: [
+        "Texto 1A1-I",
+        "Era uma vez.",
+        "Julgue os itens sobre o texto 1A1-I.",
+      ],
+      page: 1,
+    },
+    { kind: "item", number: 1, lines: ["A."], page: 1 },
+    {
+      kind: "context",
+      lines: ["Considerando o texto 1A1-I, julgue."],
+      page: 1,
+    },
+    { kind: "item", number: 2, lines: ["B."], page: 1 },
+  ];
+  const config = {
+    idPrefix: "x",
+    edicao: 2024,
+    discipline: "d",
+    exame: {
+      nome: "X",
+      source: "s",
+      kind: "concurso",
+      banca: "Cebraspe",
+      orgao: "O",
+    },
+    caderno: { nome: "CB", url: "u" },
+    gabarito: { url: "g" },
+  };
+  const [q1, q2] = buildItems(blocks, {
+    config,
+    answers: { 1: "C", 2: "E" },
+    retrievedAt: "d",
+    hashes: {},
+  });
+  assert.equal(
+    q1.context,
+    "Texto 1A1-I Era uma vez. Julgue os itens sobre o texto 1A1-I.",
+  );
+  assert.equal(
+    q2.context,
+    "Texto 1A1-I Era uma vez. Considerando o texto 1A1-I, julgue.",
+  );
+});

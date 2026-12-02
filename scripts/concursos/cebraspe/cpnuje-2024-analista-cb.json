@@ -1,0 +1,59 @@
+{
+  "idPrefix": "cebraspe-cpnuje-2024-analista-cb",
+  "edicao": 2024,
+  "cargo": "Analista Judiciário (cargos 2 a 17)",
+  "exame": {
+    "nome": "CNU da Justiça Eleitoral",
+    "source": "cebraspe-tse",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Superior Eleitoral e TREs",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos, cargos 2 a 17",
+    "url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/988_CPNUJE_CB2_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/GAB_DEFINITIVO_988_CPNUJE_CB2_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^\\S*988\\S*_01N\\d+",
+    "^CEBRASPE – CPNUJE",
+    "^Espaço livre$",
+    "^-- ",
+    " --$",
+    "^FimDoTexto$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 185
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 30,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 31,
+      "ate": 50,
+      "discipline": "direito-administrativo"
+    }
+  ]
+}
