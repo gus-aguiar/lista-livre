@@ -95,7 +95,7 @@ Questões no acervo por fonte, depois do passo 1 (concursos grandes, 2026-12-02)
 | Fonte              | Provas                                                   | Questões |
 | ------------------ | -------------------------------------------------------- | -------- |
 | `cebraspe-pf`      | PF 2021: agente, escrivão, papiloscopista e delegado (4) | 274      |
-| `cesgranrio-bb`    | Banco do Brasil 2021 e 2022/23, escriturário (2)         | 136      |
+| `cesgranrio-bb`    | Banco do Brasil 2021 e 2022/23, escriturário (2)         | 140      |
 | `cebraspe-inss`    | INSS 2022 técnico, básicos e específicos (2)             | 120      |
 | `cebraspe-prf`     | PRF 2021 (1)                                             | 112      |
 | `cebraspe-tse`     | CNU da Justiça Eleitoral 2024, analistas e técnicos (2)  | 100      |
