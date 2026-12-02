@@ -35,6 +35,8 @@ Decisão do autor (2026-12-01): importar Fuvest, Unicamp, OAB e POSCOMP **assumi
 
 **Ligadas desde 2026-12-01**, pelo Gustavo: `ENABLED_RESTRICTED_SOURCES=fuvest,unicamp,oab-fgv,poscomp-sbc` no `/opt/lista-livre/.env`, com acervo público de 7395 questões. O `.env` anterior ficou em `/opt/lista-livre/.env.bak-2026-12-01`.
 
+**Passo 1 do acervo amplo (2026-12-02):** entram `cebraspe-inss`, `cebraspe-prf`, `cebraspe-pf`, `cebraspe-tse`, `cebraspe-stj`, `cesgranrio-bb` e `cesgranrio-caixa`. O texto vem dos PDFs oficiais e foi conferido caderno a caderno. Ver `docs/ROADMAP-ACERVO.md`.
+
 ## Ligar em produção
 
 ```sh
