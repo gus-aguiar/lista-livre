@@ -1,0 +1,44 @@
+{
+  "idPrefix": "cebraspe-inss-2022-tecnico-ce",
+  "edicao": 2022,
+  "cargo": "Técnico do Seguro Social",
+  "exame": {
+    "nome": "INSS",
+    "source": "cebraspe-inss",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Nacional do Seguro Social (INSS)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos (exceto GEX Guarulhos)",
+    "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/760_INSS_001_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/GAB_DEFINITIVO_760_INSS_001_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^760001_01N\\d+",
+    "^CEBRASPE – INSS",
+    "^Espaço livre$",
+    "^-- CONHECIMENTOS ESPECÍFICOS --$",
+    "^-- CONHECIMENTO",
+    "^OS ESPECÍFICOS --$"
+  ],
+  "discipline": "direito-previdenciario",
+  "contextStarts": ["^Determinada região, sob a vigência"],
+  "questions": {}
+}

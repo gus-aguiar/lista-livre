@@ -1,0 +1,293 @@
+{
+  "idPrefix": "caixa-2021-tb",
+  "edicao": 2021,
+  "aplicacao": "31/10/2021",
+  "nivel": "medio",
+  "cargo": "Técnico Bancário Novo",
+  "discipline": "conhecimentos-bancarios",
+  "exame": {
+    "nome": "Caixa 01/2021",
+    "source": "cesgranrio-caixa",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Caixa Econômica Federal",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Técnico Bancário Novo",
+    "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/caixa0121/provas/caixa0121_prova_tb.pdf",
+    "sha256": "f886506a0dbf19ed20b918dab471642fcdc4b1a5d57326f75325c93cdb27c384"
+  },
+  "gabarito": {
+    "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/caixa0121/provas/caixa0121_gabarito_tb.pdf",
+    "sha256": "e6a86c0d770c0f5228ad232b5865497b78c495d13e7ed0012719104bd184ce35",
+    "formato": "pares",
+    "recursos": {
+      "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/caixa0121/caixa0121_recursos.pdf",
+      "sha256": "188a95b210db024a93a103fbaf787c05b47765f305e49fd53fa2af03cbd031ab",
+      "conclusao": "Não houve alteração de gabarito nem anulação de questão; o gabarito publicado é o definitivo."
+    }
+  },
+  "expectedNumbers": [1, 60],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS BÁSICOS|CONHECIMENTOS ESPECÍFICOS|LÍNGUA PORTUGUESA|MATEMÁTICA FINANCEIRA|CONHECIMENTOS BANCÁRIOS|NOÇÕES DE PROBABILIDADE|E ESTATÍSTICA|CONHECIMENTOS DE INFORMÁTICA|ATENDIMENTO BANCÁRIO)$",
+  "ignorar": ["^(?:O|H|N|U|SC|A|R|C|S)$"],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    }
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 720,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "4": [
+      {
+        "x": 34,
+        "w": 264,
+        "y": 68,
+        "h": 717,
+        "recuo": 8
+      },
+      {
+        "x": 298,
+        "w": 297
+      }
+    ],
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 20,
+      "discipline": "matematica-financeira"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "conhecimentos-bancarios"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "probabilidade-e-estatistica"
+    },
+    {
+      "de": 36,
+      "ate": 45,
+      "discipline": "informatica"
+    },
+    {
+      "de": 46,
+      "ate": 60,
+      "discipline": "atendimento-bancario"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "dd7260f37fd64aa2ce9d15b7f236afd700241fd0ec8e212260e60ea37ca461bc"
+    },
+    "2": {
+      "reviewedSha256": "b80cf6e7b0e2d222eae35b779599bee43fc0cb7028696a7ea746dfc0bd48ed46"
+    },
+    "3": {
+      "reviewedSha256": "2671d162a0618cc1ecd5b11681b3b6f7fb35ee6a18caf3e171d634822ee33a5c"
+    },
+    "4": {
+      "reviewedSha256": "ce67425082299e2646901b9821dd8804deed8cf5339219fb639a9ad96c377d99"
+    },
+    "5": {
+      "reviewedSha256": "77edfbefb78707af9c1b970bee067aa0dbf4478f239516cab674f9608b23329b"
+    },
+    "6": {
+      "reviewedSha256": "6cbfbfb57e6bc6070572fb10b5e4f82b457d6a373b143df845d3ed0d55980ef1"
+    },
+    "7": {
+      "reviewedSha256": "03f521c3ccde2f6d16ca3686347229b00d62c181f0870dc692ea9b0eac8b6756"
+    },
+    "8": {
+      "reviewedSha256": "b191bed9f1f0fedc61e42ac529259a55bd4ef48164a73fb8acd028f16cdf880c"
+    },
+    "9": {
+      "reviewedSha256": "fd0472fee666b0263bcbdd4400190b243fbbdc81e3e0e8434656b85cfb51c180"
+    },
+    "10": {
+      "reviewedSha256": "ba47bd09587a55f2abd44a93c92b3dc20fe23acd40fc4198fd3ea4d9bef91a3b"
+    },
+    "11": {
+      "reviewedSha256": "ed154d806a8445f2db1d76e3b769aff8b3a6731e3c82d16f935cec2d748e6d3d"
+    },
+    "12": {
+      "reviewedSha256": "a093fab2dfa42d7bed6ea7bbc49a48da8b77c4d12281097e42641c8c951f7f37"
+    },
+    "13": {
+      "reviewedSha256": "b77006c78d772993cfc5eb996309ef3f258baf020ee198029ffba762e4e069bb"
+    },
+    "14": {
+      "reviewedSha256": "bcf106ccd10a2c48ef0602d0a5a9a5a503ed98e1a51954fa45b2f977dc4f937a"
+    },
+    "15": {
+      "reviewedSha256": "e70545fbd905a1d450120f9d094dd5c7a8de86a574dcb581fa01898206105ef7"
+    },
+    "16": {
+      "reviewedSha256": "9785b1ae4ba7854c2fcb1919f197ec399f468afddfb95541612290d3b28d26cf"
+    },
+    "17": {
+      "reviewedSha256": "2a2a523a77156ca34f02be3f3ffcd373d539c38fbe4031b4ee96e840f77e56f1"
+    },
+    "18": {
+      "reviewedSha256": "470f590d4404f609049768ad0fdec16f9777731799e642aa0a546782ff5bf8b6"
+    },
+    "19": {
+      "reviewedSha256": "52b1d9266c64465e2672d23546955a109c39a644b15c7e550900446933db7535"
+    },
+    "20": {
+      "reviewedSha256": "d95d9f10bf7d30947d94153770498a62c009672595ff26dc75454e2d61a399b1"
+    },
+    "21": {
+      "reviewedSha256": "81d81c252ba93073980ef99a4fa635395633fe5a95c221fccea005e945096d1a"
+    },
+    "22": {
+      "reviewedSha256": "b66e558604d7a629bcbc18a9e1c8b1d6a916223acce10233378a9b04e0b64deb"
+    },
+    "23": {
+      "reviewedSha256": "8cfc674e55d5a97280e5878cbba9ee763f26518cfdc982a628b5465f056baf10"
+    },
+    "24": {
+      "reviewedSha256": "3d3b525377a8966805872d697210d0d8a1770fd5ebb0c25f0290fbd85e358b27"
+    },
+    "25": {
+      "reviewedSha256": "d514fc54421bccac5623b6ef35d2f6966d38d17e81290615dbeca19954315b5f"
+    },
+    "26": {
+      "reviewedSha256": "bb981eaed713e2cc64ded2c01d51394796373bbde728b34fe570a3572272b235"
+    },
+    "27": {
+      "reviewedSha256": "cd3d599f9c252347d9eb7cdc7badf1c29f40db5378125a6c205d373bc7c22775"
+    },
+    "28": {
+      "reviewedSha256": "d0820bfb852d072b7cfe93afc2aa4b833dd82a199410f8b39c310ea9a8d7860b"
+    },
+    "29": {
+      "reviewedSha256": "3c9cea94a7ac6c02cd0af79ad7cd7a0ee68b475d2e7bc4dc50afad76e0e4d5b3"
+    },
+    "30": {
+      "reviewedSha256": "b8da516e6cd345acacee493003fb11075cefc9fc31906cfbf018546fc6f2b66a"
+    },
+    "31": {
+      "reviewedSha256": "2ad3acd4f3bc1c608969666f780fad2248de092a5e4bd466a1fe13e300b4e5a9"
+    },
+    "32": {
+      "reviewedSha256": "4dceccca124cdf08634b2e58ac470b4fa36f26cb47fed960cedadf6c28f7164a"
+    },
+    "33": {
+      "reviewedSha256": "17238cb9f1484371c66242be2e288954fc116305167fe3e8381708a28fdecfa3"
+    },
+    "34": {
+      "skip": "fórmula matemática: frações nas alternativas não saem fiéis no texto do PDF"
+    },
+    "35": {
+      "skip": "fórmula matemática: frações nas alternativas não saem fiéis no texto do PDF"
+    },
+    "36": {
+      "reviewedSha256": "764e5a03123159682b5ea0e6f685bfa0334d69a942e652d222211b9144c9840b"
+    },
+    "37": {
+      "reviewedSha256": "db51f0a7087dfd39eecb9a85c92905d59a3f30b649396e597d42b2c81253caf0"
+    },
+    "38": {
+      "reviewedSha256": "534ad5b31c814364cc7c105aab8964a4072a5e14c1574ec547a6befa3eba847e"
+    },
+    "39": {
+      "reviewedSha256": "004ed2814ae027140595d6cf190b0cf6d93e271263c5b8f861c1e152a4b024e1"
+    },
+    "40": {
+      "reviewedSha256": "17992375aae264ac8fd25ca590f5e60c6247e2446ca47d13479f83ff87019a69"
+    },
+    "41": {
+      "reviewedSha256": "5bb39a556f9b640722b998d3c0f54af2311d710e904c735177eb30585a8a817b"
+    },
+    "42": {
+      "reviewedSha256": "23b56090473b7c3d3cca171952d82b5f766475053f939607b121c5ee8f62776a"
+    },
+    "43": {
+      "reviewedSha256": "5a7e404a12f50b71e290c8c7bded618c30a08e39e96eef63ceafa9538425ddee"
+    },
+    "44": {
+      "reviewedSha256": "de61e2bec69a669d583356db66f2923e0065e7f3dcc647f976a35641b2c26914"
+    },
+    "45": {
+      "reviewedSha256": "29a06b371b2de95f08e492570a6384f23ed8ecc0f53d45fb92423aeec68ea24f"
+    },
+    "46": {
+      "reviewedSha256": "c274ddf3ea057b69917c91ee0e811be3055f0892b7686957f268ff53f9e0ea75"
+    },
+    "47": {
+      "reviewedSha256": "408eba26615897ed8e93308c1a2bf2c84a4eb5596090b70de76178358fd1e5c0"
+    },
+    "48": {
+      "reviewedSha256": "301defc50b127b74880ec9dc78a6fb6dcd8186a2082775d28f734b8e46cf77ba"
+    },
+    "49": {
+      "reviewedSha256": "e1fdf0f2d05c9991657e4335464e631a99dbc680dafc34fd3ab153e4d4b5d108"
+    },
+    "50": {
+      "reviewedSha256": "0f4a10f94d7bd1fdb40a4180baedf6f91a42382ed0bda267ec25c7ec89bdb96a"
+    },
+    "51": {
+      "reviewedSha256": "ca3add57f0b2ef0dba751a50282248cc2cde9522f1d863f09abc553600134ad1"
+    },
+    "52": {
+      "reviewedSha256": "86c855d7b1cb15b098ad147ef7c82a1fe9cdb592aa0d8d89aac3ece85caf8e5a"
+    },
+    "53": {
+      "reviewedSha256": "eceb70bff81f721c38da3593f29e3aba8e0dc06ac37af418ca0df3d81973f0ca"
+    },
+    "54": {
+      "reviewedSha256": "8c7aaf299defe8563249e334293017ee52d069a4d94b995362ff07c296b0c0ee"
+    },
+    "55": {
+      "reviewedSha256": "165204f0f1cd46753d9c587ebdfa8ad873409b6e82910f394df65b80bc2ba7c4"
+    },
+    "56": {
+      "reviewedSha256": "80347e9c74f52ac22e9b57ae2527fe2c7fa3865bde4288ede82b91214fe0ed7a"
+    },
+    "57": {
+      "reviewedSha256": "aa1402c72d9c15e8d2fbfb01492efb8a7e543c0005dcf368cc790925bb4b0d27"
+    },
+    "58": {
+      "reviewedSha256": "f9e007dcd8ad339b1e0d5a1c153eac1987f1aee3e6491b2496d51c0bab3ec84a"
+    },
+    "59": {
+      "reviewedSha256": "2663a0365bf9d4134ca18e764b5c2d88b3df2008886ef8e17d9f54ec556dcf1f"
+    },
+    "60": {
+      "reviewedSha256": "4b81cb636c24d32a112ae7d61eaedc94a933466f3de917ea59b28b8fca5b5080"
+    }
+  }
+}

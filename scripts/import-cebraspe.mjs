@@ -1,0 +1,378 @@
+// Importa cadernos de itens certo/errado do Cebraspe (INSS, PF, PRF,
+// tribunais...). Prova sem licença aberta: entra por decisão do autor, com
+// rights.restricted (docs/FONTES-RESTRITAS.md e docs/ROADMAP-ACERVO.md).
+//
+// Cada item vira uma questão com duas alternativas (C = Certo, E = Errado). O
+// texto de apoio e o comando ("Julgue os itens...") que antecedem um grupo de
+// itens vão para `context` de cada item do grupo.
+//
+// Requer pdftotext (poppler-utils). Baixa com scripts/fetch-oficial.mjs.
+//   node scripts/import-cebraspe.mjs scripts/concursos/cebraspe/inss-2022-cb.json
+//   node scripts/import-cebraspe.mjs <config> --review   # imprime itens e grupos
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { fetchOficial } from "./fetch-oficial.mjs";
+import { tokens, joinHyphenated, disciplineFor } from "./import-encceja.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
+
+// Texto de uma coluna da página, preservando o recuo (-layout). Coordenadas em
+// pontos do PDF.
+function columnText(file, page, { x, y, w, h }) {
+  return execFileSync(
+    "pdftotext",
+    [
+      "-layout",
+      "-f",
+      String(page),
+      "-l",
+      String(page),
+      "-x",
+      String(x),
+      "-y",
+      String(y),
+      "-W",
+      String(w),
+      "-H",
+      String(h),
+      "-r",
+      "72",
+      file,
+      "-",
+    ],
+    { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
+  );
+}
+
+const indentOf = (line) => line.match(/^ */)[0].length;
+
+// Separa as linhas de uma coluna em blocos de contexto e itens. Um item começa
+// com o PRÓXIMO número esperado; suas linhas seguintes são recuadas. Linha
+// rente à margem que não é item abre (ou continua) um bloco de contexto.
+// `contextStarts` (regex, da revisão): linha que abre texto de apoio novo mesmo
+// recuada como continuação de item (ex.: 1º parágrafo de situação hipotética).
+export function splitItems(columns, { first, last }, contextStarts = []) {
+  const out = []; // { kind: "context" | "item", number?, lines, page }
+  let expected = first;
+  let current = null;
+  let itemIndent = null;
+  for (const { page, text } of columns) {
+    const lines = text.split("\n").filter((l) => l.trim());
+    if (!lines.length) continue;
+    const margin = Math.min(...lines.map(indentOf));
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      const trimmed = line.trim();
+      const m = trimmed.match(/^(\d{1,3})\s+(\S.*)$/);
+      // Item que abre um grupo vem depois do comando ("julgue os itens..."):
+      // "1 voto." no meio do texto de apoio não é item.
+      const afterCommand =
+        current?.kind !== "context" ||
+        !/^Texto \S/.test(current.lines[0]) ||
+        /julg/i.test(current.lines.join(" "));
+      if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
+        current = { kind: "item", number: expected, lines: [m[2]], page };
+        out.push(current);
+        itemIndent = indentOf(line);
+        expected++;
+        continue;
+      }
+      if (contextStarts.some((re) => re.test(trimmed))) {
+        current = { kind: "context", lines: [trimmed], page };
+        out.push(current);
+        continue;
+      }
+      const atMargin = indentOf(line) - margin <= 1;
+      const continuesItem =
+        current?.kind === "item" && indentOf(line) > (itemIndent ?? margin) + 1;
+      if (current?.kind === "item" && continuesItem) {
+        current.lines.push(trimmed);
+      } else if (current?.kind === "context" && !atMargin) {
+        // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
+        if (indentOf(line) - margin >= 4) current.lines.push("");
+        current.lines.push(trimmed);
+      } else if (current?.kind === "context" && atMargin) {
+        current.lines.push(trimmed);
+      } else {
+        current = { kind: "context", lines: [trimmed], page };
+        out.push(current);
+      }
+    }
+  }
+  return out;
+}
+
+// Gabarito definitivo do Cebraspe: pares de linhas "Item ..." / "Gabarito ...".
+// C ou E; X (ou "*") = item anulado.
+export function parseGabaritoCE(text) {
+  const answers = {};
+  const rows = text.split("\n").map((l) => l.trim().split(/\s+/));
+  for (let i = 0; i + 1 < rows.length; i++) {
+    if (rows[i][0] !== "Item" || rows[i + 1][0] !== "Gabarito") continue;
+    const nums = rows[i].slice(1);
+    const vals = rows[i + 1].slice(1);
+    nums.forEach((n, k) => {
+      if (!/^\d+$/.test(n) || n === "0") return;
+      const v = vals[k];
+      if (v === "C" || v === "E") answers[Number(n)] = v;
+      else if (v === "X" || v === "*") answers[Number(n)] = null;
+    });
+  }
+  return answers;
+}
+
+const CE = [
+  { letter: "C", text: "Certo" },
+  { letter: "E", text: "Errado" },
+];
+
+// Comando de um grupo de itens ("Julgue os itens...", "Considerando o texto...").
+const COMMAND =
+  /^(?:Julgue|Considerando|Com (?:base|relação|referência)|Em relação|A respeito|Acerca|No que|Tendo|De acordo|A partir|Quanto|Ainda|Mantendo)/;
+
+// Texto de apoio rotulado ("Texto CB1A1-I") sem o comando que vem colado nele.
+export function labeledTexts(blocks) {
+  const texts = {};
+  for (const b of blocks) {
+    const m =
+      b.kind === "context" && b.lines[0].match(/^Texto (\S+)$|^Texto (\S+) /);
+    if (!m) continue;
+    let end = b.lines.length;
+    for (let i = b.lines.length - 1; i > 0; i--)
+      if (COMMAND.test(b.lines[i])) {
+        end = i;
+        break;
+      }
+    texts[(m[1] || m[2]).toUpperCase()] = b.lines.slice(0, end);
+  }
+  return texts;
+}
+
+// Grupo de itens cujo comando cita um texto rotulado de outro bloco ("do
+// texto CB1A1-I") recebe esse texto antes do comando.
+export function withCitedText(context, texts) {
+  if (/^Texto \S/.test(context[0] || "")) return context;
+  const m = context.join(" ").match(/\btexto\s+([A-Z0-9]+[A-Z0-9-]*[A-Z0-9])/i);
+  const cited = m && texts[m[1].toUpperCase()];
+  return cited ? [...cited, ...context] : context;
+}
+
+export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
+  const ex = config.exame;
+  const items = [];
+  const texts = labeledTexts(blocks);
+  let context = [];
+  let contextOpen = true; // contexto novo depois de um item
+  for (const b of blocks) {
+    if (b.kind === "context") {
+      if (!contextOpen) context = [];
+      context.push(...b.lines);
+      contextOpen = true;
+      continue;
+    }
+    contextOpen = false;
+    const n = b.number;
+    const review = config.questions?.[n] || {};
+    const faixa = disciplineFor(config, n);
+    const answer = answers[n];
+    const flat = (lines) =>
+      joinHyphenated(lines.join("\n"))
+        .split(/\n\s*\n/)
+        .map((p) => p.replace(/\s+/g, " ").trim())
+        .filter(Boolean)
+        .join("\n\n");
+    const ctx = flat(withCitedText(context, texts));
+    const statement = flat(b.lines);
+    const warnings = [];
+    if (answer === undefined)
+      warnings.push("Item ausente do gabarito oficial.");
+    if (answer === null) warnings.push("Item anulado no gabarito definitivo.");
+    if (review.figure)
+      warnings.push(
+        `Item depende de figura não reproduzida. Consulte o caderno oficial, p. ${b.page}.`,
+      );
+    const pdfUrl = `${config.caderno.url}#page=${b.page}`;
+    const ref = `${ex.nome} ${config.edicao}, ${config.caderno.nome}, item ${n}. ${config.caderno.url}`;
+    items.push({
+      id: `${config.idPrefix}-${n}`,
+      title: `Item ${n} - ${ex.nome} ${config.edicao}`,
+      year: config.edicao,
+      index: n,
+      number: n,
+      discipline: faixa.discipline,
+      format: "certo-errado",
+      context: ctx,
+      alternativesIntroduction: statement,
+      alternatives: CE.map((a) => ({
+        ...a,
+        file: null,
+        isCorrect: a.letter === answer,
+      })),
+      files: [],
+      figures: [],
+      tags: [faixa.discipline, ex.banca.toLowerCase()],
+      sourceUrl: pdfUrl,
+      language: null,
+      qualityWarnings: warnings,
+      source: ex.source,
+      exam: {
+        kind: ex.kind,
+        banca: ex.banca,
+        orgao: ex.orgao,
+        nome: ex.nome,
+        edicao: config.edicao,
+        aplicacao: config.aplicacao ?? null,
+        nivel: ex.nivel ?? null,
+        caderno: config.caderno.nome,
+        curso: null,
+        cargo: config.cargo ?? null,
+      },
+      answer: {
+        letter: answer ?? null,
+        annulled: answer === null,
+        kind: "definitivo",
+      },
+      status: review.skip
+        ? "excluida"
+        : review.figure
+          ? "requer-figura"
+          : answer === undefined
+            ? "sem-gabarito"
+            : "revisado",
+      statusReason: review.skip || null,
+      provenance: {
+        pdfUrl,
+        page: b.page,
+        cadernoSha256: hashes.caderno,
+        gabaritoUrl: config.gabarito.url,
+        gabaritoSha256: hashes.gabarito,
+        retrievedAt,
+        method: "pdftotext-layout-por-coluna+fidelidade-de-tokens+revisao",
+        textSha256: sha256(tokens(`${ctx}\n${statement}`).join(" ")),
+      },
+      rights: {
+        restricted: true,
+        owner: ex.banca,
+        basis: "sem-licenca:decisao-do-autor",
+        attribution: `${ex.banca} / ${ex.orgao}. ${ref}`,
+        thirdPartyExcerpts: (review.credits || []).map((c) => ({ credito: c })),
+      },
+    });
+  }
+  return items;
+}
+
+// Todo token da coluna (menos as linhas descartadas) tem de aparecer, na mesma
+// ordem, no texto dos blocos: nada se perde nem se inventa.
+export function checkFidelity(columns, blocks, drop) {
+  const src = tokens(
+    joinHyphenated(
+      columns
+        .flatMap((c) => c.text.split("\n"))
+        .map((l) => l.trim())
+        .filter((l) => l && !drop.some((re) => re.test(l)))
+        .join("\n"),
+    ),
+  );
+  const got = tokens(
+    joinHyphenated(
+      blocks
+        .map(
+          (b) => (b.kind === "item" ? `${b.number} ` : "") + b.lines.join("\n"),
+        )
+        .join("\n"),
+    ),
+  );
+  for (let i = 0; i < Math.max(src.length, got.length); i++)
+    if (src[i] !== got[i])
+      return { ok: false, at: i, expected: src[i], got: got[i] };
+  return { ok: true };
+}
+
+async function main() {
+  const [configPath, flag] = process.argv.slice(2);
+  const config = JSON.parse(await readFile(configPath, "utf8"));
+  const cad = await fetchOficial(config.caderno.url);
+  const gab = await fetchOficial(config.gabarito.url);
+  for (const [k, r] of [
+    ["caderno", cad],
+    ["gabarito", gab],
+  ])
+    if (config[k].sha256 && config[k].sha256 !== r.sha256)
+      throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
+  const { w: pw, h: ph, top = 40, bottom = 40, split } = config.page;
+  const columns = [];
+  // pageTop: topo próprio de uma página (ex.: p. 1 com o quadro de instruções
+  // em largura total, que não é prova).
+  for (const page of config.pages) {
+    const y = config.pageTop?.[page] ?? top;
+    for (const [x, w] of [
+      [0, split],
+      [split, pw - split],
+    ])
+      columns.push({
+        page,
+        text: columnText(cad.file, page, {
+          x,
+          y,
+          w,
+          h: ph - y - bottom,
+        }),
+      });
+  }
+  const drop = (config.dropLines || []).map((s) => new RegExp(s));
+  for (const c of columns)
+    c.text = c.text
+      .split("\n")
+      .filter((l) => !drop.some((re) => re.test(l.trim())))
+      .join("\n");
+  const blocks = splitItems(
+    columns,
+    config.items,
+    (config.contextStarts || []).map((r) => new RegExp(r)),
+  );
+  const fid = checkFidelity(columns, blocks, drop);
+  if (!fid.ok)
+    throw new Error(
+      `Texto não é literal no token ${fid.at}: "${fid.got}" ≠ "${fid.expected}".`,
+    );
+  const numbers = blocks.filter((b) => b.kind === "item").map((b) => b.number);
+  const want = config.items.last - config.items.first + 1;
+  if (numbers.length !== want)
+    throw new Error(
+      `Achei ${numbers.length} itens, esperava ${want} (último: ${numbers.at(-1)}).`,
+    );
+  const answers = parseGabaritoCE(
+    execFileSync("pdftotext", ["-layout", gab.file, "-"], { encoding: "utf8" }),
+  );
+  if (flag === "--review") {
+    for (const b of blocks)
+      console.log(
+        b.kind === "item"
+          ? `  [${b.number}] (${answers[b.number] ?? "ANULADO/AUSENTE"}) ${b.lines.join(" ")}`
+          : `\n## p.${b.page} CONTEXTO: ${b.lines.join(" ")}`,
+      );
+    return;
+  }
+  const items = buildItems(blocks, {
+    config,
+    answers,
+    retrievedAt: new Date().toISOString().slice(0, 10),
+    hashes: { caderno: cad.sha256, gabarito: gab.sha256 },
+  });
+  const target = path.join(root, "data", "sources", `${config.idPrefix}.json`);
+  await mkdir(path.dirname(target), { recursive: true });
+  const file = { source: config.exame.source, items };
+  await writeFile(target + ".tmp", JSON.stringify(file, null, 1));
+  await rename(target + ".tmp", target);
+  const by = (s) => items.filter((i) => i.status === s).length;
+  console.log(
+    `${config.idPrefix}: ${items.length} itens, ${by("revisado")} revisados (${items.filter((i) => i.answer.annulled).length} anulados), ${by("requer-figura")} requer-figura, ${by("excluida")} excluídos`,
+  );
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

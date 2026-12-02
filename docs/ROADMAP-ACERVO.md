@@ -19,11 +19,11 @@ Levantamento de 2026-12-01 pelos extratores, com URLs conferidas por `curl` (HEA
 
 ## Formatos e o que falta no app
 
-| Formato                  | Quem usa                                                 | Suporte                                         |
-| ------------------------ | -------------------------------------------------------- | ----------------------------------------------- |
-| Múltipla escolha A-E/A-D | Cesgranrio, FGV, UPE, Fuvest, UFRGS, Udesc, UFJF, UEG... | Pronto                                          |
-| Certo/errado             | Cebraspe (INSS, PF, PRF, TSE, STJ, UnB/PAS...)           | **Falta**: tipo de item C/E no modelo e na tela |
-| Somatória (01..64)       | UEM, UFSC, UEPG                                          | **Falta**: tipo somatória                       |
+| Formato                  | Quem usa                                                 | Suporte                                |
+| ------------------------ | -------------------------------------------------------- | -------------------------------------- |
+| Múltipla escolha A-E/A-D | Cesgranrio, FGV, UPE, Fuvest, UFRGS, Udesc, UFJF, UEG... | Pronto                                 |
+| Certo/errado             | Cebraspe (INSS, PF, PRF, TSE, STJ, UnB/PAS...)           | Pronto (`scripts/import-cebraspe.mjs`) |
+| Somatória (01..64)       | UEM, UFSC, UEPG                                          | **Falta**: tipo somatória              |
 
 ## Fila priorizada
 
@@ -89,4 +89,17 @@ Se uma dessas fontes publicar o acervo de forma acessível, ou responder a um pe
 
 ## Totais
 
-Atualizados a cada lote mergeado (questões no acervo por `source`). Ver o canal `#lista-livre`.
+Questões no acervo por fonte, depois do passo 1 (concursos grandes, 2026-12-02). O número de cadernos fica entre parênteses.
+
+| Fonte              | Provas                                                   | Questões |
+| ------------------ | -------------------------------------------------------- | -------- |
+| `cebraspe-pf`      | PF 2021: agente, escrivão, papiloscopista e delegado (4) | 250      |
+| `cesgranrio-bb`    | Banco do Brasil 2021 e 2022/23, escriturário (2)         | 131      |
+| `cebraspe-inss`    | INSS 2022 técnico, básicos e específicos (2)             | 117      |
+| `cebraspe-prf`     | PRF 2021 (1)                                             | 110      |
+| `cebraspe-tse`     | CNU da Justiça Eleitoral 2024, analistas e técnicos (2)  | 100      |
+| `cesgranrio-caixa` | Caixa 2021, técnico bancário (1)                         | 58       |
+| `cebraspe-stj`     | STJ 2024, conhecimentos básicos (1)                      | 50       |
+| **Total**          |                                                          | **816**  |
+
+Itens com fórmula, tabela, código ou figura que não sai fiel no texto do PDF ficam fora. O motivo de cada um está na config do caderno.
