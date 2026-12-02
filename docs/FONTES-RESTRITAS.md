@@ -6,12 +6,15 @@ Decisão do autor (2026-12-01): importar Fuvest, Unicamp, OAB e POSCOMP **assumi
 
 `npm run import:restritas` (`scripts/import-hf.mjs`) baixa os datasets do Hugging Face com revisão e SHA-256 fixados:
 
-| Fonte (`source`) | Dataset              | No arquivo do acervo | Fora (motivo em `foraDoAcervo`)                                     |
-| ---------------- | -------------------- | -------------------- | ------------------------------------------------------------------- |
-| `fuvest`         | BLUEX                | 683                  | 37 (alternativas em imagem, sem gabarito, gabarito sem alternativa) |
-| `unicamp`        | BLUEX                | 681                  | 21                                                                  |
-| `oab-fgv`        | eduagarcia/oab_exams | 2210                 | 0                                                                   |
-| `poscomp-sbc`    | maritaca-ai/poscomp  | 138                  | 2                                                                   |
+| Fonte (`source`) | Dataset                                                                                        | No arquivo do acervo | Fora (motivo em `foraDoAcervo`)                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `fuvest`         | BLUEX                                                                                          | 683                  | 37 (alternativas em imagem, sem gabarito, gabarito sem alternativa)                                          |
+| `unicamp`        | BLUEX                                                                                          | 681                  | 21                                                                                                           |
+| `oab-fgv`        | eduagarcia/oab_exams                                                                           | 2210                 | 0                                                                                                            |
+| `poscomp-sbc`    | maritaca-ai/poscomp                                                                            | 138                  | 2                                                                                                            |
+| `cesgranrio-bb`  | caderno oficial (BB 01/2021, Escriturário AC, Prova A, Gabarito 1), `npm run import:concursos` | 65                   | 5 (fórmulas com expoente, fração ou sinal que o texto do PDF não preserva, e uma tabela: 17, 18, 19, 27, 30) |
+
+`cesgranrio-bb` não vem de dataset: o caderno e o gabarito saem de `inscricao.cesgranrio.com.br` pelo `scripts/fetch-oficial.mjs` (robots.txt, rate limit, cache) e passam pelo importador por caderno (`scripts/import-encceja.mjs`), com fidelidade de tokens e revisão por hash. O gabarito é o definitivo: a resposta aos recursos (`recursos/bb0121_resprec.pdf`, conferida) diz que, para Escriturário – Agente Comercial, "não houve questão anulada nem alteração de gabarito". Atenção ao nome dos arquivos da Cesgranrio: em `provas/` fica o gabarito (uma página por versão) e em `gabarito/…GABARITO N.pdf` fica o caderno de cada versão.
 
 **Concursos (Cebraspe, FGV, FCC, Vunesp): nenhum dataset utilizável.** Os que existem são gerados por LLM ou não têm origem. Importar exigiria raspar os PDFs das bancas, o que fica registrado em `DECISOES-PENDENTES.md`.
 
