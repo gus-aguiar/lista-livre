@@ -136,3 +136,11 @@ test("comando que cita texto rotulado recebe o texto", () => {
     "Texto 1A1-I Era uma vez. Considerando o texto 1A1-I, julgue.",
   );
 });
+
+test("número no meio de texto rotulado, antes do comando, não abre item", () => {
+  const text =
+    "Texto X1\nRui Barbosa – 6 votos; Alcamim –\n1 voto.\nJulgue os itens.\n1 Item um.";
+  const blocks = splitItems([{ page: 1, text }], { first: 1, last: 1 });
+  assert.equal(blocks.filter((b) => b.kind === "item").length, 1);
+  assert.equal(blocks.at(-1).lines[0], "Item um.");
+});

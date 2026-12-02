@@ -68,7 +68,13 @@ export function splitItems(columns, { first, last }, contextStarts = []) {
       const line = raw.trimEnd();
       const trimmed = line.trim();
       const m = trimmed.match(/^(\d{1,3})\s+(\S.*)$/);
-      if (m && Number(m[1]) === expected && expected <= last) {
+      // Item que abre um grupo vem depois do comando ("julgue os itens..."):
+      // "1 voto." no meio do texto de apoio não é item.
+      const afterCommand =
+        current?.kind !== "context" ||
+        !/^Texto \S/.test(current.lines[0]) ||
+        /julg/i.test(current.lines.join(" "));
+      if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
         current = { kind: "item", number: expected, lines: [m[2]], page };
         out.push(current);
         itemIndent = indentOf(line);
