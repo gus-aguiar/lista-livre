@@ -854,6 +854,7 @@ export function imageOnlyQuestion(
       retrievedAt,
       method: "recorte-de-imagem+revisao-visual",
       textSha256: imageSha,
+      ...(spec.dedupe && { dedupeKey: `imagem:${spec.dedupe}` }),
     },
     rights: rightsFor(ex, config, raw.number, []),
   };

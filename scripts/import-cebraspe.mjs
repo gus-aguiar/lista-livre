@@ -289,6 +289,9 @@ export function buildItems(
         textSha256: crops
           ? crops.sha256
           : sha256(tokens(`${ctx}\n${statement}`).join(" ")),
+        ...(review.imageOnly?.dedupe && {
+          dedupeKey: `imagem:${review.imageOnly.dedupe}`,
+        }),
       },
       rights: {
         restricted: true,

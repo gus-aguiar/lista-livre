@@ -124,7 +124,9 @@ export function pickSource(file) {
 export function dedupeByText(items) {
   const seen = new Set();
   return items.filter((q) => {
-    const h = q.provenance?.textSha256;
+    // dedupeKey (imageOnly): o mesmo item recortado de cadernos diferentes
+    // (PNG com diferença de pixels) conta uma vez.
+    const h = q.provenance?.dedupeKey ?? q.provenance?.textSha256;
     if (!h) return true;
     const key = `${q.source}:${q.year}:${h}`;
     if (seen.has(key)) return false;
