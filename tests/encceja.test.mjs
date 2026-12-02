@@ -9,6 +9,8 @@ import {
   containsRun,
   buildQuestion,
   lineHash,
+  parseGabaritoColunas,
+  letterOf,
 } from "../scripts/import-encceja.mjs";
 
 // Synthetic text shaped like a pdftotext column; no INEP content.
@@ -379,4 +381,62 @@ test("prova restrita: atribuição à banca e marca de restrita", async () => {
     qs.map((q) => q.number),
     [1, 2],
   );
+});
+
+test("gabarito em colunas (UPE): NULA anulada e segunda resposta vira variante", () => {
+  const text = [
+    "QUESTÃO ALTERNATIVA   QUESTÃO ALTERNATIVA",
+    "   17     NULA           40     NULA",
+    "   19      D             41      A",
+    "        Inglês Espanhol  43      E",
+    "   20      D      E      44      A",
+  ].join("\n");
+  const a = parseGabaritoColunas(text, "es");
+  assert.equal(a[17], null);
+  assert.equal(a[40], null);
+  assert.equal(a[19], "D");
+  assert.equal(a[20], "D");
+  assert.equal(a["20-es"], "E");
+  assert.equal(a[44], "A");
+});
+
+test("seções, variante de língua, sequência e texto-base comum", () => {
+  const pages = [
+    {
+      page: 1,
+      text: [
+        "Questões de 01 a 02",
+        "1. Primeira questão",
+        "a) x",
+        "e) y",
+        "",
+        "Texto base. Responda às questões 2 e 3.",
+        "2. Segunda",
+        "1. item numerado do texto",
+        "e) z",
+        "3. Terceira",
+        "e) w",
+        "Questões de 2 a 3 (Opção Espanhol)",
+        "2. Segunda es",
+        "e) k",
+      ].join("\n"),
+    },
+  ];
+  const qs = splitQuestions(pages, /^(\d{1,2})\.? /, {
+    secao: /^Questões de (\d+) a \d+(?: \(Opção (\S+)\))?$/,
+    sequencial: true,
+    variantes: { Espanhol: "es" },
+    textoBase: /quest(?:ão|ões)\s+(\d+)(?:\s+e\s+(\d+))?/i,
+    ultimaLetra: "e)",
+  });
+  assert.deepEqual(
+    qs.map((q) => q.key ?? q.number),
+    [1, 2, 3, "2-es"],
+  );
+  assert.deepEqual(qs[0].lines, ["Primeira questão", "a) x", "e) y"]);
+  assert.equal(qs[1].lines[0], "Texto base. Responda às questões 2 e 3.");
+  assert.ok(qs[1].lines.includes("1. item numerado do texto"));
+  assert.equal(qs[2].lines[0], "Texto base. Responda às questões 2 e 3.");
+  assert.equal(qs[3].lines[0], "Segunda es");
+  assert.equal(letterOf("a)"), "A");
 });

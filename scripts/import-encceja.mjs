@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { fetchOficial } from "./fetch-oficial.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
@@ -24,30 +25,149 @@ const HEADER = /^QUESTÃO (\d+)$/;
 const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // Fim de enunciado de apoio: referência bibliográfica ou de site.
 const CREDIT_START =
-  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
+  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
 
 export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
 
 // Separa o texto extraído em questões; cada linha guarda a página de origem.
-// Bancas fora do INEP numeram de outro jeito ("Questão 01", "01 -"): a config
-// pode trocar o cabeçalho com `header` (regex com o número no grupo 1).
-export function splitQuestions(pages, header = HEADER) {
+// Bancas fora do INEP numeram de outro jeito ("Questão 01", "01 -", "1. Leia"):
+// a config pode trocar o cabeçalho com `header` (regex com o número no grupo
+// 1). O texto que vem depois do cabeçalho na mesma linha é da questão.
+// Opções (vestibulares):
+// - secao: regex de linha que abre um bloco ("Questões de 20 a 23 (Opção
+//   Espanhol)"): encerra a questão aberta, e o material até o próximo
+//   cabeçalho (texto-base comum a várias questões) não entra em nenhuma. O
+//   grupo 1 é o primeiro número do bloco; o grupo 2, se houver, é a variante
+//   (língua estrangeira), traduzida por `variantes` ({ "Espanhol": "es" }).
+//   Variante sem tradução (ou vazia) é a principal.
+// - ignorar: regexes de linhas soltas que não são de questão (título de área).
+// - sequencial: cabeçalho só vale se for o número seguinte ao anterior, para
+//   não confundir item numerado do texto ("1. En estas tierras") com questão.
+export function splitQuestions(pages, header = HEADER, options = {}) {
+  const {
+    secao,
+    ignorar = [],
+    sequencial = false,
+    variantes = {},
+    textoBase,
+    ultimaLetra,
+  } = options;
   const questions = [];
+  // Material fora de questão (texto-base comum a várias questões), com a
+  // variante em que apareceu.
+  const blocks = [];
+  let orphan = null;
   let current = null;
+  let variant = null;
+  let last = null;
   for (const { page, text } of pages)
     for (const raw of text.split("\n")) {
       const line = raw.trimEnd();
-      if (BARCODE.test(line.trim())) continue;
-      const head = line.trim().match(header);
-      if (DISCURSIVE.test(line.trim())) current = null;
+      const trimmed = line.trim();
+      if (BARCODE.test(trimmed)) continue;
+      if (ignorar.some((r) => r.test(trimmed))) continue;
+      const section = secao && trimmed.match(secao);
+      if (section) {
+        current = null;
+        orphan = null;
+        variant = variantes[section[2]] ?? null;
+        last = Number(section[1]) - 1;
+        continue;
+      }
+      let head = trimmed.match(header);
+      if (head && sequencial && last !== null && Number(head[1]) !== last + 1)
+        head = null;
+      if (DISCURSIVE.test(trimmed)) current = null;
       else if (head) {
-        current = { number: Number(head[1]), page, lines: [] };
+        const number = Number(head[1]);
+        last = number;
+        current = {
+          number,
+          ...(variant && { variant, key: `${number}-${variant}` }),
+          page,
+          lines: [],
+        };
         questions.push(current);
-      } else if (current) current.lines.push(line.trim());
+        orphan = null;
+        const rest = trimmed.slice(head[0].length).trim();
+        if (rest) current.lines.push(rest);
+      } else if (current) current.lines.push(trimmed);
+      else if (textoBase) {
+        if (!orphan) {
+          orphan = { page, variant, lines: [] };
+          blocks.push(orphan);
+        }
+        orphan.lines.push(trimmed);
+      }
     }
+  if (textoBase) attachShared(questions, blocks, textoBase, ultimaLetra);
   return questions;
 }
+
+// Texto-base comum: o bloco que segue a última alternativa de uma questão
+// (depois da primeira linha em branco) ou que fica entre uma seção e a
+// primeira questão é de outras questões, citadas no próprio bloco ("responda
+// às questões 2 e 3", "Text 1 (for questions 20 and 21)", "questão 18").
+// Ele entra, literal, no começo de cada questão citada. Bloco solto antes de
+// uma questão sem citação interrompe a importação (revisão ou `ignorar`).
+const MENTION =
+  /(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\s+(?:de\s+)?(\d+)(?:\s+(?:e|y|and|a|to)\s+(\d+))?/i;
+export function attachShared(questions, blocks, mention = MENTION, ultima) {
+  const all = [...blocks];
+  for (const q of questions) {
+    if (!ultima) break;
+    let i = q.lines.length - 1;
+    while (i >= 0 && !q.lines[i].startsWith(`${ultima} `)) i--;
+    if (i < 0) continue;
+    while (i < q.lines.length && q.lines[i]) i++;
+    const rest = q.lines.slice(i);
+    if (!rest.some(Boolean)) continue;
+    q.lines = q.lines.slice(0, i);
+    all.push({
+      page: q.page,
+      variant: q.variant ?? null,
+      lines: rest,
+      after: q,
+    });
+  }
+  for (const block of all) {
+    const lines = block.lines;
+    while (lines.length && !lines[0]) lines.shift();
+    while (lines.length && !lines.at(-1)) lines.pop();
+    if (!lines.length) continue;
+    const m = lines.slice(0, 4).join(" ").match(mention);
+    // Sem citação depois das alternativas (crédito de figura): volta para a
+    // própria questão; a revisão decide com dropLineHashes.
+    if (!m && block.after) {
+      block.after.lines.push("", ...lines);
+      continue;
+    }
+    if (!m)
+      throw new Error(
+        `Texto fora de questão na p. ${block.page} sem citar a quais questões serve: "${lines[0].slice(0, 60)}…"`,
+      );
+    const [de, ate] = [Number(m[1]), Number(m[2] ?? m[1])];
+    const targets = questions.filter(
+      (q) =>
+        q.number >= de &&
+        q.number <= ate &&
+        (q.variant ?? null) === block.variant,
+    );
+    if (!targets.length)
+      throw new Error(
+        `Texto-base da p. ${block.page}: questões ${de}-${ate} não encontradas.`,
+      );
+    for (const q of targets) {
+      q.lines = [...lines, "", ...q.lines];
+      q.sharedPage = Math.min(q.sharedPage ?? block.page, block.page);
+    }
+  }
+}
+
+// Letra da alternativa como no gabarito: "a)" → "A".
+export const letterOf = (marker) =>
+  marker.replace(/[^A-Za-z]/g, "").toUpperCase();
 
 // As alternativas são os últimos marcadores A, B, C, D no início de linha.
 // Procurar de trás para frente evita confundir "A distribuição..." no enunciado.
@@ -103,7 +223,12 @@ export function pairBareLetters(lines, letters = ["A", "B", "C", "D"]) {
   return lines;
 }
 
-export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
+// creditLines: hashes (lineHash) de linhas que abrem crédito fora do padrão
+// de CREDIT_START ("Araújo, Emanuel.", "(Bráulio Bessa – Valores)").
+export function toParagraphs(
+  lines,
+  { verse = false, titleLines = 0, creditLines = [] } = {},
+) {
   // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
   // (título, ou texto de apoio colado ao comando). Conta-se no corpo inteiro,
   // então a separação cai na mesma linha com ou sem as quebras do bbox.
@@ -127,7 +252,9 @@ export function toParagraphs(lines, { verse = false, titleLines = 0 } = {}) {
     const command = b === blocks.length - 1;
     const creditAt = command
       ? -1
-      : lines.findIndex((l) => CREDIT_START.test(l));
+      : lines.findIndex(
+          (l) => CREDIT_START.test(l) || creditLines.includes(lineHash(l)),
+        );
     const main = creditAt >= 0 ? lines.slice(0, creditAt) : lines;
     const credit = creditAt >= 0 ? lines.slice(creditAt) : [];
     // O comando da questão é sempre prosa, mesmo depois de um poema.
@@ -175,6 +302,30 @@ export function parseGabarito(text) {
   const answers = {};
   for (const m of text.matchAll(/^\s*(\d{1,3})\s+([A-E]|\*|X|Anulada)\s*$/gim))
     answers[Number(m[1])] = /^[A-E]$/.test(m[2]) ? m[2] : null;
+  if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
+  return answers;
+}
+
+// Gabarito em colunas lado a lado (UPE): em cada linha, número seguido de uma
+// ou duas respostas. Duas respostas = opção de língua estrangeira; a segunda
+// vai para a variante `segunda` ("20-es"). NULA/ANULADA = anulada.
+const ANSWER = /^(?:[A-E]|NULA|ANULAD[AO]|\*)$/i;
+export function parseGabaritoColunas(text, segunda) {
+  const answers = {};
+  for (const line of text.split("\n")) {
+    const t = line.trim().split(/\s+/);
+    for (let i = 0; i < t.length; i++) {
+      if (!/^\d{1,3}$/.test(t[i]) || !ANSWER.test(t[i + 1] ?? "")) continue;
+      const n = Number(t[i]);
+      const value = (x) => (/^[A-E]$/.test(x) ? x : null);
+      answers[n] = value(t[i + 1]);
+      if (ANSWER.test(t[i + 2] ?? "") && segunda) {
+        answers[`${n}-${segunda}`] = value(t[i + 2]);
+        i++;
+      }
+      i++;
+    }
+  }
   if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
   return answers;
 }
@@ -246,7 +397,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     ...exame(config),
     ...(faixa.curso !== undefined && { curso: faixa.curso }),
   };
-  const review = config.questions?.[raw.number] || {};
+  const review = config.questions?.[raw.key ?? raw.number] || {};
   // Cada hash listado remove uma linha; rótulo repetido na figura (ex.: "N"
   // duas vezes) entra repetido na lista.
   const pending = new Map();
@@ -270,10 +421,17 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   // os hashes de dropLineHashes continuarem valendo.
   const joined = joinHyphenated(lines.join("\n")).split("\n");
   const paired = pairBareLetters(joined, config.letters);
-  const { body, alternatives } = splitAlternatives(paired, config.letters);
+  let split;
+  try {
+    split = splitAlternatives(paired, config.letters);
+  } catch (error) {
+    throw new Error(`Questão ${raw.key ?? raw.number}: ${error.message}`);
+  }
+  const { body, alternatives } = split;
   const paragraphs = toParagraphs(body, {
     verse: review.verse,
     titleLines: review.titleLines,
+    creditLines: review.creditLines,
   });
   const intro = paragraphs.at(-1);
   if (!intro || intro.kind !== "text")
@@ -281,7 +439,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       `Questão ${raw.number}: comando da questão não encontrado.`,
     );
   const context = paragraphs.slice(0, -1);
-  const answer = answers[raw.number];
+  const answer = answers[raw.key ?? raw.number];
   const transcribed = [
     ...paragraphs.map((p) => p.text),
     ...alternatives.flatMap((a) => [a.letter, a.text]),
@@ -298,7 +456,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const figures = (review.figures || []).map((box, k) => ({
     ...box,
     page: box.page ?? raw.page,
-    url: `/media/${ex.source.replace(/^inep-/, "")}/${config.idPrefix}-${raw.number}-${k + 1}.png`,
+    url: `/media/${ex.source.replace(/^inep-/, "")}/${config.idPrefix}-${raw.key ?? raw.number}-${k + 1}.png`,
   }));
   if (review.figure && !figures.length)
     warnings.push(
@@ -309,8 +467,8 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   if (answer === null) warnings.push("Questão anulada no gabarito oficial.");
   const pdfUrl = `${config.caderno.url}#page=${raw.page}`;
   return {
-    id: `${config.idPrefix}-${raw.number}`,
-    title: `Questão ${raw.number} - ${ex.nome} ${config.edicao}`,
+    id: `${config.idPrefix}-${raw.key ?? raw.number}`,
+    title: `Questão ${raw.number}${raw.variant ? ` (${raw.variant})` : ""} - ${ex.nome} ${config.edicao}`,
     year: config.edicao,
     index: raw.number,
     discipline: faixa.discipline,
@@ -319,7 +477,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     alternatives: alternatives.map((a) => ({
       ...a,
       file: null,
-      isCorrect: a.letter === answer,
+      // "a)" no caderno, "A" no gabarito.
+      letter: letterOf(a.letter),
+      isCorrect: letterOf(a.letter) === answer,
     })),
     files: figures.map((f) => f.url),
     figures,
@@ -359,6 +519,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     provenance: {
       pdfUrl,
       page: raw.page,
+      ...(raw.sharedPage && { textoBasePage: raw.sharedPage }),
       cadernoSha256: config.caderno.sha256,
       gabaritoUrl: config.gabarito.url,
       gabaritoSha256: config.gabarito.sha256,
@@ -392,12 +553,14 @@ function pdftotext(file, args) {
 
 export function skippedQuestion(raw, config) {
   return {
-    id: `${config.idPrefix}-${raw.number}`,
+    id: `${config.idPrefix}-${raw.key ?? raw.number}`,
     number: raw.number,
     index: raw.number,
     status: "excluida",
-    statusReason: config.questions[raw.number].skip,
+    statusReason: config.questions[raw.key ?? raw.number].skip,
     figures: [],
+    // Fonte restrita: até a questão excluída leva a marca (o build exige).
+    rights: rightsFor(exame(config), config, raw.number, []),
     provenance: { page: raw.page, textSha256: null },
   };
 }
@@ -610,6 +773,17 @@ async function download(url, expected) {
   }
 }
 
+// Bancas fora do INEP: só baixa pelo fetcher respeitoso (robots.txt, rate
+// limit, User-Agent, cache em data/cache/oficial/).
+async function viaFetchOficial(url, expected) {
+  const { file, sha256: digest } = await fetchOficial(url);
+  if (digest !== expected)
+    throw new Error(
+      `SHA-256 diferente do revisado para ${url}: ${digest}. A banca pode ter trocado o arquivo; revise de novo.`,
+    );
+  return readFile(file);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const configPaths = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   if (!configPaths.length)
@@ -625,20 +799,38 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       files[key] = path.join(tmp, `${config.idPrefix}-${key}.pdf`);
       await writeFile(
         files[key],
-        await download(config[key].url, config[key].sha256),
+        config.exame?.restricted
+          ? await viaFetchOficial(config[key].url, config[key].sha256)
+          : await download(config[key].url, config[key].sha256),
       );
     }
     const gabaritoText = pdftotext(files.gabarito, ["-layout"]);
     const answers =
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)
-        : parseGabarito(gabaritoText);
+        : config.gabarito.formato === "colunas"
+          ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
+          : parseGabarito(gabaritoText);
     const raws = splitQuestions(
       extractPages(files.caderno, config),
       config.header ? new RegExp(config.header) : undefined,
+      {
+        secao: config.secao && new RegExp(config.secao),
+        ignorar: (config.ignorar || []).map((r) => new RegExp(r)),
+        sequencial: config.sequencial,
+        variantes: config.variantes,
+        textoBase: config.textoBase && new RegExp(config.textoBase, "i"),
+        ultimaLetra: config.textoBase && config.letters?.at(-1),
+      },
     );
     const expected = config.expectedNumbers;
-    const numbers = raws.map((q) => q.number);
+    // Variantes (opção Espanhol) repetem números da principal: a sequência
+    // completa é conferida só na principal, e cada variante precisa ter
+    // número de questão existente e chave no gabarito.
+    const numbers = raws.filter((q) => !q.variant).map((q) => q.number);
+    for (const q of raws.filter((q) => q.variant))
+      if (!(q.key in answers))
+        throw new Error(`Variante ${q.key} sem resposta no gabarito.`);
     if (
       JSON.stringify(numbers) !==
       JSON.stringify(
@@ -653,8 +845,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       );
     // Questão com skip fica fora do acervo sem passar pelas conferências
     // (é justamente a que a extração não representa fielmente).
+    // Número da questão, ou número-variante ("20-es"), como na config.
+    const itemKey = (item) => {
+      const key = item.id.slice(config.idPrefix.length + 1);
+      return /^\d+$/.test(key) ? Number(key) : key;
+    };
     const items = raws.map((raw) =>
-      config.questions?.[raw.number]?.skip
+      config.questions?.[raw.key ?? raw.number]?.skip
         ? skippedQuestion(raw, config)
         : buildQuestion(raw, { config, answers, retrievedAt }),
     );
@@ -665,7 +862,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const page = pdftotext(files.caderno, [
         "-raw",
         "-f",
-        String(item.provenance.page),
+        // Texto-base comum pode estar em página anterior à da questão.
+        String(item.provenance.textoBasePage ?? item.provenance.page),
         "-l",
         // Questão pode continuar na página seguinte.
         String(item.provenance.page + 1),
@@ -694,7 +892,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     for (const item of items) {
       if (item.status === "excluida") continue;
-      const reviewed = config.questions?.[item.number]?.reviewedSha256;
+      // Chave da config: número, ou número-variante ("20-es").
+      const key = itemKey(item);
+      const reviewed = config.questions?.[key]?.reviewedSha256;
       if (reviewed !== item.provenance.textSha256)
         throw new Error(
           `Questão ${item.number}: texto difere do revisado (${reviewed || "sem revisão"}). Revise contra o PDF e atualize reviewedSha256.`,
@@ -713,16 +913,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       caderno: config.caderno,
       gabarito: config.gabarito,
       retrievedAt,
-      license: "CC BY-ND 3.0 (rodapé do portal do INEP, gov.br)",
+      license: exame(config).restricted
+        ? "sem licença aberta: importada por decisão do autor (docs/FONTES-RESTRITAS.md)"
+        : "CC BY-ND 3.0 (rodapé do portal do INEP, gov.br)",
       count: items.length,
       revisadas: items.filter((i) => i.status === "revisado").length,
       requerFigura: items
         .filter((i) => i.status === "requer-figura")
-        .map((i) => i.number),
+        .map((i) => itemKey(i)),
       foraDoAcervo: items
         .filter((i) => i.status !== "revisado")
         .map((i) => ({
-          numero: i.number,
+          numero: itemKey(i),
           status: i.status,
           motivo: i.statusReason,
         })),

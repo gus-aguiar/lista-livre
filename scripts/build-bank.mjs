@@ -22,6 +22,7 @@ export const RESTRICTED = new Set([
   "unicamp",
   "oab-fgv",
   "poscomp-sbc",
+  "upe-ssa",
 ]);
 
 export const ENEM_RIGHTS = {

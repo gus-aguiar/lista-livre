@@ -6,12 +6,15 @@ Decisão do autor (2026-12-01): importar Fuvest, Unicamp, OAB e POSCOMP **assumi
 
 `npm run import:restritas` (`scripts/import-hf.mjs`) baixa os datasets do Hugging Face com revisão e SHA-256 fixados:
 
-| Fonte (`source`) | Dataset              | No arquivo do acervo | Fora (motivo em `foraDoAcervo`)                                     |
-| ---------------- | -------------------- | -------------------- | ------------------------------------------------------------------- |
-| `fuvest`         | BLUEX                | 683                  | 37 (alternativas em imagem, sem gabarito, gabarito sem alternativa) |
-| `unicamp`        | BLUEX                | 681                  | 21                                                                  |
-| `oab-fgv`        | eduagarcia/oab_exams | 2210                 | 0                                                                   |
-| `poscomp-sbc`    | maritaca-ai/poscomp  | 138                  | 2                                                                   |
+| Fonte (`source`) | Dataset                                                                 | No arquivo do acervo | Fora (motivo em `foraDoAcervo`)                                                        |
+| ---------------- | ----------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| `fuvest`         | BLUEX                                                                   | 683                  | 37 (alternativas em imagem, sem gabarito, gabarito sem alternativa)                    |
+| `unicamp`        | BLUEX                                                                   | 681                  | 21                                                                                     |
+| `oab-fgv`        | eduagarcia/oab_exams                                                    | 2210                 | 0                                                                                      |
+| `poscomp-sbc`    | maritaca-ai/poscomp                                                     | 138                  | 2                                                                                      |
+| `upe-ssa`        | caderno oficial UPE (SSA 1 2026, 1º dia), `npm run import:vestibulares` | 21                   | 28 (24 dependem de figura; 4 com layout que a extração não representa: 12, 28, 31, 33) |
+
+`upe-ssa` não vem de dataset: o texto sai do caderno oficial baixado com `scripts/fetch-oficial.mjs` (robots.txt, rate limit, cache) e passa pelo importador por caderno (`scripts/import-encceja.mjs`), com fidelidade de tokens, revisão por hash e gabarito definitivo. Questões 17 e 40 estão anuladas no definitivo (entram com `answer.annulled`).
 
 **Concursos (Cebraspe, FGV, FCC, Vunesp): nenhum dataset utilizável.** Os que existem são gerados por LLM ou não têm origem. Importar exigiria raspar os PDFs das bancas, o que fica registrado em `DECISOES-PENDENTES.md`.
 
