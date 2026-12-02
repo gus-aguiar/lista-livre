@@ -72,19 +72,27 @@ export function pickSource(file) {
     throw new Error(
       `Fonte restrita sem marca rights.restricted: ${file.source}`,
     );
-  return file.items
-    .filter((item) => item.status === (restricted ? "terceiros" : "revisado"))
-    .map((item) => {
-      if (item.source !== file.source || !item.rights?.attribution)
-        throw new Error(`Questão ${item.id} sem origem ou atribuição.`);
-      // Questão no acervo precisa de gabarito oficial (ou estar anulada).
-      if (
-        !item.answer?.annulled &&
-        !item.alternatives.some((alt) => alt.isCorrect)
+  return (
+    file.items
+      // Restrita: "terceiros" (transcrição de dataset) ou "revisado" (conferida
+      // contra o PDF oficial pelo importador por caderno).
+      .filter((item) =>
+        restricted
+          ? ["terceiros", "revisado"].includes(item.status)
+          : item.status === "revisado",
       )
-        throw new Error(`Questão ${item.id} sem gabarito.`);
-      return item;
-    });
+      .map((item) => {
+        if (item.source !== file.source || !item.rights?.attribution)
+          throw new Error(`Questão ${item.id} sem origem ou atribuição.`);
+        // Questão no acervo precisa de gabarito oficial (ou estar anulada).
+        if (
+          !item.answer?.annulled &&
+          !item.alternatives.some((alt) => alt.isCorrect)
+        )
+          throw new Error(`Questão ${item.id} sem gabarito.`);
+        return item;
+      })
+  );
 }
 
 // A Formação Geral do ENADE se repete em todos os cursos da edição: a mesma
@@ -106,6 +114,10 @@ export function levelOf(q) {
   if (q.source === "inep-encceja")
     return q.exam?.nivel === "ensino-fundamental" ? "fundamental" : "medio";
   if (["enem-dev", "fuvest", "unicamp"].includes(q.source)) return "medio";
+  if (q.exam?.kind === "vestibular") return "medio";
+  // Concurso: nível de escolaridade exigido pelo cargo, quando declarado.
+  if (["fundamental", "medio", "superior"].includes(q.exam?.nivel))
+    return q.exam.nivel;
   return "superior";
 }
 
