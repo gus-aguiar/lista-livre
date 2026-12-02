@@ -1,0 +1,135 @@
+{
+  "idPrefix": "cebraspe-petrobras-2023-nm-operacao",
+  "edicao": 2023,
+  "aplicacao": "PETROBRAS_23_NM",
+  "cargo": "Profissional Petrobras de Nível Técnico Júnior – Ênfase 7: Operação",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Ênfase 7: Operação",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/822_PETROBRAS_23_007_01.PDF",
+    "sha256": "316cbcef37c0b0f7521e4d864d5e3f0ee44a16c62d0c627b9a8385df2e917b53"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/GAB_DEFINITIVO_822_PETROBRAS_23_007_01.PDF",
+    "sha256": "e70aeafd5bc25bc37f6ac89bdce6c98bcdb88f76fc29cae094ca5f847b8a5eec"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 41,
+    "last": 100
+  },
+  "dropLines": [
+    "^CEBRASPE – PETROBRAS – Edital: 2023",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$"
+  ],
+  "discipline": "conhecimentos-especificos",
+  "contextStarts": [
+    "^Estudos termodinâmicos de sistemas que contêm ácido$",
+    "^A seguir, as figuras \\(A\\) e \\(B\\) são esboços de circuitos$",
+    "^Na figura precedente, em que são esboçados quatro$",
+    "^Nas figuras precedentes, a figura \\(A\\) representa um$",
+    "^A figura \\(A\\), precedente, representa um processo$",
+    "^A comunicação subaquática sem fio é uma tecnologia$"
+  ],
+  "questions": {
+    "41": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "42": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "43": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "44": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "45": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "46": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "47": {
+      "skip": "o texto de apoio do grupo tem a massa molar da água em notação que a extração desmonta (M H2O), dado usado pelos itens"
+    },
+    "50": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "53": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "54": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "55": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "67": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "99": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "60": {
+      "figure": true
+    },
+    "63": {
+      "figure": true
+    },
+    "64": {
+      "figure": true
+    },
+    "65": {
+      "figure": true
+    },
+    "66": {
+      "figure": true
+    },
+    "68": {
+      "figure": true
+    },
+    "69": {
+      "figure": true
+    },
+    "70": {
+      "figure": true
+    },
+    "71": {
+      "figure": true
+    },
+    "72": {
+      "figure": true
+    },
+    "73": {
+      "figure": true
+    },
+    "74": {
+      "figure": true
+    },
+    "75": {
+      "figure": true
+    },
+    "76": {
+      "figure": true
+    }
+  }
+}
