@@ -79,6 +79,7 @@ const sourceNames = {
   unicamp: "Unicamp",
   "oab-fgv": "OAB (FGV)",
   "poscomp-sbc": "POSCOMP (SBC)",
+  "cebraspe-inss": "INSS (Cebraspe)",
 };
 const names = {
   matematica: "Matemática",
@@ -105,6 +106,12 @@ const names = {
   "relacoes-internacionais": "Relações internacionais",
   medicina: "Medicina",
   computacao: "Computação",
+  "lingua-portuguesa": "Língua portuguesa",
+  "etica-no-servico-publico": "Ética no serviço público",
+  "direito-constitucional": "Direito constitucional",
+  "direito-administrativo": "Direito administrativo",
+  informatica: "Informática",
+  "raciocinio-logico": "Raciocínio lógico",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",

@@ -22,6 +22,8 @@ export const RESTRICTED = new Set([
   "unicamp",
   "oab-fgv",
   "poscomp-sbc",
+  // Acervo amplo (docs/ROADMAP-ACERVO.md): PDFs oficiais conferidos.
+  "cebraspe-inss",
 ]);
 
 export const ENEM_RIGHTS = {
