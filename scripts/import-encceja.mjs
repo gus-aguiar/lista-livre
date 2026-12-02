@@ -57,7 +57,10 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     textoBase,
     ultimaLetra,
     faixasTextoBase = [],
+    variantesEmOrdem,
   } = options;
+  let ordem = 0;
+  let faixaVariante = null;
   const questions = [];
   // Material fora de questão (texto-base comum a várias questões), com a
   // variante em que apareceu.
@@ -77,6 +80,16 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       const trimmed = line.trim();
       if (BARCODE.test(trimmed)) continue;
       if (ignorar.some((r) => r.test(trimmed))) continue;
+      // variantesEmOrdem (UEM): a mesma linha ("Leia o texto a seguir para
+      // responder as questões de 11 a 14.") abre, em ordem, a versão de cada
+      // língua. A linha não é consumida: ela é o começo do texto-base.
+      if (variantesEmOrdem && variantesEmOrdem.inicio.test(trimmed)) {
+        variant = variantesEmOrdem.variantes[ordem++] ?? null;
+        faixaVariante = variant && variantesEmOrdem;
+        current = null;
+        orphan = null;
+        last = variantesEmOrdem.de - 1;
+      }
       const section = secao && trimmed.match(secao);
       if (section) {
         current = null;
@@ -88,6 +101,11 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       let head = trimmed.match(header);
       if (head && sequencial && last !== null && Number(head[1]) !== last + 1)
         head = null;
+      // Depois da última questão de língua, volta para a prova comum.
+      if (head && faixaVariante && Number(head[1]) > faixaVariante.ate) {
+        variant = null;
+        faixaVariante = null;
+      }
       if (DISCURSIVE.test(trimmed)) current = null;
       else if (head) {
         const number = Number(head[1]);
@@ -188,9 +206,17 @@ export function attachShared(
   }
 }
 
-// Letra da alternativa como no gabarito: "a)" → "A".
+// Letra da alternativa como no gabarito: "a)" → "A". Somatória (UEM, UFSC):
+// "01)" → "01".
 export const letterOf = (marker) =>
-  marker.replace(/[^A-Za-z]/g, "").toUpperCase();
+  /\d/.test(marker)
+    ? marker.replace(/\D/g, "")
+    : marker.replace(/[^A-Za-z]/g, "").toUpperCase();
+
+// Somatória: a proposição está certa se o seu valor (01, 02, 04, 08, 16)
+// compõe a soma oficial.
+export const inSum = (letter, soma) =>
+  soma != null && (Number(letter) & Number(soma)) !== 0;
 
 // As alternativas são os últimos marcadores A, B, C, D no início de linha.
 // Procurar de trás para frente evita confundir "A distribuição..." no enunciado.
@@ -250,7 +276,12 @@ export function pairBareLetters(lines, letters = ["A", "B", "C", "D"]) {
 // de CREDIT_START ("Araújo, Emanuel.", "(Bráulio Bessa – Valores)").
 export function toParagraphs(
   lines,
-  { verse = false, titleLines = 0, creditLines = [] } = {},
+  {
+    verse = false,
+    titleLines = 0,
+    creditLines = [],
+    comandoPrimeiro = false,
+  } = {},
 ) {
   // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
   // (título, ou texto de apoio colado ao comando). Conta-se no corpo inteiro,
@@ -272,7 +303,9 @@ export function toParagraphs(
   }
   const paragraphs = [];
   blocks.forEach((lines, b) => {
-    const command = b === blocks.length - 1;
+    // comandoPrimeiro (UEM): "Assinale o que for correto sobre o poema" vem
+    // antes do texto de apoio.
+    const command = comandoPrimeiro ? b === 0 : b === blocks.length - 1;
     const creditAt = command
       ? -1
       : lines.findIndex(
@@ -361,6 +394,28 @@ export function parseGabaritoColunas(text, segunda) {
     }
   }
   if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
+  return answers;
+}
+
+// Gabarito transcrito na config (o PDF não tem texto extraível: fonte Type 3
+// sem mapa Unicode). `respostas`: { "1": ["27", "01-02-08-16"], "11-en": null }.
+// A soma tem de bater com as proposições listadas, o que pega erro de
+// transcrição.
+export function gabaritoTranscrito({ respostas }) {
+  const answers = {};
+  for (const [key, value] of Object.entries(respostas)) {
+    if (value === null) {
+      answers[key] = null;
+      continue;
+    }
+    const [soma, lista] = value;
+    const total = lista
+      ? lista.split("-").reduce((s, v) => s + Number(v), 0)
+      : 0;
+    if (total !== Number(soma))
+      throw new Error(`Gabarito ${key}: ${lista} não soma ${soma}.`);
+    answers[key] = soma;
+  }
   return answers;
 }
 
@@ -489,13 +544,16 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     verse: review.verse,
     titleLines: review.titleLines,
     creditLines: review.creditLines,
+    comandoPrimeiro: review.comandoPrimeiro,
   });
-  const intro = paragraphs.at(-1);
+  const intro = review.comandoPrimeiro ? paragraphs[0] : paragraphs.at(-1);
   if (!intro || intro.kind !== "text")
     throw new Error(
       `Questão ${raw.number}: comando da questão não encontrado.`,
     );
-  const context = paragraphs.slice(0, -1);
+  const context = review.comandoPrimeiro
+    ? paragraphs.slice(1)
+    : paragraphs.slice(0, -1);
   const answer = answers[raw.key ?? raw.number];
   const transcribed = [
     ...paragraphs.map((p) => p.text),
@@ -536,7 +594,10 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       file: null,
       // "a)" no caderno, "A" no gabarito.
       letter: letterOf(a.letter),
-      isCorrect: letterOf(a.letter) === answer,
+      isCorrect:
+        config.formato === "somatoria"
+          ? inSum(letterOf(a.letter), answer)
+          : letterOf(a.letter) === answer,
     })),
     files: figures.map((f) => f.url),
     figures,
@@ -560,6 +621,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       cargo: config.cargo ?? null,
     },
     number: raw.number,
+    // Somatória: letter é a soma oficial ("27"); as proposições que a compõem
+    // têm isCorrect.
+    ...(config.formato === "somatoria" && { format: "somatoria" }),
     answer: {
       letter: answer ?? null,
       annulled: answer === null,
@@ -937,11 +1001,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const answers =
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)
-        : config.gabarito.formato === "colunas"
-          ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
-          : config.gabarito.formato === "pares"
-            ? parseGabaritoPares(gabaritoText)
-            : parseGabarito(gabaritoText);
+        : config.gabarito.formato === "transcrito"
+          ? gabaritoTranscrito(config.gabarito)
+          : config.gabarito.formato === "colunas"
+            ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
+            : config.gabarito.formato === "pares"
+              ? parseGabaritoPares(gabaritoText)
+              : parseGabarito(gabaritoText);
     const raws = splitQuestions(
       extractPages(files.caderno, config),
       config.header ? new RegExp(config.header) : undefined,
@@ -953,13 +1019,29 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         textoBase: config.textoBase && new RegExp(config.textoBase, "i"),
         ultimaLetra: config.textoBase && config.letters?.at(-1),
         faixasTextoBase: config.faixasTextoBase,
+        variantesEmOrdem: config.variantesEmOrdem && {
+          ...config.variantesEmOrdem,
+          inicio: new RegExp(config.variantesEmOrdem.inicio),
+        },
       },
     );
     const expected = config.expectedNumbers;
     // Variantes (opção Espanhol) repetem números da principal: a sequência
     // completa é conferida só na principal, e cada variante precisa ter
     // número de questão existente e chave no gabarito.
-    const numbers = raws.filter((q) => !q.variant).map((q) => q.number);
+    // Questão que só existe em variantes (UEM: 11-14 em espanhol, francês e
+    // inglês) conta uma vez na sequência.
+    const numbers = [
+      ...new Set(
+        raws
+          .filter(
+            (q) =>
+              !q.variant ||
+              !raws.some((o) => !o.variant && o.number === q.number),
+          )
+          .map((q) => q.number),
+      ),
+    ];
     for (const q of raws.filter((q) => q.variant))
       if (!(q.key in answers))
         throw new Error(`Variante ${q.key} sem resposta no gabarito.`);
@@ -1008,6 +1090,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         ),
         config.hifenizacao,
       );
+      // limparPagina (UEM): o que a transcrição não leva e o modo -raw intercala
+      // no texto (rodapé, número de linha da margem colado no início da
+      // linha). Só tira texto da página de conferência; nunca o acrescenta.
+      const cleaned = (config.limparPagina || []).reduce(
+        (text, r) => text.replace(new RegExp(r, "gm"), "\n"),
+        page,
+      );
       const parts = [
         ...item.context.split("\n\n"),
         item.alternativesIntroduction,
@@ -1015,7 +1104,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ];
       for (const part of parts)
         if (
-          !containsRun(page, part) &&
+          !containsRun(cleaned, part) &&
           !(config.paragrafoEntreColunas && containsRuns(page, part))
         )
           throw new Error(
