@@ -44,6 +44,7 @@ Questão que a extração de texto não representa (fórmula, tabela, figura com
 - `provenance.textSha256` passa a ser o SHA-256 dos PNGs: no importador por caderno, `reviewedSha256` confere o recorte revisado visualmente (mudou o recorte, revisa de novo). No `import-cebraspe.mjs`, `imageOnly.reviewedSha256` é opcional.
 - Fonte restrita: os recortes vão para `data/media/restritas/<source>/` e o servidor só os entrega com a fonte em `ENABLED_RESTRICTED_SOURCES` (404 caso contrário). Como as figuras do INEP, `data/media/` não vai para o Git; o `Dockerfile` copia a pasta inteira (`seed/media`), então a imagem precisa ser construída depois do import.
 - `imageOnly.dedupe` (opcional): chave para o mesmo item recortado de cadernos diferentes (ex.: bloco comum da PF 2021) contar uma vez no banco (`provenance.dedupeKey`), já que os PNGs diferem em poucos pixels.
+- Recuperadas em recorte: BB 2021 (17, 18, 19, 27, 30), PF 2021 (66 itens, 24 únicos) e INSS 2022 Técnico CB (41, 42, 43).
 - Cada recorte é conferido visualmente (sem divisor de coluna, marca "RASCUNHO", "Continua" ou rodapé) antes de gravar o hash.
 
 **Concursos (Cebraspe, FGV, FCC, Vunesp): nenhum dataset utilizável.** Os que existem são gerados por LLM ou não têm origem. Importar exigiria raspar os PDFs das bancas, o que fica registrado em `DECISOES-PENDENTES.md`.
