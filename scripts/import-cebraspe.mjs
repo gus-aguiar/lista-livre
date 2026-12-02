@@ -20,6 +20,8 @@ import {
   joinHyphenated,
   disciplineFor,
   forDisplay,
+  renderCrops,
+  IMAGE_ONLY_WARNING,
 } from "./import-encceja.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -166,7 +168,10 @@ export function withCitedText(context, texts) {
   return cited ? [...cited, ...context] : context;
 }
 
-export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
+export function buildItems(
+  blocks,
+  { config, answers, retrievedAt, hashes, file, mediaRoot },
+) {
   const ex = config.exame;
   const items = [];
   const texts = labeledTexts(blocks);
@@ -190,9 +195,30 @@ export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
         .map((p) => p.replace(/\s+/g, " ").trim())
         .filter(Boolean)
         .join("\n\n");
-    const ctx = flat(withCitedText(context, texts));
-    const statement = flat(b.lines);
-    const warnings = [];
+    // imageOnly: o texto de apoio e o item entram como recorte do caderno
+    // (fórmula, tabela, figura); C/E e gabarito continuam como estão.
+    const crops =
+      review.imageOnly &&
+      renderCrops(
+        file,
+        Array.isArray(review.imageOnly)
+          ? review.imageOnly
+          : (review.imageOnly.recortes ?? [review.imageOnly]),
+        {
+          dir: path.join(mediaRoot, "restritas", ex.source),
+          mediaDir: `restritas/${ex.source}`,
+          prefix: `${config.idPrefix}-${n}`,
+          page: b.page,
+        },
+      );
+    const reviewedImage = review.imageOnly?.reviewedSha256;
+    if (crops && reviewedImage && reviewedImage !== crops.sha256)
+      throw new Error(
+        `Item ${n}: recorte difere do revisado (${crops.sha256}). Confira a imagem e atualize reviewedSha256.`,
+      );
+    const ctx = crops ? "" : flat(withCitedText(context, texts));
+    const statement = crops ? "" : flat(b.lines);
+    const warnings = crops ? [IMAGE_ONLY_WARNING] : [];
     if (answer === undefined)
       warnings.push("Item ausente do gabarito oficial.");
     if (answer === null) warnings.push("Item anulado no gabarito definitivo.");
@@ -217,8 +243,9 @@ export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
         file: null,
         isCorrect: a.letter === answer,
       })),
-      files: [],
-      figures: [],
+      files: crops ? crops.figures.map((f) => f.url) : [],
+      figures: crops ? crops.figures : [],
+      ...(crops && { imageOnly: true }),
       tags: [faixa.discipline, ex.banca.toLowerCase()],
       sourceUrl: pdfUrl,
       language: null,
@@ -256,8 +283,12 @@ export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
         gabaritoUrl: config.gabarito.url,
         gabaritoSha256: hashes.gabarito,
         retrievedAt,
-        method: "pdftotext-layout-por-coluna+fidelidade-de-tokens+revisao",
-        textSha256: sha256(tokens(`${ctx}\n${statement}`).join(" ")),
+        method: crops
+          ? "recorte-de-imagem+revisao-visual"
+          : "pdftotext-layout-por-coluna+fidelidade-de-tokens+revisao",
+        textSha256: crops
+          ? crops.sha256
+          : sha256(tokens(`${ctx}\n${statement}`).join(" ")),
       },
       rights: {
         restricted: true,
@@ -368,6 +399,8 @@ async function main() {
     answers,
     retrievedAt: new Date().toISOString().slice(0, 10),
     hashes: { caderno: cad.sha256, gabarito: gab.sha256 },
+    file: cad.file,
+    mediaRoot: path.join(root, "data", "media"),
   });
   const target = path.join(root, "data", "sources", `${config.idPrefix}.json`);
   await mkdir(path.dirname(target), { recursive: true });

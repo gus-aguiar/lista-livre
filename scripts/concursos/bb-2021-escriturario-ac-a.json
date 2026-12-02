@@ -213,13 +213,34 @@
       "reviewedSha256": "9b195715905bf02b52f954321c23157cddff45e7c82820ede8110f9ae14cffbb"
     },
     "17": {
-      "skip": "fórmula matemática: expoentes, frações ou sinais não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 7,
+        "x": 24,
+        "y": 297,
+        "w": 270,
+        "h": 293
+      },
+      "reviewedSha256": "1adcdc616b51ce3adbe4a7cf94f61f1c773b71e3574cda8b523ecd823ff64a26"
     },
     "18": {
-      "skip": "fórmula matemática: expoentes, frações ou sinais não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 7,
+        "x": 24,
+        "y": 592,
+        "w": 270,
+        "h": 170
+      },
+      "reviewedSha256": "ff9e028a83439d9bc1b79d52c2b68ce56a3c39c7e6435cf138236754752c41f4"
     },
     "19": {
-      "skip": "fórmula matemática: expoentes, frações ou sinais não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 8,
+        "x": 24,
+        "y": 71,
+        "w": 270,
+        "h": 385
+      },
+      "reviewedSha256": "6ceb291a1896a5c06cd986d19c0e8cd0ba66fc28b962ad1b4fa5c81079499732"
     },
     "20": {
       "reviewedSha256": "021134d9609e3be93a3f8ea3b22daa855e6a94ad6567c4c9b83aa960389fcec4"
@@ -243,7 +264,14 @@
       "reviewedSha256": "5a377b89b840a8dd1585664c8043b6dcbdddd1b236e6232d3cdf6449b53efb52"
     },
     "27": {
-      "skip": "fórmula matemática: expoentes, frações ou sinais não saem fiéis no texto do PDF; tabela"
+      "imageOnly": {
+        "page": 9,
+        "x": 306,
+        "w": 270,
+        "y": 377,
+        "h": 291
+      },
+      "reviewedSha256": "fc361ba6b3d1cb22e3a7aeda61574c41f3f17a469b01bbd67d2a40d0fd05f3dd"
     },
     "28": {
       "reviewedSha256": "16c31a766084061dc0060ca1de95085c93b45eb37d73627fa511fd7ba60e6811"
@@ -252,7 +280,14 @@
       "reviewedSha256": "ec0b866b0231ca0a9a32f60fa475134867e7cea992d748dfd50157e50a284548"
     },
     "30": {
-      "skip": "fórmula matemática: expoentes, frações ou sinais não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 10,
+        "x": 24,
+        "y": 523,
+        "w": 270,
+        "h": 245
+      },
+      "reviewedSha256": "294fdd3b21940c4737ff794f78e66edf19d5a873c1e671b9b03b2157b6ca70de"
     },
     "31": {
       "reviewedSha256": "ed0d7228631fec995b739ff08dfc1071574c6c8014f8a673899b540ebdabf776"
