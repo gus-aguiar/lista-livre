@@ -53,6 +53,8 @@ Lote 2026 completo do que está publicado em `processodeingresso.upe.pe.gov.br/p
 
 **Passo 1 do acervo amplo (2026-12-02):** entram `cebraspe-inss`, `cebraspe-prf`, `cebraspe-pf`, `cebraspe-tse`, `cebraspe-stj`, `cesgranrio-bb` e `cesgranrio-caixa`. O texto vem dos PDFs oficiais e foi conferido caderno a caderno. Ver `docs/ROADMAP-ACERVO.md`.
 
+**Passo 2 do acervo amplo (2026-12-02):** entram `upe-ssa`, `uem`, `uel`, `ueg` e `udesc`, com o texto tirado dos PDFs oficiais.
+
 ## Ligar em produção
 
 ```sh

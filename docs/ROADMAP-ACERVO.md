@@ -103,4 +103,21 @@ Questões no acervo por fonte, depois do passo 1 (concursos grandes, 2026-12-02)
 | `cebraspe-stj`     | STJ 2024, conhecimentos básicos (1)                      | 50       |
 | **Total**          |                                                          | **816**  |
 
+Passo 2, vestibulares estaduais (2026-12-02):
+
+| Fonte     | Provas                                                  | Questões |
+| --------- | ------------------------------------------------------- | -------- |
+| `upe-ssa` | UPE SSA 2026: SSA1 dias 1 e 2, SSA2 dia 1 (3)           | 64       |
+| `uem`     | UEM Vestibular de Verão 2025, somatória (1)             | 43       |
+| `uel`     | UEL 2027, conhecimentos gerais em inglês e espanhol (2) | 43       |
+| `ueg`     | UEG 2027/1 (1)                                          | 37       |
+| `udesc`   | Udesc 2026/1, matutino e vespertino (2)                 | 61       |
+| **Total** |                                                         | **248**  |
+
+Ficaram fora no passo 2:
+
+- UPE SSA3 2026: não publicado.
+- UPE SSA2 2026, 2º dia, e Udesc 2026/2: PDFs sem camada de texto.
+- Uneb 2026: o gabarito definitivo só está numa área com login, bloqueada pelo robots.txt.
+
 Itens com fórmula, tabela, código ou figura que não sai fiel no texto do PDF ficam fora. O motivo de cada um está na config do caderno.
