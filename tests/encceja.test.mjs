@@ -9,6 +9,8 @@ import {
   containsRun,
   buildQuestion,
   lineHash,
+  parseGabaritoColunas,
+  letterOf,
 } from "../scripts/import-encceja.mjs";
 
 // Synthetic text shaped like a pdftotext column; no INEP content.
@@ -379,4 +381,179 @@ test("prova restrita: atribuição à banca e marca de restrita", async () => {
     qs.map((q) => q.number),
     [1, 2],
   );
+});
+
+test("gabarito em colunas (UPE): NULA anulada e segunda resposta vira variante", () => {
+  const text = [
+    "QUESTÃO ALTERNATIVA   QUESTÃO ALTERNATIVA",
+    "   17     NULA           40     NULA",
+    "   19      D             41      A",
+    "        Inglês Espanhol  43      E",
+    "   20      D      E      44      A",
+  ].join("\n");
+  const a = parseGabaritoColunas(text, "es");
+  assert.equal(a[17], null);
+  assert.equal(a[40], null);
+  assert.equal(a[19], "D");
+  assert.equal(a[20], "D");
+  assert.equal(a["20-es"], "E");
+  assert.equal(a[44], "A");
+});
+
+test("seções, variante de língua, sequência e texto-base comum", () => {
+  const pages = [
+    {
+      page: 1,
+      text: [
+        "Questões de 01 a 02",
+        "1. Primeira questão",
+        "a) x",
+        "e) y",
+        "",
+        "Texto base. Responda às questões 2 e 3.",
+        "2. Segunda",
+        "1. item numerado do texto",
+        "e) z",
+        "3. Terceira",
+        "e) w",
+        "Questões de 2 a 3 (Opção Espanhol)",
+        "2. Segunda es",
+        "e) k",
+      ].join("\n"),
+    },
+  ];
+  const qs = splitQuestions(pages, /^(\d{1,2})\.? /, {
+    secao: /^Questões de (\d+) a \d+(?: \(Opção (\S+)\))?$/,
+    sequencial: true,
+    variantes: { Espanhol: "es" },
+    textoBase: /quest(?:ão|ões)\s+(\d+)(?:\s+e\s+(\d+))?/i,
+    ultimaLetra: "e)",
+  });
+  assert.deepEqual(
+    qs.map((q) => q.key ?? q.number),
+    [1, 2, 3, "2-es"],
+  );
+  assert.deepEqual(qs[0].lines, ["Primeira questão", "a) x", "e) y"]);
+  assert.equal(qs[1].lines[0], "Texto base. Responda às questões 2 e 3.");
+  assert.ok(qs[1].lines.includes("1. item numerado do texto"));
+  assert.equal(qs[2].lines[0], "Texto base. Responda às questões 2 e 3.");
+  assert.equal(qs[3].lines[0], "Segunda es");
+  assert.equal(letterOf("a)"), "A");
+});
+
+test("Cesgranrio: gabarito em pares e letras entre parênteses", async () => {
+  const { parseGabaritoPares, letterOf } =
+    await import("../scripts/import-encceja.mjs");
+  const text = "    1- C        2- D        3 - *\n   10 - E       11 - B\n";
+  assert.deepEqual(parseGabaritoPares(text), {
+    1: "C",
+    2: "D",
+    3: null,
+    10: "E",
+    11: "B",
+  });
+  assert.equal(letterOf("(A)"), "A");
+  assert.equal(letterOf("b)"), "B");
+});
+
+test("hífen repetido: quebra silábica sai, hífen real fica um só", async () => {
+  const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
+  const text = [
+    "uma instituição finan-",
+    "ceira pergunta se começa-",
+    "-se hoje no endereço eco-",
+    "nomia/us-50-",
+    "",
+    "-fim.html>.",
+  ].join("\n");
+  assert.equal(
+    joinHyphenated(text, "repete-hifen"),
+    [
+      "uma instituição financeira",
+      "pergunta se começa-se",
+      "hoje no endereço economia/us-50-fim.html>.",
+    ].join("\n"),
+  );
+  // Sem o modo, o comportamento do INEP continua o mesmo.
+  assert.equal(joinHyphenated("pronto-\nsocorro"), "pronto-socorro\n");
+});
+
+test("Cesgranrio: seção sem número e texto-base sem citação por faixa", async () => {
+  const { splitQuestions } = await import("../scripts/import-encceja.mjs");
+  const pages = [
+    {
+      page: 4,
+      text: [
+        "LÍNGUA FICTÍCIA",
+        "Título do texto",
+        "Primeiro parágrafo.",
+        "1",
+        "Enunciado um",
+        "(A) a",
+        "(B) b",
+        "",
+        "Texto de apoio da 3.",
+        "2",
+        "Enunciado dois",
+        "(A) c",
+        "(B) d",
+        "O",
+        "3",
+        "Enunciado três",
+        "(A) e",
+        "(B) f",
+      ].join("\n"),
+    },
+  ];
+  const raws = splitQuestions(pages, /^(\d{1,2})$/, {
+    ignorar: [/^O$/],
+    sequencial: true,
+    secao: /^LÍNGUA FICTÍCIA$/,
+    textoBase: /questão (\d+)/i,
+    ultimaLetra: "(B)",
+    faixasTextoBase: [{ de: 1, ate: 2 }],
+  });
+  assert.deepEqual(
+    raws.map((q) => q.number),
+    [1, 2, 3],
+  );
+  assert.deepEqual(raws[1].lines.slice(0, 3), [
+    "Título do texto",
+    "Primeiro parágrafo.",
+    "",
+  ]);
+  // Bloco depois da questão 1 sem citação nem faixa volta para a própria 1.
+  assert.ok(raws[0].lines.includes("Texto de apoio da 3."));
+  assert.ok(!raws[2].lines.includes("O"));
+});
+
+test("recuo marca parágrafo e a coluna sem recuo continua a anterior", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 20}" yMax="${y + 8}">${t}</word>`;
+  const xml = (rows) =>
+    `<block>${rows.map(([x, y, t]) => `<line>${word(x, y, t)}</line>`).join("")}</block>`;
+  const col = { x: 0, y: 0, w: 300, h: 800, recuo: 8 };
+  const a = bboxLines(
+    xml([
+      [68, 100, "Abre"],
+      [48, 112, "segue"],
+      [68, 124, "Novo"],
+    ]),
+    col,
+  );
+  assert.deepEqual(
+    a.map((l) => l.breakBefore),
+    [false, false, true],
+  );
+  assert.equal(a.continua, false);
+  const b = bboxLines(
+    xml([
+      [48, 100, "continua"],
+      [68, 112, "Outro"],
+    ]),
+    col,
+  );
+  assert.equal(b.continua, true);
+  assert.equal(b[1].breakBefore, true);
 });

@@ -16,6 +16,7 @@
     "import:ufrgs": "node scripts/import-ufrgs-gabarito.mjs",
     "import:encceja": "node scripts/import-encceja.mjs scripts/encceja/*.json",
     "import:inep": "node scripts/import-encceja.mjs scripts/encceja/*.json scripts/enade/*.json scripts/revalida/*.json",
+    "import:concursos": "node scripts/import-encceja.mjs scripts/concursos/*.json",
     "import:cebraspe": "for c in scripts/concursos/cebraspe/*.json; do node scripts/import-cebraspe.mjs \"$c\" || exit 1; done",
     "test:browser": "npm run build && node tests/browser.mjs",
     "format": "prettier --write src server scripts tests *.js *.json *.md docs .github",
