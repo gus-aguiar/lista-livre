@@ -1,0 +1,289 @@
+{
+  "idPrefix": "uel-2027-cg-en",
+  "edicao": 2027,
+  "aplicacao": "18/10/2026",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "Vestibular UEL 2027",
+    "source": "uel",
+    "kind": "vestibular",
+    "banca": "COPS/UEL",
+    "orgao": "Universidade Estadual de Londrina",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "1º dia, Conhecimentos Gerais, Tipo 1 (Língua Inglesa)",
+    "url": "https://www.cops.uel.br/v2/download.php?Acesso=NTc0NTQyMzZjZTU3Mzg2MDZkNzAwMjMyMmVmZjA2MjJiM2EzNjg5NDhlYTY1NGM5NGU3N2Q0NGNkYTM2NTUzZjg3YmM2NDk1NzNkNDY4NTYwMGVjZWNjYTc3Y2EyOTAwMTZiZWU2M2Y3ODk1Y2ZiZmY4N2Y3NmY2NGJhYzZjNGI=",
+    "sha256": "683a46c2a12695d9d059589c6fed2273f6cec3809eae5a046962d2479c2c7c4b"
+  },
+  "gabarito": {
+    "url": "https://www.cops.uel.br/v2/download.php?Acesso=NTc0NTQyMzZjZTU3Mzg2MDZkNzAwMjMyMmVmZjA2MjJiM2EzNjg5NDhlYTY1NGM5NGU3N2Q0NGNkYTM2NTUzZmQ1OGM0NTU4NTIxZDdmOTJiYzI4ZjcxMmNmYjUxNWJhNTliOTUxNDY0NWE2MDUwZTk5ZTQyMTZlY2ZkNDk5OGVkMGU1MTAxOTYwZThhNjBmN2I1MzE4NzI2ZDIxZDk4YQ==",
+    "sha256": "e1116dee4a83befeb40d872129a3bc1c6af11fcd2bd472aadeee164e8fc998de",
+    "nota": "Gabarito Oficial Definitivo (coluna 'Prova e Gabarito Definitivos' da página de divulgação da COPS/UEL, Selecao/400/Atividade/21824). O caderno é o da coluna 'Provisórios' (o 'definitivo' é a versão comentada, com justificativas); o texto das questões é o mesmo."
+  },
+  "expectedNumbers": [1, 60],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "ignorar": [
+    "^Vestibular UEL 2027$",
+    "^[RASCUNHO](?: [RASCUNHO])?$",
+    "^Parte [123]:$",
+    "^Prova de Língua (?:Inglesa|Espanhola)$",
+    "^Prova de L[ìí]ngua Portuguesa e Literaturas em$",
+    "^Língua Portuguesa$",
+    "^BOA PROVA!$"
+  ],
+  "letters": ["a)", "b)", "c)", "d)", "e)"],
+  "crop": {
+    "top": 66,
+    "height": 745,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas",
+    "24": "duas-colunas",
+    "25": "duas-colunas",
+    "26": "duas-colunas"
+  },
+  "questions": {
+    "3": {
+      "figure": true,
+      "reviewedSha256": "e461f68ade5da333f160a69643146d5ac0d364d0fee9491d15686dfc9fce8f3b"
+    },
+    "9": {
+      "figure": true,
+      "reviewedSha256": "40ce464b90cec8f7e7bd9f9448249742a3f84a6818fc59913128b3d54918832f"
+    },
+    "13": {
+      "figure": true,
+      "reviewedSha256": "46f510d6c1dbeaa85f41b7b8250a78a3108e4a1854916b85cf3ead82d519e562"
+    },
+    "15": {
+      "figure": true,
+      "reviewedSha256": "fddaab499d603168ad70b9925dbfcbe72d68c495b38b6552e4a4982866c6d044"
+    },
+    "17": {
+      "figure": true,
+      "reviewedSha256": "1128a5139837568d598f186fef612e4e867f59419b7d0912b1970e63d21ff69a"
+    },
+    "20": {
+      "figure": true,
+      "reviewedSha256": "0beb5861da302546a74d33919a0baf6dd030d28dffd0775e3b0bdc9cdaff4895"
+    },
+    "24": {
+      "figure": true,
+      "reviewedSha256": "b593776b1dcd9374b5a70f30e5e5c4a67a186c3af9da34ba379d13de40f5e82a"
+    },
+    "26": {
+      "figure": true,
+      "reviewedSha256": "5064bb05050e4ba675319e0ffa12dd940831618cb08a3c71256402c5c5dfbe09"
+    },
+    "30": {
+      "figure": true,
+      "reviewedSha256": "4de298fd54ae376757a6ea5adc9b880b56cf60edf68d397ab4054b62c3a18439"
+    },
+    "36": {
+      "figure": true,
+      "reviewedSha256": "1768cc3e949de3c44f9f61e0e144b4e360fb8f2ed642573528b08e1975cc2979"
+    },
+    "37": {
+      "figure": true,
+      "reviewedSha256": "cb629c0ce6620854efdfc77e865393effd95f92bf8f9f9b02c6925c18a6384a9"
+    },
+    "38": {
+      "figure": true,
+      "reviewedSha256": "20169fa4e74f65509eb32c233ec8b06b76cb8a4f65c052d6987675aa0c09a5c7"
+    },
+    "41": {
+      "figure": true,
+      "reviewedSha256": "649963514905af843a6ff6249025b0cb165ca0ae8432a5b4117b752d2b5b0da8"
+    },
+    "42": {
+      "figure": true,
+      "reviewedSha256": "80303e83d317dea5ce56bdfc7b768de96a28d3fc0eaa5c741e9f1e34c694e722"
+    },
+    "1": {
+      "skip": "expoente e raiz perdidos na extração (cm3, √3) e figura do prisma"
+    },
+    "5": {
+      "skip": "notação científica: a extração achata o expoente (10−11)"
+    },
+    "22": {
+      "skip": "notação de nuclídeo (massa e número atômico sobrepostos) que a extração não preserva"
+    },
+    "27": {
+      "skip": "quadro de dados: a extração perde a estrutura da tabela"
+    },
+    "45": {
+      "skip": "fórmulas matemáticas que a extração não preserva"
+    },
+    "40": {
+      "skip": "radicais (√) deslocados pela extração"
+    },
+    "2": {
+      "reviewedSha256": "e6051de3eb18e14367c670aa17173e8b0bb624cd25eefd10c374df7d9b4988cd"
+    },
+    "4": {
+      "reviewedSha256": "bed05c3336bb830599eaeaccc08ee1833a6c2891bacba4761e5194ce6a86ff12"
+    },
+    "6": {
+      "reviewedSha256": "ef5811db40cf9fbc04fca6c7059f5c809bdf799b6ad5cafc09f81fde1234e0ff"
+    },
+    "7": {
+      "reviewedSha256": "968257a9a688b79ec7595363dbf56ddd7467ac6f45af52f5a23225bc5bce43ca"
+    },
+    "8": {
+      "reviewedSha256": "d11ff4905c0334115a037f23442521accdc9f0d078f7b84ebb1c69d5131bfc8b"
+    },
+    "10": {
+      "reviewedSha256": "51eb3a5c8dafbb9c92f3717e3bd86edffdb616d9b832068bd4f5543487b408e4"
+    },
+    "11": {
+      "reviewedSha256": "9cd480d1d5c1d50b87d83b3f05a6ac382e98149d5be6db0e33687eb2b9764d43"
+    },
+    "12": {
+      "reviewedSha256": "53c80b66acadd9b78996f097e6828535b3abc8a744097a6dbaa76e2f6017f990"
+    },
+    "14": {
+      "reviewedSha256": "fcf98ba2cdc9d07a662985d41f69d007f7e798e0137d789feeadcec0ad827120"
+    },
+    "16": {
+      "reviewedSha256": "88e43be8394391a588c02d0df95ae5489d0000e8ad5f90ac339a3f78f6ffeef4"
+    },
+    "18": {
+      "reviewedSha256": "02b941a14a589b87fbd096c95e407eb7b035fbf7ab06a1c34dbd6262a5e2c78f"
+    },
+    "19": {
+      "reviewedSha256": "0f0493683055f307b9fedc3395c79eb43b2705792e53bdeb413a08143ae431b9"
+    },
+    "21": {
+      "reviewedSha256": "7bb52166c4be18e32f1494b9ac0594cc18933e6a82749d51a62245e48c49578f"
+    },
+    "23": {
+      "reviewedSha256": "62c14330aa84a56d87ad1ba3810aea3e8c3cc14dee20d14b53c21f465b23db06"
+    },
+    "25": {
+      "reviewedSha256": "cfd1bd5acc80e37ced554f93d6cd675b232848344975589cfcd1ed120b6e106d"
+    },
+    "28": {
+      "reviewedSha256": "d4fcc4f8fb27a589245e1e4a5e4dda54878d8528613319be4ee4af499ed76311"
+    },
+    "29": {
+      "reviewedSha256": "6c11527033a97fa256ac9d2bb3c862b11ccbd9829f3537f12d655f212ee25cd4"
+    },
+    "31": {
+      "reviewedSha256": "a95b1dac5589ccec912c56d35baca7ccffb1832962b65039c92e07cd45f49592"
+    },
+    "32": {
+      "reviewedSha256": "820bb9ba658f5194df2cf0ba5c26415a80825d1be9b583d32b026f711622c7eb"
+    },
+    "33": {
+      "reviewedSha256": "78418ad72821e9de355ee9cba9dcb7359d983dd2d17a1e9d2b30a933aaec516d"
+    },
+    "34": {
+      "reviewedSha256": "08e44a143ed99425eccc8ca565333bcb323e8a228577c8fa6ed116b5b1f3b054"
+    },
+    "35": {
+      "reviewedSha256": "87bb57bc04463577382b2dc3d0fbd3a235873904997ab62339387157690b6bbb"
+    },
+    "39": {
+      "reviewedSha256": "5b3c008ccc04ab3fdec662775b68950da877d57c9cc9bb1e3a97335dae667d60"
+    },
+    "43": {
+      "reviewedSha256": "922d66280517b0b05df2e9e555fbb42df0125f29fe7fbfa70ca809baeaeb7944"
+    },
+    "44": {
+      "reviewedSha256": "72796ffa5216ad0ba039a8f3fdfd26ddd7b3b8d72cd15841b80d7805cf94428e"
+    },
+    "46": {
+      "reviewedSha256": "fa6f6707867961db9e2b0a9b7cdeecf412428d68081bf0f80823ce0871742eb5"
+    },
+    "47": {
+      "reviewedSha256": "46ee7f3f8b4b88c31ab150e3076a91fd8ab01837827fefe28919d7e2d115a74d"
+    },
+    "48": {
+      "reviewedSha256": "2cce58a22e0553a7f7cf684eb4c0f5769ee2e560c8c58f02fd39c10a00ddb1ae"
+    },
+    "49": {
+      "reviewedSha256": "c9a3df42107ad076f92107c63de75b45644ae4f34e0b6dcbccca7e6f46320526"
+    },
+    "50": {
+      "reviewedSha256": "3364f4e100e0f857df6c1826c83f3f4948d28b9f541cebb44e51843b5e21cbf5"
+    },
+    "51": {
+      "reviewedSha256": "b06e04772631544fd5e2d2e7838b2070220200512a5cfb01f040cf807080a986"
+    },
+    "52": {
+      "reviewedSha256": "476d15b3370585bcbc9056c5c96057ca8b4ba39e1e70faaebe3925e05a668851"
+    },
+    "53": {
+      "reviewedSha256": "bf1538d24c33030e5c6cb89e96ed8fdcf642409b6333d3bff002512ff1da78ea"
+    },
+    "54": {
+      "reviewedSha256": "f6861278f9258016a715f569760831f5e0446d1e298290d6696ec1c900ce9f99"
+    },
+    "55": {
+      "reviewedSha256": "45bbb68866b676bf1a021e39072823914d65998ddaccd4d347de2ab0522d0588"
+    },
+    "56": {
+      "reviewedSha256": "6c019d6a8f98f60c517eb815222e2025f667266ba92b25c480d8a5e53a2042c7"
+    },
+    "57": {
+      "reviewedSha256": "1264266a31de37460691b2ddba3f0b6e7886fa9ada58d0692a7a1abd1722c3a6"
+    },
+    "58": {
+      "reviewedSha256": "0383af4df9561e90c62b65c9a7165e92b4ce7b4c858e151dddbc55614c56f7ae"
+    },
+    "59": {
+      "reviewedSha256": "3d7eb75eb7a86ae14f216ce9ce5f38261cb88cf35ff7ad7cb1c91af63a920baa"
+    },
+    "60": {
+      "reviewedSha256": "ac6d6e38ff16e7312e353d8b7651a7d54f51b02484caa0c3d54d01a659b0322f"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 56,
+      "ate": 57
+    }
+  ],
+  "hifenizacao": "repete-hifen-url",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 45,
+      "discipline": "conhecimentos-gerais"
+    },
+    {
+      "de": 46,
+      "ate": 55,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 56,
+      "ate": 60,
+      "discipline": "lingua-estrangeira"
+    }
+  ]
+}
