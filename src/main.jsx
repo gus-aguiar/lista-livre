@@ -82,6 +82,7 @@ const sourceNames = {
   "cebraspe-inss": "INSS (Cebraspe)",
   "cebraspe-prf": "PRF (Cebraspe)",
   "cebraspe-tse": "Justiça Eleitoral (Cebraspe)",
+  "cebraspe-pf": "PF (Cebraspe)",
 };
 const names = {
   matematica: "Matemática",
@@ -121,6 +122,9 @@ const names = {
   "direito-penal": "Direito penal",
   "legislacao-penal-especial": "Legislação penal especial",
   "direitos-humanos": "Direitos humanos",
+  "direito-penal-e-processual-penal": "Direito penal e processual penal",
+  estatistica: "Estatística",
+  contabilidade: "Contabilidade",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
