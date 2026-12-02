@@ -16,3 +16,4 @@ data/*.tmp
 data/sources/
 data/media/
 data/backups/
+data/cache/
