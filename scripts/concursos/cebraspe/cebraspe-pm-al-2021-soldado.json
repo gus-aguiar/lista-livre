@@ -1,0 +1,116 @@
+{
+  "idPrefix": "cebraspe-pm-al-2021-soldado",
+  "edicao": 2021,
+  "cargo": "Soldado Combatente (cargo 2)",
+  "exame": {
+    "nome": "PM-AL",
+    "source": "cebraspe-pm-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Militar do Estado de Alagoas (PM-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova objetiva – Cargo 2: Soldado Combatente",
+    "url": "https://cdn.cebraspe.org.br/concursos/PM_AL_21/arquivos/596_PMAL_002_MATRIZ.PDF",
+    "sha256": "19dc1de6723da003843f64e921720bd58df97cb4c35e84a8eaa102598730cc60"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PM_AL_21/arquivos/GAB_DEFINITIVO_MATRIZ_596_PMAL_002_00_PAG_5.PDF",
+    "sha256": "700146977f88d2b93176fa19b380167c2e06963e41dcaeb5cfa6588df96b1728"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4, 5, 6],
+  "items": {
+    "first": 1,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| PMAL – Aplicação: 2021",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$",
+    "^CONHECIMENTOS BÁSICOS$",
+    "^CONHECIMENTOS ESPECÍFICOS$",
+    "^-- PROVAS OBJETIVAS",
+    "^!FimDoTexto!$",
+    "^Internet: <frigoletto\\.com\\.br> \\(com adaptações\\)\\.$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": ["^Com uma população de 216 milhões de pessoas, o$"],
+  "questions": {
+    "40": {
+      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+    },
+    "42": {
+      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+    },
+    "44": {
+      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+    },
+    "47": {
+      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+    },
+    "50": {
+      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+    },
+    "76": {
+      "figure": true
+    },
+    "77": {
+      "figure": true
+    },
+    "78": {
+      "figure": true
+    },
+    "79": {
+      "figure": true
+    },
+    "80": {
+      "figure": true
+    }
+  },
+  "pageTop": {
+    "2": 180
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 24,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 25,
+      "ate": 38,
+      "discipline": "informatica"
+    },
+    {
+      "de": 39,
+      "ate": 50,
+      "discipline": "matematica"
+    },
+    {
+      "de": 51,
+      "ate": 65,
+      "discipline": "historia"
+    },
+    {
+      "de": 66,
+      "ate": 80,
+      "discipline": "geografia"
+    },
+    {
+      "de": 81,
+      "ate": 120,
+      "discipline": "legislacao-e-direito"
+    }
+  ]
+}
