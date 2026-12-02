@@ -89,6 +89,7 @@ const sourceNames = {
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
+  "cebraspe-pc-pb": "PC-PB (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",

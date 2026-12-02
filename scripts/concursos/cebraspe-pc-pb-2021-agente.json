@@ -1,0 +1,271 @@
+{
+  "idPrefix": "cebraspe-pc-pb-2021-agente",
+  "edicao": 2022,
+  "aplicacao": "20/02/2022",
+  "nivel": "superior",
+  "cargo": "Agente de Investigação (cargo 3: B02)",
+  "exame": {
+    "nome": "PC-PB",
+    "source": "cebraspe-pc-pb",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado da Paraíba (PC-PB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-especificos",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 3: Agente de Investigação",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/629_PC_PB_003_01.PDF",
+    "sha256": "c8d383825232f05099e6409eba6439e97ca711d99518af5f335604440b76a10f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/GAB_DEFINITIVO_629_PC_PB_003_01_VF.PDF",
+    "sha256": "ebc1a188d5ed224882b7b0fdb1e2d9102d9587ba11a1245e42b996822e88acaf",
+    "formato": "grade"
+  },
+  "expectedNumbers": [21, 80],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^\\S*629\\S*_01N\\d+",
+    "^CEBRASPE – PC/PB – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- PROVAS OBJETIVAS -",
+    "^-- CONHECIMENTOS",
+    "^-- CONHECIMENTO$",
+    "^OS ESPECÍFICOS --$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 60,
+        "h": 750
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 60,
+        "h": 750
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "trechosNaPagina": 3,
+  "questions": {
+    "21": {
+      "reviewedSha256": "7446eaec675176b3eef2f26322b4caf895d13c0325ad719e3c280b2a639501ec"
+    },
+    "22": {
+      "reviewedSha256": "3d149196eb7d8a8b7eb99da206701eec8cd54de9db9ebdbacac3174ff7924290"
+    },
+    "23": {
+      "reviewedSha256": "b37f186ef4890264e9b4896a77a2b160e598c2e3f2ea7721543bf5be3f191800"
+    },
+    "24": {
+      "reviewedSha256": "acf34793eba0ca5482cc5951747a7f1656c3119110ac6601024e641e5827339c"
+    },
+    "25": {
+      "reviewedSha256": "2808d5605fbf96b645dfeba3fef9beed93abbe4d65a216db21386408cbcf9081"
+    },
+    "26": {
+      "reviewedSha256": "ccf9884b9746c784ead027bbc32dd8ac62cc7f8186266f65f765663264d8db82"
+    },
+    "27": {
+      "reviewedSha256": "d2f34bcd4ac5e52417c2f3f26c4fb653f6f06c1e1f6aba63cdc7abfc24a584c0"
+    },
+    "28": {
+      "reviewedSha256": "9b730a9046d17ff96ad77e8a3fd975f92701585e39b3df5abec6ae91584eecee"
+    },
+    "29": {
+      "reviewedSha256": "bf9dffe9f5cd4e55d64db762e2c08c99389e5228e7088cfcddcf1eed286c074f"
+    },
+    "30": {
+      "reviewedSha256": "77470a53f46196fe093c967d33f1f59022d4374e22552ae37627afc7da5c4ba9"
+    },
+    "31": {
+      "reviewedSha256": "3d9759ba72b380ccedbf07b8ab899dc6d1d579089311bb9070ffa56e273bfaa9"
+    },
+    "32": {
+      "reviewedSha256": "b034c136503d8ff85a7a91a6b45a75e5f3124e4945c62e68f69cdbcc3a6c4044"
+    },
+    "33": {
+      "reviewedSha256": "e83bf04304096bd2ec71d767f5721a57f4d10901b64d1350082175d198445549"
+    },
+    "34": {
+      "reviewedSha256": "e7ebe73e2f30364ceebaa656a57662a5d062fcabcb13f2abb13eaa2715c38706"
+    },
+    "35": {
+      "reviewedSha256": "de273931391a4a4b990a36f7ad372b28f9c2491a2dabebb33e386f1b414bcd55"
+    },
+    "36": {
+      "reviewedSha256": "446d66b20da40aa70bd493f293afbc8388aff6c63a6d2091c5a4ce97d89d2a2f"
+    },
+    "37": {
+      "reviewedSha256": "6b49ffdad84114b9ffa009516e86452e63dc0cfcaa8dd4cd972b56a9685422da"
+    },
+    "38": {
+      "reviewedSha256": "625cac698c620a0bf48185814f6ee203c24cc21fddbf5e5065aee60f016732b3"
+    },
+    "39": {
+      "reviewedSha256": "91b2a2fe8b30ebe1b6e7fcf4e3bae7bbd8f6974c3f62585e2b58354d871a4538"
+    },
+    "40": {
+      "reviewedSha256": "306db8f3595d0cc4d10c7d9bc22b181418d8957f0a6eaa6f767429d83f6cb205"
+    },
+    "41": {
+      "reviewedSha256": "2d086a4b10fb784b5cb8ffea8806a4eb6991e84a6a2ce4b98a812c46724d48cb"
+    },
+    "42": {
+      "reviewedSha256": "21598f72310023773a0e2e39940e98d82ffc2543ced91a02d052c490639e95f8"
+    },
+    "43": {
+      "reviewedSha256": "543ed584976d76ac4a739503f0244fe7646a0aebf5ed02a64693075f48b6c6a0"
+    },
+    "44": {
+      "reviewedSha256": "55236420ac633ece8fc47bb652f768af8cec97c368e5095d12ad97c978375112"
+    },
+    "45": {
+      "reviewedSha256": "ba7e6ddbe8ac1a17b31d7026af96370b80b01c83bc462b62ae8070d65272e9ff"
+    },
+    "46": {
+      "reviewedSha256": "9593337787d395e8a85f548ab96f3ef64a0ad43807d076d5e9400cf7fac30f55"
+    },
+    "47": {
+      "reviewedSha256": "b08d016c52ac1dee877152612a6c068cf0d323f358e405dc2bd00e1ee0e42bca"
+    },
+    "48": {
+      "reviewedSha256": "a00e159652128b3f9e69acffb2cf828246108268bd984992ebdc69352cd63fe7"
+    },
+    "49": {
+      "reviewedSha256": "5542180474267e3d70c96648e81f94b78703fd7f9a9b152838e61f95e499a981"
+    },
+    "50": {
+      "reviewedSha256": "6a77f78c8241811198c81b673c63cba6bf48faf27c3b1fc53854717e51b8ca4f"
+    },
+    "51": {
+      "reviewedSha256": "fae4ce822c29435a903d1f56b32953a128b50d81dcaa680835f171f44d8dddaa"
+    },
+    "52": {
+      "reviewedSha256": "4a28460da14fa1bd2dabb258328918be2587f120f6bf1935013fcffcd9c3a208"
+    },
+    "53": {
+      "skip": "linha justificada sai fora de ordem na extração (o enunciado fica embaralhado)"
+    },
+    "54": {
+      "reviewedSha256": "3a14d1fa3a382dee539c8cc631e8f15eb1c33454db44e126dedcaea08355df01"
+    },
+    "55": {
+      "reviewedSha256": "e2e848be93df9257378a040a1cbabbdbf454c95db6b8b666672aaf5e2a605e8d"
+    },
+    "56": {
+      "reviewedSha256": "b88a4c569136c9e61901aeb798df6d5c0501f1911cea7b67dd0cebf139cdc7e8"
+    },
+    "57": {
+      "reviewedSha256": "613510d8006fa8560240c0c7c94df90ba5729c79d145c0084fc592c8b2906a2e"
+    },
+    "58": {
+      "reviewedSha256": "9e3f8315ae087d736673aadf2288465b2a4bfa07b1cc7b09d034d80cddfe7f62"
+    },
+    "59": {
+      "reviewedSha256": "51a555408ec176e6b2b6694bc1db06fd678cc20b3e4e67a1dec490b9e794f20c"
+    },
+    "60": {
+      "reviewedSha256": "3a41708a81047761860df037afa48477cb971128ae1ed19f7405e87f56e40a56"
+    },
+    "61": {
+      "reviewedSha256": "059a5db7d55cc8e5e036b7cb92624a61cf240195696811cb121dbc2343d17ef7"
+    },
+    "62": {
+      "reviewedSha256": "b404ae9defb57b9eb30e526418897349a84643def6bbcb4d24e1001d6c8db877"
+    },
+    "63": {
+      "reviewedSha256": "d05a524b4c59f837267889b5b43da146f4284792f7aee779e997537faf845798"
+    },
+    "64": {
+      "reviewedSha256": "ef9a25aa5a0fec4b26a9f039d7a79f8777357c599cadee7d3b064257aaa37ecd"
+    },
+    "65": {
+      "reviewedSha256": "f81d2985525017587d89761d70aa94cbc5009e9a8a4316e668e5e008efb70a85"
+    },
+    "66": {
+      "reviewedSha256": "3d7cc6be7d3c23534736d8f8daf9e461a83d08dfee33527f1134f80b323643ec"
+    },
+    "67": {
+      "reviewedSha256": "2cc5221a71d4b86b0fdc3f1fa2992573fa13e7e9e0940213cdd6568cc9c113c1"
+    },
+    "68": {
+      "reviewedSha256": "3002caf7d59678a2a626e9865b4d464d9251f44c27e3e146e70660c835c54d7c"
+    },
+    "69": {
+      "reviewedSha256": "29c4775b68b102645575c2c62f9e49471a2817e923f984ec8a8a4edabdef49cf"
+    },
+    "70": {
+      "reviewedSha256": "3590a7b8d1078dc8709770356926403cc32f4210bad92ee4dc6e2584dc5cd1b3"
+    },
+    "71": {
+      "reviewedSha256": "35e436efd077f9ae720b9706da4f76737545e439725e43c1a1dc5142a88b52be"
+    },
+    "72": {
+      "reviewedSha256": "b8c9fdf23ca72076e93dbe34ddf1ab3f49ba356b2cc6d24e6960a57a089c870a"
+    },
+    "73": {
+      "skip": "lançamentos contábeis em colunas; a extração mistura as alternativas"
+    },
+    "74": {
+      "reviewedSha256": "53f9204c26c2e69f5b7c174636400681ec4748456852a68679a3324ed36b74d3"
+    },
+    "75": {
+      "reviewedSha256": "ec32dc9dbd27638201801e439c3fb152545e8bdb343d411217f504daa555dc33"
+    },
+    "76": {
+      "reviewedSha256": "3c861aa5bd3a59839f5680f489c958c7903296a33432018dba1f03f7d8f4d75e"
+    },
+    "77": {
+      "reviewedSha256": "acbe5f0a7c6539a0c0a257d47a5defb116a46a645a839c3094019182e4c97536"
+    },
+    "78": {
+      "reviewedSha256": "0b30cdc5285f40f33e45d12ca619d76b7ea84b1ab1ec46779b74fc12f5f775ac"
+    },
+    "79": {
+      "reviewedSha256": "efaed39d2ee8dcad6989a1722a13b6c1c0622e2c0c67207ba558c837020ad290"
+    },
+    "80": {
+      "skip": "o enunciado sai cortado e o restante cai na alternativa E"
+    }
+  },
+  "faixas": [
+    {
+      "de": 21,
+      "ate": 56,
+      "discipline": "direito-penal-e-processual-penal"
+    },
+    {
+      "de": 57,
+      "ate": 68,
+      "discipline": "informatica"
+    },
+    {
+      "de": 69,
+      "ate": 80,
+      "discipline": "contabilidade"
+    }
+  ]
+}
