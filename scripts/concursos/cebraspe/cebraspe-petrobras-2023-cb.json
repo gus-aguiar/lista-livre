@@ -1,0 +1,119 @@
+{
+  "idPrefix": "cebraspe-petrobras-2023-cb",
+  "edicao": 2023,
+  "cargo": "Profissional Petrobras de Nível Técnico Júnior (todas as ênfases)",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos (todas as ênfases)",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/950_PETROBRAS_23_CB1_01.PDF",
+    "sha256": "9d85e3cb18ad22be629fa1278556224be0cb7fc376c042ab870420b013764a5d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/GAB_DEFINITIVO_950_PETROBRAS_23_CB1_01.PDF",
+    "sha256": "bcc84392dc92fe09615a916a684cdcb9981295e5616ecb74ef913b014845e56b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 40
+  },
+  "dropLines": [
+    "^CEBRASPE – PETROBRAS – Edital: 2023",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^A 200 km da costa do estado do Rio de Janeiro está$",
+    "^Um helicóptero que transporta passageiros entre o$",
+    "^Uma distribuidora comprou x unidades de barris de$",
+    "^Em uma plataforma de petróleo, por vez, 166 pessoas$",
+    "^A altura \\(h\\) que uma bola alcança em relação ao solo, em$",
+    "^Uma quadra de vôlei mede 18 m × 9 m, sendo a altura da$"
+  ],
+  "questions": {
+    "21": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "22": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "23": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "24": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "25": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "26": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "27": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "28": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "29": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "30": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "31": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "32": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "35": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "36": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "37": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "38": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "39": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "40": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    }
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 40,
+      "discipline": "matematica"
+    }
+  ]
+}
