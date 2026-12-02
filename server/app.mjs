@@ -143,6 +143,13 @@ export function createApp(options = {}) {
     bluex: ["fuvest", "unicamp"],
     poscomp: ["poscomp-sbc"],
   };
+  // Recortes de questões de fontes restritas (imageOnly):
+  // /media/restritas/<source>/... só com a fonte habilitada.
+  app.use("/media/restritas/:source", (req, res, next) =>
+    store.enabledRestricted.has(req.params.source)
+      ? next()
+      : res.status(404).end(),
+  );
   app.use("/media/:dir", (req, res, next) => {
     const owners = restrictedMedia[req.params.dir];
     if (!owners) return next();

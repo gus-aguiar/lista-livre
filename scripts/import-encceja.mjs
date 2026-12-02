@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import https from "node:https";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
+import { readFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { fetchOficial } from "./fetch-oficial.mjs";
@@ -733,6 +734,131 @@ export function skippedQuestion(raw, config) {
   };
 }
 
+// imageOnly: questão que a extração de texto não representa (fórmula,
+// tabela, figura com rótulos) entra como RECORTE do caderno oficial, como as
+// figuras do INEP. Recorta cada caixa ({ page, x, y, w, h }, pontos do PDF) em
+// PNG a 150 dpi e devolve as figuras com a URL de /media e o SHA-256 dos PNGs
+// (é o que a revisão confere em reviewedSha256: mudou o recorte, revisa de
+// novo).
+export function renderCrops(file, boxes, { dir, mediaDir, prefix, page }) {
+  const list = Array.isArray(boxes) ? boxes : [boxes];
+  if (!list.length) throw new Error(`${prefix}: imageOnly sem recorte.`);
+  mkdirSync(dir, { recursive: true });
+  const hash = createHash("sha256");
+  const figures = list.map((box, k) => {
+    for (const f of ["x", "y", "w", "h"])
+      if (typeof box[f] !== "number")
+        throw new Error(`${prefix}: recorte ${k + 1} sem "${f}".`);
+    const fig = {
+      ...box,
+      page: box.page ?? page,
+      url: `/media/${mediaDir}/${prefix}-img${k + 1}.png`,
+    };
+    const target = path.join(dir, `${prefix}-img${k + 1}.png`);
+    renderFigure(file, fig, target);
+    hash.update(readFileSync(target));
+    return fig;
+  });
+  return { figures, sha256: hash.digest("hex") };
+}
+
+export const IMAGE_ONLY_WARNING =
+  "Enunciado e alternativas em imagem (recorte do caderno oficial): o texto não foi transcrito porque a extração não preserva fórmulas, tabelas ou figuras.";
+
+// Questão inteira em imagem: alternativas só com a letra (A–E, ou as
+// proposições 01–16 da somatória), gabarito definitivo e status revisado.
+export function imageOnlyQuestion(
+  raw,
+  { config, answers, retrievedAt, file, tmp },
+) {
+  const faixa = disciplineFor(config, raw.number);
+  const ex = {
+    ...exame(config),
+    ...(faixa.curso !== undefined && { curso: faixa.curso }),
+  };
+  const key = raw.key ?? raw.number;
+  const review = config.questions[key];
+  const spec = review.imageOnly;
+  const boxes = Array.isArray(spec) ? spec : (spec.recortes ?? [spec]);
+  const letters = (spec.letters ?? config.letters).map(letterOf);
+  const { figures, sha256: imageSha } = renderCrops(file, boxes, {
+    dir: tmp,
+    // Fonte restrita: /media/restritas/<source>/, que o servidor só entrega
+    // com a fonte em ENABLED_RESTRICTED_SOURCES.
+    mediaDir: ex.restricted
+      ? `restritas/${ex.source}`
+      : ex.source.replace(/^inep-/, ""),
+    prefix: `${config.idPrefix}-${key}`,
+    page: raw.page,
+  });
+  const answer = answers[key];
+  const warnings = [IMAGE_ONLY_WARNING];
+  if (answer === undefined)
+    warnings.push("Questão ausente do gabarito oficial.");
+  if (answer === null) warnings.push("Questão anulada no gabarito oficial.");
+  const pdfUrl = `${config.caderno.url}#page=${figures[0].page}`;
+  return {
+    id: `${config.idPrefix}-${key}`,
+    title: `Questão ${raw.number}${raw.variant ? ` (${raw.variant})` : ""} - ${ex.nome} ${config.edicao}`,
+    year: config.edicao,
+    index: raw.number,
+    discipline: faixa.discipline,
+    context: "",
+    alternativesIntroduction: "",
+    alternatives: letters.map((letter) => ({
+      letter,
+      text: "",
+      file: null,
+      isCorrect:
+        config.formato === "somatoria"
+          ? inSum(letter, answer)
+          : letter === answer,
+    })),
+    files: figures.map((f) => f.url),
+    figures,
+    imageOnly: true,
+    tags: [faixa.discipline],
+    sourceUrl: pdfUrl,
+    language: null,
+    qualityWarnings: warnings,
+    source: ex.source,
+    exam: {
+      kind: ex.kind,
+      banca: ex.banca ?? "INEP",
+      orgao:
+        ex.orgao ??
+        "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira",
+      nome: ex.nome,
+      edicao: config.edicao,
+      aplicacao: config.aplicacao,
+      nivel: config.nivel,
+      caderno: config.caderno.nome,
+      curso: ex.curso,
+      cargo: config.cargo ?? null,
+    },
+    number: raw.number,
+    ...(config.formato === "somatoria" && { format: "somatoria" }),
+    answer: {
+      letter: answer ?? null,
+      annulled: answer === null,
+      kind: "definitivo",
+    },
+    status: "revisado",
+    statusReason: null,
+    provenance: {
+      pdfUrl,
+      page: figures[0].page,
+      cadernoSha256: config.caderno.sha256,
+      gabaritoUrl: config.gabarito.url,
+      gabaritoSha256: config.gabarito.sha256,
+      retrievedAt,
+      method: "recorte-de-imagem+revisao-visual",
+      textSha256: imageSha,
+    },
+    rights: rightsFor(ex, config, raw.number, []),
+  };
+}
+
 // Recorta a figura da página em PNG (150 dpi). Coordenadas em pontos do PDF.
 export function renderFigure(file, { page, x, y, w, h }, target) {
   const k = 150 / 72;
@@ -1147,12 +1273,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const items = raws.map((raw) =>
       config.questions?.[raw.key ?? raw.number]?.skip
         ? skippedQuestion(raw, config)
-        : buildQuestion(raw, { config, answers, retrievedAt }),
+        : config.questions?.[raw.key ?? raw.number]?.imageOnly
+          ? imageOnlyQuestion(raw, {
+              config,
+              answers,
+              retrievedAt,
+              file: files.caderno,
+              tmp,
+            })
+          : buildQuestion(raw, { config, answers, retrievedAt }),
     );
     // Conferência independente: cada trecho precisa existir na extração da
     // página inteira em modo -raw, sem recorte de coluna.
     for (const item of items) {
-      if (item.status === "excluida") continue;
+      // Recorte de imagem não tem texto a conferir: a revisão é visual.
+      if (item.status === "excluida" || item.imageOnly) continue;
       const page = joinHyphenated(
         pdftotext(files.caderno, [
           "-raw",
