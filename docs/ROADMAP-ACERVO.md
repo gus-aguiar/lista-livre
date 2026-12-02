@@ -54,20 +54,20 @@ Ordem: inscritos × (formato pronto) × (fonte limpa).
 
 Fonte: a API pública `apis.cebraspe.org.br/cebraspe/eventos/<SIGLA>` lista cada caderno e cada `GAB_DEFINITIVO`. Os PDFs ficam em `cdn.cebraspe.org.br/concursos/<SIGLA>/arquivos/`. Não há robots nem login, e o catálogo `eventos/tipo/concursos/` tem 500 eventos desde 2014.
 
-| #   | Prova (sigla)                                                     | Inscritos |
-| --- | ----------------------------------------------------------------- | --------- |
-| 16  | INSS Técnico 2022 (`INSS_22`)                                     | 1,02 mi   |
-| 17  | CPNU Justiça Eleitoral 2024 (`CPNUJE_24`, 26 cadernos)            | 637 mil   |
-| 18  | PF 2021 (`PF_21`)                                                 | 321 mil   |
-| 19  | PRF 2021 (`PRF_21`)                                               | 303 mil   |
-| 20  | PF administrativo 2025 (`PF_25_ADM`)                              | 294 mil   |
-| 21  | PF 2025 (`PF_25`)                                                 | 219 mil   |
-| 22  | STJ 2024, TRT-10 2024, TCU 2025                                   | —         |
-| 23  | Petrobras 2021/2023, Dataprev 2023, IBAMA 2021                    | —         |
-| 24  | Professores: SEE-PE 2022, SEDUC-PI 2025, Recife 2023              | —         |
-| 25  | Polícias: PC-PB 2021, PM-AL 2021, PC-AL 2021                      | —         |
-| 26  | UnB vestibular e PAS (`VESTUNB_25/26`, `pas`)                     | —         |
-| 27  | Restante do catálogo Cebraspe, do mais recente para o mais antigo | —         |
+| #   | Prova (sigla)                                                                                        | Inscritos |
+| --- | ---------------------------------------------------------------------------------------------------- | --------- |
+| 16  | INSS Técnico 2022 (`INSS_22`)                                                                        | 1,02 mi   |
+| 17  | CPNU Justiça Eleitoral 2024 (`CPNUJE_24`, 26 cadernos)                                               | 637 mil   |
+| 18  | PF 2021 (`PF_21`)                                                                                    | 321 mil   |
+| 19  | PRF 2021 (`PRF_21`)                                                                                  | 303 mil   |
+| 20  | PF administrativo 2025 (`PF_25_ADM`)                                                                 | 294 mil   |
+| 21  | PF 2025 (`PF_25`)                                                                                    | 219 mil   |
+| 22  | STJ 2024, TRT-10 2024, TCU 2025                                                                      | —         |
+| 23  | Petrobras 2023 (`PETROBRAS_23_NTJ`: CB e Ênfase 8 feitos), Petrobras 2021, Dataprev 2023, IBAMA 2021 | —         |
+| 24  | Professores: SEE-PE 2022, SEDUC-PI 2025, Recife 2023                                                 | —         |
+| 25  | Polícias: PC-PB 2021, PM-AL 2021, PC-AL 2021                                                         | —         |
+| 26  | UnB vestibular e PAS (`VESTUNB_25/26`, `pas`)                                                        | —         |
+| 27  | Restante do catálogo Cebraspe, do mais recente para o mais antigo                                    | —         |
 
 ### Onda 3: somatória (depende do tipo somatória)
 
@@ -121,3 +121,8 @@ Ficaram fora no passo 2:
 - Uneb 2026: o gabarito definitivo só está numa área com login, bloqueada pelo robots.txt.
 
 Itens com fórmula, tabela, código ou figura que não sai fiel no texto do PDF ficam fora. O motivo de cada um está na config do caderno.
+
+### Cesgranrio: Petrobras e Transpetro (conferido em 2026-12-02)
+
+- Petrobras: a Cesgranrio não tem cadernos Petrobras acessíveis (`petrobras.cesgranrio.org.br` não resolve; a busca no site principal não acha concurso Petrobras). A Petrobras 2023 de nível técnico é do Cebraspe (`PETROBRAS_23_NTJ`, `PETROBRAS_23_NM`) e entra por `cebraspe-petrobras`.
+- Transpetro 2023: **acessível**, ao contrário do que a fila dizia. O portal `transpetro.cesgranrio.org.br` (evento 12, API pública `api/PortalEventoConteudos/publico/12`, sem login) traz Provas, Gabarito Final e Resposta aos Recursos de TRANSPETRO/PSP/MAR-2023.3, TERRA/NÍVEL SUPERIOR-2023.2 e TERRA/NÍVEL MÉDIO-2023.1 (PDF 200, links com SAS até 2036). Fica na fila como `cesgranrio-transpetro`.

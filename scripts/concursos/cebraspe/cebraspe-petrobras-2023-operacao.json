@@ -1,0 +1,94 @@
+{
+  "idPrefix": "cebraspe-petrobras-2023-operacao",
+  "edicao": 2023,
+  "cargo": "Profissional Petrobras de Nível Técnico Júnior – Ênfase 8: Operação",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Ênfase 8: Operação",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/950_PETROBRAS_23_008_01.PDF",
+    "sha256": "54ac87a4aa4f73687e45698a7ee065e4d2331b58862265bef1fa1002abf3f7a3"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/GAB_DEFINITIVO_950_PETROBRAS_23_008_01.PDF",
+    "sha256": "93d28c3a53eaf1b102081ba57971ed7b049920c1945bb71b3e14e45cb2ba6071"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 41,
+    "last": 100
+  },
+  "dropLines": [
+    "^CEBRASPE – PETROBRAS – Edital: 2023",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$"
+  ],
+  "discipline": "conhecimentos-especificos",
+  "contextStarts": [
+    "^A palavra petróleo deriva do latim, da combinação das$",
+    "^O petróleo é essencialmente formado por hidrocarbonetos$",
+    "^A máquina X está sendo transportada em um vagão do$",
+    "^Uma onda eletromagnética de frequência f1 se propaga em$",
+    "^Dois conjuntos de valores de medições, C1 e C2, realizadas$",
+    "^Um circuito elétrico possui três capacitores cujas$",
+    "^O diagrama precedente representa uma unidade geradora$",
+    "^No trecho de tubo ilustrado a seguir, ocorre o escoamento$"
+  ],
+  "questions": {
+    "53": {
+      "skip": "carga de íon em sobrescrito (Fe²⁺) sai deslocada para o item anterior"
+    },
+    "54": {
+      "skip": "carga de íon em sobrescrito (Fe²⁺) sai deslocada para o item anterior"
+    },
+    "60": {
+      "skip": "símbolo da resistividade (ρ) some na extração"
+    },
+    "61": {
+      "skip": "sinal de multiplicação da fórmula some na extração"
+    },
+    "100": {
+      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+    },
+    "80": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "81": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "82": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "83": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "84": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "85": {
+      "skip": "depende do diagrama da unidade geradora e da tabela de propriedades de saturação, que a extração desmonta"
+    },
+    "77": {
+      "figure": true
+    },
+    "79": {
+      "figure": true
+    }
+  }
+}

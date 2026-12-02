@@ -35,6 +35,7 @@ export const RESTRICTED = new Set([
   "cesgranrio-bb",
   "cesgranrio-caixa",
   "cebraspe-pf",
+  "cebraspe-petrobras",
 ]);
 
 export const ENEM_RIGHTS = {
