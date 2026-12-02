@@ -854,17 +854,26 @@ export function withParagraphBreaks(text, lines) {
 // inserida entre as duas (falso parágrafo) também sai.
 export function joinHyphenated(text, mode) {
   const lines = text.split("\n");
-  if (mode === "repete-hifen") {
+  // "repete-hifen-url" (UEL): igual, mas hífen no fim de um endereço é do
+  // endereço (na Cesgranrio a URL também leva quebra silábica sem hífen).
+  if (mode === "repete-hifen" || mode === "repete-hifen-url") {
     for (let i = 0; i < lines.length - 1; i++) {
       if (!/[\p{L}\p{N}]-$/u.test(lines[i].trimEnd())) continue;
+      // Linhas em branco entre as duas partes (virada de coluna ou de
+      // página, falso parágrafo) são puladas: a palavra continua depois.
       let j = i + 1;
-      if (!lines[j].trim() && lines[j + 1]?.trimStart().startsWith("-")) j++;
+      while (j < lines.length - 1 && !lines[j].trim()) j++;
       const next = lines[j].trimStart();
       if (!next) continue;
       // Entre algarismos ("1808-" / "1873)") o hífen é do texto.
+      // Em URL ("https://…/when-ai-plays-" / "favourites-how…") a UEL não
+      // repete o hífen, mas ele é do endereço.
+      const lastToken = lines[i].trimEnd().split(/\s+/).pop();
       const real =
         next.startsWith("-") ||
-        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next));
+        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next)) ||
+        (mode === "repete-hifen-url" &&
+          /^(?:\(?https?:\/\/|www\.)|\/\S*-$/.test(lastToken));
       const [first, ...rest] = (
         next.startsWith("-") ? next.slice(1) : next
       ).split(/\s+/);
@@ -873,7 +882,7 @@ export function joinHyphenated(text, mode) {
       // Linha consumida inteira sai (não vira parágrafo falso), e a linha
       // juntada é conferida de novo: pode terminar em hífen outra vez.
       if (!lines[j]) lines.splice(j, 1);
-      if (j > i + 1) lines.splice(i + 1, 1);
+      if (j > i + 1) lines.splice(i + 1, j - i - 1);
       i--;
     }
     return lines.join("\n");

@@ -90,6 +90,7 @@ const sourceNames = {
   "upe-ssa": "UPE (SSA)",
   uem: "UEM",
   ueg: "UEG",
+  uel: "UEL",
 };
 const names = {
   matematica: "Matemática",
@@ -153,6 +154,7 @@ const names = {
   historia: "História",
   geografia: "Geografia",
   literatura: "Literatura",
+  "conhecimentos-gerais": "Conhecimentos gerais",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
