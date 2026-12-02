@@ -86,6 +86,8 @@ export function splitItems(columns, { first, last }, contextStarts = []) {
       if (current?.kind === "item" && continuesItem) {
         current.lines.push(trimmed);
       } else if (current?.kind === "context" && !atMargin) {
+        // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
+        if (indentOf(line) - margin >= 4) current.lines.push("");
         current.lines.push(trimmed);
       } else if (current?.kind === "context" && atMargin) {
         current.lines.push(trimmed);
@@ -122,9 +124,41 @@ const CE = [
   { letter: "E", text: "Errado" },
 ];
 
+// Comando de um grupo de itens ("Julgue os itens...", "Considerando o texto...").
+const COMMAND =
+  /^(?:Julgue|Considerando|Com (?:base|relação|referência)|Em relação|A respeito|Acerca|No que|Tendo|De acordo|A partir|Quanto|Ainda|Mantendo)/;
+
+// Texto de apoio rotulado ("Texto CB1A1-I") sem o comando que vem colado nele.
+export function labeledTexts(blocks) {
+  const texts = {};
+  for (const b of blocks) {
+    const m =
+      b.kind === "context" && b.lines[0].match(/^Texto (\S+)$|^Texto (\S+) /);
+    if (!m) continue;
+    let end = b.lines.length;
+    for (let i = b.lines.length - 1; i > 0; i--)
+      if (COMMAND.test(b.lines[i])) {
+        end = i;
+        break;
+      }
+    texts[(m[1] || m[2]).toUpperCase()] = b.lines.slice(0, end);
+  }
+  return texts;
+}
+
+// Grupo de itens cujo comando cita um texto rotulado de outro bloco ("do
+// texto CB1A1-I") recebe esse texto antes do comando.
+export function withCitedText(context, texts) {
+  if (/^Texto \S/.test(context[0] || "")) return context;
+  const m = context.join(" ").match(/\btexto\s+([A-Z0-9]+[A-Z0-9-]*[A-Z0-9])/i);
+  const cited = m && texts[m[1].toUpperCase()];
+  return cited ? [...cited, ...context] : context;
+}
+
 export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
   const ex = config.exame;
   const items = [];
+  const texts = labeledTexts(blocks);
   let context = [];
   let contextOpen = true; // contexto novo depois de um item
   for (const b of blocks) {
@@ -140,8 +174,12 @@ export function buildItems(blocks, { config, answers, retrievedAt, hashes }) {
     const faixa = disciplineFor(config, n);
     const answer = answers[n];
     const flat = (lines) =>
-      joinHyphenated(lines.join("\n")).replace(/\s+/g, " ").trim();
-    const ctx = flat(context);
+      joinHyphenated(lines.join("\n"))
+        .split(/\n\s*\n/)
+        .map((p) => p.replace(/\s+/g, " ").trim())
+        .filter(Boolean)
+        .join("\n\n");
+    const ctx = flat(withCitedText(context, texts));
     const statement = flat(b.lines);
     const warnings = [];
     if (answer === undefined)
@@ -262,7 +300,10 @@ async function main() {
       throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
   const { w: pw, h: ph, top = 40, bottom = 40, split } = config.page;
   const columns = [];
-  for (const page of config.pages)
+  // pageTop: topo próprio de uma página (ex.: p. 1 com o quadro de instruções
+  // em largura total, que não é prova).
+  for (const page of config.pages) {
+    const y = config.pageTop?.[page] ?? top;
     for (const [x, w] of [
       [0, split],
       [split, pw - split],
@@ -271,11 +312,12 @@ async function main() {
         page,
         text: columnText(cad.file, page, {
           x,
-          y: top,
+          y,
           w,
-          h: ph - top - bottom,
+          h: ph - y - bottom,
         }),
       });
+  }
   const drop = (config.dropLines || []).map((s) => new RegExp(s));
   for (const c of columns)
     c.text = c.text
