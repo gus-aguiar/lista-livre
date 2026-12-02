@@ -87,53 +87,171 @@
   },
   "questions": {
     "1": {
-      "skip": "tabela: células não saem como tabela no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 107.1,
+          "w": 538,
+          "h": 351.8
+        }
+      ],
+      "reviewedSha256": "a9e60d666b534e77028ff9cb6c49fd73cd6d985ae320cdb30adbf8265fff14db"
     },
     "2": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 459,
+          "w": 538,
+          "h": 269
+        }
+      ],
+      "reviewedSha256": "c0e5e2abbae5e47891b9ab0e3c936627e427fe0af96dd6ffeba9643283a60d0c"
     },
     "3": {
-      "figure": true,
-      "reviewedSha256": "2139697a42395673fc6f9f92d70eee3326dde28331dbfa9a28405186d1931085"
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 24,
+          "y": 56,
+          "w": 538,
+          "h": 233
+        },
+        {
+          "page": 4,
+          "x": 24,
+          "y": 290.4,
+          "w": 538,
+          "h": 164.4
+        }
+      ],
+      "reviewedSha256": "14d6726a58403354cebccf29790ccbd95c57666343f39575679d30bf22ea83c2"
     },
     "4": {
-      "figure": true,
-      "reviewedSha256": "8aba87eeef2ae00c2ca6ce276eb71f38b4e0fdfcf09d8e33e38e18aa7e457c17"
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 24,
+          "y": 56,
+          "w": 538,
+          "h": 233
+        },
+        {
+          "page": 4,
+          "x": 24,
+          "y": 454.8,
+          "w": 538,
+          "h": 273.2
+        }
+      ],
+      "reviewedSha256": "bab5a0272cb3102ff38db815233abe6a0b836677ee30bd5a6070464b56223607"
     },
     "5": {
-      "figure": true,
-      "reviewedSha256": "83bdd1c282e275c8c5d0dd0db63cad4f7207bdaa26cf04b28a4baade2d5024a4"
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 348.6
+        }
+      ],
+      "reviewedSha256": "119b49acd1ff1d6f9047028da1790a814cce6b29cdd14b92413cc3570c1df370"
     },
     "6": {
       "reviewedSha256": "3bcbc95dacffa9db064648665b11827977fbb21f74656d37799082e1d8ed4b38"
     },
     "7": {
-      "skip": "figura (rótulos da figura saem misturados ao texto)"
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 200.6
+        }
+      ],
+      "reviewedSha256": "59413ad8bd52ee20758397eaca7bd4e23f0722c00f25f09ae6334755d92a9842"
     },
     "8": {
-      "figure": true,
-      "reviewedSha256": "84a16ae8edc41ce0edac4876f8f825f77810062c8db268edd5b55885c1f0e70d"
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 24,
+          "y": 258,
+          "w": 538,
+          "h": 470
+        }
+      ],
+      "reviewedSha256": "66ac369e0d7c49919c81a33326133e654f052df190fc06f9e6966c9b679d0cce"
     },
     "9": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 7,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 254.1
+        }
+      ],
+      "reviewedSha256": "336adac0461b61a50ac248322dac9f16ff354f6255610c414f7fd4e5cffd4fdf"
     },
     "10": {
       "reviewedSha256": "95166fa1c30c83930c4470c9d404d214472e257c90725d43f0513ad707984014"
     },
     "11": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 7,
+          "x": 24,
+          "y": 487.6,
+          "w": 538,
+          "h": 240.4
+        }
+      ],
+      "reviewedSha256": "49773816d4a0653f943b7a8a3d80470d2844ab8e72565108adfdd049988cdd47"
     },
     "12": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 8,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 230.1
+        }
+      ],
+      "reviewedSha256": "d0e5bb7be0c2b2b6875cb96e15372f64f3b87a262db12e80d25a9f8f65f5d624"
     },
     "13": {
       "reviewedSha256": "40820bfc9544336ee0afbc7cb6a19e3ec8bab1b621ce487eb5fc8d83771333b9"
     },
     "14": {
-      "skip": "tabela: células não saem como tabela no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 24,
+          "y": 41.8,
+          "w": 538,
+          "h": 419.1
+        }
+      ],
+      "reviewedSha256": "e98091a7f59a7cf3275dc427922f3eade0767323beef1e096d090572f4a552ca"
     },
     "15": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 24,
+          "y": 460.8,
+          "w": 538,
+          "h": 267.2
+        }
+      ],
+      "reviewedSha256": "4dc0c6c5c4c27b311643f99c6cd0c8289ba3a575768a803c1de72e03af9b5c00"
     },
     "16": {
       "reviewedSha256": "614002f716f836d20a52dfc6c61b807b9dc1f7acdc5cd4c46ec6a9000a02299f"
@@ -142,11 +260,28 @@
       "reviewedSha256": "9818c51d97d3282dd5755b4c6d907da1518924773d9c5c4ec4058b5cc653342e"
     },
     "18": {
-      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 262.2
+        }
+      ],
+      "reviewedSha256": "0f0f6d03231e88fe84cd7481c8e4f39da59810c1725f972fdb90accc47edd98d"
     },
     "19": {
-      "figure": true,
-      "reviewedSha256": "0ce7b3364b7d6769e83ba17f9ab80568d4c2ef92999456bb541dae6d021cb406"
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 24,
+          "y": 306.0,
+          "w": 538,
+          "h": 422.0
+        }
+      ],
+      "reviewedSha256": "9553789fcd75c906efeebb079b7f7e5796a2b758e34bc3d0c780f86d2981d4a4"
     },
     "20": {
       "reviewedSha256": "0f60d392048e5c1a1138e67101d9c9aa246d3327d3f28421f32953048fb1a0a1"
@@ -158,81 +293,212 @@
       "reviewedSha256": "ac060376988271cee06f01c081cab87fecba5fb4979366020364049eff8a6946"
     },
     "23": {
-      "skip": "tabela: células não saem como tabela no texto do PDF; expoentes"
+      "imageOnly": [
+        {
+          "page": 14,
+          "x": 24,
+          "y": 96.2,
+          "w": 538,
+          "h": 387.8
+        }
+      ],
+      "reviewedSha256": "9656538d254c5dd70fd87ca0c0a2707fe4c29f038e524fecd9a26a8f73c41e9d"
     },
     "24": {
-      "skip": "quebra de linha falsa no Texto 1 faz o trecho \"EM, doença…\" ser lido como crédito"
+      "imageOnly": [
+        {
+          "page": 14,
+          "x": 24,
+          "y": 484.0,
+          "w": 538,
+          "h": 244.0
+        },
+        {
+          "page": 15,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 320.4
+        }
+      ],
+      "reviewedSha256": "b7f80d212bc8c91c7013961d3262a5611f3382f8bf65c188e3159fcb0ba16238"
     },
     "25": {
       "reviewedSha256": "201c49fd49b261ac2b86f24ecb591ab59f81143ed211d605b36047c1eb3d2ddf"
     },
     "26": {
-      "figure": true,
-      "reviewedSha256": "497442da825fb2c720e2119506e4255c7448a52607906605061716f6fd77a459"
+      "imageOnly": [
+        {
+          "page": 16,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 671.6
+        }
+      ],
+      "reviewedSha256": "75a0385104bbd7ee3383ca918e4875bbe93dd1f56760f821c41ddab39d61e8a9"
     },
     "27": {
-      "figure": true,
-      "reviewedSha256": "a88a8aef7115efc523416276ec43ff5633a58e8f170062ac1a763435772279e4"
+      "imageOnly": [
+        {
+          "page": 17,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 684.3
+        }
+      ],
+      "reviewedSha256": "d23027a4747f4682e30e877c91621c927c0c8a6844635e9b29d1073a96f4216f"
     },
     "28": {
       "reviewedSha256": "b2debdeff7bebebb51cd094cc1fc14e4f060273f16281031abc7691c282a1a75"
     },
     "29": {
-      "figure": true,
-      "reviewedSha256": "3cde1fdefa7d730487b79cf360d3185816e0843cef50b1447d3b4650ffaab681"
+      "imageOnly": [
+        {
+          "page": 18,
+          "x": 24,
+          "y": 418.7,
+          "w": 538,
+          "h": 309.3
+        }
+      ],
+      "reviewedSha256": "fce6cad27231eda79780ec7a1f74196d3f2a3728a9be3ab023b03c9973b48c2f"
     },
     "30": {
-      "figure": true,
-      "reviewedSha256": "18074e2674ca85966d79b9d927b2e039c0c935ac78f7d769b0fe5e42896d420d"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 684.3
+        }
+      ],
+      "reviewedSha256": "4f23f45f1cf500660854130d469589cb2a2b4c113c31d61863fb512528e93d8d"
     },
     "31": {
-      "figure": true,
-      "reviewedSha256": "69b14ca4ce8bc69af8b22376e6418cee7165678bafae2b9341539f01494b2e3d"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 684.3
+        }
+      ],
+      "reviewedSha256": "63df85f8381dd61ab0a1dab226d18d81cb7907523fffd33d829e6d5301900842"
     },
     "32": {
-      "figure": true,
-      "reviewedSha256": "de0a292d8d71ffea3b8a7cc24bc2c00ef27a809a8c760da8abf71a93cf312dfa"
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 410.6
+        }
+      ],
+      "reviewedSha256": "dee7ec15837e760db199781c9e3b74c26eb4478dc42fc78f9b9172a36f065f86"
     },
     "33": {
       "reviewedSha256": "7364ad1a263229a30d7a29c4d9fad067aae99846e42f77d2ca714c49f7d02f5b"
     },
     "34": {
-      "skip": "equação química com índices e seta que o texto do PDF não preserva"
+      "imageOnly": [
+        {
+          "page": 22,
+          "x": 24,
+          "y": 43.7,
+          "w": 538,
+          "h": 238.1
+        }
+      ],
+      "reviewedSha256": "c78e834e24a5653cdc7925df94da77851e752231de2b608d21a630e5d2938236"
     },
     "35": {
-      "figure": true,
-      "reviewedSha256": "2f50c22230e3cc0ea55759f402753175ee25ebd49275e8c0b3f35bf1ac7eb5c8"
+      "imageOnly": [
+        {
+          "page": 22,
+          "x": 24,
+          "y": 281.9,
+          "w": 538,
+          "h": 446.1
+        }
+      ],
+      "reviewedSha256": "261370c78dca36ed3e84f591df740a308ba17e9f121887fc9598f361cb079066"
     },
     "36": {
       "reviewedSha256": "526beeeff1d76d21cc8ccb2ca6a95b4fca1639dd37e721bb05222b4577888df6"
     },
     "37": {
-      "figure": true,
-      "reviewedSha256": "0d4f8c47f3bd0b89ce1ba465597e9b5209a6a5bb8b6cc10442d606133dac7765"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 24,
+          "y": 261.2,
+          "w": 538,
+          "h": 466.8
+        }
+      ],
+      "reviewedSha256": "3aaf2cbce134b630ad44fc28141c7c74a1f5f7c37a6c1ca89a8a01fcbd288fcb"
     },
     "38": {
       "reviewedSha256": "b54400560ce7b8b85cc007153a80cec2e2060cc3848ea2d7675c69ce9c64f38e"
     },
     "39": {
-      "figure": true,
-      "reviewedSha256": "6efea43129009250d414f5a51e85dc5ae403e8f62834c30451a8862e684cae65"
+      "imageOnly": [
+        {
+          "page": 24,
+          "x": 24,
+          "y": 240.5,
+          "w": 538,
+          "h": 487.5
+        }
+      ],
+      "reviewedSha256": "2ecf1fbfd97bb9b93051cdd1bc90d1fcb7921b482c79e0487cf7c2b1044501eb"
     },
     "40": {
-      "skip": "equação química com rótulos (Clorobenzeno, DDT) que saem como parágrafos soltos e deslocam o comando"
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 24,
+          "y": 58.3,
+          "w": 538,
+          "h": 356.9
+        }
+      ],
+      "reviewedSha256": "2207357772295c844e4e91f33c2df24501e087b66be3db4aaa4ba7d10aaed919"
     },
     "41": {
       "reviewedSha256": "aec976ffdba5d27396a11c4077991fdd53bb449bc4c8b924e40e0fd340d84e87"
     },
     "42": {
-      "figure": true,
-      "reviewedSha256": "0beaf24ba591dbb1fcae2de9af1aae121734998ab9e71de9e877dda454c27ba6"
+      "imageOnly": [
+        {
+          "page": 26,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 416.4
+        }
+      ],
+      "reviewedSha256": "4fbd07f2f1590247b408b3fb15655346a0e7e4e946a3ef1c8debdbd2f61bc519"
     },
     "43": {
       "reviewedSha256": "5bac534e8e3a00109022479e462d09c91ea88f43d24c334d04d15821af639cbd"
     },
     "44": {
-      "figure": true,
-      "reviewedSha256": "97d7ec88caafc76cd3f8505600d8a250a1fb149eecdb9f8e582cdba1fe06c37b"
+      "imageOnly": [
+        {
+          "page": 27,
+          "x": 24,
+          "y": 56.4,
+          "w": 538,
+          "h": 671.6
+        }
+      ],
+      "reviewedSha256": "8f721cae97ff6fb1cf81f10658146a04b75fea6a214303fc9a3b316f642a1c13"
     },
     "45": {
       "reviewedSha256": "bd94ebdae44e4d42dda497d16b103ed9c099a6379ee69a252b45f87dd25c3c51"
