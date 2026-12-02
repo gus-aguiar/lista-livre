@@ -440,3 +440,153 @@ test("seções, variante de língua, sequência e texto-base comum", () => {
   assert.equal(qs[3].lines[0], "Segunda es");
   assert.equal(letterOf("a)"), "A");
 });
+
+test("Cesgranrio: gabarito em pares e letras entre parênteses", async () => {
+  const { parseGabaritoPares, letterOf } =
+    await import("../scripts/import-encceja.mjs");
+  const text = "    1- C        2- D        3 - *\n   10 - E       11 - B\n";
+  assert.deepEqual(parseGabaritoPares(text), {
+    1: "C",
+    2: "D",
+    3: null,
+    10: "E",
+    11: "B",
+  });
+  assert.equal(letterOf("(A)"), "A");
+  assert.equal(letterOf("b)"), "B");
+});
+
+test("hífen repetido: quebra silábica sai, hífen real fica um só", async () => {
+  const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
+  const text = [
+    "uma instituição finan-",
+    "ceira pergunta se começa-",
+    "-se hoje no endereço eco-",
+    "nomia/us-50-",
+    "",
+    "-fim.html>.",
+  ].join("\n");
+  assert.equal(
+    joinHyphenated(text, "repete-hifen"),
+    [
+      "uma instituição financeira",
+      "pergunta se começa-se",
+      "hoje no endereço economia/us-50-fim.html>.",
+    ].join("\n"),
+  );
+  // Sem o modo, o comportamento do INEP continua o mesmo.
+  assert.equal(joinHyphenated("pronto-\nsocorro"), "pronto-socorro\n");
+});
+
+test("Cesgranrio: seção sem número e texto-base sem citação por faixa", async () => {
+  const { splitQuestions } = await import("../scripts/import-encceja.mjs");
+  const pages = [
+    {
+      page: 4,
+      text: [
+        "LÍNGUA FICTÍCIA",
+        "Título do texto",
+        "Primeiro parágrafo.",
+        "1",
+        "Enunciado um",
+        "(A) a",
+        "(B) b",
+        "",
+        "Texto de apoio da 3.",
+        "2",
+        "Enunciado dois",
+        "(A) c",
+        "(B) d",
+        "O",
+        "3",
+        "Enunciado três",
+        "(A) e",
+        "(B) f",
+      ].join("\n"),
+    },
+  ];
+  const raws = splitQuestions(pages, /^(\d{1,2})$/, {
+    ignorar: [/^O$/],
+    sequencial: true,
+    secao: /^LÍNGUA FICTÍCIA$/,
+    textoBase: /questão (\d+)/i,
+    ultimaLetra: "(B)",
+    faixasTextoBase: [{ de: 1, ate: 2 }],
+  });
+  assert.deepEqual(
+    raws.map((q) => q.number),
+    [1, 2, 3],
+  );
+  assert.deepEqual(raws[1].lines.slice(0, 3), [
+    "Título do texto",
+    "Primeiro parágrafo.",
+    "",
+  ]);
+  // Bloco depois da questão 1 sem citação nem faixa volta para a própria 1.
+  assert.ok(raws[0].lines.includes("Texto de apoio da 3."));
+  assert.ok(!raws[2].lines.includes("O"));
+});
+
+test("recuo marca parágrafo e a coluna sem recuo continua a anterior", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 20}" yMax="${y + 8}">${t}</word>`;
+  const xml = (rows) =>
+    `<block>${rows.map(([x, y, t]) => `<line>${word(x, y, t)}</line>`).join("")}</block>`;
+  const col = { x: 0, y: 0, w: 300, h: 800, recuo: 8 };
+  const a = bboxLines(
+    xml([
+      [68, 100, "Abre"],
+      [48, 112, "segue"],
+      [68, 124, "Novo"],
+    ]),
+    col,
+  );
+  assert.deepEqual(
+    a.map((l) => l.breakBefore),
+    [false, false, true],
+  );
+  assert.equal(a.continua, false);
+  const b = bboxLines(
+    xml([
+      [48, 100, "continua"],
+      [68, 112, "Outro"],
+    ]),
+    col,
+  );
+  assert.equal(b.continua, true);
+  assert.equal(b[1].breakBefore, true);
+});
+
+test("hífen entre algarismos no fim da linha é do texto", async () => {
+  const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    joinHyphenated("Napoleão III (1808-\n1873), que", "repete-hifen"),
+    "Napoleão III (1808-1873),\nque",
+  );
+});
+
+test("recuo: pedaços de linha justificada na mesma altura viram uma linha", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 20}" yMax="${y + 8}">${t}</word>`;
+  const xml = `<block><line>${word(48, 100, "can")}</line></block><block><line>${word(160, 100, "long-term,")}</line></block><block><line>${word(48, 112, "economic")}</line></block>`;
+  const out = bboxLines(xml, { x: 0, y: 0, w: 300, h: 800, recuo: 8 });
+  assert.deepEqual(
+    out.map((l) => [l.key, l.breakBefore]),
+    [
+      ["can long-term,", false],
+      ["economic", false],
+    ],
+  );
+});
+
+test("parágrafo entre colunas: até dois trechos contíguos da página", async () => {
+  const { containsRun, containsRuns } =
+    await import("../scripts/import-encceja.mjs");
+  const page = "coluna B começa aqui\n...\nfim da coluna A, primeiro";
+  const part = "fim da coluna A, primeiro coluna B começa aqui";
+  assert.equal(containsRun(page, part), false);
+  assert.equal(containsRuns(page, part), true);
+  assert.equal(containsRuns(page, "fim da coluna A, inventado"), false);
+});

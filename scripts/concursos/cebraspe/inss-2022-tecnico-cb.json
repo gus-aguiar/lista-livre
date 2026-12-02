@@ -1,0 +1,96 @@
+{
+  "idPrefix": "cebraspe-inss-2022-tecnico-cb",
+  "edicao": 2022,
+  "cargo": "Técnico do Seguro Social",
+  "exame": {
+    "nome": "INSS",
+    "source": "cebraspe-inss",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Nacional do Seguro Social (INSS)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos (exceto GEX Guarulhos)",
+    "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/760_INSS_CB1_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/INSS_22/arquivos/GAB_DEFINITIVO_760_INSS_CB1_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^760CB1_01N\\d+",
+    "^CEBRASPE – INSS",
+    "^Espaço livre$",
+    "^-- CADERNO DE PRO",
+    "^OVAS OBJETIVAS",
+    "^-- CONHECIMEN",
+    "^TOS BÁSICOS",
+    "^Para melhorar a sua experiência na plataforma",
+    "^personalizados, utilizamos cookies",
+    "^funcionalidades do site\\. Se clicar",
+    "^forem estritamente necessários",
+    "^autorizar, clique em",
+    "^Cookies\\.$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Ao realizar um levantamento de informações solicitado",
+    "^Na planilha mostrada na$"
+  ],
+  "questions": {
+    "41": {
+      "figure": true
+    },
+    "42": {
+      "figure": true
+    },
+    "43": {
+      "figure": true
+    }
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 20,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 21,
+      "ate": 26,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 27,
+      "ate": 40,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 41,
+      "ate": 45,
+      "discipline": "informatica"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "raciocinio-logico"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const HEADER = /^QUESTÃO (\d+)$/;
 const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // Fim de enunciado de apoio: referência bibliográfica ou de site.
 const CREDIT_START =
-  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
+  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
 
 export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
@@ -44,6 +44,10 @@ export const tokens = (text) =>
 // - ignorar: regexes de linhas soltas que não são de questão (título de área).
 // - sequencial: cabeçalho só vale se for o número seguinte ao anterior, para
 //   não confundir item numerado do texto ("1. En estas tierras") com questão.
+//   Seção sem número ("LÍNGUA INGLESA") não mexe na sequência.
+// - faixas de textoBase ({ de, ate }): texto-base que não cita as questões
+//   ("LÍNGUA PORTUGUESA" + texto + questões 1 a 10) serve às questões de..ate
+//   quando vem logo antes da questão `de`.
 export function splitQuestions(pages, header = HEADER, options = {}) {
   const {
     secao,
@@ -52,6 +56,7 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     variantes = {},
     textoBase,
     ultimaLetra,
+    faixasTextoBase = [],
   } = options;
   const questions = [];
   // Material fora de questão (texto-base comum a várias questões), com a
@@ -61,7 +66,12 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
   let current = null;
   let variant = null;
   let last = null;
-  for (const { page, text } of pages)
+  for (const { page, text, continua } of pages) {
+    // Faixa (extractPages) que continua o parágrafo da anterior: tira a linha
+    // em branco do fim da faixa anterior.
+    const target = (current ?? orphan)?.lines;
+    if (continua && target)
+      while (target.length && !target.at(-1)) target.pop();
     for (const raw of text.split("\n")) {
       const line = raw.trimEnd();
       const trimmed = line.trim();
@@ -72,7 +82,7 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
         current = null;
         orphan = null;
         variant = variantes[section[2]] ?? null;
-        last = Number(section[1]) - 1;
+        if (section[1] !== undefined) last = Number(section[1]) - 1;
         continue;
       }
       let head = trimmed.match(header);
@@ -89,6 +99,7 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
           lines: [],
         };
         questions.push(current);
+        if (orphan) orphan.before = number;
         orphan = null;
         const rest = trimmed.slice(head[0].length).trim();
         if (rest) current.lines.push(rest);
@@ -101,7 +112,9 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
         orphan.lines.push(trimmed);
       }
     }
-  if (textoBase) attachShared(questions, blocks, textoBase, ultimaLetra);
+  }
+  if (textoBase)
+    attachShared(questions, blocks, textoBase, ultimaLetra, faixasTextoBase);
   return questions;
 }
 
@@ -113,7 +126,13 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
 // uma questão sem citação interrompe a importação (revisão ou `ignorar`).
 const MENTION =
   /(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\s+(?:de\s+)?(\d+)(?:\s+(?:e|y|and|a|to)\s+(\d+))?/i;
-export function attachShared(questions, blocks, mention = MENTION, ultima) {
+export function attachShared(
+  questions,
+  blocks,
+  mention = MENTION,
+  ultima,
+  faixas = [],
+) {
   const all = [...blocks];
   for (const q of questions) {
     if (!ultima) break;
@@ -136,7 +155,11 @@ export function attachShared(questions, blocks, mention = MENTION, ultima) {
     while (lines.length && !lines[0]) lines.shift();
     while (lines.length && !lines.at(-1)) lines.pop();
     if (!lines.length) continue;
-    const m = lines.slice(0, 4).join(" ").match(mention);
+    const cited = lines.slice(0, 4).join(" ").match(mention);
+    // Sem citação, vale a faixa da config que começa na questão seguinte.
+    const next = block.before ?? (block.after && block.after.number + 1);
+    const faixa = !cited && faixas.find((f) => f.de === next);
+    const m = cited ?? (faixa && [null, faixa.de, faixa.ate]);
     // Sem citação depois das alternativas (crédito de figura): volta para a
     // própria questão; a revisão decide com dropLineHashes.
     if (!m && block.after) {
@@ -306,6 +329,17 @@ export function parseGabarito(text) {
   return answers;
 }
 
+// Gabarito em pares "1- C   2- D ..." (Cesgranrio), vários por linha.
+export function parseGabaritoPares(text) {
+  const answers = {};
+  for (const m of text.matchAll(
+    /(?:^|\s)(\d{1,3})\s*-\s*([A-E]|\*|X|Anulada)(?=\s|$)/gim,
+  ))
+    answers[Number(m[1])] = /^[A-E]$/.test(m[2]) ? m[2] : null;
+  if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
+  return answers;
+}
+
 // Gabarito em colunas lado a lado (UPE): em cada linha, número seguido de uma
 // ou duas respostas. Duas respostas = opção de língua estrangeira; a segunda
 // vai para a variante `segunda` ("20-es"). NULA/ANULADA = anulada.
@@ -349,6 +383,26 @@ const squash = (text) => text.normalize("NFC").replace(/\s+/g, "");
 export const containsRun = (haystack, needle) =>
   squash(haystack).includes(squash(needle));
 
+// Parágrafo que passa de uma coluna para a outra pode sair em dois lugares
+// do modo -raw (a outra coluna vem antes). Aceita no máximo `pieces` trechos
+// contíguos, cada um presente na página, cobrindo o texto inteiro na ordem.
+export function containsRuns(haystack, needle, pieces = 2) {
+  const h = squash(haystack);
+  let rest = squash(needle);
+  for (let k = 0; k < pieces && rest; k++) {
+    let lo = 0;
+    let hi = rest.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (h.includes(rest.slice(0, mid))) lo = mid;
+      else hi = mid - 1;
+    }
+    if (!lo) return false;
+    rest = rest.slice(lo);
+  }
+  return !rest;
+}
+
 export const ENCCEJA = {
   nome: "ENCCEJA",
   source: "inep-encceja",
@@ -378,6 +432,7 @@ export function rightsFor(ex, config, number, paragraphs) {
   if (ex.restricted)
     return {
       restricted: true,
+      owner: ex.banca,
       basis: "sem-licenca:decisao-do-autor",
       attribution: `${ex.banca}${ex.orgao ? ` / ${ex.orgao}` : ""}. ${ref}`,
       thirdPartyExcerpts,
@@ -419,7 +474,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   // tokens, ordem de leitura do caderno).
   // Hífen real no fim da linha: junta depois de tirar as linhas de figura, para
   // os hashes de dropLineHashes continuarem valendo.
-  const joined = joinHyphenated(lines.join("\n")).split("\n");
+  const joined = joinHyphenated(lines.join("\n"), config.hifenizacao).split(
+    "\n",
+  );
   const paired = pairBareLetters(joined, config.letters);
   let split;
   try {
@@ -627,12 +684,13 @@ export function bboxLines(xml, box) {
       const [x0, y0, x1, y1] = m.slice(1, 5).map(Number);
       if (!inside(x0, y0, x1, y1)) continue;
       if (!line) {
-        line = { words: [], top: y0, bottom: y1, blockStart };
+        line = { words: [], top: y0, bottom: y1, left: x0, blockStart };
         blockStart = false;
         lines.push(line);
       }
       line.words.push(unescape(m[5]).normalize("NFC"));
       line.top = Math.min(line.top, y0);
+      line.left = Math.min(line.left, x0);
       line.bottom = Math.max(line.bottom, y1);
     }
   }
@@ -651,13 +709,40 @@ export function bboxLines(xml, box) {
   const limit = Math.max(PARAGRAPH_GAP, 1.6 * typical + 1);
   // O vão de um bloco é medido até o fundo mais baixo já visto, para palavra
   // solta de linha justificada (bloco próprio, vão negativo) não contar.
+  // box.recuo (pontos): texto cujo parágrafo só é marcado pelo recuo da
+  // primeira linha (Cesgranrio). Linha que começa mais à direita que a
+  // anterior abre parágrafo; a primeira linha da faixa sem recuo continua o
+  // parágrafo da faixa anterior (`continua`).
+  // Com recuo, a faixa é uma coluna só: ordena as linhas de cima para baixo,
+  // porque o -bbox-layout pode trazer um bloco (crédito) antes do texto.
+  const recuo = box?.recuo;
+  if (recuo) {
+    lines.sort((a, b) => a.top - b.top || a.left - b.left);
+    // Linha justificada com espaços largos sai em pedaços de mesma altura:
+    // junta de novo, senão o pedaço da direita parece recuo de parágrafo.
+    for (let i = lines.length - 1; i > 0; i--)
+      if (Math.abs(lines[i].top - lines[i - 1].top) < 2) {
+        lines[i - 1].words.push(...lines[i].words);
+        lines[i - 1].bottom = Math.max(lines[i - 1].bottom, lines[i].bottom);
+        lines.splice(i, 1);
+      }
+  }
+  const minLeft = Math.min(...lines.map((l) => l.left));
   let lowest = null;
-  return lines.map((l) => {
+  const out = lines.map((l, i) => {
+    const indented = recuo && i > 0 && l.left - lines[i - 1].left > recuo;
     const breakBefore =
-      l.blockStart && lowest !== null && l.top - lowest > limit;
+      indented || (l.blockStart && lowest !== null && l.top - lowest > limit);
     lowest = Math.max(lowest ?? l.bottom, l.bottom);
     return { key: l.words.join(" "), breakBefore };
   });
+  // A ordem dos blocos no -bbox-layout nem sempre é a de leitura: a primeira
+  // linha é a mais alta.
+  if (recuo && lines.length) {
+    const first = lines.reduce((a, b) => (b.top < a.top ? b : a));
+    out.continua = !(first.left - minLeft > recuo);
+  }
+  return out;
 }
 
 // Insere linha em branco antes das linhas que abrem parágrafo. Só acrescenta
@@ -682,8 +767,38 @@ export function withParagraphBreaks(text, lines) {
 // Linha que termina em hífen real ("pronto-") recebe a primeira palavra da
 // linha seguinte, sem espaço ("pronto-socorro"). Só junta tokens; não troca
 // nem remove caractere.
-export function joinHyphenated(text) {
+//
+// hifenizacao "repete-hifen" (Cesgranrio): a quebra silábica usa hífen comum,
+// e o hífen real que cai no fim da linha é repetido no começo da seguinte
+// ("Começa-" / "-se"). Então hífen no fim seguido de linha com "-" é real (fica
+// um só); sem o "-" na seguinte é quebra silábica e sai. Linha em branco
+// inserida entre as duas (falso parágrafo) também sai.
+export function joinHyphenated(text, mode) {
   const lines = text.split("\n");
+  if (mode === "repete-hifen") {
+    for (let i = 0; i < lines.length - 1; i++) {
+      if (!/[\p{L}\p{N}]-$/u.test(lines[i].trimEnd())) continue;
+      let j = i + 1;
+      if (!lines[j].trim() && lines[j + 1]?.trimStart().startsWith("-")) j++;
+      const next = lines[j].trimStart();
+      if (!next) continue;
+      // Entre algarismos ("1808-" / "1873)") o hífen é do texto.
+      const real =
+        next.startsWith("-") ||
+        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next));
+      const [first, ...rest] = (
+        next.startsWith("-") ? next.slice(1) : next
+      ).split(/\s+/);
+      lines[i] = lines[i].trimEnd().slice(0, real ? undefined : -1) + first;
+      lines[j] = rest.join(" ");
+      // Linha consumida inteira sai (não vira parágrafo falso), e a linha
+      // juntada é conferida de novo: pode terminar em hífen outra vez.
+      if (!lines[j]) lines.splice(j, 1);
+      if (j > i + 1) lines.splice(i + 1, 1);
+      i--;
+    }
+    return lines.join("\n");
+  }
   for (let i = 0; i < lines.length - 1; i++) {
     if (!/[\p{L}\p{N}/.]-$/u.test(lines[i].trimEnd())) continue;
     const next = lines[i + 1].trimStart();
@@ -702,28 +817,36 @@ export function extractPages(file, config) {
   const pages = [];
   for (const [page, mode] of Object.entries(config.layout)) {
     const p = ["-f", page, "-l", page];
-    const boxes =
-      mode === "duas-colunas"
-        ? [
-            [0, columnSplit],
-            [columnSplit, width - columnSplit],
-          ]
-        : [[0, width]];
-    for (const [x, w] of boxes) {
-      const args = [...p, "-x", x, "-y", top, "-W", w, "-H", height].map(
-        String,
-      );
+    // Modo também pode ser a lista de faixas da página, { x, w, y?, h?,
+    // recuo? } (ex.: coluna que começa depois da numeração de parágrafos do
+    // texto-base, ou só o trecho de texto-base no alto da coluna).
+    const boxes = Array.isArray(mode)
+      ? mode
+      : (mode === "duas-colunas"
+          ? [
+              [0, columnSplit],
+              [columnSplit, width - columnSplit],
+            ]
+          : [[0, width]]
+        ).map(([x, w]) => ({ x, w }));
+    for (const b of boxes) {
+      const box = { y: top, h: height, ...b };
+      const args = [
+        ...p,
+        "-x",
+        box.x,
+        "-y",
+        box.y,
+        "-W",
+        box.w,
+        "-H",
+        box.h,
+      ].map(String);
+      const lines = bboxLines(pdftotext(file, ["-bbox-layout", ...args]), box);
       pages.push({
         page: Number(page),
-        text: withParagraphBreaks(
-          pdftotext(file, args),
-          bboxLines(pdftotext(file, ["-bbox-layout", ...args]), {
-            x,
-            y: top,
-            w,
-            h: height,
-          }),
-        ),
+        text: withParagraphBreaks(pdftotext(file, args), lines),
+        continua: Boolean(lines.continua),
       });
     }
   }
@@ -804,13 +927,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           : await download(config[key].url, config[key].sha256),
       );
     }
-    const gabaritoText = pdftotext(files.gabarito, ["-layout"]);
+    // gabarito.paginas: [de, ate] quando o PDF traz várias versões do
+    // caderno (Cesgranrio: uma página por "Gabarito N").
+    const [gde, gate] = config.gabarito.paginas ?? [];
+    const gabaritoText = pdftotext(files.gabarito, [
+      "-layout",
+      ...(gde ? ["-f", String(gde), "-l", String(gate ?? gde)] : []),
+    ]);
     const answers =
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)
         : config.gabarito.formato === "colunas"
           ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
-          : parseGabarito(gabaritoText);
+          : config.gabarito.formato === "pares"
+            ? parseGabaritoPares(gabaritoText)
+            : parseGabarito(gabaritoText);
     const raws = splitQuestions(
       extractPages(files.caderno, config),
       config.header ? new RegExp(config.header) : undefined,
@@ -821,6 +952,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         variantes: config.variantes,
         textoBase: config.textoBase && new RegExp(config.textoBase, "i"),
         ultimaLetra: config.textoBase && config.letters?.at(-1),
+        faixasTextoBase: config.faixasTextoBase,
       },
     );
     const expected = config.expectedNumbers;
@@ -859,22 +991,33 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // página inteira em modo -raw, sem recorte de coluna.
     for (const item of items) {
       if (item.status === "excluida") continue;
-      const page = pdftotext(files.caderno, [
-        "-raw",
-        "-f",
-        // Texto-base comum pode estar em página anterior à da questão.
-        String(item.provenance.textoBasePage ?? item.provenance.page),
-        "-l",
-        // Questão pode continuar na página seguinte.
-        String(item.provenance.page + 1),
-      ]);
+      const page = joinHyphenated(
+        pdftotext(files.caderno, [
+          "-raw",
+          "-f",
+          // Texto-base comum pode estar em página anterior à da questão.
+          String(item.provenance.textoBasePage ?? item.provenance.page),
+          "-l",
+          // Questão pode continuar na página seguinte.
+          String(item.provenance.page + 1),
+        ]).replace(
+          // Numeração de parágrafo na margem (linha só com dígitos) sai no
+          // meio do texto no modo -raw; a transcrição não a inclui.
+          config.numeracaoNaMargem ? /^\d{1,2}\n/gm : /(?!)/,
+          "",
+        ),
+        config.hifenizacao,
+      );
       const parts = [
         ...item.context.split("\n\n"),
         item.alternativesIntroduction,
         ...item.alternatives.map((a) => a.text),
       ];
       for (const part of parts)
-        if (!containsRun(page, part))
+        if (
+          !containsRun(page, part) &&
+          !(config.paragrafoEntreColunas && containsRuns(page, part))
+        )
           throw new Error(
             `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,
           );

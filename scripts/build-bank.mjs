@@ -23,6 +23,14 @@ export const RESTRICTED = new Set([
   "oab-fgv",
   "poscomp-sbc",
   "upe-ssa",
+  // Acervo amplo (docs/ROADMAP-ACERVO.md): PDFs oficiais conferidos.
+  "cebraspe-inss",
+  "cebraspe-prf",
+  "cebraspe-tse",
+  "cebraspe-stj",
+  "cesgranrio-bb",
+  "cesgranrio-caixa",
+  "cebraspe-pf",
 ]);
 
 export const ENEM_RIGHTS = {
