@@ -383,6 +383,26 @@ const squash = (text) => text.normalize("NFC").replace(/\s+/g, "");
 export const containsRun = (haystack, needle) =>
   squash(haystack).includes(squash(needle));
 
+// Parágrafo que passa de uma coluna para a outra pode sair em dois lugares
+// do modo -raw (a outra coluna vem antes). Aceita no máximo `pieces` trechos
+// contíguos, cada um presente na página, cobrindo o texto inteiro na ordem.
+export function containsRuns(haystack, needle, pieces = 2) {
+  const h = squash(haystack);
+  let rest = squash(needle);
+  for (let k = 0; k < pieces && rest; k++) {
+    let lo = 0;
+    let hi = rest.length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (h.includes(rest.slice(0, mid))) lo = mid;
+      else hi = mid - 1;
+    }
+    if (!lo) return false;
+    rest = rest.slice(lo);
+  }
+  return !rest;
+}
+
 export const ENCCEJA = {
   nome: "ENCCEJA",
   source: "inep-encceja",
@@ -696,7 +716,17 @@ export function bboxLines(xml, box) {
   // Com recuo, a faixa é uma coluna só: ordena as linhas de cima para baixo,
   // porque o -bbox-layout pode trazer um bloco (crédito) antes do texto.
   const recuo = box?.recuo;
-  if (recuo) lines.sort((a, b) => a.top - b.top);
+  if (recuo) {
+    lines.sort((a, b) => a.top - b.top || a.left - b.left);
+    // Linha justificada com espaços largos sai em pedaços de mesma altura:
+    // junta de novo, senão o pedaço da direita parece recuo de parágrafo.
+    for (let i = lines.length - 1; i > 0; i--)
+      if (Math.abs(lines[i].top - lines[i - 1].top) < 2) {
+        lines[i - 1].words.push(...lines[i].words);
+        lines[i - 1].bottom = Math.max(lines[i - 1].bottom, lines[i].bottom);
+        lines.splice(i, 1);
+      }
+  }
   const minLeft = Math.min(...lines.map((l) => l.left));
   let lowest = null;
   const out = lines.map((l, i) => {
@@ -752,8 +782,13 @@ export function joinHyphenated(text, mode) {
       if (!lines[j].trim() && lines[j + 1]?.trimStart().startsWith("-")) j++;
       const next = lines[j].trimStart();
       if (!next) continue;
-      const real = next.startsWith("-");
-      const [first, ...rest] = (real ? next.slice(1) : next).split(/\s+/);
+      // Entre algarismos ("1808-" / "1873)") o hífen é do texto.
+      const real =
+        next.startsWith("-") ||
+        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next));
+      const [first, ...rest] = (
+        next.startsWith("-") ? next.slice(1) : next
+      ).split(/\s+/);
       lines[i] = lines[i].trimEnd().slice(0, real ? undefined : -1) + first;
       lines[j] = rest.join(" ");
       // Linha consumida inteira sai (não vira parágrafo falso), e a linha
@@ -979,7 +1014,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         ...item.alternatives.map((a) => a.text),
       ];
       for (const part of parts)
-        if (!containsRun(page, part))
+        if (
+          !containsRun(page, part) &&
+          !(config.paragrafoEntreColunas && containsRuns(page, part))
+        )
           throw new Error(
             `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,
           );
