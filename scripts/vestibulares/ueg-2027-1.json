@@ -184,60 +184,217 @@
   },
   "questions": {
     "5": {
-      "figure": true,
-      "reviewedSha256": "9eeaa221840804e01fdeb4af78f814092558c9a84d7d84488b791a0e135ca96e"
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 24,
+          "y": 67.0,
+          "w": 551,
+          "h": 281.1
+        }
+      ],
+      "reviewedSha256": "3be2507ffbc421af5d8accba89af558327a1aa6639a8d32046e5ed982dbeb1af"
     },
     "11": {
-      "figure": true,
-      "reviewedSha256": "a3597ca74589ccf70e524395f2315b882c129f30b8e05d02c60fe42a9a4eb360"
+      "imageOnly": [
+        {
+          "page": 8,
+          "x": 24,
+          "y": 64.2,
+          "w": 551,
+          "h": 446.7
+        }
+      ],
+      "reviewedSha256": "1416351f8db24a890ce758dccdd36ea0cd01eefb98fd3eef4cd0bb1dad2a250c"
     },
     "13": {
-      "skip": "depende de figura (imagem ao lado do texto); a extração mistura legenda e texto"
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 24,
+          "y": 151.2,
+          "w": 551,
+          "h": 441.2
+        }
+      ],
+      "reviewedSha256": "71b80a665adb6a27c6538b2b12f2b7d5ad718b7f1f206bf0f5473523793fbbee"
     },
     "15": {
-      "figure": true,
-      "reviewedSha256": "2a196940866ffec91380aafab7b61157b5f7444d9d08873d28e08e39bf75702b"
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 24,
+          "y": 76.7,
+          "w": 551,
+          "h": 305.2
+        }
+      ],
+      "reviewedSha256": "8ec41034d61655029640e84db493a13a231b018e622bc9c18b57f393542ae0dc"
     },
     "18": {
-      "figure": true,
-      "reviewedSha256": "2d945782abb58aad5813c2dcd88a8fec58e426108be71f255639c8e9afe0fd2d"
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 24,
+          "y": 76.7,
+          "w": 551,
+          "h": 164.2
+        }
+      ],
+      "reviewedSha256": "b7222a9c951a6803c105f45439496c3013b208a9cde35960bc48f24657db4a88"
     },
     "22": {
-      "figure": true,
-      "reviewedSha256": "224e13a4f8b4471a04406b25aad46e9017a8afc6cdeef5f11c56b6f7b99644a6"
+      "imageOnly": [
+        {
+          "page": 12,
+          "x": 24,
+          "y": 64.2,
+          "w": 551,
+          "h": 437.6
+        }
+      ],
+      "reviewedSha256": "88fcb7beddfca3658c53d6ec9d3d141d9ec602da1c0f5703ee2932bb00977049"
     },
     "34": {
-      "figure": true,
-      "reviewedSha256": "36af9694ae82285d4ee4f10737da679f5f813b4b9e3b9cebd7d8bc82358fbf78"
+      "imageOnly": [
+        {
+          "page": 15,
+          "x": 24,
+          "y": 583.5,
+          "w": 551,
+          "h": 219.5
+        },
+        {
+          "page": 16,
+          "x": 24,
+          "y": 45,
+          "w": 551,
+          "h": 116.2
+        }
+      ],
+      "reviewedSha256": "c3fedc1c710fa2bf4ed9da629de60a0d7c144c3922bd1381b2e4dda434ee8aef"
     },
     "44": {
-      "figure": true,
-      "reviewedSha256": "580937f6b711a5d3b5203d6592ae9645fc7c2a3a718becf5ee9361a1863b3253"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 64.2,
+          "w": 551,
+          "h": 350.4
+        }
+      ],
+      "reviewedSha256": "26b8d9e575a53948074cb864f632acdf15a570941ceba0eb456bb7055a308ee2"
     },
     "45": {
-      "skip": "depende de figura (imagem ao lado do texto); a extração mistura legenda e texto"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 414.7,
+          "w": 551,
+          "h": 328.4
+        }
+      ],
+      "reviewedSha256": "b5cbdd5e66f32b3f3251e5779817e026b6e1b55087a22c4702de5ce7d7c3cd56"
     },
     "46": {
-      "figure": true,
-      "reviewedSha256": "ece166a3b1efb71d328791a1bbb5d187c8c624384829e084268d9f736234c423"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 64.2,
+          "w": 551,
+          "h": 374.6
+        }
+      ],
+      "reviewedSha256": "93a49005e79ff2b2a5b48450c71cfed6e6cfa7899dc5b3e754d05f87426a71f9"
     },
     "14": {
-      "skip": "funções trigonométricas e gráfico: a extração perde frações e a ordem dos termos"
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 24,
+          "y": 592.4,
+          "w": 551,
+          "h": 210.6
+        },
+        {
+          "page": 10,
+          "x": 24,
+          "y": 45,
+          "w": 551,
+          "h": 31.7
+        }
+      ],
+      "reviewedSha256": "ca77ce550b4991ce35608957cf7fe918d424b3e1fa349f8bcb0a66fedf985ae9"
     },
     "17": {
-      "skip": "figura no plano cartesiano com equações; a extração duplica e embaralha o enunciado"
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 24,
+          "y": 550.3,
+          "w": 551,
+          "h": 154.5
+        }
+      ],
+      "reviewedSha256": "9431235b6da6e0146973a70f200ab6002a7b7fa237ff71522c2ec6ec2f5cca99"
     },
     "20": {
-      "skip": "gráfico e expressões matemáticas que a extração não preserva"
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 24,
+          "y": 414.7,
+          "w": 551,
+          "h": 204.2
+        }
+      ],
+      "reviewedSha256": "1de23058be4b745a3dbd44b855920a6e0bb44aaf7753084190418c8e41f3e880"
     },
     "26": {
-      "skip": "figura geométrica; a extração duplica e embaralha o enunciado"
+      "imageOnly": [
+        {
+          "page": 13,
+          "x": 24,
+          "y": 236.1,
+          "w": 551,
+          "h": 154.3
+        }
+      ],
+      "reviewedSha256": "056cbe09cddf540c28140112162b43b97178aba85f42294948f20052436b240d"
     },
     "37": {
-      "skip": "notação de nuclídeo (índices) e configurações eletrônicas que a extração não preserva"
+      "imageOnly": [
+        {
+          "page": 16,
+          "x": 24,
+          "y": 547.9,
+          "w": 551,
+          "h": 149.8
+        }
+      ],
+      "reviewedSha256": "d79986eb5cd0900d8349a39157b4fa18af38840a8f685f12889b823bfdc22597"
     },
     "38": {
-      "skip": "fórmulas estruturais em imagem; a extração duplica o enunciado"
+      "imageOnly": [
+        {
+          "page": 16,
+          "x": 24,
+          "y": 697.7,
+          "w": 551,
+          "h": 105.3
+        },
+        {
+          "page": 17,
+          "x": 24,
+          "y": 45,
+          "w": 551,
+          "h": 158.9
+        }
+      ],
+      "reviewedSha256": "866ad0e24ede459286ea57cea892347556d4cece3c7d52e9d364e55d0d04337d"
     },
     "1-es": {
       "verse": true,
@@ -260,14 +417,47 @@
       "reviewedSha256": "9fc7e5d9cb40be4790cff9917fb5ef566babd68c33c014ee0c4828f7ae2ec008"
     },
     "2-en": {
-      "figure": true,
-      "reviewedSha256": "05325e0c1aafc63436216157582a1a246adbcb20cfd0f890564e71fa4761c4d9"
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 24,
+          "y": 180,
+          "w": 551,
+          "h": 620
+        },
+        {
+          "page": 5,
+          "x": 24,
+          "y": 225.6,
+          "w": 551,
+          "h": 170.8
+        }
+      ],
+      "reviewedSha256": "b1ba286636778ee05d7a0bae98bffadfb7657307eff01b327c8860283fa55b08"
     },
     "31": {
-      "skip": "tabela de resultados: a extração perde a estrutura e a coluna de estabilidade"
+      "imageOnly": [
+        {
+          "page": 14,
+          "x": 24,
+          "y": 368.6,
+          "w": 551,
+          "h": 223.7
+        }
+      ],
+      "reviewedSha256": "b5e31a00a3b4dab86b89676908a8171c6fb46d4f73d78e534fc97c97be564248"
     },
     "27": {
-      "skip": "notação científica: a extração perde os expoentes (10^24 vira 1024)"
+      "imageOnly": [
+        {
+          "page": 13,
+          "x": 24,
+          "y": 390.4,
+          "w": 551,
+          "h": 195.3
+        }
+      ],
+      "reviewedSha256": "98f975d0e222ec933407fc0d625fe54e975edd509f2b606b30f6c01543c45fdc"
     },
     "3-es": {
       "reviewedSha256": "503125adfeb03cb601967b89bbfe99b8f86a5308b343eccd7fc5a2875723231e"
