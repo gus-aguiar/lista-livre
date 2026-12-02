@@ -115,8 +115,30 @@
   },
   "questions": {
     "1": {
-      "figure": true,
-      "reviewedSha256": "699146d76f9b1e74aaeeb9b260bfc374cae7bf7ce89d39e9a076aecb17d7bf06"
+      "imageOnly": [
+        {
+          "page": 2,
+          "x": 24,
+          "y": 90,
+          "w": 538,
+          "h": 636
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 79
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 119,
+          "w": 538,
+          "h": 171
+        }
+      ],
+      "reviewedSha256": "72f0ec5906fcb235881c328906de9d0cbb5e89304c3beef7d4b15ec62f3085bd"
     },
     "2": {
       "reviewedSha256": "f2aa139a8b8086842bd1a0d9abfeb0a30949671d6f16061db91a60cbd8481f0a"
@@ -128,7 +150,44 @@
       "reviewedSha256": "8181a9557132c5730887bbabb65b154e0cab031c6d50f0f59779c9c781e19af0"
     },
     "5": {
-      "skip": "depende dos Textos 1 e 2; a faixa de texto-base só anexa um bloco"
+      "imageOnly": [
+        {
+          "page": 2,
+          "x": 24,
+          "y": 90,
+          "w": 538,
+          "h": 636
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 79
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 609,
+          "w": 538,
+          "h": 117
+        },
+        {
+          "page": 4,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 199
+        },
+        {
+          "page": 4,
+          "x": 24,
+          "y": 366,
+          "w": 538,
+          "h": 207
+        }
+      ],
+      "reviewedSha256": "3715fd2f15ef032e1eff5fcd0b08677cadacb2423bc28dee93a0ec1ca552396e"
     },
     "6": {
       "reviewedSha256": "722bdabd9e373c0761ac9e39027602ccf79fd43e45c15604a4354bd860afb011"
@@ -143,13 +202,38 @@
       "reviewedSha256": "75dcd45642f2aeeb569c2942e94c232cbc607006a35b7e6eca9521df9f4acfa2"
     },
     "10": {
-      "skip": "figura (legendas das imagens saem misturadas ao texto)"
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 24,
+          "y": 194,
+          "w": 538,
+          "h": 532
+        }
+      ],
+      "reviewedSha256": "a4d44ec87cc66d4f0998dd86604472ffbbd4b1fefeb422f22d7734acb7a2d133"
     },
     "11": {
       "reviewedSha256": "27fd8853382af728aa9f9644fb1ee06a06d998b18230a10c7df98c35ecb081b0"
     },
     "12": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": [
+        {
+          "page": 7,
+          "x": 24,
+          "y": 401,
+          "w": 538,
+          "h": 325
+        },
+        {
+          "page": 8,
+          "x": 24,
+          "y": 167,
+          "w": 538,
+          "h": 114
+        }
+      ],
+      "reviewedSha256": "88a38ec7c86ffb4a51961cc94412fce6a4fd59d7039e6decb8523e929d5814e2"
     },
     "13": {
       "reviewedSha256": "523d2c0fc243ecf20bd73a1d7dc641789ca749dbaa0d8c25620d8090b9f433ba"
@@ -164,7 +248,23 @@
       "reviewedSha256": "a22bf5274e159023efdda974b682a0e1b8c3c1b700b2c57a58e98612630be5d1"
     },
     "16": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 24,
+          "y": 222,
+          "w": 538,
+          "h": 504
+        },
+        {
+          "page": 10,
+          "x": 24,
+          "y": 415,
+          "w": 538,
+          "h": 311
+        }
+      ],
+      "reviewedSha256": "c4e26de3717acddde47b2e15bcc60890650ac9a8caae1140fda3a8742a6e4251"
     },
     "17": {
       "reviewedSha256": "6a249270d4deae4464d0e3b2ef8936b3c94702983b48be6c41388fe6922f64ad"
@@ -230,98 +330,313 @@
       "reviewedSha256": "b11ceeea774c0d104680a7f667d17037eb4ec50ff21b286268b0b86654ce059f"
     },
     "21": {
-      "skip": "os elementos destacados (sublinhados) e os ordinais sobrescritos não saem no texto do PDF"
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 24,
+          "y": 422.0,
+          "w": 538,
+          "h": 304.0
+        },
+        {
+          "page": 12,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 686
+        },
+        {
+          "page": 14,
+          "x": 24,
+          "y": 40.6,
+          "w": 538,
+          "h": 215.0
+        }
+      ],
+      "reviewedSha256": "5167970ad7488b09e06251adfd4a3404ca77b86b29c6f119828568153881a00f"
     },
     "21-es": {
       "reviewedSha256": "12b72e5836ff314cad368aa618677b6e64a4aba65d14d8b28db644f59af16387"
     },
     "22": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": [
+        {
+          "page": 14,
+          "x": 24,
+          "y": 369.6,
+          "w": 538,
+          "h": 180.5
+        },
+        {
+          "page": 14,
+          "x": 24,
+          "y": 550.1,
+          "w": 538,
+          "h": 175.9
+        }
+      ],
+      "reviewedSha256": "124901c555066867489a005a4ac698ee95c7cea228bf277ceff13fe68739dd34"
     },
     "22-es": {
-      "figure": true,
-      "reviewedSha256": "9b2af892ae9d08bf57bd32a83fecfc2ab3c5877a072483c007cb1aae6bceb9e8"
+      "imageOnly": [
+        {
+          "page": 17,
+          "x": 24,
+          "y": 149.9,
+          "w": 538,
+          "h": 343.9
+        },
+        {
+          "page": 17,
+          "x": 24,
+          "y": 493.8,
+          "w": 538,
+          "h": 96.6
+        }
+      ],
+      "reviewedSha256": "eda1c992a5952c89daf7df9e9fd7f8e229396a994524d3b0449f6c11259aac5e"
     },
     "23": {
-      "figure": true,
-      "reviewedSha256": "e798436555e6b0d765f17b9fd9aa5f427b223c474e84dc6e67557cf8efeb275c"
+      "imageOnly": [
+        {
+          "page": 15,
+          "x": 24,
+          "y": 40.6,
+          "w": 538,
+          "h": 181.7
+        },
+        {
+          "page": 15,
+          "x": 24,
+          "y": 222.4,
+          "w": 538,
+          "h": 180.4
+        }
+      ],
+      "reviewedSha256": "4428379efaf3f7a0653faa08fb546d8b21ee45ba20bc51fb97e96ec3356ef868"
     },
     "23-es": {
-      "figure": true,
-      "reviewedSha256": "6085112a98177818f1770fcc9111402c34a486b7a97cb57ac780e8f41724f324"
+      "imageOnly": [
+        {
+          "page": 17,
+          "x": 24,
+          "y": 149.9,
+          "w": 538,
+          "h": 343.9
+        },
+        {
+          "page": 17,
+          "x": 24,
+          "y": 590.4,
+          "w": 538,
+          "h": 135.6
+        }
+      ],
+      "reviewedSha256": "5e6e01b273cd9dede64e098374c9d2fce6c06861a865155818eef9feeb83d6fd"
     },
     "24": {
-      "figure": true,
-      "reviewedSha256": "ae0c59bed7a5bc9ae0a4c4343d4019755160dd478290d37cd656d0d3bd533964"
+      "imageOnly": [
+        {
+          "page": 18,
+          "x": 24,
+          "y": 91.3,
+          "w": 538,
+          "h": 517.5
+        }
+      ],
+      "reviewedSha256": "f9f904c7555ad525ff45da564638b065218f3ac8d74111a60f0d9cb1c646c0fe"
     },
     "25": {
       "reviewedSha256": "9dfa21b07f4330f440997163921e2430a71e5338ca5808345a19e9ca413e5c32"
     },
     "26": {
-      "figure": true,
-      "reviewedSha256": "c77a9b318ff31c9100aa1e727b6835e78e63a567d6b1d2fde5be1db5b5d189ee"
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 24,
+          "y": 150.7,
+          "w": 538,
+          "h": 481.1
+        }
+      ],
+      "reviewedSha256": "2e2e789e76c229847e0269ffa0510bf7c5ee49a0ea33ee6a8a00003b1f9764f0"
     },
     "27": {
       "reviewedSha256": "0e103ff3b97c84ab63b2a6ad18e5b20bacc0400cad636d7b4b63b916b90e12e5"
     },
     "28": {
-      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+      "imageOnly": [
+        {
+          "page": 20,
+          "x": 24,
+          "y": 138.1,
+          "w": 538,
+          "h": 340.1
+        }
+      ],
+      "reviewedSha256": "b973deee9ecee4d06a10a590f351c00579f719808f912f419fb013e6cd382614"
     },
     "29": {
       "reviewedSha256": "96cfa8feadf79732ca89ce955bb298a5071dc4e9f50224a863bc1d4e191d790f"
     },
     "30": {
-      "figure": true,
-      "reviewedSha256": "c994c8f992ac3e8655bc8623b3a59e0721c88bcf4df5264f3eeecef1c0c28c74"
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 24,
+          "y": 40.6,
+          "w": 538,
+          "h": 579.7
+        }
+      ],
+      "reviewedSha256": "61e8e629846cf0cf619e5292ddd5330c1b3789c6f6196d93cecb2fecd9a148fc"
     },
     "31": {
       "reviewedSha256": "e94f15bd5461bff9564c9c8fdc9c06a6478083ef4665dd268d1bdef1ea616735"
     },
     "32": {
-      "figure": true,
-      "reviewedSha256": "ba3ad8769fe07244c3f128a4276d49e700e9601c91cc469216af36c483194aec"
+      "imageOnly": [
+        {
+          "page": 22,
+          "x": 24,
+          "y": 151.7,
+          "w": 538,
+          "h": 391.7
+        }
+      ],
+      "reviewedSha256": "5f2d66a479bd730353274f42513ed27acf9097606ea47264c94de107c65b1190"
     },
     "33": {
       "reviewedSha256": "12a72a40b0064f36ddb238e6bdee9786089b3f9ae372b1d58841269af67a3529"
     },
     "34": {
-      "figure": true,
-      "reviewedSha256": "736fcfdcd63ef981d588d614bf89c0bc8b4afac639c85f698593d5878807d4ae"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 24,
+          "y": 53.2,
+          "w": 538,
+          "h": 493.0
+        }
+      ],
+      "reviewedSha256": "137d3c271b6d70ed11c164601fc00972e1e300edf57051a9c2557365aa218d71"
     },
     "35": {
-      "figure": true,
-      "reviewedSha256": "71cb88f96871cada691aeefd16b0be29bad3c86f796db119742b6f5f9fa51203"
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 24,
+          "y": 546.2,
+          "w": 538,
+          "h": 179.8
+        },
+        {
+          "page": 24,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 191.2
+        }
+      ],
+      "reviewedSha256": "806b559c90f919b76a8b8cd77ba58dfc004196405bd9a057fc82dfeeca64bf67"
     },
     "36": {
-      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+      "imageOnly": [
+        {
+          "page": 24,
+          "x": 24,
+          "y": 231.2,
+          "w": 538,
+          "h": 262.2
+        }
+      ],
+      "reviewedSha256": "8c2f5c12f8448f97d78afeaac7817d235d4e5972eaebde9377d38c5a1c16b6b0"
     },
     "37": {
       "reviewedSha256": "ee1014e8c48749ba39443c253f092c43028c237ab1c71b26de1f2692f2eddded"
     },
     "38": {
-      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 24,
+          "y": 53.2,
+          "w": 538,
+          "h": 264.6
+        }
+      ],
+      "reviewedSha256": "0a3339ca8ba759bcff11133ea9313f167c53fa85002bb547e3681607a4dcbefd"
     },
     "39": {
-      "figure": true,
-      "reviewedSha256": "1205fce4c0ade8bc12d7a0f8ae86a7550b044609cc75e8edc1aacff0567b458f"
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 24,
+          "y": 317.8,
+          "w": 538,
+          "h": 408.2
+        }
+      ],
+      "reviewedSha256": "c917360b3854ea074d340e9067b55dd06c39fc47c86365ed0069f29040e47e1c"
     },
     "40": {
-      "figure": true,
-      "reviewedSha256": "4430dc5a8519c3d1e0e385c1e5cab31b6e43e8d479a32b880ac1e60a55120712"
+      "imageOnly": [
+        {
+          "page": 26,
+          "x": 24,
+          "y": 40.6,
+          "w": 538,
+          "h": 452.0
+        }
+      ],
+      "reviewedSha256": "47b01a3cd637cac72102f216aff0f9fd07bb5d679a97b877abc432045e1b9b18"
     },
     "41": {
-      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+      "imageOnly": [
+        {
+          "page": 26,
+          "x": 24,
+          "y": 492.6,
+          "w": 538,
+          "h": 233.4
+        }
+      ],
+      "reviewedSha256": "2e3d7332ab237e8ba84900b1d08b6d11eff38dcebac5576bf3a4fb243af64a5d"
     },
     "42": {
       "verse": true,
       "reviewedSha256": "fb583bfecc59cca10a2657ac76619dcea7f90a5f816b2db632ac2f9371ec411d"
     },
     "43": {
-      "figure": true,
-      "reviewedSha256": "cb4fb9e9e54a506403a3dc849b66841db78ef9dd94efd19419da0df827e9c284"
+      "imageOnly": [
+        {
+          "page": 27,
+          "x": 24,
+          "y": 426.7,
+          "w": 538,
+          "h": 299.3
+        },
+        {
+          "page": 28,
+          "x": 24,
+          "y": 40,
+          "w": 538,
+          "h": 173.7
+        }
+      ],
+      "reviewedSha256": "73be6c6fcfd7efd4b929dd399d89a16c814955a289f3600cc1f578c622dec524"
     },
     "44": {
-      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+      "imageOnly": [
+        {
+          "page": 28,
+          "x": 24,
+          "y": 213.7,
+          "w": 538,
+          "h": 255.3
+        }
+      ],
+      "reviewedSha256": "2c9efe978fffd7998331ef3db2104558622a1fe5cacc2a34082dcb72d03734f1"
     },
     "45": {
       "verse": true,
