@@ -157,6 +157,34 @@ const names = {
   literatura: "Literatura",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
+// Certo/errado (Cebraspe) numera itens, não questões.
+const kind = (q) => (q.format === "certo-errado" ? "Item" : "Questão");
+
+// Menu de filtro por faceta (banca, órgão, cargo, assunto). Some quando não
+// há opção; mantém a opção escolhida mesmo se a contagem zerar.
+function Facet({ id, label, all, value, options = [], format, onChange }) {
+  if (!options.length && !value) return null;
+  return (
+    <select
+      id={"filter-" + id}
+      name={id}
+      aria-label={label}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    >
+      <option value="">{all}</option>
+      {value && !options.some((o) => o.id === value) && (
+        <option value={value}>{format ? format(value) : value}</option>
+      )}
+      {options.map((o) => (
+        <option key={o.id} value={o.id}>
+          {format ? format(o.id) : o.id} ({o.total})
+        </option>
+      ))}
+    </select>
+  );
+}
+
 const empty = () => ({
   title: "Minha lista de exercícios",
   teacher: "",
@@ -294,6 +322,10 @@ function App() {
     [year, setYear] = useState(""),
     [source, setSource] = useState(""),
     [level, setLevel] = useState(""),
+    [banca, setBanca] = useState(""),
+    [orgao, setOrgao] = useState(""),
+    [cargo, setCargo] = useState(""),
+    [assunto, setAssunto] = useState(""),
     [page, setPage] = useState(1),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -324,17 +356,19 @@ function App() {
     return () => html.classList.remove("preview-open");
   }, [preview]);
   useEffect(() => {
-    api(`/stats?${new URLSearchParams({ level, discipline, year })}`)
+    api(
+      `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto })}`,
+    )
       .then(setStats)
       .catch((e) => setError(e.message));
-  }, [level, discipline, year]);
+  }, [level, discipline, year, source, banca, orgao, cargo, assunto]);
   useEffect(() => {
     let active = true;
     setLoading(true);
     const t = setTimeout(
       () =>
         api(
-          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, page, limit: 12 })}`,
+          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, page, limit: 12 })}`,
         )
           .then((data) => {
             if (active) {
@@ -354,7 +388,18 @@ function App() {
       active = false;
       clearTimeout(t);
     };
-  }, [query, discipline, year, source, level, page]);
+  }, [
+    query,
+    discipline,
+    year,
+    source,
+    level,
+    banca,
+    orgao,
+    cargo,
+    assunto,
+    page,
+  ]);
   useEffect(() => {
     localStorage.setItem("lista-livre-draft", JSON.stringify(list));
   }, [list]);
@@ -475,7 +520,7 @@ function App() {
         questions: picked,
         answers,
         label: (q) =>
-          [exam(q), areaLabel(q), `Questão ${q.index}`]
+          [exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
             .filter(Boolean)
             .join(" · "),
         footer: printFooter(picked),
@@ -715,6 +760,52 @@ function App() {
                 </option>
               ))}
             </select>
+            <Facet
+              id="banca"
+              label="Filtrar por banca"
+              all="Todas as bancas"
+              value={banca}
+              options={stats.bancas}
+              onChange={(v) => {
+                setBanca(v);
+                setPage(1);
+              }}
+            />
+            <Facet
+              id="orgao"
+              label="Filtrar por órgão"
+              all="Todos os órgãos"
+              value={orgao}
+              options={stats.orgaos}
+              onChange={(v) => {
+                setOrgao(v);
+                setCargo("");
+                setPage(1);
+              }}
+            />
+            <Facet
+              id="cargo"
+              label="Filtrar por cargo"
+              all="Todos os cargos"
+              value={cargo}
+              options={stats.cargos}
+              onChange={(v) => {
+                setCargo(v);
+                setPage(1);
+              }}
+            />
+            <Facet
+              id="assunto"
+              label="Filtrar por assunto"
+              all="Todos os assuntos"
+              value={assunto}
+              options={stats.assuntos}
+              format={(id) => "#" + id}
+              onChange={(v) => {
+                setAssunto(v);
+                setPage(1);
+              }}
+            />
           </div>
           <div className="suggestions">
             <span>Explore conexões</span>
@@ -770,7 +861,7 @@ function App() {
                     <GripVertical size={19} className="grip" />
                   </div>
                   <div className="exam-meta">
-                    {exam(q)} <span>•</span> Questão {q.index}
+                    {exam(q)} <span>•</span> {kind(q)} {q.index}
                     {q.language && ` · ${q.language}`}
                   </div>
                   <button
@@ -827,6 +918,10 @@ function App() {
                   setYear("");
                   setSource("");
                   setLevel("");
+                  setBanca("");
+                  setOrgao("");
+                  setCargo("");
+                  setAssunto("");
                   setPage(1);
                 }}
               >
@@ -949,7 +1044,7 @@ function App() {
                         className="selected-title"
                         onClick={() => q && setModal(q)}
                       >
-                        {q ? `${exam(q)} · Questão ${q.index}` : id}
+                        {q ? `${exam(q)} · ${kind(q)} ${q.index}` : id}
                         {q && <Badges q={q} />}
                       </button>
                       <div className="reorder">
@@ -1068,7 +1163,7 @@ function App() {
                   {names[modal.discipline] || modal.discipline}
                 </div>
                 <h2>
-                  {exam(modal)} · Questão {modal.index}
+                  {exam(modal)} · {kind(modal)} {modal.index}
                 </h2>
                 <QuestionBody q={modal} answers={keyOpen} />
                 <details
@@ -1262,7 +1357,7 @@ function App() {
                 <h3>
                   {i + 1}.{" "}
                   <span>
-                    {[exam(q), areaLabel(q), `Questão ${q.index}`]
+                    {[exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
