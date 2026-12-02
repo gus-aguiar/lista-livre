@@ -1,0 +1,145 @@
+{
+  "idPrefix": "cebraspe-seduc-pi-2025-cg",
+  "edicao": 2026,
+  "aplicacao": "22/03/2026",
+  "nivel": "superior",
+  "cargo": "Professor da Educação Básica (todas as disciplinas)",
+  "exame": {
+    "nome": "SEDUC-PI",
+    "source": "cebraspe-seduc-pi",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria da Educação do Estado do Piauí (SEDUC-PI)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_PI_25_PROFESSOR/arquivos/36C1CD17BF9F56A1B988654F309FB56EAA9C3EFA41C9A24884E6229878D6D10A.pdf",
+    "sha256": "d1a08d4d3981bbfb00a1c632cdc24a0571700e3f8e4717cfe97b30cef5c344a6"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_PI_25_PROFESSOR/arquivos/F9C54529764A11CEE6FD384EC6A698CC8154B438409068B3F98A276322A82461.pdf",
+    "sha256": "16c4b829798da47c36406cc4bc30f34d99739c177167a4ad2804aa5ad3eca4fb",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 15],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEDUCPI\\S+>$",
+    "^CEBRASPE – SEDUC-PI – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 178,
+        "h": 632,
+        "recuo": 8,
+        "recuoAbsoluto": true
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 178,
+        "h": 632
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "a035f8ba8bdc18ace27f3cc755820811c6e44e2ddecb3b3b50cfb763991b395d"
+    },
+    "2": {
+      "reviewedSha256": "567756da9f85d63988ad30956b7c99718bac4fb5e6c09b2d575547cd30aa1a34"
+    },
+    "3": {
+      "reviewedSha256": "12567fc155bcb417deb2f45359c4e974832d097aee6a29188f36b0daafcd4002"
+    },
+    "4": {
+      "reviewedSha256": "0ff21494ff1d9882eb88489e8bcc710eb81513e63224c2b87f35a8543b76f71f"
+    },
+    "5": {
+      "reviewedSha256": "006ab975ee1c483be1920ada7e6a0faf30d8d973d6a8f17250308648cd719a0a"
+    },
+    "6": {
+      "reviewedSha256": "544f2af6d2f6a6fef0ef66604f7f375c13f67408c35be0e3dc744424c8571a87"
+    },
+    "7": {
+      "skip": "fórmula com expoentes (ax2, b2) que a extração do PDF achata"
+    },
+    "8": {
+      "reviewedSha256": "1993f62256de449a4167d61d51a7d35bb42859ae1415d43fb0f90d6a79966898"
+    },
+    "9": {
+      "reviewedSha256": "c8488cb37a3d1d00e8f1b84caef04429c8430cad56771629996001c1775263c5"
+    },
+    "10": {
+      "reviewedSha256": "c91b77169b81b24098c080bf05d089293176c7b0cad507764c2e3b68e83b584c"
+    },
+    "11": {
+      "reviewedSha256": "b3a3c8f61b6a0820a12febc04f9f2f2150ba52bec48db3c7c6ee6ac24aa8789d"
+    },
+    "12": {
+      "reviewedSha256": "71f6b7ee75d38203a3a69d4dfe9ba5e710abd9c2e6524459321f6f21d7b934c7"
+    },
+    "13": {
+      "reviewedSha256": "5aa9428458d7d3764c365f9548629bf557ff97d10b2183e16a707a5a4fc9fe21"
+    },
+    "14": {
+      "reviewedSha256": "29400a91dbf8d7bb9f726c610e177b03aa0c339b918be93b522890abbff98f97"
+    },
+    "15": {
+      "reviewedSha256": "b4a54989366d57108b5401bcb02cf665cc3fbabd5070a0dd835e2ed60acce319"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 3
+    },
+    {
+      "de": 4,
+      "ate": 6
+    }
+  ],
+  "trechosNaPagina": 3,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 6,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 7,
+      "ate": 8,
+      "discipline": "matematica"
+    },
+    {
+      "de": 9,
+      "ate": 10,
+      "discipline": "historia-e-geografia-do-piaui"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ]
+}

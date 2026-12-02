@@ -660,3 +660,65 @@ test("forDisplay: rodapé com * não vira lista; URL partida volta a ser uma", a
     "Ver https://x.org/a e depois",
   );
 });
+
+test("grade do Cebraspe A–E: casas 0/0 de preenchimento não viram questão", async () => {
+  const { parseGabaritoGrid } = await import("../scripts/import-encceja.mjs");
+  const text = [
+    "Questão   1   2   3   0   0",
+    "Gabarito  D   X   B   0   0",
+    "          0   0   0   0   0",
+    "          0   0   0   0   0",
+  ].join("\n");
+  assert.deepEqual(parseGabaritoGrid(text), { 1: "D", 2: null, 3: "B" });
+});
+
+test("blocoInicio fecha a questão e abre texto-base com a própria linha", async () => {
+  const { splitQuestions } = await import("../scripts/import-encceja.mjs");
+  const pages = [
+    {
+      page: 1,
+      text: [
+        "Questão 1",
+        "Enunciado um",
+        "A a",
+        "B b",
+        "Poema",
+        "verso um",
+        "Questão 2",
+        "Enunciado dois",
+        "A c",
+        "B d",
+      ].join("\n"),
+    },
+  ];
+  const raws = splitQuestions(pages, /^Questão (\d+)$/, {
+    textoBase: /questão (\d+)/i,
+    ultimaLetra: "B",
+    faixasTextoBase: [{ de: 2, ate: 2 }],
+    blocoInicio: [/^Poema$/],
+  });
+  assert.deepEqual(raws[0].lines, ["Enunciado um", "A a", "B b"]);
+  assert.deepEqual(raws[1].lines.slice(0, 2), ["Poema", "verso um"]);
+});
+
+test("recuoAbsoluto: parágrafo de uma linha seguido de outro recuado", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 20}" yMax="${y + 8}">${t}</word>`;
+  const xml = [
+    [68, 100, "— Oh!"],
+    [68, 112, "Estremeci"],
+    [48, 124, "às pressas."],
+  ]
+    .map(([x, y, t]) => `<block><line>${word(x, y, t)}</line></block>`)
+    .join("");
+  const box = { x: 0, y: 0, w: 300, h: 800, recuo: 8 };
+  assert.deepEqual(
+    bboxLines(xml, box).map((l) => l.breakBefore),
+    [false, false, false],
+  );
+  assert.deepEqual(
+    bboxLines(xml, { ...box, recuoAbsoluto: true }).map((l) => l.breakBefore),
+    [false, true, false],
+  );
+});
