@@ -1,0 +1,121 @@
+{
+  "idPrefix": "cebraspe-prf-2021-policial",
+  "edicao": 2021,
+  "cargo": "Policial Rodoviário Federal",
+  "exame": {
+    "nome": "PRF",
+    "source": "cebraspe-prf",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Rodoviária Federal (PRF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova objetiva, itens 9 a 120",
+    "url": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/578_PRF_001_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/GAB_DEFINITIVO_578_PRF_001_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5, 6],
+  "items": {
+    "first": 9,
+    "last": 120
+  },
+  "dropLines": [
+    "^\\S*578\\S*_01N\\d+",
+    "^CEBRASPE – PRF",
+    "^Espaço livre$",
+    "^-- ",
+    " --$",
+    "^BLOCO [IVX]+$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Foi modelado que o espalhamento",
+    "^Em uma operação da PRF, foram fiscalizados",
+    "^Um projétil foi lançado obliquamente",
+    "^Um projétil, de massa m",
+    "^Determinado\\s+órgão\\s+público",
+    "^Em uma abordagem durante blitz",
+    "^Durante uma abordagem em via pública"
+  ],
+  "questions": {
+    "43": {
+      "figure": true
+    },
+    "44": {
+      "figure": true
+    }
+  },
+  "faixas": [
+    {
+      "de": 9,
+      "ate": 26,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 27,
+      "ate": 32,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 33,
+      "ate": 39,
+      "discipline": "informatica"
+    },
+    {
+      "de": 40,
+      "ate": 44,
+      "discipline": "fisica"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 51,
+      "ate": 55,
+      "discipline": "geopolitica"
+    },
+    {
+      "de": 56,
+      "ate": 85,
+      "discipline": "legislacao-de-transito"
+    },
+    {
+      "de": 86,
+      "ate": 92,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 93,
+      "ate": 99,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 100,
+      "ate": 109,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 110,
+      "ate": 115,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 116,
+      "ate": 120,
+      "discipline": "direitos-humanos"
+    }
+  ]
+}
