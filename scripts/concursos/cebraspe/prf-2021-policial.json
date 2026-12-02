@@ -50,10 +50,46 @@
   ],
   "questions": {
     "43": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 44,
+            "w": 270,
+            "h": 217
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 261,
+            "w": 270,
+            "h": 48
+          }
+        ],
+        "reviewedSha256": "88d1b1c637a19500df7e33dba37ecf8735a0ceaef430ab2cde5fd083bf801d95"
+      }
     },
     "44": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 44,
+            "w": 270,
+            "h": 217
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 309,
+            "w": 270,
+            "h": 81
+          }
+        ],
+        "reviewedSha256": "5042706915718feb910429053c6631a11325e4b9d4b9f96a64765de9b57501ec"
+      }
     }
   },
   "faixas": [
