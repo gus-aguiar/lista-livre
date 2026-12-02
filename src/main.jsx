@@ -128,6 +128,7 @@ const names = {
   "direito-penal-e-processual-penal": "Direito penal e processual penal",
   estatistica: "Estatística",
   contabilidade: "Contabilidade",
+  arquivologia: "Arquivologia",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
