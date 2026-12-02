@@ -62,7 +62,7 @@ Fonte: a API pública `apis.cebraspe.org.br/cebraspe/eventos/<SIGLA>` lista cada
 | 19  | PRF 2021 (`PRF_21`)                                                                                                                    | 303 mil   |
 | 20  | PF administrativo 2025 (`PF_25_ADM`)                                                                                                   | 294 mil   |
 | 21  | PF 2025 (`PF_25`)                                                                                                                      | 219 mil   |
-| 22  | STJ 2024, TRT-10 2024, TCU 2025                                                                                                        | —         |
+| 22  | STJ 2024, TRT-10 2024 (cargo 14 feito), TCU 2025                                                                                       | —         |
 | 23  | Petrobras 2023 (`PETROBRAS_23_NTJ`: CB e Ênfase 8; `PETROBRAS_23_NM`: CB e Ênfase 7 feitos), Petrobras 2021, Dataprev 2023, IBAMA 2021 | —         |
 | 24  | Professores: SEE-PE 2022, SEDUC-PI 2025, Recife 2023                                                                                   | —         |
 | 25  | Polícias: PC-PB 2021, PM-AL 2021, PC-AL 2021                                                                                           | —         |

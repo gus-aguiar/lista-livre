@@ -1,0 +1,45 @@
+{
+  "idPrefix": "cebraspe-trt10-2024-tecnico-adm",
+  "edicao": 2024,
+  "cargo": "Técnico Judiciário – Área: Administrativa (cargo 14)",
+  "exame": {
+    "nome": "TRT 10ª Região",
+    "source": "cebraspe-trt10",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional do Trabalho da 10ª Região (TRT-10)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – cargo 14: Técnico Judiciário, Área Administrativa",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_014_01.pdf",
+    "sha256": "b8c810648eb81eb6a9c3ba8c853d78426107a10fa787369b36f4dfe0d48dd973"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/Gab_Definitivo_050_TRT10_014_01.pdf",
+    "sha256": "c2b987d50b4d335a4a8a1bef532d69192c596df08266e024a5252836a41ef3cf"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE – TRT 10ª REGIÃO – Edital: 2024",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$"
+  ],
+  "discipline": "conhecimentos-especificos",
+  "contextStarts": [],
+  "questions": {}
+}
