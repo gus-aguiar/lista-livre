@@ -557,3 +557,36 @@ test("recuo marca parágrafo e a coluna sem recuo continua a anterior", async ()
   assert.equal(b.continua, true);
   assert.equal(b[1].breakBefore, true);
 });
+
+test("hífen entre algarismos no fim da linha é do texto", async () => {
+  const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    joinHyphenated("Napoleão III (1808-\n1873), que", "repete-hifen"),
+    "Napoleão III (1808-1873),\nque",
+  );
+});
+
+test("recuo: pedaços de linha justificada na mesma altura viram uma linha", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + 20}" yMax="${y + 8}">${t}</word>`;
+  const xml = `<block><line>${word(48, 100, "can")}</line></block><block><line>${word(160, 100, "long-term,")}</line></block><block><line>${word(48, 112, "economic")}</line></block>`;
+  const out = bboxLines(xml, { x: 0, y: 0, w: 300, h: 800, recuo: 8 });
+  assert.deepEqual(
+    out.map((l) => [l.key, l.breakBefore]),
+    [
+      ["can long-term,", false],
+      ["economic", false],
+    ],
+  );
+});
+
+test("parágrafo entre colunas: até dois trechos contíguos da página", async () => {
+  const { containsRun, containsRuns } =
+    await import("../scripts/import-encceja.mjs");
+  const page = "coluna B começa aqui\n...\nfim da coluna A, primeiro";
+  const part = "fim da coluna A, primeiro coluna B começa aqui";
+  assert.equal(containsRun(page, part), false);
+  assert.equal(containsRuns(page, part), true);
+  assert.equal(containsRuns(page, "fim da coluna A, inventado"), false);
+});

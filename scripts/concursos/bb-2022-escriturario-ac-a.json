@@ -1,0 +1,399 @@
+{
+  "idPrefix": "bb-2022-escriturario-ac-a",
+  "edicao": 2023,
+  "aplicacao": "23/04/2023",
+  "nivel": "medio",
+  "cargo": "Escriturário - Agente Comercial",
+  "discipline": "conhecimentos-bancarios",
+  "exame": {
+    "nome": "Banco do Brasil 01/2022",
+    "source": "cesgranrio-bb",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Banco do Brasil",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Escriturário - Agente Comercial, Prova A, Gabarito 1",
+    "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/bb0122/provas/PROVA%20A%20-%20AGENTE%20COMERCIAL%20-%20GABARITO%201.pdf",
+    "sha256": "81c163b1d25d38bf7e11f5273b90a156efebee2e1390944fc6dc0fc5697afcec"
+  },
+  "gabarito": {
+    "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/bb0122/PROVA%20A%20-%20ESCRITUR%C3%81RIO%20-%20AGENTE%20COMERCIAL%20-%20Alterada%20em%2012%20maio%2023.pdf",
+    "sha256": "f07df455d759fd67b1123f9bef82a3e8c149e70315b9b145273ea5e0d7dff968",
+    "formato": "pares",
+    "paginas": [1, 1],
+    "preliminar": {
+      "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/bb0122/gabarito/GABARITO%20-%2023-04-2023%20-%20PROVA%20A%20-%20ESCRITUR%C3%81RIO%20-%20AGENTE%20COMERCIAL.pdf",
+      "sha256": "88a9b692ad61c119a39212b29ae4007079820eabe8c17b93af1c4fc99c1e1aa5"
+    },
+    "recursos": {
+      "url": "https://inscricao.cesgranrio.com.br/storage.ashx?file=pdf/bb0122/bb0122_resposta_recurso.pdf",
+      "sha256": "f5c24be59d05460046938b51d87b4302d33e275d30f70dd482192eba8039f40c",
+      "conclusao": "Escriturário – Agente Comercial, Prova A, Gabarito 1: questão 33 anulada; nenhuma outra alteração. O gabarito 'Alterada em 12/05/2023' difere do preliminar só na 33."
+    }
+  },
+  "expectedNumbers": [1, 70],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS BÁSICOS|CONHECIMENTOS ESPECÍFICOS|LÍNGUA PORTUGUESA|LÍNGUA INGLESA|MATEMÁTICA|ATUALIDADES|DO MERCADO FINANCEIRO|MATEMÁTICA FINANCEIRA|CONHECIMENTOS BANCÁRIOS|CONHECIMENTOS DE INFORMÁTICA|VENDAS E NEGOCIAÇÃO)$",
+  "ignorar": ["^(?:O|H|N|U|SC|A|R|C|S)$"],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    },
+    {
+      "de": 11,
+      "ate": 15
+    }
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 720,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "4": [
+      {
+        "x": 34,
+        "w": 264,
+        "y": 68,
+        "h": 717,
+        "recuo": 8
+      },
+      {
+        "x": 318,
+        "w": 277,
+        "y": 68,
+        "h": 500,
+        "recuo": 8
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 568,
+        "h": 217
+      }
+    ],
+    "5": "duas-colunas",
+    "6": [
+      {
+        "x": 0,
+        "w": 298
+      },
+      {
+        "x": 321,
+        "w": 274,
+        "y": 68,
+        "h": 717,
+        "recuo": 8
+      }
+    ],
+    "7": "duas-colunas",
+    "8": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 68,
+        "h": 38
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 330,
+        "h": 455
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 330,
+        "h": 455
+      }
+    ],
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "matematica"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "atualidades-do-mercado-financeiro"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "matematica-financeira"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "conhecimentos-bancarios"
+    },
+    {
+      "de": 41,
+      "ate": 55,
+      "discipline": "informatica"
+    },
+    {
+      "de": 56,
+      "ate": 70,
+      "discipline": "vendas-e-negociacao"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "d256df673f1fcfc9175dd162d6fd76b175c1acc520fac34941de0192e23fa840"
+    },
+    "2": {
+      "reviewedSha256": "d22a9482d04e13fa2f1eb53a6919e3deec85675649190534e01dc687829cfd1f"
+    },
+    "3": {
+      "reviewedSha256": "0528a967c6e209c291473b5edc8aa0198026ffae0a6ed28d71ea89b29c3a8a92"
+    },
+    "4": {
+      "reviewedSha256": "c0a478c5b9368ecb4fe28a99307316e4cd3f1bfa865ca5d937fdb4a31afcf411"
+    },
+    "5": {
+      "reviewedSha256": "c61b3d31025c57722483cb64a72b25af8a6d29670f3d9f5fb37d86a1964ff29b"
+    },
+    "6": {
+      "reviewedSha256": "d5c486da77d9b3b7b798bcb74e0b8d34e6d34131dc503de91bb056b1465d6f35"
+    },
+    "7": {
+      "reviewedSha256": "495f3d4c5ec6f99d32c59c09febba5f7c23f78551f3d59e67dc5d11841dafe0a"
+    },
+    "8": {
+      "reviewedSha256": "13f78f60c00417109407f5fddd85359d5bc8211b0fa7fb854975ee3a524a102b"
+    },
+    "9": {
+      "reviewedSha256": "43860eec9c08310102d23f673571cc9cd8b031e84544510e4ada8e06633d729d"
+    },
+    "10": {
+      "reviewedSha256": "a938cd0e63a9b9c9d515f02ba9768657fe00f240d1ccc0632d681a4c17a3a731"
+    },
+    "11": {
+      "reviewedSha256": "706e69ad549a001dccf7008265917c9df46ff2f313beeecd15503717c080b880"
+    },
+    "12": {
+      "reviewedSha256": "e6b8aa5e66e855488c85d2c89f272f2103bc9f4374e55c700ffedcb4c5b39767"
+    },
+    "13": {
+      "reviewedSha256": "7f47e7f4fdf5c923d7fae1ac2700b0e811599a9c217950ded881c05264b805d3"
+    },
+    "14": {
+      "reviewedSha256": "64c22f8088291aece831e53ab4c2d88f2120faa918eb26b6bfdf46bd8fe19cad"
+    },
+    "15": {
+      "reviewedSha256": "9ae5708f1aefd5776fb87282b35fbb15f056594e36b74076c33b216601e0667c"
+    },
+    "16": {
+      "reviewedSha256": "78d37bacd25406952a569eb8432776d787c0e2c6d50bdd30d6a9b2f0fe728c1c"
+    },
+    "17": {
+      "reviewedSha256": "eb4edafc8d6f2d28268660b8afd6fecd5857f321eeec614c7800832bffa1623a"
+    },
+    "18": {
+      "skip": "tabela (recortada fora da extração)"
+    },
+    "19": {
+      "skip": "fórmula matemática ou tabela: expoentes, frações, sinais ou células não saem fiéis no texto do PDF"
+    },
+    "20": {
+      "reviewedSha256": "9fc0c89435d0ebb14b7508e03eead71a56813964aa439987a5a3f10953f8c549"
+    },
+    "21": {
+      "reviewedSha256": "d35b4e764a89d0733922662263fdcd1d8134d8bd7aa12cb393167b92a7b24060"
+    },
+    "22": {
+      "reviewedSha256": "c959139c71318648c384923ccb1d9559d098cd345d5a0d2782665b870ce37d67"
+    },
+    "23": {
+      "reviewedSha256": "f1815b71812bfc3886ceccf8cac745e13041b1ab9e600765ea62384536e1756e"
+    },
+    "24": {
+      "reviewedSha256": "acf57975a4cbe3b28030f22b4ea70e225041db3d37a3a711bc62699a512e8245"
+    },
+    "25": {
+      "reviewedSha256": "0de8cdc2ec7f5907a15bf7379a7dbfd91e2a966b33e3c02e2b739d60a7934162"
+    },
+    "26": {
+      "reviewedSha256": "75524c1343cda8be2a8734daa6632df813ab0985c4ce49acbd32dc7887195023"
+    },
+    "27": {
+      "skip": "fórmula matemática ou tabela: expoentes, frações, sinais ou células não saem fiéis no texto do PDF"
+    },
+    "28": {
+      "dropLineHashes": [
+        "94b7d85602bbf624",
+        "aa491021ddece48c",
+        "f713681826b2251e"
+      ],
+      "reviewedSha256": "da6ff8ad88a228348118709dd5a6a52a79b6aac8a1c92b1ec74bbbf3ce4068d1"
+    },
+    "29": {
+      "reviewedSha256": "a9de01f7846fb1015b26830df34e6a9f62f84a556ac3907f03a9874c4871f67c"
+    },
+    "30": {
+      "reviewedSha256": "c9438403940ef49f8a90b94b6a066d69d44698585cf99668e61ad17e728d1fd8"
+    },
+    "31": {
+      "reviewedSha256": "fd5d75c04fb273bfd639295b6f7f98c44f22f0116dab2cc2221916b27bb402c2"
+    },
+    "32": {
+      "reviewedSha256": "5f72761458a8984ea50bf613ccb45ea7f158e8eccd817d9796e2eccd853ea87e"
+    },
+    "33": {
+      "reviewedSha256": "7b1ebed1492bc8a07bc5125b5f216f723b592a1904e29fe3b8fd884432c249cf"
+    },
+    "34": {
+      "reviewedSha256": "30fbf4c954823eb9793f8cbb2f541c009c9e3e9d522f56476a72855cf484eec3"
+    },
+    "35": {
+      "reviewedSha256": "c34ae7bcfa6bdcd9ffdfdfd05c8439d732a25d55c60571d462c0a2efed2b1d7a"
+    },
+    "36": {
+      "reviewedSha256": "1bfb004aa4aae51755eaf5950ac83f44a3eb9d39af135e08850cb13c417a79e4"
+    },
+    "37": {
+      "reviewedSha256": "fed2b835db2bd90771cbc99d10e369bf31a86d34b4c861e4ea9c63964066b24f"
+    },
+    "38": {
+      "reviewedSha256": "cdc22af6a70067f49affe14ea893343029cf8c82cdb9c876261b921b97f722f7"
+    },
+    "39": {
+      "reviewedSha256": "c355bbb3df18fb2e27731ac39438f3d378b6f343479a9fc19ee0c754fb606c9c"
+    },
+    "40": {
+      "reviewedSha256": "9d133eaec5b5d5a66808d2eeb68857d2e123c6140e09c3c8b28bf9666ae9081b"
+    },
+    "41": {
+      "figures": [
+        {
+          "page": 13,
+          "x": 86,
+          "y": 150,
+          "w": 140,
+          "h": 134
+        }
+      ],
+      "reviewedSha256": "2ba6712996e32198aa2ad69f82b6e28c219297f86c3c6ebba446d9211135a0d7"
+    },
+    "42": {
+      "reviewedSha256": "b288058643ab28f55bf3d08451ab698fdf958374083489ffedb9f87d9f8f7300"
+    },
+    "43": {
+      "reviewedSha256": "ed5c8c6383ce3376c98d89838fdb0ab7553f6b3b1fcc2797d1ff4b61bc2b4362"
+    },
+    "44": {
+      "reviewedSha256": "8e3fb06f0e2f62f57a33c5580b3101057dcdbaf5feebc9efd3862f467e7e0d7b"
+    },
+    "45": {
+      "reviewedSha256": "911481107cb205f90d58fc73b420e63fab4db5f188f8f9167055f34dd71d0690"
+    },
+    "46": {
+      "reviewedSha256": "3d8c296d284dacef50215668c14ddf98dde4ee293d97f453125529306040233c"
+    },
+    "47": {
+      "reviewedSha256": "0e9bf7d8f53b7b7faf1d63c5c7fd20ab3896b88773606e5baeef27e19633fdc3"
+    },
+    "48": {
+      "reviewedSha256": "a417a342927ab3ab1c994a8b6ee8003c5fa1b56abef3e05f542cfa805274f051"
+    },
+    "49": {
+      "reviewedSha256": "dfe9564d5ff37e49e077ec2a5daeaf001f4bc30d71304686170d12cd2f2fa4f1"
+    },
+    "50": {
+      "reviewedSha256": "dcfb8a13cabea75b335a0c3c05e68a7feafcde914dc683fb8f376b0f8b941688"
+    },
+    "51": {
+      "reviewedSha256": "e8f0f060b5cafd16c4bb27adfdcb15ca2c870bc8d30c86f4471ea5385cf0a58d"
+    },
+    "52": {
+      "reviewedSha256": "10ed8b2b70a4042d5cca745b540c836192418e3db3025a846981429c008ca325"
+    },
+    "53": {
+      "reviewedSha256": "681cc57bd21d754dea8c84d86a07d14a78bf639e744798d1c4d3155fabc0701d"
+    },
+    "54": {
+      "reviewedSha256": "617f4de21329da11631674c6822309256059c9d1826e8e2d791c31f28eb1b491"
+    },
+    "55": {
+      "reviewedSha256": "1e9e3f0a5d869c3be3da4cd7f9073e10cf4984f46294d01ad723f549b4731b10"
+    },
+    "56": {
+      "reviewedSha256": "7f5bb7d4ea39787be47e7886acb373eb272068f064e749815f8e566b267e1d69"
+    },
+    "57": {
+      "reviewedSha256": "ad65983e0bb19b08f8b3353219211e2f86ee4b3dbefc96ed8e1f0531ef4499dd"
+    },
+    "58": {
+      "reviewedSha256": "7e0d96a74d46e93916706c1e2caaf0a9f65222d08d1dc453583815e480b84a83"
+    },
+    "59": {
+      "reviewedSha256": "64a9c3e329cdbf534355fb7cd8a87dc43d574fe4e7ea44ac9f0ea0fbff55160b"
+    },
+    "60": {
+      "skip": "tabela: células não saem como tabela no texto do PDF"
+    },
+    "61": {
+      "reviewedSha256": "a50c6a75370f9022ef2c4a7a9f4a08599a2fcff097b3dc46d6051b053e24286a"
+    },
+    "62": {
+      "reviewedSha256": "59b5c104c91aa7681674373bde857f87dbd455c27bc55bda4ba743bc6fd3e44a"
+    },
+    "63": {
+      "reviewedSha256": "89ce9eae2cda7ac4175c27a3eb726a701760d306129069bb2cbad0eedade1ab5"
+    },
+    "64": {
+      "reviewedSha256": "b46df45a0106a21120a937c21ecf3d28b46d0c7b57d8a2d35c19bca733eb22a0"
+    },
+    "65": {
+      "reviewedSha256": "fb29c9331abd2ff13512bf03ef524a818830550eba3076994c5009463d2c5d94"
+    },
+    "66": {
+      "reviewedSha256": "3e416c2ba3434b5851b6aafa37539cef0bf2710de050668969d7bf29182e5361"
+    },
+    "67": {
+      "reviewedSha256": "12115bee29c9bf7129681b0c7f730322321f783d98e890ecb87ac5fdbf8dee9d"
+    },
+    "68": {
+      "reviewedSha256": "b4d97e985d5368b6c2277ada524ee4893d47e40cc37cb3f0901ab618f4cd76c5"
+    },
+    "69": {
+      "reviewedSha256": "13283e28353760076e73db5ae54a88138981a4e6e80ca77c10e35d9c207d744a"
+    },
+    "70": {
+      "reviewedSha256": "4d1e7c1bbd58ed244dbc08108252a3410efb99818573223f4175ad03815b921e"
+    }
+  },
+  "paragrafoEntreColunas": true
+}
