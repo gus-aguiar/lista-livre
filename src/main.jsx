@@ -91,6 +91,7 @@ const sourceNames = {
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
   "cebraspe-pc-pb": "PC-PB (Cebraspe)",
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
+  "cebraspe-pc-al": "PC-AL (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",

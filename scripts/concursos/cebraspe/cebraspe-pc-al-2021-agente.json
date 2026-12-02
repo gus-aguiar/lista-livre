@@ -1,0 +1,91 @@
+{
+  "idPrefix": "cebraspe-pc-al-2021-agente",
+  "edicao": 2021,
+  "cargo": "Agente de Polícia (cargo 1)",
+  "exame": {
+    "nome": "PC-AL",
+    "source": "cebraspe-pc-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Alagoas (PC-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova objetiva – Cargo 1: Agente de Polícia",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_21/arquivos/MATRIZ_600_PCAL_001.PDF",
+    "sha256": "a38569539d1f870257043415dc8126aa0d540ef514ff61edb138f7a39f7c9a49"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_21/arquivos/GAB_DEFINITIVO_MATRIZ_600_PCAL_CG1_00.PDF",
+    "sha256": "34b18a82c1e50dfe86838676cffe116d27a04a626f8c430e3f875b370107c251"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4, 5, 6, 7],
+  "items": {
+    "first": 1,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| PC/AL – Edital: 2021",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$",
+    "^CONHECIMENTOS GERAIS$",
+    "^CONHECIMENTOS ESPECÍFICOS$",
+    "^!FimDoTexto!$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^A manhã desta segunda-feira foi diferente para boa parte$",
+    "^Tudo o que vem do povo tem uma lógica, uma razão, uma$",
+    "^A Polícia Civil do Estado de Alagoas verificou a$",
+    "^Em janeiro de 2021, Lucas, com 20 anos de idade e nítida$",
+    "^A autoridade policial instaurou inquérito policial em$"
+  ],
+  "questions": {},
+  "pageTop": {
+    "2": 180
+  },
+  "gabaritosExtras": [
+    {
+      "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_21/arquivos/GAB_DEFINITIVO_MATRIZ_600_PCAL_001_00.PDF",
+      "sha256": "a39549747b30e8b742f9997528173ab990e40214a87689ff5f010f910a543e19"
+    }
+  ],
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "etica"
+    },
+    {
+      "de": 31,
+      "ate": 42,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "informatica"
+    },
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "direito"
+    }
+  ]
+}
