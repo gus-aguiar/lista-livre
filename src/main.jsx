@@ -129,6 +129,16 @@ const names = {
   estatistica: "Estatística",
   contabilidade: "Contabilidade",
   arquivologia: "Arquivologia",
+  biologia: "Biologia",
+  quimica: "Química",
+  "direito-civil": "Direito civil",
+  "direito-processual-civil": "Direito processual civil",
+  "direito-empresarial": "Direito empresarial",
+  "direito-internacional": "Direito internacional",
+  "direito-processual-penal": "Direito processual penal",
+  criminologia: "Criminologia",
+  "direito-financeiro": "Direito financeiro",
+  "direito-tributario": "Direito tributário",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
