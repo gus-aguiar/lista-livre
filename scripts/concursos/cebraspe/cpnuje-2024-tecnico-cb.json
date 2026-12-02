@@ -1,0 +1,59 @@
+{
+  "idPrefix": "cebraspe-cpnuje-2024-tecnico-cb",
+  "edicao": 2024,
+  "cargo": "Técnico Judiciário (cargos 20 e 21)",
+  "exame": {
+    "nome": "CNU da Justiça Eleitoral",
+    "source": "cebraspe-tse",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Superior Eleitoral e TREs",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos, cargos 20 e 21",
+    "url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/988_CPNUJE_CB4_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/CPNUJE_24/arquivos/GAB_DEFINITIVO_988_CPNUJE_CB4_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^\\S*988\\S*_01N\\d+",
+    "^CEBRASPE – CPNUJE",
+    "^Espaço livre$",
+    "^-- ",
+    " --$",
+    "^FimDoTexto$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": ["^Quando eu cheguei à seção onde tinha de votar"],
+  "questions": {},
+  "pageTop": {
+    "1": 185
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 25,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 26,
+      "ate": 50,
+      "discipline": "direito-administrativo"
+    }
+  ]
+}
