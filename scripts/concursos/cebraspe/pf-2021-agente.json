@@ -54,67 +54,466 @@
   ],
   "questions": {
     "37": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 598.1,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-37",
+        "reviewedSha256": "bf45bfa474ea1d25cff2e0127fe861d0ae16a8a1b4bbb944e3b44a4243cd3746"
+      }
     },
     "38": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 614.9,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-38",
+        "reviewedSha256": "8a5f624b42769113aef6b7b990efb5283af3f5490751a9f03c9005dc3fad0129"
+      }
     },
     "39": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 631.6,
+            "w": 270,
+            "h": 21.3
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-39",
+        "reviewedSha256": "186d8061eb0cc9966bfd0e213fe0bfa8c0f2b4f306dc051777cd79f64694dd6e"
+      }
     },
     "40": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 652.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 756.6,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-40",
+        "reviewedSha256": "5d87c0e3af0597fb632d9f0f9df2ab85f0d6d24e0b4f2860ab001499d84eac53"
+      }
     },
     "41": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 652.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 773.3,
+            "w": 270,
+            "h": 19.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-41",
+        "reviewedSha256": "46dab19ad1bae2044db9c3247e2c599326f651c10ec899ba195bac302a87233f"
+      }
     },
     "42": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 652.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 793.1,
+            "w": 270,
+            "h": 25.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-42",
+        "reviewedSha256": "f2e5dc045db41ad3a06606a691def93242d7da7b4d36cc99d4b688a90af479c1"
+      }
     },
     "43": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 166.1
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 213.1,
+            "w": 270,
+            "h": 33.4
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-43",
+        "reviewedSha256": "64c26a5213665f509d75f846abf4d83c15414ca572d4f2f022816463b4c82b5f"
+      }
     },
     "44": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 166.1
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 246.5,
+            "w": 270,
+            "h": 33.2
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-44",
+        "reviewedSha256": "cfb51bb8b3b5d55de940e2368d2ea97becee5236d9598fabc200823ad1350715"
+      }
     },
     "45": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 166.1
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 279.7,
+            "w": 270,
+            "h": 38.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-45",
+        "reviewedSha256": "3b0409e8649362650f5b97794a0ac9fd0a31cea4e5f6e0d99d9aa5c901847a3f"
+      }
     },
     "46": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 318.3,
+            "w": 270,
+            "h": 316.2
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 634.5,
+            "w": 270,
+            "h": 17.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-46",
+        "reviewedSha256": "7cec713ab995e0c7594503dcaa6abe61fa171c35a6ad034e89d1e534549a1aff"
+      }
     },
     "47": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 318.3,
+            "w": 270,
+            "h": 316.2
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 652.5,
+            "w": 270,
+            "h": 112.3
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-47",
+        "reviewedSha256": "129b67b489744617637b307d23024bd77b7ffc8c74d7e712f97799e77da7f840"
+      }
     },
     "48": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 318.3,
+            "w": 270,
+            "h": 316.2
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 764.7,
+            "w": 270,
+            "h": 54.3
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-48",
+        "reviewedSha256": "d280e88c3e42cccb77e2cf9226c03e95310521b17d738d511e09f41213d666ac"
+      }
     },
     "58": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 24,
+            "y": 768.8,
+            "w": 270,
+            "h": 26.2
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-58",
+        "reviewedSha256": "11265a9fd951dc01eaa77c37ce1409c5d11fb8e854318005cfeb08ac9c443fcc"
+      }
     },
     "59": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 24,
+            "y": 795.0,
+            "w": 270,
+            "h": 24.0
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-59",
+        "reviewedSha256": "e0aa29456c573e1609ccaf3bcae88ab3fca71c52799f5cb798e32c41d85f8392"
+      }
     },
     "60": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 299,
+            "y": 46.2,
+            "w": 272,
+            "h": 76.2
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-60",
+        "reviewedSha256": "34ad11f25765c225bb36a048bb1e5a44dc400193ce38c7739ff37e075a5b263f"
+      }
     },
     "84": {
-      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 598.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 629.3,
+            "w": 270,
+            "h": 63.1
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-84",
+        "reviewedSha256": "999d09a149a5a99ff3dbe02d5e07e02970d9de238233abe23cd0051b283dd6bb"
+      }
     },
     "85": {
-      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 598.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 692.4,
+            "w": 270,
+            "h": 126.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-85",
+        "reviewedSha256": "b12e6ef944dfd78cbb671283998aacc12b81f26253a55c4c4033604001d0e10f"
+      }
     },
     "63": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 71.7,
+            "w": 270,
+            "h": 15.5
+          },
+          {
+            "page": 7,
+            "x": 24,
+            "y": 188.5,
+            "w": 270,
+            "h": 67.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-63",
+        "reviewedSha256": "8b9abde6b0b7d7d7444436914a5ed2f0ef98d40c6408a8de0b8db9ae93e2021a"
+      }
     },
     "65": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 71.7,
+            "w": 270,
+            "h": 15.5
+          },
+          {
+            "page": 7,
+            "x": 24,
+            "y": 306.9,
+            "w": 270,
+            "h": 202.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-65",
+        "reviewedSha256": "a1a21b7c7da623ccd5630ee56132767980eb9dcdce07bfa9be4cbe724da12ea5"
+      }
     },
     "77": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 236.1
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 283.1,
+            "w": 270,
+            "h": 41.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-77",
+        "reviewedSha256": "ead42a7d11c46a007c7f6518c215f8f7ad357e92f77d8396af8fe5b044193262"
+      }
     },
     "78": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 236.1
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 325.1,
+            "w": 270,
+            "h": 33.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-78",
+        "reviewedSha256": "503b6f60a04eee1ced05a7efbf61cedf3f0932ab1f2671cbf1c915c7c58c54f0"
+      }
     }
   },
   "faixas": [

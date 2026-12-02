@@ -157,3 +157,22 @@ test("/media/restritas/<fonte> só com a fonte habilitada", async (t) => {
     200,
   );
 });
+
+test("dedupeKey: o mesmo item recortado em cadernos diferentes conta uma vez", async () => {
+  const { dedupeByText } = await import("../scripts/build-bank.mjs");
+  const q = (id, sha, key) => ({
+    id,
+    source: "s",
+    year: 2021,
+    provenance: { textSha256: sha, ...(key && { dedupeKey: key }) },
+  });
+  const out = dedupeByText([
+    q("a-37", "png1", "imagem:k37"),
+    q("b-37", "png2", "imagem:k37"),
+    q("c-38", "png3"),
+  ]);
+  assert.deepEqual(
+    out.map((x) => x.id),
+    ["a-37", "c-38"],
+  );
+});

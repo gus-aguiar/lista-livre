@@ -49,76 +49,529 @@
   ],
   "questions": {
     "37": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 100.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 595.1,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-37",
+        "reviewedSha256": "fe2610126b5a5a5ee299463cc4b45a2d0a84b8fc8366a0f9d6ff94221828f17e"
+      }
     },
     "38": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 100.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 611.9,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-38",
+        "reviewedSha256": "9fef63191771601f117b81f5eaa0d239a170e412fb006079e1829967882bb998"
+      }
     },
     "39": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 494.5,
+            "w": 270,
+            "h": 100.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 628.6,
+            "w": 270,
+            "h": 21.3
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-39",
+        "reviewedSha256": "0d13da87dad2520f396b481d08ecf4bfea764d697cd05e44d29cdcfd08ae810e"
+      }
     },
     "40": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 649.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 753.6,
+            "w": 270,
+            "h": 16.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-40",
+        "reviewedSha256": "e4b7bd78e39d4fe8a868835cda8bdf19d0359edce0356f502e70628a98f739bf"
+      }
     },
     "41": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 649.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 770.3,
+            "w": 270,
+            "h": 19.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-41",
+        "reviewedSha256": "f8a7b93c1f6b34edf95a2faf99a7d824147c5fd62ff44b307237c5fed77553c8"
+      }
     },
     "42": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 649.9,
+            "w": 270,
+            "h": 103.7
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 790.1,
+            "w": 270,
+            "h": 28.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-42",
+        "reviewedSha256": "7c6378efcc0a0004a697a3b00ef3c98c999500bcc32d8ec6bd5ee67639a1d6ec"
+      }
     },
     "43": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 168.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 215.5,
+            "w": 270,
+            "h": 33.1
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-43",
+        "reviewedSha256": "fa50db511a994f7d65b8c370c3bff7d4714b3d3d17f91b0cc44ebc4d92ea2b43"
+      }
     },
     "44": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 168.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 248.6,
+            "w": 270,
+            "h": 33.0
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-44",
+        "reviewedSha256": "c4b329f39642e4742220bbb3e54214406d29c3d4db759106d23149ca5b38bcab"
+      }
     },
     "45": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 168.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 281.6,
+            "w": 270,
+            "h": 38.5
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-45",
+        "reviewedSha256": "61a410e887f6e3363fd8eb7b5d2e99ff30947d539da2085009583d7a45128b7d"
+      }
     },
     "46": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 320.1,
+            "w": 270,
+            "h": 314.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 634.6,
+            "w": 270,
+            "h": 17.8
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-46",
+        "reviewedSha256": "f61478bf707473eae9382d07ef413154dc8d9120db4f7fce347a3448ff422d97"
+      }
     },
     "47": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 320.1,
+            "w": 270,
+            "h": 314.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 652.4,
+            "w": 270,
+            "h": 111.5
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-47",
+        "reviewedSha256": "be711fc7ae2f83e1d02c28a7e46e2f8ba605043b586637050db07ed48ffbb58d"
+      }
     },
     "48": {
-      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 320.1,
+            "w": 270,
+            "h": 314.5
+          },
+          {
+            "page": 5,
+            "x": 24,
+            "y": 764.0,
+            "w": 270,
+            "h": 55.0
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-48",
+        "reviewedSha256": "bb1676856f5a576b60327cd5d0e5d67aa8f71128b261e3de07453879f52d1137"
+      }
     },
     "58": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 24,
+            "y": 768.8,
+            "w": 270,
+            "h": 26.2
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-58",
+        "reviewedSha256": "11265a9fd951dc01eaa77c37ce1409c5d11fb8e854318005cfeb08ac9c443fcc"
+      }
     },
     "59": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 24,
+            "y": 795.0,
+            "w": 270,
+            "h": 24.0
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-59",
+        "reviewedSha256": "e0aa29456c573e1609ccaf3bcae88ab3fca71c52799f5cb798e32c41d85f8392"
+      }
     },
     "60": {
-      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 606.0,
+            "w": 270,
+            "h": 162.8
+          },
+          {
+            "page": 6,
+            "x": 299,
+            "y": 46.2,
+            "w": 272,
+            "h": 76.2
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-60",
+        "reviewedSha256": "34ad11f25765c225bb36a048bb1e5a44dc400193ce38c7739ff37e075a5b263f"
+      }
     },
     "84": {
-      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 595.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 626.3,
+            "w": 270,
+            "h": 63.1
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-84",
+        "reviewedSha256": "9e177df5d42b2193d07b75f29f2c64ba11b4d7e1b6d28df850f62cc74dae4894"
+      }
     },
     "85": {
-      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 595.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 689.4,
+            "w": 270,
+            "h": 129.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-85",
+        "reviewedSha256": "ac2dc2f3221afe1ad3a2ffcc1556c3610104ec9c33e9cdcf8ed12f70c85852a3"
+      }
     },
     "63": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 71.7,
+            "w": 270,
+            "h": 15.5
+          },
+          {
+            "page": 7,
+            "x": 24,
+            "y": 188.5,
+            "w": 270,
+            "h": 67.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-63",
+        "reviewedSha256": "451a68c80633e2ae9329c8a77c60e04e338433524260e0b7f6ac8297218daecd"
+      }
     },
     "65": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 71.7,
+            "w": 270,
+            "h": 15.5
+          },
+          {
+            "page": 7,
+            "x": 24,
+            "y": 306.9,
+            "w": 270,
+            "h": 202.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-65",
+        "reviewedSha256": "54865770faf5047fa017157ee737ca0e115dbc63634d268fd48347ea85d36cb6"
+      }
     },
     "77": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 233.1
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 280.1,
+            "w": 270,
+            "h": 41.9
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-77",
+        "reviewedSha256": "d058f85d21e0a965d117029814e5ee39c84de7cd45242d60ac9e1a30b757ea23"
+      }
     },
     "78": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 233.1
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 322.1,
+            "w": 270,
+            "h": 33.7
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-78",
+        "reviewedSha256": "bcbd4ee671197d7ffe71aaaf7a14e647899700be86649855a3533747488ecbb1"
+      }
     },
     "111": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 435.5
+          },
+          {
+            "page": 11,
+            "x": 24,
+            "y": 482.5,
+            "w": 270,
+            "h": 69.4
+          }
+        ],
+        "reviewedSha256": "6e489dc7b6c0a0f6637adddd4a4856cf4528cc290abdf7c3ebdbc1a0dfff0bbf"
+      }
     },
     "112": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 24,
+            "y": 47.0,
+            "w": 270,
+            "h": 435.5
+          },
+          {
+            "page": 11,
+            "x": 24,
+            "y": 551.9,
+            "w": 270,
+            "h": 60.9
+          }
+        ],
+        "reviewedSha256": "1f0e970334fd587063fc66f867134903cc3b27998b99ce0fca37bbca07164799"
+      }
     },
     "119": {
-      "skip": "equação da constante de equilíbrio: a extração perde frações, índices e expoentes"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 299,
+            "y": 45.9,
+            "w": 272,
+            "h": 127.6
+          },
+          {
+            "page": 11,
+            "x": 299,
+            "y": 237.2,
+            "w": 272,
+            "h": 50.9
+          }
+        ],
+        "reviewedSha256": "c3893d8e2bba82ff56773359e66ffcca653d58534aaef0887fbd73ca064626b8"
+      }
     }
   },
   "faixas": [
