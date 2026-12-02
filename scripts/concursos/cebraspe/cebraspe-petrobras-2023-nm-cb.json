@@ -1,0 +1,95 @@
+{
+  "idPrefix": "cebraspe-petrobras-2023-nm-cb",
+  "edicao": 2023,
+  "aplicacao": "PETROBRAS_23_NM",
+  "cargo": "Profissional Petrobras de Nível Técnico Júnior (edital NM, todas as ênfases)",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos (todas as ênfases)",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/822_PETROBRAS_23_CB1_01.PDF",
+    "sha256": "9d3384886d57c45bd018ba277bbbb84c49e5828412dd996c2f016b44256cbce6"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/GAB_DEFINITIVO_822_PETROBRAS_23_CB1_01.PDF",
+    "sha256": "7b5bd9d12ff8ae0b1846b13e9626ba24422d219102403bf2dc94d35184c31979"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 40
+  },
+  "dropLines": [
+    "^CEBRASPE – PETROBRAS – Edital: 2023",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Um grupo de estagiários do setor de atendimento ao$",
+    "^Um investidor aplicou R\\$ 1\\.000 em um fundo de$"
+  ],
+  "questions": {
+    "21": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "22": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "24": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "29": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "30": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "31": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta"
+    },
+    "28": {
+      "skip": "fórmula ou notação (potência, fração, função, matriz) que a extração do PDF desmonta (caracteres da fórmula do item seguinte ficam colados no fim do item)"
+    },
+    "36": {
+      "figure": true
+    },
+    "37": {
+      "figure": true
+    },
+    "38": {
+      "figure": true
+    },
+    "39": {
+      "figure": true
+    }
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 40,
+      "discipline": "matematica"
+    }
+  ]
+}
