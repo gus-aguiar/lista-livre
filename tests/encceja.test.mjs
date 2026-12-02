@@ -641,3 +641,22 @@ test("crédito: algarismo romano com ponto abre proposição, não crédito", as
     ["text", "text", "credit", "text"],
   );
 });
+
+test("forDisplay: rodapé com * não vira lista; URL partida volta a ser uma", async () => {
+  const { forDisplay } = await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    forDisplay("Texto.\n\n* Letra de canção gravada.\n\n1. Item numerado"),
+    "Texto.\n\n\\* Letra de canção gravada.\n\n1\\. Item numerado",
+  );
+  assert.equal(
+    forDisplay(
+      "Disponível em: https://open.spotify.com/track/4LbdXoYaFwlxa0x7oh 45i?si=EOQmu0c-RLOOL3YME_3wug, Acesso",
+    ),
+    "Disponível em: https://open.spotify.com/track/4LbdXoYaFwlxa0x7oh45i?si=EOQmu0c-RLOOL3YME_3wug, Acesso",
+  );
+  // Palavra comum depois de URL não é colada.
+  assert.equal(
+    forDisplay("Ver https://x.org/a e depois"),
+    "Ver https://x.org/a e depois",
+  );
+});

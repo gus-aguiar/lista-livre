@@ -527,6 +527,27 @@ export function rightsFor(ex, config, number, paragraphs) {
   };
 }
 
+// Texto de saída para a tela (Markdown). Não entra no hash de revisão, que é
+// calculado antes sobre a transcrição literal.
+// - Marcador de rodapé no começo da linha ("* Letra de canção...") não vira
+//   item de lista: o asterisco, o hífen ou o "1." são escapados.
+// - Endereço quebrado no fim da linha ("...x0x7oh" / "45i?si=EOQ...") volta a
+//   ser um só: a continuação traz caractere típico de URL (?, =, &, %).
+export function forDisplay(text) {
+  return String(text ?? "")
+    .replace(/^([ \t]*)([*+-])(?=\s)/gm, "$1\\$2")
+    .replace(/^([ \t]*\d+)\.(?=\s)/gm, "$1\\.")
+    .replace(
+      /((?:https?:\/\/|www\.)[^\s<>()]*[\w/])\s+([\w.\-~]*[?=&%][^\s<>()]*)/g,
+      "$1$2",
+    );
+}
+
+export const fromDisplay = (text) =>
+  String(text ?? "")
+    .replace(/^([ \t]*)\\([*+-])(?=\s)/gm, "$1$2")
+    .replace(/^([ \t]*\d+)\\\.(?=\s)/gm, "$1.");
+
 export function buildQuestion(raw, { config, answers, retrievedAt }) {
   const faixa = disciplineFor(config, raw.number);
   const ex = {
@@ -613,8 +634,8 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     year: config.edicao,
     index: raw.number,
     discipline: faixa.discipline,
-    context: context.map((p) => p.text).join("\n\n"),
-    alternativesIntroduction: intro.text,
+    context: forDisplay(context.map((p) => p.text).join("\n\n")),
+    alternativesIntroduction: forDisplay(intro.text),
     alternatives: alternatives.map((a) => ({
       ...a,
       file: null,
@@ -1156,11 +1177,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         (text, r) => text.replace(new RegExp(r, "gm"), "\n"),
         page,
       );
+      // A conferência é do texto literal: desfaz o escape de forDisplay (a
+      // URL reunida confere porque containsRun ignora espaços).
       const parts = [
         ...item.context.split("\n\n"),
         item.alternativesIntroduction,
         ...item.alternatives.map((a) => a.text),
-      ];
+      ].map(fromDisplay);
       for (const part of parts)
         if (
           !containsRun(cleaned, part) &&
