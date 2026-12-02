@@ -1,0 +1,170 @@
+{
+  "idPrefix": "cebraspe-pf-2021-agente",
+  "edicao": 2021,
+  "aplicacao": "23/05/2021",
+  "cargo": "Agente de Polícia Federal",
+  "exame": {
+    "nome": "PF",
+    "source": "cebraspe-pf",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Federal (PF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Cargo 2: Agente de Polícia Federal, prova objetiva",
+    "url": "https://cdn.cebraspe.org.br/concursos/PF_21/arquivos/CARGO_2_AGENTE_DE_POLCIA_FEDERAL.PDF",
+    "sha256": "5464654f02abfcafe921eaa65c4f30bf9c267d80e667b7b35a8ca9e3f115b42f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PF_21/arquivos/GAB_DEFINITIVO_MATRIZ_577_PF_002_00.PDF",
+    "sha256": "36c70e3ad6bce79ae872333b0bc4cbb4848cd843b6ed7f56516b8a16902dbe3b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "items": {
+    "first": 1,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE – PF – Aplicação: 2021",
+    "^Espaço livre$",
+    "^-- PROVA OBJETIVA --$",
+    "^BLOCO I{1,3}$",
+    "^BLOC$",
+    "^CO II$",
+    "^BLOCO II$",
+    "^BLOCO III$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Determinado agente da Polícia Federal revelou um$",
+    "^A polícia foi acionada para atender a um chamado de$",
+    "^Um estudo objetivou avaliar a evolução do número$",
+    "^Para realizar uma operação de busca e apreensão, em duas$",
+    "^Determinada empresa apresentou, em 31 de dezembro de$",
+    "^Idade dos traficantes$"
+  ],
+  "questions": {
+    "37": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "38": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "39": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "40": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "41": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "42": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "43": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "44": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "45": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "46": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "47": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "48": {
+      "skip": "fórmulas e tabela de estatística: a extração perde símbolos, índices e frações"
+    },
+    "58": {
+      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+    },
+    "59": {
+      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+    },
+    "60": {
+      "skip": "definição dos conjuntos em layout de tabela; a extração embaralha a ordem"
+    },
+    "84": {
+      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+    },
+    "85": {
+      "skip": "código-fonte: a extração junta as linhas e perde a indentação"
+    },
+    "63": {
+      "figure": true
+    },
+    "65": {
+      "figure": true
+    },
+    "77": {
+      "figure": true
+    },
+    "78": {
+      "figure": true
+    }
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 24,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 25,
+      "ate": 27,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 28,
+      "ate": 30,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 31,
+      "ate": 33,
+      "discipline": "direito-penal-e-processual-penal"
+    },
+    {
+      "de": 34,
+      "ate": 36,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 37,
+      "ate": 48,
+      "discipline": "estatistica"
+    },
+    {
+      "de": 49,
+      "ate": 60,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 61,
+      "ate": 96,
+      "discipline": "informatica"
+    },
+    {
+      "de": 97,
+      "ate": 120,
+      "discipline": "contabilidade"
+    }
+  ],
+  "pageTop": {
+    "2": 215
+  }
+}
