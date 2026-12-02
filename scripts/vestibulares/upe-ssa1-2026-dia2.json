@@ -1,0 +1,243 @@
+{
+  "idPrefix": "upe-ssa1-2026-dia2",
+  "edicao": 2026,
+  "aplicacao": "ssa1-2o-dia",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "SSA 1",
+    "source": "upe-ssa",
+    "kind": "vestibular",
+    "banca": "UPE",
+    "orgao": "Universidade de Pernambuco",
+    "restricted": true
+  },
+  "discipline": "matematica",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 22,
+      "discipline": "matematica"
+    },
+    {
+      "de": 23,
+      "ate": 45,
+      "discipline": "ciencias-da-natureza"
+    }
+  ],
+  "caderno": {
+    "nome": "2º dia - Matemática e Ciências da Natureza",
+    "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa1_2026/202512141523_-_CADERNO_DE_PROVAS_-_SSA_1_-_2_DIA.pdf",
+    "sha256": "912f87a4354fa3aadcd7c63cbf5a0ed9b5c10e7fb30a7f2cbfcf1bb16bd86a73"
+  },
+  "gabarito": {
+    "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa1_2026/202601051303_-_GABARITO_DEFINITIVO-SSA1_2_DIA-2026.pdf",
+    "sha256": "ceb524e092811eb6839c5db5afd5da4fcbb8748455f21325b5e248444187d1fa",
+    "formato": "colunas",
+    "preliminar": {
+      "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa1_2026/202512141811_-_GABARITO_PRELIMINAR-SSA1_2_DIA_-_2026.pdf",
+      "sha256": "756b2c720303d880bf51ce5515ffc850b75b5ff84263b287a669c8e409562008"
+    },
+    "recursos": {
+      "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa1_2026/202601051302_-_SSA_1_-_2_DIA_RESPOSTAS_AOS_RECURSOS.pdf",
+      "sha256": "bf00e6b4773551ff61a1c337f8bfeebacf08bea0cb7eedbd2b0786343bc26e88"
+    }
+  },
+  "expectedNumbers": [1, 45],
+  "header": "^(\\d{1,2})\\.? ",
+  "sequencial": true,
+  "secao": "^Questões de (\\d+) a \\d+(?: \\(Opção (\\S+)\\))?$",
+  "ignorar": [
+    "^MATEMÁTICA E SUAS TECNOLOGIAS$",
+    "^CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS$"
+  ],
+  "letters": ["a)", "b)", "c)", "d)", "e)"],
+  "crop": {
+    "top": 40,
+    "height": 685,
+    "width": 582,
+    "columnSplit": 291
+  },
+  "layout": {
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "skip": "tabela: células não saem como tabela no texto do PDF"
+    },
+    "2": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "3": {
+      "figure": true,
+      "reviewedSha256": "2139697a42395673fc6f9f92d70eee3326dde28331dbfa9a28405186d1931085"
+    },
+    "4": {
+      "figure": true,
+      "reviewedSha256": "8aba87eeef2ae00c2ca6ce276eb71f38b4e0fdfcf09d8e33e38e18aa7e457c17"
+    },
+    "5": {
+      "figure": true,
+      "reviewedSha256": "83bdd1c282e275c8c5d0dd0db63cad4f7207bdaa26cf04b28a4baade2d5024a4"
+    },
+    "6": {
+      "reviewedSha256": "3bcbc95dacffa9db064648665b11827977fbb21f74656d37799082e1d8ed4b38"
+    },
+    "7": {
+      "skip": "figura (rótulos da figura saem misturados ao texto)"
+    },
+    "8": {
+      "figure": true,
+      "reviewedSha256": "84a16ae8edc41ce0edac4876f8f825f77810062c8db268edd5b55885c1f0e70d"
+    },
+    "9": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "10": {
+      "reviewedSha256": "95166fa1c30c83930c4470c9d404d214472e257c90725d43f0513ad707984014"
+    },
+    "11": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "12": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "13": {
+      "reviewedSha256": "40820bfc9544336ee0afbc7cb6a19e3ec8bab1b621ce487eb5fc8d83771333b9"
+    },
+    "14": {
+      "skip": "tabela: células não saem como tabela no texto do PDF"
+    },
+    "15": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "16": {
+      "reviewedSha256": "614002f716f836d20a52dfc6c61b807b9dc1f7acdc5cd4c46ec6a9000a02299f"
+    },
+    "17": {
+      "reviewedSha256": "9818c51d97d3282dd5755b4c6d907da1518924773d9c5c4ec4058b5cc653342e"
+    },
+    "18": {
+      "skip": "fórmula matemática: raiz, fração, expoente ou índice não saem fiéis no texto do PDF"
+    },
+    "19": {
+      "figure": true,
+      "reviewedSha256": "0ce7b3364b7d6769e83ba17f9ab80568d4c2ef92999456bb541dae6d021cb406"
+    },
+    "20": {
+      "reviewedSha256": "0f60d392048e5c1a1138e67101d9c9aa246d3327d3f28421f32953048fb1a0a1"
+    },
+    "21": {
+      "reviewedSha256": "7983469658fe3b813d771a0e09130b34d8fd5230103c98e51bf17dbdcb12f690"
+    },
+    "22": {
+      "reviewedSha256": "ac060376988271cee06f01c081cab87fecba5fb4979366020364049eff8a6946"
+    },
+    "23": {
+      "skip": "tabela: células não saem como tabela no texto do PDF; expoentes"
+    },
+    "24": {
+      "skip": "quebra de linha falsa no Texto 1 faz o trecho \"EM, doença…\" ser lido como crédito"
+    },
+    "25": {
+      "reviewedSha256": "201c49fd49b261ac2b86f24ecb591ab59f81143ed211d605b36047c1eb3d2ddf"
+    },
+    "26": {
+      "figure": true,
+      "reviewedSha256": "497442da825fb2c720e2119506e4255c7448a52607906605061716f6fd77a459"
+    },
+    "27": {
+      "figure": true,
+      "reviewedSha256": "a88a8aef7115efc523416276ec43ff5633a58e8f170062ac1a763435772279e4"
+    },
+    "28": {
+      "reviewedSha256": "b2debdeff7bebebb51cd094cc1fc14e4f060273f16281031abc7691c282a1a75"
+    },
+    "29": {
+      "figure": true,
+      "reviewedSha256": "3cde1fdefa7d730487b79cf360d3185816e0843cef50b1447d3b4650ffaab681"
+    },
+    "30": {
+      "figure": true,
+      "reviewedSha256": "18074e2674ca85966d79b9d927b2e039c0c935ac78f7d769b0fe5e42896d420d"
+    },
+    "31": {
+      "figure": true,
+      "reviewedSha256": "69b14ca4ce8bc69af8b22376e6418cee7165678bafae2b9341539f01494b2e3d"
+    },
+    "32": {
+      "figure": true,
+      "reviewedSha256": "de0a292d8d71ffea3b8a7cc24bc2c00ef27a809a8c760da8abf71a93cf312dfa"
+    },
+    "33": {
+      "reviewedSha256": "7364ad1a263229a30d7a29c4d9fad067aae99846e42f77d2ca714c49f7d02f5b"
+    },
+    "34": {
+      "skip": "equação química com índices e seta que o texto do PDF não preserva"
+    },
+    "35": {
+      "figure": true,
+      "reviewedSha256": "2f50c22230e3cc0ea55759f402753175ee25ebd49275e8c0b3f35bf1ac7eb5c8"
+    },
+    "36": {
+      "reviewedSha256": "526beeeff1d76d21cc8ccb2ca6a95b4fca1639dd37e721bb05222b4577888df6"
+    },
+    "37": {
+      "figure": true,
+      "reviewedSha256": "0d4f8c47f3bd0b89ce1ba465597e9b5209a6a5bb8b6cc10442d606133dac7765"
+    },
+    "38": {
+      "reviewedSha256": "b54400560ce7b8b85cc007153a80cec2e2060cc3848ea2d7675c69ce9c64f38e"
+    },
+    "39": {
+      "figure": true,
+      "reviewedSha256": "6efea43129009250d414f5a51e85dc5ae403e8f62834c30451a8862e684cae65"
+    },
+    "40": {
+      "skip": "equação química com rótulos (Clorobenzeno, DDT) que saem como parágrafos soltos e deslocam o comando"
+    },
+    "41": {
+      "reviewedSha256": "aec976ffdba5d27396a11c4077991fdd53bb449bc4c8b924e40e0fd340d84e87"
+    },
+    "42": {
+      "figure": true,
+      "reviewedSha256": "0beaf24ba591dbb1fcae2de9af1aae121734998ab9e71de9e877dda454c27ba6"
+    },
+    "43": {
+      "reviewedSha256": "5bac534e8e3a00109022479e462d09c91ea88f43d24c334d04d15821af639cbd"
+    },
+    "44": {
+      "figure": true,
+      "reviewedSha256": "97d7ec88caafc76cd3f8505600d8a250a1fb149eecdb9f8e582cdba1fe06c37b"
+    },
+    "45": {
+      "reviewedSha256": "bd94ebdae44e4d42dda497d16b103ed9c099a6379ee69a252b45f87dd25c3c51"
+    }
+  },
+  "textoBase": "(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|y|and|a|to)\\s+(\\d+))?",
+  "trechosNaPagina": 3
+}

@@ -1,0 +1,355 @@
+{
+  "idPrefix": "upe-ssa2-2026-dia1",
+  "edicao": 2026,
+  "aplicacao": "ssa2-1o-dia",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "SSA 2",
+    "source": "upe-ssa",
+    "kind": "vestibular",
+    "banca": "UPE",
+    "orgao": "Universidade de Pernambuco",
+    "restricted": true
+  },
+  "discipline": "linguagens",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 23,
+      "discipline": "linguagens"
+    },
+    {
+      "de": 24,
+      "ate": 45,
+      "discipline": "ciencias-humanas"
+    }
+  ],
+  "caderno": {
+    "nome": "1º dia - Linguagens e Ciências Humanas",
+    "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa2_2026/202512072000_-_CADERNO_DE_PROVAS_-_SSA_2_-_1_DIA.pdf",
+    "sha256": "67c80beb9a2ab378764f1debfd8a5f60a2c3228cbca2ac903333f05b683990b0"
+  },
+  "gabarito": {
+    "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa2_2026/202601051305_-_GABARITO_DEFINITIVO_-_SSA_2_-_1_DIA_-_2026.pdf",
+    "sha256": "d6df0de0d06b4c9d1304b8c1727355952761be0d5bf49cc63d176069e3ccf6e7",
+    "formato": "colunas",
+    "segunda": "es",
+    "preliminar": {
+      "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa2_2026/202512141959_-_GABARITO_PRELIMINAR_SSA_2_-_1_DIA_-_2026.pdf",
+      "sha256": "1fb626e9f63dc1db6597c0ed26dd902473a479af221edff4e74f230d7c1ea6c7"
+    },
+    "recursos": {
+      "url": "https://processodeingresso.upe.pe.gov.br/processo2026/arquivos/ssa2_2026/202601051304_-_RESPOSTAS_AOS_RECURSOS_SSA_2_-_1_DIA.pdf",
+      "sha256": "551c13908c9fcbab6e081ed315df813348e243178295fba0a1d66e3891523575"
+    }
+  },
+  "expectedNumbers": [1, 45],
+  "header": "^(\\d{1,2})\\.? ",
+  "sequencial": true,
+  "secao": "^Questões de (\\d+) a \\d+(?: \\(Opção (\\S+)\\))?$",
+  "variantes": {
+    "Espanhol": "es"
+  },
+  "ignorar": [
+    "^LINGUAGENS E SUAS TECNOLOGIAS$",
+    "^CIÊNCIAS HUMANAS E SOCIAIS APLICADAS$",
+    "^As questões de 18 a 23 avaliam o conhecimento de língua estrangeira",
+    "^acordo com a sua opção de idioma indicado no ato da inscrição\\.$"
+  ],
+  "letters": ["a)", "b)", "c)", "d)", "e)"],
+  "crop": {
+    "top": 40,
+    "height": 685,
+    "width": 582,
+    "columnSplit": 291
+  },
+  "layout": {
+    "2": [
+      {
+        "x": 0,
+        "w": 582,
+        "recuo": 8,
+        "continua": false
+      }
+    ],
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": [
+      {
+        "x": 0,
+        "w": 582,
+        "recuo": 8,
+        "continua": false
+      }
+    ],
+    "8": "largura-total",
+    "9": [
+      {
+        "x": 0,
+        "w": 582,
+        "recuo": 8,
+        "continua": false
+      }
+    ],
+    "10": "largura-total",
+    "11": "largura-total",
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total"
+  },
+  "questions": {
+    "1": {
+      "figure": true,
+      "reviewedSha256": "699146d76f9b1e74aaeeb9b260bfc374cae7bf7ce89d39e9a076aecb17d7bf06"
+    },
+    "2": {
+      "reviewedSha256": "f2aa139a8b8086842bd1a0d9abfeb0a30949671d6f16061db91a60cbd8481f0a"
+    },
+    "3": {
+      "reviewedSha256": "ff00fb98f7ff81297456c8565e37a37342ca4f27e63e51b85def514bf3781802"
+    },
+    "4": {
+      "reviewedSha256": "8181a9557132c5730887bbabb65b154e0cab031c6d50f0f59779c9c781e19af0"
+    },
+    "5": {
+      "skip": "depende dos Textos 1 e 2; a faixa de texto-base só anexa um bloco"
+    },
+    "6": {
+      "reviewedSha256": "722bdabd9e373c0761ac9e39027602ccf79fd43e45c15604a4354bd860afb011"
+    },
+    "7": {
+      "reviewedSha256": "d3904af60c23474f993ce543c4064ba5630b1eae34d5ebd4cdfe724045cd7ad0"
+    },
+    "8": {
+      "reviewedSha256": "1c487b91dbc149310d4ccb5ce7c8370d2904767fcbaba3f77818c03492644a80"
+    },
+    "9": {
+      "reviewedSha256": "75dcd45642f2aeeb569c2942e94c232cbc607006a35b7e6eca9521df9f4acfa2"
+    },
+    "10": {
+      "skip": "figura (legendas das imagens saem misturadas ao texto)"
+    },
+    "11": {
+      "reviewedSha256": "27fd8853382af728aa9f9644fb1ee06a06d998b18230a10c7df98c35ecb081b0"
+    },
+    "12": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "13": {
+      "reviewedSha256": "523d2c0fc243ecf20bd73a1d7dc641789ca749dbaa0d8c25620d8090b9f433ba"
+    },
+    "14": {
+      "verse": true,
+      "reviewedSha256": "7d28b8475d6480760ac8c4a0ff066f53001d01796bc2c96fa22fc74972a1a3ff"
+    },
+    "15": {
+      "verse": true,
+      "dropLineHashes": ["39f0bfb301ce6fd4"],
+      "reviewedSha256": "a22bf5274e159023efdda974b682a0e1b8c3c1b700b2c57a58e98612630be5d1"
+    },
+    "16": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "17": {
+      "reviewedSha256": "6a249270d4deae4464d0e3b2ef8936b3c94702983b48be6c41388fe6922f64ad"
+    },
+    "18": {
+      "dropLineHashes": [
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14"
+      ],
+      "reviewedSha256": "9a54e414303cc36e172c3436a98bc479fddb51b429353cb577aa953a6f96347f"
+    },
+    "18-es": {
+      "reviewedSha256": "093f0e90c33b880a74a43617d02394901333211a529468d6e23c5f9f93a5aa96"
+    },
+    "19": {
+      "dropLineHashes": [
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14"
+      ],
+      "reviewedSha256": "74521e133e114ea15b8b9964e9a07f486908de9aaaeda90eab84699f3199a202"
+    },
+    "19-es": {
+      "reviewedSha256": "b4b2d2e28d483494dcd40be6c06a7c490d0da16b2ba135c934e4407ab9f117cc"
+    },
+    "20": {
+      "dropLineHashes": [
+        "6b86b273ff34fce1",
+        "d4735e3a265e16ee",
+        "4e07408562bedb8b",
+        "4b227777d4dd1fc6",
+        "ef2d127de37b942b",
+        "e7f6c011776e8db7",
+        "7902699be42c8a8e",
+        "2c624232cdd22177",
+        "19581e27de7ced00",
+        "4a44dc15364204a8",
+        "4fc82b26aecb47d2",
+        "6b51d431df5d7f14"
+      ],
+      "reviewedSha256": "35f1208e8f09c13549d15b9847c4af8243d052b90e9879d719af62b8b3f8b807"
+    },
+    "20-es": {
+      "reviewedSha256": "b11ceeea774c0d104680a7f667d17037eb4ec50ff21b286268b0b86654ce059f"
+    },
+    "21": {
+      "skip": "os elementos destacados (sublinhados) e os ordinais sobrescritos não saem no texto do PDF"
+    },
+    "21-es": {
+      "reviewedSha256": "12b72e5836ff314cad368aa618677b6e64a4aba65d14d8b28db644f59af16387"
+    },
+    "22": {
+      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+    },
+    "22-es": {
+      "figure": true,
+      "reviewedSha256": "9b2af892ae9d08bf57bd32a83fecfc2ab3c5877a072483c007cb1aae6bceb9e8"
+    },
+    "23": {
+      "figure": true,
+      "reviewedSha256": "e798436555e6b0d765f17b9fd9aa5f427b223c474e84dc6e67557cf8efeb275c"
+    },
+    "23-es": {
+      "figure": true,
+      "reviewedSha256": "6085112a98177818f1770fcc9111402c34a486b7a97cb57ac780e8f41724f324"
+    },
+    "24": {
+      "figure": true,
+      "reviewedSha256": "ae0c59bed7a5bc9ae0a4c4343d4019755160dd478290d37cd656d0d3bd533964"
+    },
+    "25": {
+      "reviewedSha256": "9dfa21b07f4330f440997163921e2430a71e5338ca5808345a19e9ca413e5c32"
+    },
+    "26": {
+      "figure": true,
+      "reviewedSha256": "c77a9b318ff31c9100aa1e727b6835e78e63a567d6b1d2fde5be1db5b5d189ee"
+    },
+    "27": {
+      "reviewedSha256": "0e103ff3b97c84ab63b2a6ad18e5b20bacc0400cad636d7b4b63b916b90e12e5"
+    },
+    "28": {
+      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+    },
+    "29": {
+      "reviewedSha256": "96cfa8feadf79732ca89ce955bb298a5071dc4e9f50224a863bc1d4e191d790f"
+    },
+    "30": {
+      "figure": true,
+      "reviewedSha256": "c994c8f992ac3e8655bc8623b3a59e0721c88bcf4df5264f3eeecef1c0c28c74"
+    },
+    "31": {
+      "reviewedSha256": "e94f15bd5461bff9564c9c8fdc9c06a6478083ef4665dd268d1bdef1ea616735"
+    },
+    "32": {
+      "figure": true,
+      "reviewedSha256": "ba3ad8769fe07244c3f128a4276d49e700e9601c91cc469216af36c483194aec"
+    },
+    "33": {
+      "reviewedSha256": "12a72a40b0064f36ddb238e6bdee9786089b3f9ae372b1d58841269af67a3529"
+    },
+    "34": {
+      "figure": true,
+      "reviewedSha256": "736fcfdcd63ef981d588d614bf89c0bc8b4afac639c85f698593d5878807d4ae"
+    },
+    "35": {
+      "figure": true,
+      "reviewedSha256": "71cb88f96871cada691aeefd16b0be29bad3c86f796db119742b6f5f9fa51203"
+    },
+    "36": {
+      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+    },
+    "37": {
+      "reviewedSha256": "ee1014e8c48749ba39443c253f092c43028c237ab1c71b26de1f2692f2eddded"
+    },
+    "38": {
+      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+    },
+    "39": {
+      "figure": true,
+      "reviewedSha256": "1205fce4c0ade8bc12d7a0f8ae86a7550b044609cc75e8edc1aacff0567b458f"
+    },
+    "40": {
+      "figure": true,
+      "reviewedSha256": "4430dc5a8519c3d1e0e385c1e5cab31b6e43e8d479a32b880ac1e60a55120712"
+    },
+    "41": {
+      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+    },
+    "42": {
+      "verse": true,
+      "reviewedSha256": "fb583bfecc59cca10a2657ac76619dcea7f90a5f816b2db632ac2f9371ec411d"
+    },
+    "43": {
+      "figure": true,
+      "reviewedSha256": "cb4fb9e9e54a506403a3dc849b66841db78ef9dd94efd19419da0df827e9c284"
+    },
+    "44": {
+      "skip": "figura com o enunciado em coluna ao lado; a extração mistura os dois"
+    },
+    "45": {
+      "verse": true,
+      "reviewedSha256": "ebb234827bc77c82aca1f347203d5c7cfeca9d5bed5447a9cfabd0ebcefdfa70"
+    }
+  },
+  "textoBase": "(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:(?:,\\s*\\d+)*,?\\s+(?:e|y|and|a|to)\\s+(\\d+))?",
+  "trechosNaPagina": 3,
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 3
+    },
+    {
+      "de": 4,
+      "ate": 5
+    },
+    {
+      "de": 7,
+      "ate": 9
+    },
+    {
+      "de": 11,
+      "ate": 12
+    },
+    {
+      "de": 14,
+      "ate": 15
+    }
+  ]
+}
