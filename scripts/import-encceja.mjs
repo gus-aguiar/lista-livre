@@ -60,6 +60,7 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     textoBase,
     ultimaLetra,
     faixasTextoBase = [],
+    blocoInicio = [],
     variantesEmOrdem,
   } = options;
   let ordem = 0;
@@ -92,6 +93,15 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
         current = null;
         orphan = null;
         last = variantesEmOrdem.de - 1;
+      }
+      // blocoInicio: linha que encerra a questão aberta e abre um bloco de
+      // texto-base (mantendo a linha), para texto sem rótulo colado na última
+      // alternativa da questão anterior ("Mátria", "Aula de português").
+      if (textoBase && blocoInicio.some((r) => r.test(trimmed))) {
+        current = null;
+        orphan = { page, variant, lines: [trimmed] };
+        blocks.push(orphan);
+        continue;
       }
       const section = secao && trimmed.match(secao);
       if (section) {
@@ -353,8 +363,17 @@ export function parseGabaritoGrid(text) {
     if (!nums.every((t) => /^\d{1,3}$/.test(t))) continue;
     const letters = rows[i + 1];
     if (letters.length !== nums.length) continue;
-    if (!letters.every((t) => /^[A-E]$/.test(t) || ANNULLED.test(t))) continue;
+    // Cebraspe (A–E) completa a grade com "0" nas casas vazias: número 0
+    // com resposta 0 não é questão.
+    const used = nums.map((n, k) => n !== "0" || letters[k] !== "0");
+    if (
+      !letters.every(
+        (t, k) => !used[k] || /^[A-E]$/.test(t) || ANNULLED.test(t),
+      )
+    )
+      continue;
     nums.forEach((n, k) => {
+      if (!used[k]) return;
       answers[Number(n)] = /^[A-E]$/.test(letters[k]) ? letters[k] : null;
     });
     i++;
@@ -968,7 +987,14 @@ export function bboxLines(xml, box) {
   const minLeft = Math.min(...lines.map((l) => l.left));
   let lowest = null;
   const out = lines.map((l, i) => {
-    const indented = recuo && i > 0 && l.left - lines[i - 1].left > recuo;
+    // box.recuoAbsoluto: recuo medido da margem da coluna (diálogos e
+    // parágrafos de uma linha seguidos, como em conto com travessões).
+    const indented =
+      recuo &&
+      i > 0 &&
+      (box.recuoAbsoluto
+        ? l.left - minLeft > recuo
+        : l.left - lines[i - 1].left > recuo);
     const breakBefore =
       indented || (l.blockStart && lowest !== null && l.top - lowest > limit);
     lowest = Math.max(lowest ?? l.bottom, l.bottom);
@@ -1226,6 +1252,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         textoBase: config.textoBase && new RegExp(config.textoBase, "i"),
         ultimaLetra: config.textoBase && config.letters?.at(-1),
         faixasTextoBase: config.faixasTextoBase,
+        blocoInicio: (config.blocoInicio || []).map((r) => new RegExp(r)),
         variantesEmOrdem: config.variantesEmOrdem && {
           ...config.variantesEmOrdem,
           inicio: new RegExp(config.variantesEmOrdem.inicio),

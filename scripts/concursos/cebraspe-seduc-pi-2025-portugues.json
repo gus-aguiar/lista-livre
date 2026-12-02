@@ -1,0 +1,245 @@
+{
+  "idPrefix": "cebraspe-seduc-pi-2025-portugues",
+  "edicao": 2026,
+  "aplicacao": "22/03/2026",
+  "nivel": "superior",
+  "cargo": "Professor da Educação Básica – Disciplina: Português (cargo 12)",
+  "exame": {
+    "nome": "SEDUC-PI",
+    "source": "cebraspe-seduc-pi",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria da Educação do Estado do Piauí (SEDUC-PI)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 12: Português",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_PI_25_PROFESSOR/arquivos/44DB7B7B86AFE59891B2C843637D8BBD2F2CBAEB9F7747874B4F8223B6FBEF85.pdf",
+    "sha256": "3dfb3eefa5d7cce00e7c9c90e78771e2aaca7b5ceaaea202a95da578c1de80d0"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_PI_25_PROFESSOR/arquivos/C77F3882C9FD694E13FA74056F6E91F77550E911F65D1823F8AB4B06E2E64486.pdf",
+    "sha256": "036b1f2677bfccc83b4e299e92c958efab2ec2fea0781285f2712e736952e704",
+    "formato": "grade"
+  },
+  "expectedNumbers": [16, 50],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEDUCPI\\S+>$",
+    "^CEBRASPE – SEDUC-PI – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 65,
+        "h": 745
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 65,
+        "h": 745
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "16": {
+      "reviewedSha256": "d589d191da63871ff464ce085933e9d682c735fb6680b7be4b74ad968fbee77c"
+    },
+    "17": {
+      "reviewedSha256": "b67028dbfbe11ba3b3aecdf8fbec65cd65f1e88150b2b0759cfc5a65bfb13908"
+    },
+    "18": {
+      "reviewedSha256": "3f82dce42a971ad58ee9589a9509fd537c5b08c6ddf4ec8158cc2cccf26bfe44"
+    },
+    "19": {
+      "reviewedSha256": "b373289227559ab66bb985b6b090919f7a98778a77de52badd06961c0d9520bb"
+    },
+    "20": {
+      "reviewedSha256": "e08ce31bb32eafee3b035e3d2a255f002037f73fb540a453e8bd5ab9f2336841"
+    },
+    "21": {
+      "reviewedSha256": "6c954e6ebaa5e05432e80b1668a516f3cba731f21124e859db5f3ee43bc6eccb"
+    },
+    "22": {
+      "reviewedSha256": "c55b1d51f468c5b360a0aaf0558dda28553c22683510f3e0e3a1be6f5a7823f1"
+    },
+    "23": {
+      "reviewedSha256": "cad04569ad2c9e869c4f11b487ac3980141a9d6cca48a95d27b0e48c693a3b92"
+    },
+    "24": {
+      "reviewedSha256": "56a976d3773b346b200e3cf7a3b13addef188a4c6d7cc7f19e253736f0c3d4c8"
+    },
+    "25": {
+      "reviewedSha256": "d7904fff0a83cddcd65b28e884e84f268f5a326e6342a5480650e9e8fbc030f5"
+    },
+    "26": {
+      "reviewedSha256": "d8f213e38e11a567a1756d211d9d20c08eaa0ec522c4e5b0643519b2359f75e2"
+    },
+    "27": {
+      "reviewedSha256": "ead891c28dc7c4f2df5e85805f4cdbb49a1260cfc547a2e1591c00ac694f0a5c"
+    },
+    "28": {
+      "verse": true,
+      "reviewedSha256": "0940f7a11c73d04e821aef2e061a04aeaf13a05553228a01609c7bfa78e64905"
+    },
+    "29": {
+      "verse": true,
+      "reviewedSha256": "b2b8faf3ab776bc69b9565600b538d20697411b6d9260aa44744d0c5d949f09f"
+    },
+    "30": {
+      "verse": true,
+      "reviewedSha256": "c17b5f8b0602d32418e7dec7c97b34897b92718437b0a420bbc7473220d235b4"
+    },
+    "31": {
+      "verse": true,
+      "reviewedSha256": "ac82c15f57d62f81521e9d1ee98115e372b68755434d56f4ff858f35ee399d30"
+    },
+    "32": {
+      "reviewedSha256": "7363fd473e1bf3b0bc80ed26233ce1715aee25ea0c49235d1527a09491b99fb4"
+    },
+    "33": {
+      "reviewedSha256": "7e2cf5edb9783ee859dbd9de1a693ea829c7530663d815cf8d35ff2f12f394c8"
+    },
+    "34": {
+      "reviewedSha256": "b7b9c3efd2e058422e2a2b14f139fb4d192e9797a35167e794db6d95750e4946"
+    },
+    "35": {
+      "reviewedSha256": "57898dd0beca9e4d747df31915ae3e3d0e0da259cc052066ea0fe8953d9b32e1"
+    },
+    "36": {
+      "figure": true,
+      "reviewedSha256": "458afe8781cd909e870270a8530f0ef46f3f4cad9dd837fd66d3c89cce59cc4c"
+    },
+    "37": {
+      "reviewedSha256": "435e8d40a1ecfae189347a7f719ed69d456075f53dee4e53f238cbd85dd2fe82"
+    },
+    "38": {
+      "reviewedSha256": "9e259aa0fb10bd2c7bdc4191bd2fce5db244d2c11212906cfc962070f39f83b2"
+    },
+    "39": {
+      "reviewedSha256": "46bbf3e4e0c8ee4b74f8b954198e6061de6ca51d7b280377f3f08dbc5e1609f8"
+    },
+    "40": {
+      "reviewedSha256": "2fc7d93bfd17cc06653a41824c81f92b06431283c30f49258f7559198a8ecc7f"
+    },
+    "41": {
+      "reviewedSha256": "7db1428473587f1932f5c45af7e95c23e3be13efd4851bb91bf1cb7f0d0cf3b1"
+    },
+    "42": {
+      "reviewedSha256": "dfbe7203d328063d788441d4f27d2ae331c95da833efea293066a85c2164db81"
+    },
+    "43": {
+      "reviewedSha256": "70c36256af9e1813b17ccc0d129856c5de2bf842cc2b8d8232d608c4a8dc5315"
+    },
+    "44": {
+      "reviewedSha256": "aefbcb380843e37ea74051efb89540ebb3308760b33e2d9458cb5139b4b5e897"
+    },
+    "45": {
+      "verse": true,
+      "reviewedSha256": "15bd155cc4d31130bbab9ed407a5c0aee3e2ed6854d3149a3fc384f0d3af4581"
+    },
+    "46": {
+      "verse": true,
+      "reviewedSha256": "f8b87da473aa4cd7a823037f47c18b58d49ac2ee48e32cddc0b091e00a107893"
+    },
+    "47": {
+      "verse": true,
+      "reviewedSha256": "0965a7bdc34fe561c973314471ed083991a38481d94d53fd30fc188ab262acbc"
+    },
+    "48": {
+      "figure": true,
+      "reviewedSha256": "25567a52f32b1d7ab13f5dc98a43f78e319ef9e1e8c3154c2d5a3e43087e6516"
+    },
+    "49": {
+      "reviewedSha256": "0a88a86c25569e5b0e406c06df0f29154a7ce5b05ed8c4b3373a16954e58665b"
+    },
+    "50": {
+      "reviewedSha256": "9610cc2b90b4c0617de213a1ab2119c2bec494107209fca271f7604dec8eab41"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 16,
+      "ate": 22
+    },
+    {
+      "de": 23,
+      "ate": 27
+    },
+    {
+      "de": 28,
+      "ate": 31
+    },
+    {
+      "de": 32,
+      "ate": 32
+    },
+    {
+      "de": 33,
+      "ate": 33
+    },
+    {
+      "de": 34,
+      "ate": 35
+    },
+    {
+      "de": 36,
+      "ate": 36
+    },
+    {
+      "de": 37,
+      "ate": 40
+    },
+    {
+      "de": 41,
+      "ate": 44
+    },
+    {
+      "de": 45,
+      "ate": 47
+    },
+    {
+      "de": 49,
+      "ate": 50
+    }
+  ],
+  "trechosNaPagina": 3,
+  "blocoInicio": [
+    "^Mátria$",
+    "^O Parque Nacional Serra da Capivara foi criado em 1979,$",
+    "^A vírgula, não separa o sujeito do verbo\\. A vírgula não$",
+    "^Renato Machado\\. Reforma ortográfica\\.$",
+    "^Texto 12A3-II$",
+    "^Aula de português$"
+  ],
+  "faixas": [
+    {
+      "de": 16,
+      "ate": 50,
+      "discipline": "lingua-portuguesa"
+    }
+  ]
+}
