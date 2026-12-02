@@ -80,6 +80,7 @@ const sourceNames = {
   "oab-fgv": "OAB (FGV)",
   "poscomp-sbc": "POSCOMP (SBC)",
   "cebraspe-inss": "INSS (Cebraspe)",
+  "cebraspe-prf": "PRF (Cebraspe)",
 };
 const names = {
   matematica: "Matemática",
@@ -113,6 +114,12 @@ const names = {
   informatica: "Informática",
   "raciocinio-logico": "Raciocínio lógico",
   "direito-previdenciario": "Direito previdenciário",
+  fisica: "Física",
+  geopolitica: "Geopolítica",
+  "legislacao-de-transito": "Legislação de trânsito",
+  "direito-penal": "Direito penal",
+  "legislacao-penal-especial": "Legislação penal especial",
+  "direitos-humanos": "Direitos humanos",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
