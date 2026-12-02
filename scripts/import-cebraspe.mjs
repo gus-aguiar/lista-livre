@@ -349,10 +349,14 @@ async function main() {
   // em largura total, que não é prova).
   for (const page of config.pages) {
     const y = config.pageTop?.[page] ?? top;
-    for (const [x, w] of [
-      [0, split],
-      [split, pw - split],
-    ])
+    // larguraTotal: páginas de uma coluna só (texto em largura total).
+    const faixas = (config.larguraTotal || []).includes(page)
+      ? [[0, pw]]
+      : [
+          [0, split],
+          [split, pw - split],
+        ];
+    for (const [x, w] of faixas)
       columns.push({
         page,
         text: columnText(cad.file, page, {
@@ -388,6 +392,21 @@ async function main() {
   const answers = parseGabaritoCE(
     execFileSync("pdftotext", ["-layout", gab.file, "-"], { encoding: "utf8" }),
   );
+  // gabaritosExtras: caderno único com gabaritos definitivos separados (ex.:
+  // PC-AL 2021, conhecimentos gerais e específicos). Respostas somadas; um
+  // item presente em dois gabaritos é erro.
+  for (const extra of config.gabaritosExtras || []) {
+    const r = await fetchOficial(extra.url);
+    if (extra.sha256 && extra.sha256 !== r.sha256)
+      throw new Error(`gabarito extra: SHA-256 mudou (${r.sha256}).`);
+    const more = parseGabaritoCE(
+      execFileSync("pdftotext", ["-layout", r.file, "-"], { encoding: "utf8" }),
+    );
+    for (const [n, v] of Object.entries(more)) {
+      if (n in answers) throw new Error(`Item ${n} em mais de um gabarito.`);
+      answers[n] = v;
+    }
+  }
   if (flag === "--review") {
     for (const b of blocks)
       console.log(
