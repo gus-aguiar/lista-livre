@@ -71,3 +71,40 @@ test("answerKey: somatória mostra a soma e as proposições", () => {
     "C",
   );
 });
+
+test("gabarito transcrito aceita letra definitiva (UEG)", () => {
+  const a = gabaritoTranscrito({ respostas: { 22: "D", 14: null } });
+  assert.equal(a[22], "D");
+  assert.equal(a[14], null);
+  assert.throws(
+    () => gabaritoTranscrito({ respostas: { 1: "F" } }),
+    /inválida/,
+  );
+});
+
+test("seção com opção de língua volta à prova comum depois de `ate` (UEG)", () => {
+  const text = [
+    "Questões de 1 a 2 (Opção Espanhol)",
+    "Questão 1",
+    "a) es",
+    "Questão 2",
+    "a) es",
+    "Questões de 1 a 2 (Opção Inglês)",
+    "Questão 1",
+    "a) en",
+    "Questão 2",
+    "a) en",
+    "Questão 3",
+    "a) comum",
+  ].join("\n");
+  const qs = splitQuestions([{ page: 1, text }], /^Questão (\d{1,2})$/, {
+    sequencial: true,
+    secao:
+      /^Questões de (\d+) a (?<ate>\d+) \(Opção (?<variante>Espanhol|Inglês)\)$/,
+    variantes: { Espanhol: "es", Inglês: "en" },
+  });
+  assert.deepEqual(
+    qs.map((q) => q.key ?? q.number),
+    ["1-es", "2-es", "1-en", "2-en", 3],
+  );
+});

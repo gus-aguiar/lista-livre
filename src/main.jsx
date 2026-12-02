@@ -89,6 +89,7 @@ const sourceNames = {
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",
   uem: "UEM",
+  ueg: "UEG",
 };
 const names = {
   matematica: "Matemática",
@@ -151,6 +152,7 @@ const names = {
   sociologia: "Sociologia",
   historia: "História",
   geografia: "Geografia",
+  literatura: "Literatura",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
