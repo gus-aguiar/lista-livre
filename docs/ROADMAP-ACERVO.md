@@ -99,7 +99,7 @@ Questões no acervo por fonte, depois do passo 1 (concursos grandes, 2026-12-02)
 | `cebraspe-inss`    | INSS 2022 técnico, básicos e específicos (2)             | 120      |
 | `cebraspe-prf`     | PRF 2021 (1)                                             | 112      |
 | `cebraspe-tse`     | CNU da Justiça Eleitoral 2024, analistas e técnicos (2)  | 100      |
-| `cesgranrio-caixa` | Caixa 2021, técnico bancário (1)                         | 58       |
+| `cesgranrio-caixa` | Caixa 2021, técnico bancário (1)                         | 60       |
 | `cebraspe-stj`     | STJ 2024, conhecimentos básicos (1)                      | 50       |
 | **Total**          |                                                          | **848**  |
 

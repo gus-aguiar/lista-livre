@@ -209,10 +209,24 @@
       "reviewedSha256": "17238cb9f1484371c66242be2e288954fc116305167fe3e8381708a28fdecfa3"
     },
     "34": {
-      "skip": "fórmula matemática: frações nas alternativas não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 10,
+        "x": 304,
+        "y": 71,
+        "w": 272,
+        "h": 365
+      },
+      "reviewedSha256": "77a25d08cfe5499b8c5d9383daa367d9cf96f3161983cc4ab09b68a7334202b7"
     },
     "35": {
-      "skip": "fórmula matemática: frações nas alternativas não saem fiéis no texto do PDF"
+      "imageOnly": {
+        "page": 10,
+        "x": 304,
+        "y": 437,
+        "w": 272,
+        "h": 333
+      },
+      "reviewedSha256": "e41ef4da6584474bec237598f5047548f83f82da3119e42692e9fbf3736116a9"
     },
     "36": {
       "reviewedSha256": "764e5a03123159682b5ea0e6f685bfa0334d69a942e652d222211b9144c9840b"
