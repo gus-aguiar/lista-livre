@@ -27,6 +27,7 @@ import {
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toFile, fromFile, fileName } from "./listFile.js";
+import { answerKey } from "./answerKey.js";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
@@ -86,6 +87,11 @@ const sourceNames = {
   "cebraspe-pf": "PF (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
+  "upe-ssa": "UPE (SSA)",
+  uem: "UEM",
+  ueg: "UEG",
+  uel: "UEL",
+  udesc: "Udesc",
 };
 const names = {
   matematica: "Matemática",
@@ -141,6 +147,15 @@ const names = {
   criminologia: "Criminologia",
   "direito-financeiro": "Direito financeiro",
   "direito-tributario": "Direito tributário",
+  "lingua-estrangeira": "Língua estrangeira",
+  arte: "Arte",
+  "educacao-fisica": "Educação física",
+  filosofia: "Filosofia",
+  sociologia: "Sociologia",
+  historia: "História",
+  geografia: "Geografia",
+  literatura: "Literatura",
+  "conhecimentos-gerais": "Conhecimentos gerais",
 };
 const empty = () => ({
   title: "Minha lista de exercícios",
@@ -293,11 +308,15 @@ function App() {
     }),
     [selected, setSelected] = useState({}),
     [modal, setModal] = useState(null),
+    // "Conferir gabarito" aberto no modal: marca as alternativas certas
+    // (na somatória, as proposições que compõem a soma).
+    [keyOpen, setKeyOpen] = useState(false),
     [saved, setSaved] = useState([]),
     [preview, setPreview] = useState(false),
     [answers, setAnswers] = useState(false),
     [busy, setBusy] = useState(false),
     [over, setOver] = useState(false);
+  useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
     if (!preview) return;
     const html = document.documentElement;
@@ -1051,13 +1070,16 @@ function App() {
                 <h2>
                   {exam(modal)} · Questão {modal.index}
                 </h2>
-                <QuestionBody q={modal} />
-                <details>
+                <QuestionBody q={modal} answers={keyOpen} />
+                <details
+                  key={modal.id}
+                  onToggle={(e) => setKeyOpen(e.currentTarget.open)}
+                >
                   <summary>Conferir gabarito</summary>
                   <p>
-                    Alternativa{" "}
-                    {(modal.alternatives || []).find((a) => a.isCorrect)
-                      ?.letter || "não disponível"}
+                    {modal.format === "somatoria" || isAnnulled(modal)
+                      ? answerKey(modal)
+                      : `Alternativa ${answerKey(modal)}`}
                   </p>
                 </details>
                 {modal.rights?.attribution && (
@@ -1257,10 +1279,7 @@ function App() {
                 <div>
                   {picked.map((q, i) => (
                     <p key={q.id}>
-                      <b>{i + 1}.</b>{" "}
-                      {(q.alternatives || []).find((a) => a.isCorrect)
-                        ?.letter ||
-                        (isAnnulled(q) ? "Anulada" : "Não disponível")}
+                      <b>{i + 1}.</b> {isAnnulled(q) ? "Anulada" : answerKey(q)}
                     </p>
                   ))}
                 </div>

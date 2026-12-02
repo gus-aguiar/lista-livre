@@ -24,8 +24,10 @@ const HEADER = /^QUESTÃO (\d+)$/;
 // anterior e é descartada.
 const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // Fim de enunciado de apoio: referência bibliográfica ou de site.
+// Algarismo romano seguido de ponto ("II. A placenta…") abre proposição,
+// não crédito.
 const CREDIT_START =
-  /^(?:[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
+  /^(?:(?![IVXL]+\. )[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
 
 export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
@@ -57,7 +59,10 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     textoBase,
     ultimaLetra,
     faixasTextoBase = [],
+    variantesEmOrdem,
   } = options;
+  let ordem = 0;
+  let faixaVariante = null;
   const questions = [];
   // Material fora de questão (texto-base comum a várias questões), com a
   // variante em que apareceu.
@@ -77,17 +82,38 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       const trimmed = line.trim();
       if (BARCODE.test(trimmed)) continue;
       if (ignorar.some((r) => r.test(trimmed))) continue;
+      // variantesEmOrdem (UEM): a mesma linha ("Leia o texto a seguir para
+      // responder as questões de 11 a 14.") abre, em ordem, a versão de cada
+      // língua. A linha não é consumida: ela é o começo do texto-base.
+      if (variantesEmOrdem && variantesEmOrdem.inicio.test(trimmed)) {
+        variant = variantesEmOrdem.variantes[ordem++] ?? null;
+        faixaVariante = variant && variantesEmOrdem;
+        current = null;
+        orphan = null;
+        last = variantesEmOrdem.de - 1;
+      }
       const section = secao && trimmed.match(secao);
       if (section) {
         current = null;
         orphan = null;
-        variant = variantes[section[2]] ?? null;
+        variant = variantes[section.groups?.variante ?? section[2]] ?? null;
         if (section[1] !== undefined) last = Number(section[1]) - 1;
+        // Grupo nomeado `ate` ("Questões de 1 a 4 (Opção Inglês)"): depois
+        // da última questão da opção, volta para a prova comum.
+        faixaVariante =
+          variant && section.groups?.ate
+            ? { ate: Number(section.groups.ate) }
+            : null;
         continue;
       }
       let head = trimmed.match(header);
       if (head && sequencial && last !== null && Number(head[1]) !== last + 1)
         head = null;
+      // Depois da última questão de língua, volta para a prova comum.
+      if (head && faixaVariante && Number(head[1]) > faixaVariante.ate) {
+        variant = null;
+        faixaVariante = null;
+      }
       if (DISCURSIVE.test(trimmed)) current = null;
       else if (head) {
         const number = Number(head[1]);
@@ -188,9 +214,17 @@ export function attachShared(
   }
 }
 
-// Letra da alternativa como no gabarito: "a)" → "A".
+// Letra da alternativa como no gabarito: "a)" → "A". Somatória (UEM, UFSC):
+// "01)" → "01".
 export const letterOf = (marker) =>
-  marker.replace(/[^A-Za-z]/g, "").toUpperCase();
+  /\d/.test(marker)
+    ? marker.replace(/\D/g, "")
+    : marker.replace(/[^A-Za-z]/g, "").toUpperCase();
+
+// Somatória: a proposição está certa se o seu valor (01, 02, 04, 08, 16)
+// compõe a soma oficial.
+export const inSum = (letter, soma) =>
+  soma != null && (Number(letter) & Number(soma)) !== 0;
 
 // As alternativas são os últimos marcadores A, B, C, D no início de linha.
 // Procurar de trás para frente evita confundir "A distribuição..." no enunciado.
@@ -250,7 +284,12 @@ export function pairBareLetters(lines, letters = ["A", "B", "C", "D"]) {
 // de CREDIT_START ("Araújo, Emanuel.", "(Bráulio Bessa – Valores)").
 export function toParagraphs(
   lines,
-  { verse = false, titleLines = 0, creditLines = [] } = {},
+  {
+    verse = false,
+    titleLines = 0,
+    creditLines = [],
+    comandoPrimeiro = false,
+  } = {},
 ) {
   // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
   // (título, ou texto de apoio colado ao comando). Conta-se no corpo inteiro,
@@ -272,7 +311,9 @@ export function toParagraphs(
   }
   const paragraphs = [];
   blocks.forEach((lines, b) => {
-    const command = b === blocks.length - 1;
+    // comandoPrimeiro (UEM): "Assinale o que for correto sobre o poema" vem
+    // antes do texto de apoio.
+    const command = comandoPrimeiro ? b === 0 : b === blocks.length - 1;
     const creditAt = command
       ? -1
       : lines.findIndex(
@@ -347,11 +388,20 @@ const ANSWER = /^(?:[A-E]|NULA|ANULAD[AO]|\*)$/i;
 export function parseGabaritoColunas(text, segunda) {
   const answers = {};
   for (const line of text.split("\n")) {
+    const seen = new Set();
     const t = line.trim().split(/\s+/);
     for (let i = 0; i < t.length; i++) {
       if (!/^\d{1,3}$/.test(t[i]) || !ANSWER.test(t[i + 1] ?? "")) continue;
       const n = Number(t[i]);
       const value = (x) => (/^[A-E]$/.test(x) ? x : null);
+      // Udesc: a opção de língua repete o número na mesma linha ("29 E   29 B"):
+      // a segunda ocorrência vai para a variante `segunda`.
+      if (segunda && seen.has(n)) {
+        answers[`${n}-${segunda}`] = value(t[i + 1]);
+        i++;
+        continue;
+      }
+      seen.add(n);
       answers[n] = value(t[i + 1]);
       if (ANSWER.test(t[i + 2] ?? "") && segunda) {
         answers[`${n}-${segunda}`] = value(t[i + 2]);
@@ -361,6 +411,37 @@ export function parseGabaritoColunas(text, segunda) {
     }
   }
   if (!Object.keys(answers).length) throw new Error("Gabarito vazio.");
+  return answers;
+}
+
+// Gabarito transcrito na config (UEM: o PDF não tem texto extraível; UEG: a
+// grade tem colunas desalinhadas e legenda de anuladas/alteradas).
+// `respostas`: { "1": ["27", "01-02-08-16"], "2": "D", "11-en": null }.
+// A soma tem de bater com as proposições listadas, o que pega erro de
+// transcrição.
+export function gabaritoTranscrito({ respostas }) {
+  const answers = {};
+  for (const [key, value] of Object.entries(respostas)) {
+    if (value === null) {
+      answers[key] = null;
+      continue;
+    }
+    // Objetiva comum (UEG): a letra definitiva ("D"), já com a alteração
+    // pós-recurso aplicada.
+    if (typeof value === "string") {
+      if (!/^[A-E]$/.test(value))
+        throw new Error(`Gabarito ${key}: letra inválida "${value}".`);
+      answers[key] = value;
+      continue;
+    }
+    const [soma, lista] = value;
+    const total = lista
+      ? lista.split("-").reduce((s, v) => s + Number(v), 0)
+      : 0;
+    if (total !== Number(soma))
+      throw new Error(`Gabarito ${key}: ${lista} não soma ${soma}.`);
+    answers[key] = soma;
+  }
   return answers;
 }
 
@@ -489,13 +570,16 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     verse: review.verse,
     titleLines: review.titleLines,
     creditLines: review.creditLines,
+    comandoPrimeiro: review.comandoPrimeiro,
   });
-  const intro = paragraphs.at(-1);
+  const intro = review.comandoPrimeiro ? paragraphs[0] : paragraphs.at(-1);
   if (!intro || intro.kind !== "text")
     throw new Error(
       `Questão ${raw.number}: comando da questão não encontrado.`,
     );
-  const context = paragraphs.slice(0, -1);
+  const context = review.comandoPrimeiro
+    ? paragraphs.slice(1)
+    : paragraphs.slice(0, -1);
   const answer = answers[raw.key ?? raw.number];
   const transcribed = [
     ...paragraphs.map((p) => p.text),
@@ -536,7 +620,10 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       file: null,
       // "a)" no caderno, "A" no gabarito.
       letter: letterOf(a.letter),
-      isCorrect: letterOf(a.letter) === answer,
+      isCorrect:
+        config.formato === "somatoria"
+          ? inSum(letterOf(a.letter), answer)
+          : letterOf(a.letter) === answer,
     })),
     files: figures.map((f) => f.url),
     figures,
@@ -560,6 +647,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
       cargo: config.cargo ?? null,
     },
     number: raw.number,
+    // Somatória: letter é a soma oficial ("27"); as proposições que a compõem
+    // têm isCorrect.
+    ...(config.formato === "somatoria" && { format: "somatoria" }),
     answer: {
       letter: answer ?? null,
       annulled: answer === null,
@@ -775,17 +865,26 @@ export function withParagraphBreaks(text, lines) {
 // inserida entre as duas (falso parágrafo) também sai.
 export function joinHyphenated(text, mode) {
   const lines = text.split("\n");
-  if (mode === "repete-hifen") {
+  // "repete-hifen-url" (UEL): igual, mas hífen no fim de um endereço é do
+  // endereço (na Cesgranrio a URL também leva quebra silábica sem hífen).
+  if (mode === "repete-hifen" || mode === "repete-hifen-url") {
     for (let i = 0; i < lines.length - 1; i++) {
       if (!/[\p{L}\p{N}]-$/u.test(lines[i].trimEnd())) continue;
+      // Linhas em branco entre as duas partes (virada de coluna ou de
+      // página, falso parágrafo) são puladas: a palavra continua depois.
       let j = i + 1;
-      if (!lines[j].trim() && lines[j + 1]?.trimStart().startsWith("-")) j++;
+      while (j < lines.length - 1 && !lines[j].trim()) j++;
       const next = lines[j].trimStart();
       if (!next) continue;
       // Entre algarismos ("1808-" / "1873)") o hífen é do texto.
+      // Em URL ("https://…/when-ai-plays-" / "favourites-how…") a UEL não
+      // repete o hífen, mas ele é do endereço.
+      const lastToken = lines[i].trimEnd().split(/\s+/).pop();
       const real =
         next.startsWith("-") ||
-        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next));
+        (/\p{N}-$/u.test(lines[i].trimEnd()) && /^\p{N}/u.test(next)) ||
+        (mode === "repete-hifen-url" &&
+          /^(?:\(?https?:\/\/|www\.)|\/\S*-$/.test(lastToken));
       const [first, ...rest] = (
         next.startsWith("-") ? next.slice(1) : next
       ).split(/\s+/);
@@ -794,7 +893,7 @@ export function joinHyphenated(text, mode) {
       // Linha consumida inteira sai (não vira parágrafo falso), e a linha
       // juntada é conferida de novo: pode terminar em hífen outra vez.
       if (!lines[j]) lines.splice(j, 1);
-      if (j > i + 1) lines.splice(i + 1, 1);
+      if (j > i + 1) lines.splice(i + 1, j - i - 1);
       i--;
     }
     return lines.join("\n");
@@ -845,8 +944,21 @@ export function extractPages(file, config) {
       const lines = bboxLines(pdftotext(file, ["-bbox-layout", ...args]), box);
       pages.push({
         page: Number(page),
-        text: withParagraphBreaks(pdftotext(file, args), lines),
-        continua: Boolean(lines.continua),
+        // layoutTexto (Udesc): o modo padrão espalha a caixinha "A. (   )" em
+        // linhas soltas; o -layout mantém a linha, e só os espaços repetidos
+        // viram um (nenhum token muda).
+        text: withParagraphBreaks(
+          config.layoutTexto
+            ? pdftotext(file, ["-layout", ...args])
+                .split("\n")
+                .map((l) => l.trim().replace(/\s+/g, " "))
+                .join("\n")
+            : pdftotext(file, args),
+          lines,
+        ),
+        // Faixa pode desligar a continuação ({ continua: false }) quando abre
+        // com título ("Texto 6") rente à margem.
+        continua: b.continua ?? Boolean(lines.continua),
       });
     }
   }
@@ -930,18 +1042,31 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // gabarito.paginas: [de, ate] quando o PDF traz várias versões do
     // caderno (Cesgranrio: uma página por "Gabarito N").
     const [gde, gate] = config.gabarito.paginas ?? [];
-    const gabaritoText = pdftotext(files.gabarito, [
+    const gabaritoFull = pdftotext(files.gabarito, [
       "-layout",
       ...(gde ? ["-f", String(gde), "-l", String(gate ?? gde)] : []),
     ]);
+    // gabarito.trecho: { de, ate } (regex) recorta a parte do PDF que é deste
+    // caderno (Udesc: matutino e vespertino na mesma página).
+    const trecho = config.gabarito.trecho;
+    const gabaritoText = trecho
+      ? gabaritoFull.slice(
+          gabaritoFull.search(new RegExp(trecho.de)),
+          trecho.ate ? gabaritoFull.search(new RegExp(trecho.ate)) : undefined,
+        )
+      : gabaritoFull;
+    if (trecho && gabaritoFull.search(new RegExp(trecho.de)) < 0)
+      throw new Error(`Trecho do gabarito não encontrado: ${trecho.de}`);
     const answers =
       config.gabarito.formato === "grade"
         ? parseGabaritoGrid(gabaritoText)
-        : config.gabarito.formato === "colunas"
-          ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
-          : config.gabarito.formato === "pares"
-            ? parseGabaritoPares(gabaritoText)
-            : parseGabarito(gabaritoText);
+        : config.gabarito.formato === "transcrito"
+          ? gabaritoTranscrito(config.gabarito)
+          : config.gabarito.formato === "colunas"
+            ? parseGabaritoColunas(gabaritoText, config.gabarito.segunda)
+            : config.gabarito.formato === "pares"
+              ? parseGabaritoPares(gabaritoText)
+              : parseGabarito(gabaritoText);
     const raws = splitQuestions(
       extractPages(files.caderno, config),
       config.header ? new RegExp(config.header) : undefined,
@@ -953,13 +1078,29 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         textoBase: config.textoBase && new RegExp(config.textoBase, "i"),
         ultimaLetra: config.textoBase && config.letters?.at(-1),
         faixasTextoBase: config.faixasTextoBase,
+        variantesEmOrdem: config.variantesEmOrdem && {
+          ...config.variantesEmOrdem,
+          inicio: new RegExp(config.variantesEmOrdem.inicio),
+        },
       },
     );
     const expected = config.expectedNumbers;
     // Variantes (opção Espanhol) repetem números da principal: a sequência
     // completa é conferida só na principal, e cada variante precisa ter
     // número de questão existente e chave no gabarito.
-    const numbers = raws.filter((q) => !q.variant).map((q) => q.number);
+    // Questão que só existe em variantes (UEM: 11-14 em espanhol, francês e
+    // inglês) conta uma vez na sequência.
+    const numbers = [
+      ...new Set(
+        raws
+          .filter(
+            (q) =>
+              !q.variant ||
+              !raws.some((o) => !o.variant && o.number === q.number),
+          )
+          .map((q) => q.number),
+      ),
+    ];
     for (const q of raws.filter((q) => q.variant))
       if (!(q.key in answers))
         throw new Error(`Variante ${q.key} sem resposta no gabarito.`);
@@ -1008,6 +1149,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         ),
         config.hifenizacao,
       );
+      // limparPagina (UEM): o que a transcrição não leva e o modo -raw intercala
+      // no texto (rodapé, número de linha da margem colado no início da
+      // linha). Só tira texto da página de conferência; nunca o acrescenta.
+      const cleaned = (config.limparPagina || []).reduce(
+        (text, r) => text.replace(new RegExp(r, "gm"), "\n"),
+        page,
+      );
       const parts = [
         ...item.context.split("\n\n"),
         item.alternativesIntroduction,
@@ -1015,8 +1163,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ];
       for (const part of parts)
         if (
-          !containsRun(page, part) &&
-          !(config.paragrafoEntreColunas && containsRuns(page, part))
+          !containsRun(cleaned, part) &&
+          // trechosNaPagina: palavra que o modo -raw põe fora de ordem (letra
+          // inicial de linha em outra linha de base) também parte o trecho.
+          !(
+            (config.paragrafoEntreColunas || config.trechosNaPagina) &&
+            containsRuns(cleaned, part, config.trechosNaPagina ?? 2)
+          )
         )
           throw new Error(
             `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,

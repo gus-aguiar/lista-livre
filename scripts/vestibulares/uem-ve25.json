@@ -1,0 +1,525 @@
+{
+  "idPrefix": "uem-ve25",
+  "edicao": 2025,
+  "aplicacao": "vestibular-de-verao",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "UEM Vestibular de Verão",
+    "source": "uem",
+    "kind": "vestibular",
+    "banca": "CVU/UEM",
+    "orgao": "Universidade Estadual de Maringá",
+    "restricted": true
+  },
+  "formato": "somatoria",
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Vestibular de Verão 2025, prova 1 (P1)",
+    "url": "https://www.vestibular.uem.br/provas/ve25/P1.pdf",
+    "sha256": "ba5916c369a6d6ac5dafa5bb5f27f79518997b01ab0a01ea0cf70741d050aa26"
+  },
+  "gabarito": {
+    "url": "https://www.vestibular.uem.br/provas/ve25/gabdef.pdf",
+    "sha256": "20b1a8c34dcd0d761ad73e42a83683097a97a37301f2fb0d2cacd7725a1d86b7",
+    "formato": "transcrito",
+    "transcricao": "O PDF do gabarito definitivo (Edital n. 044/2025-CVU, Anexo I) usa fonte Type 3 sem mapa Unicode: o texto não é extraível. Transcrito da página renderizada (pdftoppm), conferido por OCR (tesseract) e pela soma das proposições. Questão 39: resposta retificada (18) no definitivo.",
+    "respostas": {
+      "1": ["27", "01-02-08-16"],
+      "2": ["07", "01-02-04"],
+      "3": ["30", "02-04-08-16"],
+      "4": ["21", "01-04-16"],
+      "5": ["31", "01-02-04-08-16"],
+      "6": ["23", "01-02-04-16"],
+      "7": ["15", "01-02-04-08"],
+      "8": ["20", "04-16"],
+      "9": ["20", "04-16"],
+      "10": ["17", "01-16"],
+      "11-es": ["13", "01-04-08"],
+      "12-es": ["24", "08-16"],
+      "13-es": ["25", "01-08-16"],
+      "14-es": ["14", "02-04-08"],
+      "11-fr": ["25", "01-08-16"],
+      "12-fr": ["23", "01-02-04-16"],
+      "13-fr": ["29", "01-04-08-16"],
+      "14-fr": ["28", "04-08-16"],
+      "11-en": null,
+      "12-en": ["30", "02-04-08-16"],
+      "13-en": ["19", "01-02-16"],
+      "14-en": ["25", "01-08-16"],
+      "15": ["26", "02-08-16"],
+      "16": ["15", "01-02-04-08"],
+      "17": ["06", "02-04"],
+      "18": ["29", "01-04-08-16"],
+      "19": ["21", "01-04-16"],
+      "20": ["30", "02-04-08-16"],
+      "21": ["22", "02-04-16"],
+      "22": ["20", "04-16"],
+      "23": ["07", "01-02-04"],
+      "24": ["15", "01-02-04-08"],
+      "25": ["23", "01-02-04-16"],
+      "26": ["22", "02-04-16"],
+      "27": ["07", "01-02-04"],
+      "28": ["15", "01-02-04-08"],
+      "29": ["23", "01-02-04-16"],
+      "30": ["23", "01-02-04-16"],
+      "31": ["19", "01-02-16"],
+      "32": ["17", "01-16"],
+      "33": ["14", "02-04-08"],
+      "34": ["18", "02-16"],
+      "35": ["15", "01-02-04-08"],
+      "36": ["25", "01-08-16"],
+      "37": ["28", "04-08-16"],
+      "38": ["12", "04-08"],
+      "39": ["18", "02-16"],
+      "40": ["13", "01-04-08"],
+      "41": ["19", "01-02-16"],
+      "42": ["14", "02-04-08"],
+      "43": ["26", "02-08-16"],
+      "44": ["20", "04-16"],
+      "45": ["27", "01-02-08-16"],
+      "46": ["20", "04-16"],
+      "47": ["28", "04-08-16"],
+      "48": ["22", "02-04-16"],
+      "49": ["10", "02-08"],
+      "50": ["15", "01-02-04-08"]
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^Questão (\\d{2}) —+$",
+  "sequencial": true,
+  "variantesEmOrdem": {
+    "inicio": "^Leia o texto a seguir para responder as questões de 11 a 14\\.$",
+    "de": 11,
+    "ate": 14,
+    "variantes": ["es", "fr", "en"]
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "ignorar": [
+    "^UEM/CVU – Vestibular de Verão 2025$",
+    "^Caderno de Prova$",
+    "^\\d{1,2}$"
+  ],
+  "letters": ["01)", "02)", "04)", "08)", "16)"],
+  "crop": {
+    "top": 25,
+    "height": 765,
+    "width": 595,
+    "columnSplit": 300
+  },
+  "layout": {
+    "6": [
+      {
+        "x": 0,
+        "w": 300,
+        "y": 25,
+        "h": 765
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 435
+      },
+      {
+        "x": 335,
+        "w": 260,
+        "y": 460,
+        "h": 330,
+        "recuo": 10
+      }
+    ],
+    "7": [
+      {
+        "x": 50,
+        "w": 250,
+        "y": 25,
+        "h": 585,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 610,
+        "h": 180
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 765
+      }
+    ],
+    "8": "duas-colunas",
+    "9": [
+      {
+        "x": 0,
+        "w": 300,
+        "y": 25,
+        "h": 765
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 22
+      },
+      {
+        "x": 335,
+        "w": 260,
+        "y": 47,
+        "h": 743,
+        "recuo": 10
+      }
+    ],
+    "10": [
+      {
+        "x": 50,
+        "w": 250,
+        "y": 25,
+        "h": 280,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 305,
+        "h": 50
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 355,
+        "h": 435
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 765
+      }
+    ],
+    "11": [
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 22
+      },
+      {
+        "x": 335,
+        "w": 260,
+        "y": 47,
+        "h": 743,
+        "recuo": 10
+      }
+    ],
+    "12": [
+      {
+        "x": 50,
+        "w": 250,
+        "y": 25,
+        "h": 100,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 125,
+        "h": 80
+      },
+      {
+        "x": 0,
+        "w": 300,
+        "y": 205,
+        "h": 585
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 765
+      }
+    ],
+    "13": [
+      {
+        "x": 300,
+        "w": 295,
+        "y": 25,
+        "h": 22
+      },
+      {
+        "x": 335,
+        "w": 260,
+        "y": 47,
+        "h": 708,
+        "recuo": 10
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 755,
+        "h": 35
+      }
+    ],
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "verse": true,
+      "reviewedSha256": "9b9bff5d897896cdb5560fad4cde03d309525b81015d373fe0ba2fcd9426ab84"
+    },
+    "2": {
+      "verse": true,
+      "reviewedSha256": "17750d65c6256e823c05cd3ed9eaec78f74abb6656fb892bb267e776970beec1"
+    },
+    "3": {
+      "verse": true,
+      "reviewedSha256": "22add21fec7ad03971331c2c1c05e6f7f589eff25e05a7e17affc3ca8a0aced3"
+    },
+    "9": {
+      "verse": true,
+      "comandoPrimeiro": true,
+      "reviewedSha256": "43f4ec91d07d9aecbf075d7fd864cb7b8c5007e08b4d3d8aca6d10a8145d01bc"
+    },
+    "31": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "32": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "33": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "35": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "36": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "37": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "38": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "39": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "40": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "47": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "48": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "49": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "50": {
+      "skip": "fórmulas e expressões matemáticas: a extração perde índices, frações, expoentes e vetores"
+    },
+    "44": {
+      "figure": true,
+      "reviewedSha256": "5049cbc487aaa28e75b7533a5a82fe5bd32fdede2ae339d03f4720e353405c8d"
+    },
+    "45": {
+      "skip": "equações químicas (I), (II) e (III) em imagem; o texto da página não as traz"
+    },
+    "4": {
+      "reviewedSha256": "8bfd342632e9875585c490b9f82f6b47c4d0c4f3dfa4d1252d8bc337d4dfadcf"
+    },
+    "5": {
+      "reviewedSha256": "1a1e8e4fb81670d162914b1412ed54959d397758f8bd5d4ce0f2d16150d27ac4"
+    },
+    "6": {
+      "reviewedSha256": "ab654e99235ad31fdf09111dbafb1a0c52cb86ac3049eaca5e462815eee6c9da"
+    },
+    "7": {
+      "reviewedSha256": "c0f6c3bdefc3895c78d5a3876c9de10b27b1d904e57d62424cbfb7cfedafab91"
+    },
+    "8": {
+      "reviewedSha256": "2086aac60c3625b8af0bb416413f04b3e650b1b1e3c97a6998bc3066d059f208"
+    },
+    "10": {
+      "reviewedSha256": "8f5f18c2697fb1014cb6dd3ba0b655f95e8af26ab9984285ebe27a9f8605e1d0"
+    },
+    "11-es": {
+      "reviewedSha256": "aaacff99f4ee2e672d08dc31a43ec69cad8c0c6898de62fd02597762407e6cd4"
+    },
+    "12-es": {
+      "reviewedSha256": "ad16c9cf846413ff4e648be4f5b3c69044015348df9bdcde4bea0d4ecf3f2934"
+    },
+    "13-es": {
+      "reviewedSha256": "36de4b3e96c0d8852012781ad5d4132df9414e990c823e7a20eb36ab0b134bac"
+    },
+    "14-es": {
+      "reviewedSha256": "350a71d37f2db907c877b1ea681f81379778a92b7c3d4e7618be62eb01fd7100"
+    },
+    "11-fr": {
+      "reviewedSha256": "b712e39929325da9456414ed35ebc7e817366a172e2d6ec1907f9e6cc119783f"
+    },
+    "12-fr": {
+      "reviewedSha256": "d63a7426d208956b4822b641c7f2999c4a999fe10c8337fecb81ac4801371de9"
+    },
+    "13-fr": {
+      "reviewedSha256": "83b617009c26acf92347bd0081f76a3c56f3a6daf41ef56406aa4db762959975"
+    },
+    "14-fr": {
+      "reviewedSha256": "2837b117b01dfcdb472fc37d7d2dfecf6b04fe6d7426abbaff87f4e3b73ed8ee"
+    },
+    "11-en": {
+      "reviewedSha256": "2e9f627a6893793c85cff208418956645e60b9af175eb16a339873efdd9133cd"
+    },
+    "12-en": {
+      "reviewedSha256": "7429929b681af5cfee1b75e0efeefde1a3dde98fcfa65059c0376422073acf26"
+    },
+    "13-en": {
+      "reviewedSha256": "7c49df733b97d158b51129379dae6304cb7c44e8da4f2fca3e5356a4a1d32c79"
+    },
+    "14-en": {
+      "reviewedSha256": "395ee1c5df3cffb5db2e2bd94bdfe25b5ca505721b219f754e21bfc57157533d"
+    },
+    "15": {
+      "reviewedSha256": "cb7718f75cf77e50c2d7872fc90449af13067b7a29335a6f8a49084a72bb21cc"
+    },
+    "16": {
+      "reviewedSha256": "82b265bfa4a0eacd134e2b68ed4f0edc7b78b08954abebb95147e7eef567a772"
+    },
+    "17": {
+      "reviewedSha256": "c7b270051468fdfaeee2afc27a7fc5cbe7a124e73af94c3bad296185a0fdc060"
+    },
+    "18": {
+      "reviewedSha256": "dd870252240acc8efbcbfbb6b1c3506b0f346043d1c4cecd6e1b48c3c71d4990"
+    },
+    "19": {
+      "reviewedSha256": "463122fcf4bfd3f382836126ae371829e2aefdbb4932f850ffdcf2963236fa7e"
+    },
+    "20": {
+      "reviewedSha256": "0b08c90897e6c8e0cc1bd0039de511a42cf7e97e316daf01c12a432b26a14fb7"
+    },
+    "21": {
+      "reviewedSha256": "c1d3038c427b090a03c0d0d142d45164de83ec828c42eebf5437cba3a3a585ee"
+    },
+    "22": {
+      "reviewedSha256": "da55547b84081d34f75d2cd62892f8609df533e9770d4737324780b4a9398115"
+    },
+    "23": {
+      "reviewedSha256": "bff24d47e927a3e60daa99388b6412c344d0a3a565a26c25b1a1fc1af1c42171"
+    },
+    "24": {
+      "reviewedSha256": "1d29197e39cc9ee8743932fc415b276e4f6e9b68e65a48083a20a8d27fdf6d8d"
+    },
+    "25": {
+      "reviewedSha256": "be8430fc30c0ce42c73ec516d9784c2e4757f10abb3d22b7b5c58cc5f953f159"
+    },
+    "26": {
+      "reviewedSha256": "c01b6bdb06228fb89208656ad4eb8f94d281d8eaefce601eed0bc56bbf288f4b"
+    },
+    "27": {
+      "reviewedSha256": "11b87ebfd57c12ac96a0f222526ac43684c84999c0236ee6f8edbc86aed4edee"
+    },
+    "28": {
+      "reviewedSha256": "ad8bb84c1f62a74a9b2d4caa314b85b8d5a5cbc983cd6e3efe6888f9574baab1"
+    },
+    "29": {
+      "reviewedSha256": "2e5fc1d6edc71a3c8f3800f65dfad361fa265d6a672eee4a6b8775af5add79df"
+    },
+    "30": {
+      "reviewedSha256": "edfabd491f99ccfe02454aa6f63c93abcb112aed7d5a415ccff323713d3eed9b"
+    },
+    "34": {
+      "reviewedSha256": "a115933005b67c896b9eea0c121fcdceac5ab1aedc06ccca5301250307e5ed6d"
+    },
+    "41": {
+      "reviewedSha256": "d323e0df2fa8f62e99433a697c8980e83a35783ca8c1cd658d5a3b98aa252c18"
+    },
+    "42": {
+      "reviewedSha256": "b2bc47c0484ab2002c0066e2914cf1911639c9808313663e9a84b79a2d3111db"
+    },
+    "43": {
+      "reviewedSha256": "35b653fabdd9b69ee6b36952acb17610f4b036fd08173a5cbe27886c80da6250"
+    },
+    "46": {
+      "reviewedSha256": "e3c757dd13183c429d7d73ee63f0681963f5a31f48408d84772c4b1229b8d5de"
+    }
+  },
+  "limparPagina": [
+    "\\f",
+    "^(\\d{1,2} )?UEM/CVU – Vestibular de Verão 2025$",
+    "^Caderno de Prova( \\d+)?$",
+    "^\\d{1,2}$"
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 14,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "arte"
+    },
+    {
+      "de": 18,
+      "ate": 20,
+      "discipline": "educacao-fisica"
+    },
+    {
+      "de": 21,
+      "ate": 24,
+      "discipline": "filosofia"
+    },
+    {
+      "de": 25,
+      "ate": 25,
+      "discipline": "sociologia"
+    },
+    {
+      "de": 26,
+      "ate": 27,
+      "discipline": "historia"
+    },
+    {
+      "de": 28,
+      "ate": 30,
+      "discipline": "geografia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "matematica"
+    },
+    {
+      "de": 41,
+      "ate": 44,
+      "discipline": "biologia"
+    },
+    {
+      "de": 45,
+      "ate": 46,
+      "discipline": "quimica"
+    },
+    {
+      "de": 47,
+      "ate": 50,
+      "discipline": "fisica"
+    }
+  ]
+}

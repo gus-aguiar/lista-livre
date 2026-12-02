@@ -1,5 +1,6 @@
 // Exportação .docx gerada no navegador (STRATEGY H10: sem serviço externo).
 // Carregado sob demanda: não pesa no bundle principal.
+import { answerKey } from "./answerKey.js";
 import {
   Document,
   Packer,
@@ -173,14 +174,12 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
       }),
     );
     questions.forEach((q, i) => {
-      const key = (q.alternatives || []).find((a) => a.isCorrect)?.letter;
+      const key = answerKey(q);
       children.push(
         new Paragraph({
           children: [
             new TextRun({ text: `${i + 1}. `, bold: true }),
-            new TextRun(
-              key || (q.answer?.annulled ? "Anulada" : "Não disponível"),
-            ),
+            new TextRun(key),
           ],
         }),
       );
