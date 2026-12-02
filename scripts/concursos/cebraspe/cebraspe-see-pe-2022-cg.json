@@ -1,0 +1,67 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-cg",
+  "edicao": 2022,
+  "cargo": "Professor da Educação Básica (todas as disciplinas)",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22_EDUCACAO_BASICA/arquivos/714_SEE_PE_CG1_01.PDF",
+    "sha256": "343fa444e8a78d6b33bac5c8b190b54d735836eacfe965813d1dec8ecb19bb7f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22_EDUCACAO_BASICA/arquivos/GAB_DEFINITIVO_714_SEE_PE_CG1_01.PDF",
+    "sha256": "88b997b6edd25989adf031ceb460b8c96f902c66f789ca2b670056c7b11b2b0e"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^CEBRASPE – SEE/PE – Edital: 2022",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$",
+    "^\\S*714CG1_01N\\d+",
+    "^!FimDeTEXTO!$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 205
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 40,
+      "discipline": "legislacao-educacional-e-administrativa"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "informatica"
+    }
+  ]
+}
