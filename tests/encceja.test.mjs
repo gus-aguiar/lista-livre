@@ -590,3 +590,21 @@ test("parágrafo entre colunas: até dois trechos contíguos da página", async 
   assert.equal(containsRuns(page, part), true);
   assert.equal(containsRuns(page, "fim da coluna A, inventado"), false);
 });
+
+test("faixa com continua: false não emenda na faixa anterior", async () => {
+  const { splitQuestions } = await import("../scripts/import-encceja.mjs");
+  const pages = [
+    { page: 8, text: "1. Enunciado\na) x\nb) y\n\n", continua: false },
+    {
+      page: 9,
+      text: "Texto 6\nTexto da questão 2.\n2. Outra\na) z\nb) w",
+      continua: false,
+    },
+  ];
+  const raws = splitQuestions(pages, /^(\d{1,2})\.? /, {
+    textoBase: /questão (\d+)/i,
+    ultimaLetra: "b)",
+  });
+  assert.ok(!raws[0].lines.includes("Texto 6"));
+  assert.equal(raws[1].lines[0], "Texto 6");
+});

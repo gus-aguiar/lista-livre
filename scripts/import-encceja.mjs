@@ -910,7 +910,9 @@ export function extractPages(file, config) {
       pages.push({
         page: Number(page),
         text: withParagraphBreaks(pdftotext(file, args), lines),
-        continua: Boolean(lines.continua),
+        // Faixa pode desligar a continuação ({ continua: false }) quando abre
+        // com título ("Texto 6") rente à margem.
+        continua: b.continua ?? Boolean(lines.continua),
       });
     }
   }
@@ -1105,7 +1107,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       for (const part of parts)
         if (
           !containsRun(cleaned, part) &&
-          !(config.paragrafoEntreColunas && containsRuns(page, part))
+          // trechosNaPagina: palavra que o modo -raw põe fora de ordem (letra
+          // inicial de linha em outra linha de base) também parte o trecho.
+          !(
+            (config.paragrafoEntreColunas || config.trechosNaPagina) &&
+            containsRuns(cleaned, part, config.trechosNaPagina ?? 2)
+          )
         )
           throw new Error(
             `Questão ${item.number}: trecho não confere com a página inteira: "${part.slice(0, 60)}…"`,
