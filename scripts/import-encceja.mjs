@@ -227,6 +227,7 @@ export function rightsFor(ex, config, number, paragraphs) {
   if (ex.restricted)
     return {
       restricted: true,
+      owner: ex.banca,
       basis: "sem-licenca:decisao-do-autor",
       attribution: `${ex.banca}${ex.orgao ? ` / ${ex.orgao}` : ""}. ${ref}`,
       thirdPartyExcerpts,
