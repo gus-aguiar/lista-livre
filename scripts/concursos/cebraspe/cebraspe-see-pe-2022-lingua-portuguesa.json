@@ -1,0 +1,68 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-lingua-portuguesa",
+  "edicao": 2022,
+  "cargo": "Professor da Educação Básica – Disciplina 10: Língua Portuguesa",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Disciplina 10: Língua Portuguesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22_EDUCACAO_BASICA/arquivos/714_SEE_PE_010_01.PDF",
+    "sha256": "c57af78aabbefa63242958e94ecb7a49fc113141d54328f4d0b96b55d71a3884"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22_EDUCACAO_BASICA/arquivos/GAB_DEFINITIVO_714_SEE_PE_010_01.PDF",
+    "sha256": "ade5d4e722b7d2e70abd8497551f4a2fe27025414c005f821f2d873a621e46cf"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE – SEE/PE – Edital: 2022",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^-- ",
+    "--$",
+    "^\\S*714\\S*_01N\\d+",
+    "^!FimDeTEXTO!$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [
+    "^A língua que falamos molda a forma como enxergamos as$",
+    "^São Paulo, 25 de julho de 1880\\.$",
+    "^Creio que muito de nossa insistência, enquanto$",
+    "^As pesquisas sobre o multiletramento \\(multliteracy ou$"
+  ],
+  "questions": {
+    "82": {
+      "figure": true
+    },
+    "83": {
+      "figure": true
+    },
+    "84": {
+      "figure": true
+    },
+    "85": {
+      "figure": true
+    },
+    "76": {
+      "skip": "pergunta pela estrutura de versos e estrofes do soneto, que a extração junta em prosa"
+    }
+  }
+}
