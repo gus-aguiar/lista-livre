@@ -19,8 +19,15 @@ for (const sigla of process.argv.slice(2)) {
   console.log(`# ${sigla} — ${ev.eventoNomeCompleto} (${ev.eventoAno})`);
   for (const a of ev.arquivosGabarito || []) {
     const d = a.descricaoArquivo || "";
-    if (/CURSO DE FORMA|DISCURSIVA|PADRÃO|PRELIMINAR|JUSTIFICATIVA/i.test(d))
+    // "PROVA OBJETIVA (P1) E GABARITO PRELIMINAR COM JUSTIFICATIVAS" é o
+    // caderno (às vezes o único publicado): entra como PROVA.
+    const cadernoComPreliminar = /^PROVA OBJETIVA/i.test(d);
+    if (
+      !cadernoComPreliminar &&
+      /CURSO DE FORMA|DISCURSIVA|PADRÃO|PRELIMINAR|JUSTIFICATIVA/i.test(d)
+    )
       continue;
+    if (/CURSO DE FORMA|DISCURSIVA/i.test(d)) continue;
     const kind = /GABARITO DEFINITIVO/i.test(d) ? "GAB " : "PROVA";
     console.log(
       `${kind}  ${d}\n       ${CDN}${sigla}/arquivos/${encodeURIComponent(a.nomeArquivo)}`,
