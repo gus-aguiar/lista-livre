@@ -1,0 +1,86 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-basicos",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações (todos os cargos)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/EBA0393B46705ED9FA8370B249D93C6351B12ABED98840C43E2E13A1B377A982.pdf",
+    "sha256": "34e82b995d5f135b1d04413971219eaf11cbbf0734b053194804c5b25b4c6393"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/374364890113AA9043F5CFCB1F6D6D6BDA5D587A62B89219DFC71B40BA5F948E.pdf",
+    "sha256": "db466efbcdc976d07c8ccae04640ef6a642d2ad0dfa3d3cec8ed67520d9d1716"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Artificial intelligence \\(AI\\) is becoming",
+    "^O streaming hoje não é apenas"
+  ],
+  "pageTop": {
+    "1": 209
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 21,
+      "ate": 28,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 29,
+      "ate": 40,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 41,
+      "ate": 44,
+      "discipline": "etica-e-compliance"
+    },
+    {
+      "de": 45,
+      "ate": 47,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 48,
+      "ate": 50,
+      "discipline": "etica-no-servico-publico"
+    }
+  ],
+  "questions": {}
+}

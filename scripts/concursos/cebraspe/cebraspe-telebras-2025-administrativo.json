@@ -1,0 +1,48 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-administrativo",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Analista Superior – Administrativo (cargo 3)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 3: Analista Superior – Administrativo",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/02A841CD7E3B256A0F85C4096A481C4BE5C82237B440909486D211B69F01732E.pdf",
+    "sha256": "cce01320ae74f9543dbb82eafcce190988cd9d39fb558d9fec3c8b05aed4add3"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/3586BBD69D6FCE74C2B891E0942C1654AE304F4BBDD7130BB311AFBDD5BAF3EA.pdf",
+    "sha256": "2a194faf3167157e27f8c6cb09f95aa9132b51776b56adc23fc65ad8aac57bb7"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {},
+  "larguraTotal": [4]
+}

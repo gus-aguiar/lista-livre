@@ -1,0 +1,86 @@
+{
+  "idPrefix": "cebraspe-icmbio-2024-basicos-analista-administrativo",
+  "edicao": 2024,
+  "cargo": "Analista Administrativo (cargo 1)",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para o cargo 1",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/045_ICMBIO_CB1_01.pdf",
+    "sha256": "6356e4545f5155a57ef5813a98d736e7f81ab525a9aa50bf917c966671241c3c"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/Gab_Definitivo_045_ICMBIO_CB1_01.PDF",
+    "sha256": "0c282187677fc80d5fc2ec315a3b65fe8fe36741a52814122ff40debcb3c0713"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – ICMBio – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Determinado órgão do Poder Judiciário, no desempenho",
+    "^Lucas, com sessenta e dois anos"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 28,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 29,
+      "ate": 33,
+      "discipline": "informatica"
+    },
+    {
+      "de": 34,
+      "ate": 38,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 39,
+      "ate": 45,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 46,
+      "ate": 49,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 50,
+      "ate": 50,
+      "discipline": "direito-administrativo"
+    }
+  ],
+  "questions": {}
+}

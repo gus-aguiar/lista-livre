@@ -1,0 +1,79 @@
+{
+  "idPrefix": "cebraspe-icmbio-2024-basicos-analista-ambiental",
+  "edicao": 2024,
+  "cargo": "Analista Ambiental (cargo 2)",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para o cargo 2",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/045_ICMBIO_CB2_01.pdf",
+    "sha256": "d7334e070051d5305ceb7ad5334db54ddf9f757f60ddd829e8a16f5b500e30c8"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/Gab_Definitivo_045_ICMBIO_CB2_01.PDF",
+    "sha256": "c9eda66e5831e8b88fa761030ea76b1b86d8d79e5ed8b51e0b79d5ae3fdddf73"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 40
+  },
+  "dropLines": [
+    "CEBRASPE – ICMBio – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": ["^Caio, servidor público federal, mantinha"],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 18,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 19,
+      "ate": 24,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 25,
+      "ate": 27,
+      "discipline": "informatica"
+    },
+    {
+      "de": 28,
+      "ate": 30,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 36,
+      "ate": 40,
+      "discipline": "meio-ambiente"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [3]
+}
