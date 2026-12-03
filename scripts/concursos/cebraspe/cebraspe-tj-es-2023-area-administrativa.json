@@ -1,0 +1,73 @@
+{
+  "idPrefix": "cebraspe-tj-es-2023-area-administrativa",
+  "edicao": 2023,
+  "cargo": "Analista Judiciário – Área Administrativa (cargo 1)",
+  "exame": {
+    "nome": "TJ-ES",
+    "source": "cebraspe-tj-es",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Espírito Santo (TJ-ES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Judiciário – Área Administrativa",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/803_TJ_ES_001_01.PDF",
+    "sha256": "80a9590f674035807954722663aa4c17d30761d371da8aa96d20f726c621d9d1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/GAB_DEFINITIVO_803_TJ_ES_001_01.PDF",
+    "sha256": "013cd172f3b82d0311175f3c2ffd608c3ebf67bc7a0aa7787c4debfecdcec5e2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ/ES – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao-publica",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 65,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 66,
+      "ate": 70,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 71,
+      "ate": 90,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 91,
+      "ate": 105,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 106,
+      "ate": 120,
+      "discipline": "direito-constitucional"
+    }
+  ],
+  "questions": {}
+}

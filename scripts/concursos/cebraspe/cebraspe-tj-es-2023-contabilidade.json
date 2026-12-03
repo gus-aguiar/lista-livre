@@ -1,0 +1,73 @@
+{
+  "idPrefix": "cebraspe-tj-es-2023-contabilidade",
+  "edicao": 2023,
+  "cargo": "Analista Judiciário – Apoio Especializado – Contabilidade (cargo 7)",
+  "exame": {
+    "nome": "TJ-ES",
+    "source": "cebraspe-tj-es",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Espírito Santo (TJ-ES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Analista Judiciário – Apoio Especializado – Contabilidade",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/803_TJ_ES_007_01.PDF",
+    "sha256": "9b24f1821d8825618187cad3f2e0a34f60dd1d928ef0628ebd5916192b05047a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/GAB_DEFINITIVO_803_TJ_ES_007_01.PDF",
+    "sha256": "2f599ffa7cd44f99bedfb9e512d7e6e5dae3578d61a4dd62ade5b8157c6517f4"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ/ES – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "contabilidade",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 70,
+      "discipline": "contabilidade"
+    },
+    {
+      "de": 71,
+      "ate": 78,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 79,
+      "ate": 90,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 91,
+      "ate": 105,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 106,
+      "ate": 120,
+      "discipline": "direito-constitucional"
+    }
+  ],
+  "questions": {}
+}
