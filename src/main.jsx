@@ -93,6 +93,7 @@ const sourceNames = {
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
   "cebraspe-pc-pb": "PC-PB (Cebraspe)",
+  "cebraspe-pc-ce": "PC-CE (Cebraspe)",
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
   "cebraspe-dataprev": "Dataprev (Cebraspe)",
