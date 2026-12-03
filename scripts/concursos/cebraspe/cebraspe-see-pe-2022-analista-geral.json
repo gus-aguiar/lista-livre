@@ -1,0 +1,191 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-analista-geral",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Analista em Gestão Educacional – Geral",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista em Gestão Educacional – Geral",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_001_01.PDF",
+    "sha256": "0c417286e04d9fe0340623e6ba3e8a9c4b18a3cd996995cfafc8b5a752052162"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_001_01.PDF",
+    "sha256": "451b1742a376f279f255af531ff04496fa97c1525dcb93140e2df960129e92be"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": [
+    "^Determinada autarquia estadual pretende",
+    "^Ana, servidora pública com cargo comissionado",
+    "^Maria, servidora pública e ordenadora",
+    "^A seguir, é apresentado um demonstrativo",
+    "^No mês de setembro de 2022, determinado ente",
+    "^A secretaria de educação de determinado ente",
+    "^A Secretaria de Educação do Estado de Pernambuco",
+    "^Em um dado exercício, ao final do segundo"
+  ],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 67,
+      "discipline": "administracao"
+    },
+    {
+      "de": 68,
+      "ate": 78,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 79,
+      "ate": 89,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 90,
+      "ate": 100,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 101,
+      "ate": 120,
+      "discipline": "contabilidade-publica"
+    }
+  ],
+  "questions": {
+    "110": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 606,
+            "w": 272,
+            "h": 168
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 774,
+            "w": 272,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "242ddb6a31a7a539da825ca94d22b9c9ba873e914c3a9528ec035eb14d530b4a"
+      }
+    },
+    "111": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 606,
+            "w": 272,
+            "h": 168
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 789,
+            "w": 272,
+            "h": 16
+          }
+        ],
+        "reviewedSha256": "534e17094c5930db3ab289c537c6b8b1a41785e035b91f5193e24b40b178e938"
+      }
+    },
+    "112": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 44,
+            "w": 272,
+            "h": 308
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 352,
+            "w": 272,
+            "h": 58
+          }
+        ],
+        "reviewedSha256": "92a5ab2e2625b774c4748f878278136911c8dc8c16d5eeb7ba805031d99966a9"
+      }
+    },
+    "113": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 44,
+            "w": 272,
+            "h": 308
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 410,
+            "w": 272,
+            "h": 44
+          }
+        ],
+        "reviewedSha256": "8a3e7fff994b3660b3c680c08e502392327f802ccc3004cd550eabd15bf8c284"
+      }
+    },
+    "120": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 138,
+            "w": 548,
+            "h": 121
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 258,
+            "w": 548,
+            "h": 37
+          }
+        ],
+        "reviewedSha256": "865012548349352611c7205e0704c4f0583b078dab6dc3f78cc5a8aff57230a1"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-basicos-assistente",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Assistente Administrativo Educacional",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais – Cargo 10: Assistente Administrativo Educacional",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_CG3_01.PDF",
+    "sha256": "6d0da71a22297d42ac374774f5daa8ecb193978a3349bb8cda339977eb373a5f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_CG3_01.PDF",
+    "sha256": "58a1301084238cc742df2520875184ad1410d853bfe66130488c4ecbd8c1cf1c"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 173
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 17,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 18,
+      "ate": 21,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 22,
+      "ate": 25,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 26,
+      "ate": 28,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 29,
+      "ate": 32,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 33,
+      "ate": 35,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 36,
+      "ate": 38,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 39,
+      "ate": 50,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}
