@@ -1,0 +1,84 @@
+{
+  "idPrefix": "cebraspe-depen-2020-basicos-superior",
+  "edicao": 2020,
+  "aplicacao": 2021,
+  "cargo": "Especialista Federal em Assistência à Execução Penal",
+  "exame": {
+    "nome": "DEPEN",
+    "source": "cebraspe-depen",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Departamento Penitenciário Nacional (DEPEN)",
+    "restricted": true,
+    "nivel": "superior"
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos – cargos de nível superior",
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/MATRIZ_541_DEPEN_001_00.PDF",
+    "sha256": "e9c018061d71cc7816705a1ca1dda073de695635711c80ac8f40ef55344b7706"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/GAB_DEFINITIVO_MATRIZ_541_DEPEN_CB1_00.PDF",
+    "sha256": "2a32b7878bbe43ac353895ad5999358b4d43659a15cc2dfddb7bb7694259c2eb"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 45,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 40
+  },
+  "dropLines": [
+    "CEBRASPE – DEPEN – Aplicação: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [],
+  "pageTop": {
+    "2": 155
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 11,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 12,
+      "ate": 14,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 18,
+      "ate": 23,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 24,
+      "ate": 30,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 31,
+      "ate": 37,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 38,
+      "ate": 40,
+      "discipline": "execucao-penal"
+    }
+  ],
+  "questions": {}
+}

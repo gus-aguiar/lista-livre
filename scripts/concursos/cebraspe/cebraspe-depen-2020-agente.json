@@ -1,0 +1,182 @@
+{
+  "idPrefix": "cebraspe-depen-2020-agente",
+  "edicao": 2020,
+  "aplicacao": 2021,
+  "cargo": "Agente Federal de Execução Penal",
+  "exame": {
+    "nome": "DEPEN",
+    "source": "cebraspe-depen",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Departamento Penitenciário Nacional (DEPEN)",
+    "restricted": true,
+    "nivel": "medio"
+  },
+  "caderno": {
+    "nome": "Cargo 8: Agente Federal de Execução Penal (Básicos, Específicos e Complementares)",
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/MATRIZ_541_DEPEN_008_00.PDF",
+    "sha256": "3be778c87ef19d414ae8987e48c2f1eaee30e3a9b2a18c1e423d5d6541b0d87d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/GAB_DEFINITIVO_MATRIZ_541_DEPEN_CB2_00.PDF",
+    "sha256": "7c728761009642575cd058f0826641c9818215938ee03ba67cdf149d13f7243c"
+  },
+  "gabaritosExtras": [
+    {
+      "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/GAB_DEFINITIVO_MATRIZ_541_DEPEN_008_00.PDF",
+      "sha256": "48d4437b44cee95473a64a329c37a32b09aca57dd229a8e57744a24e9e3d89be"
+    },
+    {
+      "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/GAB_DEFINITIVO_MATRIZ_541_DEPEN_CG2_00.PDF",
+      "sha256": "099985d55a5fd987d60b0011cf28c3a44c5a1d97c32a0025c033d6a7e1026a7c"
+    }
+  ],
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 45,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4, 5, 6, 7, 8],
+  "items": {
+    "first": 1,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – DEPEN – Aplicação: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^A Casa de Detenção Feminina era",
+    "^Agente penitenciário iniciou procedimento",
+    "^Na pretensão de celebrar contrato",
+    "^Jorge, chefe de repartição vinculada"
+  ],
+  "pageTop": {
+    "2": 190,
+    "4": 68,
+    "7": 68
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 13,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 14,
+      "ate": 15,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 16,
+      "ate": 17,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 18,
+      "ate": 19,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 20,
+      "ate": 24,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 25,
+      "ate": 30,
+      "discipline": "informatica"
+    },
+    {
+      "de": 31,
+      "ate": 36,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 37,
+      "ate": 44,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 45,
+      "ate": 54,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 55,
+      "ate": 62,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 63,
+      "ate": 67,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 68,
+      "ate": 70,
+      "discipline": "execucao-penal"
+    },
+    {
+      "de": 71,
+      "ate": 72,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 73,
+      "ate": 80,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 81,
+      "ate": 120,
+      "discipline": "execucao-penal"
+    }
+  ],
+  "questions": {
+    "25": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 360.3,
+            "w": 272,
+            "h": 14.7
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 375.1,
+            "w": 272,
+            "h": 46
+          }
+        ]
+      }
+    },
+    "26": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 360.3,
+            "w": 272,
+            "h": 14.7
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 421.1,
+            "w": 272,
+            "h": 34.6
+          }
+        ]
+      }
+    }
+  }
+}
