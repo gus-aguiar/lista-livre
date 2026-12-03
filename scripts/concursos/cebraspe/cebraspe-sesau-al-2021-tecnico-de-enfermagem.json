@@ -1,0 +1,52 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-tecnico-de-enfermagem",
+  "edicao": 2021,
+  "cargo": "Técnico de Enfermagem (cargo 51)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 51: Técnico de Enfermagem",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_051_01.PDF",
+    "sha256": "d4d3306c812dfcb66da1d84820b729f562e08c121552497fe0d7ed687cdef97c"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_051_01.PDF",
+    "sha256": "8138bc03f618079024c29598a9a90307fe7793314af1deea29f60c65867f85d5"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "enfermagem",
+  "contextStarts": [
+    "^A administração de medicamentos é uma das",
+    "^Um homem de 45 anos de idade deu entrada",
+    "^Um adulto obeso está no pronto-atendimento",
+    "^Um paciente do sexo masculino, de 55 anos"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

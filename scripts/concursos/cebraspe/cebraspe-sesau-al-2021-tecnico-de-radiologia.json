@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-tecnico-de-radiologia",
+  "edicao": 2021,
+  "cargo": "Técnico de Radiologia (cargo 54)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 54: Técnico de Radiologia",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_054_01.PDF",
+    "sha256": "6019ef5092ffbc6f43b101299a77b6a7ab660620fbf2091ec7599e321d19dadd"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_054_01.PDF",
+    "sha256": "0a48bcc040dda8983e49da2cb5e6fc84e2e7c003fab3013ba669794cbe3d300b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "radiologia",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

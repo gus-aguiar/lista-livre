@@ -1,0 +1,170 @@
+{
+  "idPrefix": "cebraspe-fub-2022-contador",
+  "edicao": 2022,
+  "cargo": "Contador",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 5: Contador",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_005_01.PDF",
+    "sha256": "f824c2278223f365a895d252144ede117009cd5cfc48597cfda53f959f8acddd"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_005_01.PDF",
+    "sha256": "a5f2c01d5f4ea3dc89a1ec8561f1ae223e0bf095eb05c8b39e168567a2972eed"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "contabilidade",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 74,
+      "discipline": "contabilidade"
+    },
+    {
+      "de": 75,
+      "ate": 97,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 98,
+      "ate": 103,
+      "discipline": "legislacao-tributaria"
+    },
+    {
+      "de": 104,
+      "ate": 104,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 105,
+      "ate": 112,
+      "discipline": "legislacao-tributaria"
+    },
+    {
+      "de": 113,
+      "ate": 116,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 117,
+      "ate": 120,
+      "discipline": "legislacao-tributaria"
+    }
+  ],
+  "questions": {
+    "113": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 45.6,
+            "w": 272,
+            "h": 95
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 140.6,
+            "w": 272,
+            "h": 94.6
+          }
+        ],
+        "reviewedSha256": "b265a59e2885eaeed06aaf219bd54b62993865e206145d279a40252d23ed7bf4"
+      }
+    },
+    "114": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 45.6,
+            "w": 272,
+            "h": 95
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 235.1,
+            "w": 272,
+            "h": 185.3
+          }
+        ],
+        "reviewedSha256": "1af699113a70e18425b7f73acfbac25ebe352139f685ae700e5aa30a7bce81e4"
+      }
+    },
+    "115": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 45.6,
+            "w": 272,
+            "h": 95
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 420.4,
+            "w": 272,
+            "h": 253.9
+          }
+        ],
+        "reviewedSha256": "af89a0b75b9464fddfeb7e116c6a152fd685fc5a60b2c00953c2b5e8360bd1aa"
+      }
+    },
+    "116": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 45.6,
+            "w": 272,
+            "h": 95
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 674.3,
+            "w": 272,
+            "h": 131.1
+          }
+        ],
+        "reviewedSha256": "bcc69523f02252953bd94ea05deb696afaf9e7d98a142dfdf8f3516d08682c33"
+      }
+    }
+  }
+}
