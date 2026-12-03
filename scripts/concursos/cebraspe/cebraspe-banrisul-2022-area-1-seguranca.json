@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-banrisul-2022-area-1-seguranca",
+  "edicao": 2022,
+  "cargo": "Técnico em Tecnologia da Informação – Área 1: Analista de Segurança da TI",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 1: Analista de Segurança da Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/726_BANRISUL_001_01.PDF",
+    "sha256": "3e14f9baa128e8b454233d2c10e8e32ac3984f636c3185b16b16d04b55bd916e"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/GAB_DEFINITIVO_726_BANRISUL_001_001_01.PDF",
+    "sha256": "93e86ee52ab7b45ada227c93f1078bd60016e02e625e7bb6529f6c976eea5c74"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – BANRISUL – Edital: 2022$",
+    "^726\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ],
+  "questions": {}
+}
