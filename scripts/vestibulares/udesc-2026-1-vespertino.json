@@ -114,15 +114,35 @@
       "reviewedSha256": "89825a202186bbb88e90dd43ef9b1748fcdf1aeeb613f2d02ddf3c02afd38750"
     },
     "2": {
-      "figure": true,
-      "reviewedSha256": "5188c3596421b68682d9a2f2918b0a359eb0f634f3382cdcd8fa7cbb8604ee19"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 307.2,
+            "w": 533,
+            "h": 302.8
+          }
+        ]
+      },
+      "reviewedSha256": "5e23f46d8ecec11a61f616fcc63b4aa936caf32f13cb01b6e66a3b5b48f74b11"
     },
     "3": {
       "reviewedSha256": "45a16e998206b0cdff5b825c31fc3ca93388be27a2bdb7447862ce98c0e6c9bd"
     },
     "4": {
-      "figure": true,
-      "reviewedSha256": "a5743fdc281f7d4ecd11a1e12c0c3df34b67bac8d27a7283e6888abb0cc7573f"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 358.2
+          }
+        ]
+      },
+      "reviewedSha256": "a7e418c055d86c814af4083fb8a8626fbe00e325194779b8bff997f18885269c"
     },
     "5": {
       "reviewedSha256": "b07b1cff03dba4d7c9cacdce34910f3f16ee9950ae7648438b37c3ced9464eb1"
@@ -137,14 +157,35 @@
       "reviewedSha256": "c7bb71b6d0d38aa270aa7ee9423bf5cb0fe07654a36522f3c94bf4d049aa57a3"
     },
     "9": {
-      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 416.6,
+            "w": 533,
+            "h": 157.4
+          }
+        ]
+      },
+      "reviewedSha256": "94e390e9f78fef6a2e2c7181a54ea48943271ca8086cf8e4d3b00905270a1529"
     },
     "10": {
       "reviewedSha256": "aee41e84b1d46b2e72dfecfe49e1e87555b78fccde2755cf7e223796b092d74b"
     },
     "11": {
-      "figure": true,
-      "reviewedSha256": "92ac3cb9ac1fce0b6508d3a8c32cf74bbc63b0fbf8dcb5c05e7a7696c8dcbf4e"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 491.2
+          }
+        ]
+      },
+      "reviewedSha256": "6740133cb2283f01e1fc76ec64ef13a463a33dcc02cd8dc586904c35d46c4bae"
     },
     "12": {
       "reviewedSha256": "9fbab00827752701b7b879368fbecd76e8b6868d26049d432465986143beb2b2"
@@ -153,14 +194,53 @@
       "reviewedSha256": "0c79c61078a05fa3c5bab45427719f37e92ef468453a59b46042aff09fc06d51"
     },
     "14": {
-      "figure": true,
-      "reviewedSha256": "d55e7f8b76d211d4a65b371f9db7a7b17ec42bc54820dcdcd26bdd6513eadf2d"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 264.9,
+            "w": 533,
+            "h": 445.1
+          }
+        ]
+      },
+      "reviewedSha256": "e9a984c8f27b22c3f5a4a87f5bf5270432adf7799e805419640906a324cf7512"
     },
     "15": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 24,
+            "y": 135.9,
+            "w": 533,
+            "h": 376.1
+          }
+        ]
+      },
+      "reviewedSha256": "5f1a61e081a035eda9f55bbbde64b4676310681a1feaf0cde8e5f73eadb3360e"
     },
     "16": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 24,
+            "y": 519.7,
+            "w": 533,
+            "h": 197.3
+          },
+          {
+            "page": 10,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 185
+          }
+        ]
+      },
+      "reviewedSha256": "f16737a8c325deacd2fcbcbaffba1595514b1cf45d9d1ceb48dc0dfc058cd1e0"
     },
     "17": {
       "reviewedSha256": "3b664246cb574c8c26231362b8ecd5c4786db30f92da3e7c6cb73285ce7fdc31"
@@ -172,28 +252,94 @@
       "reviewedSha256": "d0df8fc3455a23f73e948bc49898c5a670e36e5ad92366e36d810b008c082dae"
     },
     "20": {
-      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 24,
+            "y": 464.9,
+            "w": 533,
+            "h": 244.1
+          }
+        ]
+      },
+      "reviewedSha256": "5ce57ef2dcb99b0e6ac761827b72cf19847ec1b20f18bde579a1201ec7126af2"
     },
     "21": {
       "reviewedSha256": "510e618d4f322dc607b5ab735ffe2a08e6bfb91a0df1b603a392778d2695ef4e"
     },
     "22": {
-      "skip": "cargas de íons em sobrescrito saem erradas no texto do PDF (\"Na2+\")"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 24,
+            "y": 320.1,
+            "w": 533,
+            "h": 234.9
+          }
+        ]
+      },
+      "reviewedSha256": "7744783a55f462c3a966b4b90da3f73e42570c54bbabd74fd1b1175c5d5d1cb9"
     },
     "23": {
-      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 24,
+            "y": 558.8,
+            "w": 533,
+            "h": 180.2
+          }
+        ]
+      },
+      "reviewedSha256": "986b596a91fcb65c3238ab56c3d0153073292b1c61491d1b3fdb20cd4416e069"
     },
     "24": {
-      "skip": "figura (rótulos ou legenda da figura saem misturados ao texto)"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 373.2
+          }
+        ]
+      },
+      "reviewedSha256": "d9d338d06087d9e691e609bf3a48d3d6211810608c2fbeea38b4403ed6848da3"
     },
     "25": {
       "reviewedSha256": "8d53e7e63fef0e6faee64d7d8b71e413b111c3d4962090134a1ec86be8beb1e1"
     },
     "26": {
-      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 290.2
+          }
+        ]
+      },
+      "reviewedSha256": "4fc18646db38ab0eb5bd2baa48a4e514bea1e60103be17a350bf4697d9dd937d"
     },
     "27": {
-      "skip": "equação química ou notação com índices e expoentes (cargas, configuração eletrônica, potências) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 397.1,
+            "w": 533,
+            "h": 286.9
+          }
+        ]
+      },
+      "reviewedSha256": "c37ee9c6e0ffda71eaf1344ed61355e74c96c7510dcb8038818e4a05e034b4de"
     },
     "28": {
       "reviewedSha256": "ab101e9fbe0df0782d008622cd7d45e433dfd8bd172d7eef60dfe6c40e2c7d4a"
@@ -205,8 +351,18 @@
       "reviewedSha256": "ff3a214e4be42a415af8fc5d4ff98b7e399cb14bacfb0dba89d650dcee239c8b"
     },
     "31": {
-      "figure": true,
-      "reviewedSha256": "ac592e55e1d905f3ac1646268f4ce86c956ce826b80dd0dce6c2b48afad8df50"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 18,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 640.2
+          }
+        ]
+      },
+      "reviewedSha256": "d85600cf3350fa7443f7e43e11962d2452cd77b67860c168eb7180e402cccb0f"
     },
     "32": {
       "reviewedSha256": "0b2fd435207da6045a79a17705752406bd66da1f063b324a549ed45124f6ab94"
@@ -240,8 +396,25 @@
       "reviewedSha256": "80f2b5fa11cb968f96bfb627e15b954509dd1317c5300199a1b2765e9550032a"
     },
     "42": {
-      "figure": true,
-      "reviewedSha256": "407fef95153fd1432ba0bb2bfe1ff0f5c3aae812495653395c3dfcc52ce595c5"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 25,
+            "x": 24,
+            "y": 87.8,
+            "w": 533,
+            "h": 648.2
+          },
+          {
+            "page": 26,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 92
+          }
+        ]
+      },
+      "reviewedSha256": "af9c3bd3ecf11c4147730250d28d0e8d137a7f7efd1b41799bf3b8224bd447f4"
     },
     "43": {
       "reviewedSha256": "82c1dafbf40893ee9d38930b594b12bae053e2ada5ab1aa7a11db622fa3ca52b"
@@ -262,10 +435,32 @@
       "reviewedSha256": "30e2adf7ba12ec260754d41dac99ff878eba65c6b110cbd9838c33be5e66779f"
     },
     "49": {
-      "skip": "o rótulo dos textos tem texto oculto duplicado no PDF (\"TEXTO Texto 11\"), e a questão depende desses rótulos"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 30,
+            "x": 24,
+            "y": 117.4,
+            "w": 533,
+            "h": 601.6
+          }
+        ]
+      },
+      "reviewedSha256": "474128ffc25eefcbfe75ac3d19951fc9ba97f7cffb2ccde5962809260dbc661b"
     },
     "50": {
-      "skip": "o rótulo dos textos tem texto oculto duplicado no PDF (\"TEXTO Texto 11\"), e a questão depende desses rótulos"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 31,
+            "x": 24,
+            "y": 87.9,
+            "w": 533,
+            "h": 644.1
+          }
+        ]
+      },
+      "reviewedSha256": "535077f9ab404dcd015a39ba79f3d5a797369cac5f71f8e5a22081bbd48c21cc"
     }
   },
   "layoutTexto": true,
