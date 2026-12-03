@@ -11,6 +11,7 @@ import {
   lineHash,
   parseGabaritoColunas,
   letterOf,
+  squashSpaces,
 } from "../scripts/import-encceja.mjs";
 
 // Synthetic text shaped like a pdftotext column; no INEP content.
@@ -160,6 +161,14 @@ test("fidelity accepts only the same tokens in the same order", () => {
 test("containsRun ignores spacing but not characters", () => {
   assert.ok(containsRun("x asformasde dominação y", "as formas de dominação"));
   assert.ok(!containsRun("as formas de denominação", "as formas de dominação"));
+});
+
+test("squashSpaces junta espaços da linha justificada e mantém o verso", () => {
+  assert.equal(
+    squashSpaces("podem ser totalmente  substituídos  por"),
+    "podem ser totalmente substituídos por",
+  );
+  assert.equal(squashSpaces("Nem medo,  \nnem fogo"), "Nem medo,  \nnem fogo");
 });
 
 test("buildQuestion is literal, attributed and licensed", () => {
