@@ -1,0 +1,94 @@
+{
+  "idPrefix": "cebraspe-icmbio-2021-basicos-tecnico-ambiental",
+  "edicao": 2021,
+  "cargo": "Técnico Ambiental",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para o cargo de nível médio",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/654_ICMBIO_CB2_01.PDF",
+    "sha256": "552d233fe3d2187d2efe26c6d09dc99cdb880db483aab1c29a774e3ac19197f5"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/GAB_DEFINITIVO_654_ICMBIO_CB2_01.PDF",
+    "sha256": "a2b89678d930edba0e947a13ba926784bd1f863c8bd2350caafd0009a54a3183"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE \\| ICMBio – Edital: 2021$",
+    "^654\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": ["^Para fins de tornar mais eficiente a distribuição"],
+  "pageTop": {
+    "1": 213
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 9,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 10,
+      "ate": 16,
+      "discipline": "administracao"
+    },
+    {
+      "de": 17,
+      "ate": 21,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 22,
+      "ate": 24,
+      "discipline": "legislacao-de-protecao-de-dados"
+    },
+    {
+      "de": 25,
+      "ate": 29,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 30,
+      "ate": 33,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 34,
+      "ate": 39,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 40,
+      "ate": 44,
+      "discipline": "conhecimentos-gerais"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "informatica"
+    }
+  ],
+  "questions": {}
+}
