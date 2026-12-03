@@ -1,0 +1,620 @@
+{
+  "idPrefix": "cnu-2024-bloco6",
+  "edicao": 2024,
+  "aplicacao": "18/08/2024",
+  "nivel": "superior",
+  "cargo": "Bloco 6 – Setores Econômicos e Regulação (Conhecimentos Específicos)",
+  "discipline": "regulacao",
+  "exame": {
+    "nome": "CNU 2024 (Concurso Público Nacional Unificado)",
+    "source": "cesgranrio-cnu",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Ministério da Gestão e da Inovação em Serviços Públicos (MGI)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 14 – Bloco 6, tarde, Gabarito 1 (Conhecimentos Específicos, questões 1 a 50, Eixos 1 a 5)",
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/caderno-de-provas/tarde/prova-14-gabarito-1-setores-economicos-e-regulacao-tarde.pdf",
+    "sha256": "4d66b78441838b303bc073998a38a0df514013c8301eae9f7211c5471d24bb39"
+  },
+  "gabarito": {
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_gabaritosoficiais_todos-os-blocos-tarde.pdf",
+    "sha256": "14aca23753d1ba50626557d85f9be1a1c2fa059ac719c09f97963c0c30ec74de",
+    "formato": "transcrito",
+    "nota": "Gabaritos Oficiais finais, turno da tarde, Bloco 6 – Setores Econômicos e Regulação – Gabarito 1, transcrito e conferido.",
+    "respostas": {
+      "1": "B",
+      "2": "B",
+      "3": "E",
+      "4": "D",
+      "5": "C",
+      "6": "C",
+      "7": "B",
+      "8": "E",
+      "9": "C",
+      "10": "B",
+      "11": "B",
+      "12": "D",
+      "13": "C",
+      "14": "D",
+      "15": "A",
+      "16": "B",
+      "17": "D",
+      "18": "C",
+      "19": "A",
+      "20": "D",
+      "21": "A",
+      "22": "C",
+      "23": "E",
+      "24": "B",
+      "25": "B",
+      "26": "A",
+      "27": "E",
+      "28": "A",
+      "29": "A",
+      "30": "D",
+      "31": "B",
+      "32": "A",
+      "33": "E",
+      "34": "C",
+      "35": "A",
+      "36": "D",
+      "37": "E",
+      "38": "A",
+      "39": "B",
+      "40": "E",
+      "41": "E",
+      "42": "A",
+      "43": "D",
+      "44": "E",
+      "45": "B",
+      "46": "A",
+      "47": "A",
+      "48": "B",
+      "49": "C",
+      "50": "C"
+    },
+    "recursos": {
+      "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_respostas_recursos_todos-os-blocos.pdf",
+      "sha256": "7f8381721e3da44b04b035d4979edba8d459dcea96a55d2ff855d6d5bb043b1f",
+      "conclusao": "Turno da tarde, Bloco 6, Gabarito 1: nenhuma questão anulada; sem alteração de gabarito."
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^EIXO [1-5]$",
+  "ignorar": [
+    "^CONCURSO PÚBLICO$",
+    "^NACIONAL UNIFICADO$",
+    "^BLOCO 6 - TARDE$",
+    "^PROVA 14 - GABARITO 1 - SETORES ECONÔMICOS$",
+    "^E REGULAÇÃO$",
+    "^(?:O|H|N|U|SC|A|R|C|S|RA|SCU|NHO)$",
+    "^Continua$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "3": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 65,
+        "h": 411,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 476,
+        "h": 304,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 476,
+        "h": 304,
+        "recuo": 10
+      }
+    ],
+    "4": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "5": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "6": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "7": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 65,
+        "h": 275,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 340,
+        "h": 440,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 340,
+        "h": 440,
+        "recuo": 10
+      }
+    ],
+    "8": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "9": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "10": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "11": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "12": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "13": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "14": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 53
+      },
+      {
+        "x": 40,
+        "w": 258,
+        "y": 118,
+        "h": 662,
+        "recuo": 10
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "y": 65,
+        "h": 275,
+        "recuo": 10
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "y": 340,
+        "h": 40
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 380,
+        "h": 400,
+        "recuo": 10
+      }
+    ],
+    "15": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ]
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 40,
+      "discipline": "regulacao"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "lingua-inglesa"
+    }
+  ],
+  "questions": {
+    "1": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 97,
+            "w": 547,
+            "h": 354
+          }
+        ]
+      },
+      "reviewedSha256": "3324befd8021f1040e8ba159f053d03a22e48f355f5043617cfabf404540722c"
+    },
+    "2": {
+      "reviewedSha256": "a2b99ae9f59fa3ad05f040bc440e5b2ff17a5690d4dde3c755e4e48c67bc6099"
+    },
+    "3": {
+      "reviewedSha256": "17daf641842422aa926e14b1d31d8ae5704ae489b2b015cfb4ac161980375312"
+    },
+    "4": {
+      "reviewedSha256": "34bfa01c5cf782c4e5ba9d01d271b324adfe4f29ced0f7202305ba2214435c60"
+    },
+    "5": {
+      "reviewedSha256": "d50f801f23fe4c22231af73c020e2264ea5f327ae9a2a489df24e74db315ce7b"
+    },
+    "6": {
+      "reviewedSha256": "d1a27045273abb0cb140f7115d66485848a6cdf6c43a78b3a3a02406115b7e92"
+    },
+    "7": {
+      "reviewedSha256": "a129ceaa2fa21cd3aa112aa0488c4d237dcfc9e03a7dde812e249a5a77e9ca61"
+    },
+    "8": {
+      "reviewedSha256": "7ba6f0a223df1c5367a86b03e54a5794d66404256dbe132955db6bae8a6574b3"
+    },
+    "9": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 354,
+            "w": 268,
+            "h": 396
+          }
+        ]
+      },
+      "reviewedSha256": "402e31f412dd586ab9d76473fc9905728ba6e3522fe99bef7544e0eb5d331e37"
+    },
+    "10": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 357
+          }
+        ]
+      },
+      "reviewedSha256": "b09bd9b417f61e89f6a0a7b71168d81e109c3dc335f980fc4504a81512a354a5"
+    },
+    "11": {
+      "reviewedSha256": "66789e9e0b7be85b9cf005c4016b5496d36c28dbae396976773e7238d325c22a"
+    },
+    "12": {
+      "reviewedSha256": "fa59202793fdc368dda65e155163c0f8af99f3fb5f8505e25432443d7710bc89"
+    },
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 377,
+            "w": 268,
+            "h": 389
+          }
+        ]
+      },
+      "reviewedSha256": "e28d377ac5232a1b96155e1facb1d3663f83b892c855427f50d7fee07a187dca"
+    },
+    "14": {
+      "reviewedSha256": "21de798455070b8e32eb168a3a3dff457975e74420f3cc3fdb7948a8eb3fc748"
+    },
+    "15": {
+      "reviewedSha256": "0dc8e2f144c3265054edc61c3013f07ece6c59ff602af56a1ebaf6122b7b94fd"
+    },
+    "16": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 70,
+            "w": 547,
+            "h": 247
+          }
+        ]
+      },
+      "reviewedSha256": "37f39a2037bd6ee5f9627ad8097ee9be7c3a04cf12eb7b2d3376100e4ff24b3b"
+    },
+    "17": {
+      "reviewedSha256": "905affb25489fbc1ebfbe8aabc79ba8db8b405ca858ae49a644d5e8b77024b1f"
+    },
+    "18": {
+      "reviewedSha256": "cebdaa7972768b2f8dbe764c7c83f260027efbaacea7e80f25f0d7e63171a986"
+    },
+    "19": {
+      "reviewedSha256": "e7a707b43a480fb0530af784c19ea56ee57d2daea51d5a8bc9e44a138f8db01d"
+    },
+    "20": {
+      "reviewedSha256": "0c6a28cdd85f3b57a30bbdfd2c0560fd3c1151b0bfddad7927ff1817ba46d3d3"
+    },
+    "21": {
+      "reviewedSha256": "c57311817ef3695cb58c1d3cfbb72204adb6e2b7ab22fc85b5582564e9a85eae"
+    },
+    "22": {
+      "reviewedSha256": "28933989f0d36e5c7d7405dd111ffbc440a81183995871b6f838eb95d15b1f74"
+    },
+    "23": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 428
+          }
+        ]
+      },
+      "reviewedSha256": "19127192fe28127f9ffa5ba82b57702676884037f080432b03c251009e6fd604"
+    },
+    "24": {
+      "reviewedSha256": "545c86c9ab2a41aadfd01679206d5162f307fc75d293ee2bdf5ce799acbda791"
+    },
+    "25": {
+      "reviewedSha256": "5a4b7d793e0b313ab3c83410c9c03383dd67f58430e0871c4319f783efe8dfb7"
+    },
+    "26": {
+      "reviewedSha256": "6f533f41b8a0bba6c392369556b846305131ddfc0bfd7bfe029a8206ffc538d2"
+    },
+    "27": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 337
+          }
+        ]
+      },
+      "reviewedSha256": "e8dbedace721f6dc5449b8ff8ff90f3aba48b62c333737e1303afea20b6ee95f"
+    },
+    "28": {
+      "reviewedSha256": "3b6a96a181205ad3f305582769d310702dcd6d38df4cdf7009e5ef9113a6ad07"
+    },
+    "29": {
+      "reviewedSha256": "194aa6f23f2b8e32b2ed7c9d386be60694a127c9046e3268a006f63a7c74f794"
+    },
+    "30": {
+      "reviewedSha256": "400bd9843dda94e0211749c1bc3c194f414dbd09ee6863555ea09988ad06c529"
+    },
+    "31": {
+      "reviewedSha256": "d16c024b0cb20a37277ed45ae3ced01724e0e7dc03be13cd9de0b063bbed94d4"
+    },
+    "32": {
+      "reviewedSha256": "e07c52e9e06b4c4661052ec70eeb13ac176cc9fc11200029adffe10b6e3ba139"
+    },
+    "33": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 605
+          }
+        ]
+      },
+      "reviewedSha256": "684c8896fa129a3dfabc5f8a4efa2a937adeeb32ec729c23fa373d24155412a7"
+    },
+    "34": {
+      "reviewedSha256": "77cac2da948988cbf3d8fcbe68649d1819d0c46d43d9a5962220eae7df81591c"
+    },
+    "35": {
+      "reviewedSha256": "5680a2c69d4b718d3474cbf67a478489b83d214cbab3a7e61f4c0094cb3545e0"
+    },
+    "36": {
+      "reviewedSha256": "362aa97365e32f90b17f1c06279522be9f7b3cd97a07232def72a5c2b0c01776"
+    },
+    "37": {
+      "reviewedSha256": "01281359beb6d5dfe64f9da4fb1a7a930a6cde694d0c3be1ff62e217fe97bdad"
+    },
+    "38": {
+      "reviewedSha256": "796b8b319ecd9426024755ce83595fed567bcad77c1c7b0f5cbf98c347f1e56a"
+    },
+    "39": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 318,
+            "w": 268,
+            "h": 447
+          }
+        ]
+      },
+      "reviewedSha256": "f32ac3a05a9c59aa89e266b51f77acd2f83541a90e5f0d3f17c282829618697b"
+    },
+    "40": {
+      "reviewedSha256": "e655d0b528c616de598ee7e401be563446503d291231f9516fbc44d98d45301d"
+    },
+    "41": {
+      "reviewedSha256": "7698d17538b8766efa3fc2215c47278ca30953278aff9170509988c7c980308f"
+    },
+    "42": {
+      "reviewedSha256": "9f6533ef31838ec0a16df445e8e1e2c2cbcedda276b01d6630de23d6cfeb406f"
+    },
+    "43": {
+      "reviewedSha256": "1952c4e136fd613e3821b9815d340f8fdc14f8dff1d775cd0928018bc0842cf1"
+    },
+    "44": {
+      "reviewedSha256": "48bdab355ecaec0881459bbb9c062548b4dd8f1e9f6ab3e3c6cd3ef392c0356a"
+    },
+    "45": {
+      "reviewedSha256": "1a10f71e77eec4e085a50989863ccf2cf9cb8f717c1c2bd9f34e5cbd28811ba0"
+    },
+    "46": {
+      "reviewedSha256": "9d8403e82f64ee2039851e4fd9c41bce3a99240406e281514ff6fae57554aeeb"
+    },
+    "47": {
+      "reviewedSha256": "59650866266d1e7c2ac4001b901283e6685e6f0504066a436b3c43eff9408418"
+    },
+    "48": {
+      "reviewedSha256": "f9003ae5b21a199f67903a937576b58f455d7ef8069456cd17f764cf2d41dc5e"
+    },
+    "49": {
+      "reviewedSha256": "4615ffcc9011ee936ffd92d7dfbd4015061a885f707c17565ac4378cdbcf3d97"
+    },
+    "50": {
+      "reviewedSha256": "ba69835007f5db8101584217712b379143adf70f2b9853acebdac5913ffd9954"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 41,
+      "ate": 50
+    }
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?"
+}
