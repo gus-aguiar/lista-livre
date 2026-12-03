@@ -1,0 +1,64 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-ace-contabilidade",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo – Contabilidade (cargo 8)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 8: Auditor de Controle Externo – Contabilidade",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/4C2E29B7AE26DB3B8190B5E7A8E9FB8E62F0DB8500B551258DE0122C854030C3.pdf",
+    "sha256": "7229b02019dac89d6ed441aea17803b15ca094e361974e39105a003ef41943bc"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/8B3D983649B920416BF731DE5E19C80F95ABF7CBBE2A4A2DB1D261903D139701.pdf",
+    "sha256": "9f97d96377643afec4ed135d808ebe486ab31a3b513e951eb89d3446358ad7a4"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "contabilidade",
+  "contextStarts": [
+    "^Uma equipe de auditoria, ao realizar suas",
+    "^Determinado município possui um caminhão-pipa",
+    "^O tribunal de contas de certo estado está",
+    "^O balancete de verificação a seguir"
+  ],
+  "pageTop": {
+    "1": 62
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 95,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 96,
+      "ate": 120,
+      "discipline": "auditoria"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [5]
+}

@@ -45,6 +45,28 @@ test("contextStarts abre texto de apoio mesmo recuado", () => {
   assert.equal(blocks[2].number, 2);
 });
 
+test("numeroSozinho: número esperado sozinho na linha abre o item", () => {
+  const text = [
+    "Julgue os itens a seguir.",
+    "1 Primeiro item.",
+    "2",
+    "     Considere a planilha precedente.",
+  ].join("\n");
+  const sem = splitItems([{ page: 1, text }], { first: 1, last: 2 });
+  assert.equal(sem.filter((b) => b.kind === "item").length, 1);
+  const com = splitItems([{ page: 1, text }], { first: 1, last: 2 }, [], {
+    numeroSozinho: true,
+  });
+  assert.deepEqual(
+    com.map((b) => [b.kind, b.number ?? null, b.lines.join(" ")]),
+    [
+      ["context", null, "Julgue os itens a seguir."],
+      ["item", 1, "Primeiro item."],
+      ["item", 2, "Considere a planilha precedente."],
+    ],
+  );
+});
+
 test("item vira questão certo/errado restrita com atribuição à banca", () => {
   const blocks = [
     { kind: "context", lines: ["Julgue."], page: 1 },

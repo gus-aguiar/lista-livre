@@ -1,0 +1,97 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-cg-analista-4-5",
+  "edicao": 2025,
+  "cargo": "Analista Administrativo – Tecnologia da Informação (cargos 4 e 5)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para os cargos de Analista Administrativo (cargos 4 e 5)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/EF9B449BD97848BDCD88005F8323099581B810159DBCA13782AEE4AD8C71772D.pdf",
+    "sha256": "08e61deefd1630dbd16c2dc5d63ffc4811b41a18faa1048ff46c6c339a60839e"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/40C25C309BEA8FC88976F48736B24399C5C5CF6122663A75A893F006A55DB8D6.pdf",
+    "sha256": "872006ca35050b5b1c742994131405c9890fe72f5db99113f7457c0ecdd7f12b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^One of the most widely read books in modern",
+    "^Durante uma auditoria, certo grupo de trabalho",
+    "^Caio, autoridade pública que exerce cargo"
+  ],
+  "pageTop": {
+    "1": 196
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 17,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 18,
+      "ate": 22,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 23,
+      "ate": 27,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 28,
+      "ate": 32,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 33,
+      "ate": 38,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 39,
+      "ate": 40,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 41,
+      "ate": 44,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "realidade-do-rn"
+    }
+  ],
+  "questions": {}
+}

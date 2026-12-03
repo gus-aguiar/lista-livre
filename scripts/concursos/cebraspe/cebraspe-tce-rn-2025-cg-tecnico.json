@@ -1,0 +1,91 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-cg-tecnico",
+  "edicao": 2025,
+  "cargo": "Técnico Administrativo (cargo 14)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo 14 (Técnico Administrativo)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/134EC41064C2A2024C69A5C86A32CAA9974DD3C2F5EA79CD1A2AB99D217A33D0.pdf",
+    "sha256": "1390572652a181429978c11401a70ff470e5b46a1ce8e5997d46664a2117b246"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/489C270AD19340F36F7F3889AF575590B606D86B47348B9984BF6821E36A3B43.pdf",
+    "sha256": "605fdf4af99aa0d236cfde50df4fd4adc37610a887708e418c3d9aa9db180b50"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^A new study suggests that the number",
+    "^Hyundai Motor Group says it will roll"
+  ],
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 21,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 22,
+      "ate": 27,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 28,
+      "ate": 29,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 30,
+      "ate": 35,
+      "discipline": "informatica"
+    },
+    {
+      "de": 36,
+      "ate": 37,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 38,
+      "ate": 44,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "realidade-do-rn"
+    }
+  ],
+  "questions": {}
+}

@@ -62,7 +62,14 @@ const indentOf = (line) => line.match(/^ */)[0].length;
 // rente à margem que não é item abre (ou continua) um bloco de contexto.
 // `contextStarts` (regex, da revisão): linha que abre texto de apoio novo mesmo
 // recuada como continuação de item (ex.: 1º parágrafo de situação hipotética).
-export function splitItems(columns, { first, last }, contextStarts = []) {
+// `numeroSozinho` (opt-in): o número esperado sozinho na linha também abre o
+// item (caderno que põe o número acima de uma planilha ou figura).
+export function splitItems(
+  columns,
+  { first, last },
+  contextStarts = [],
+  { numeroSozinho = false } = {},
+) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
   let current = null;
@@ -74,7 +81,9 @@ export function splitItems(columns, { first, last }, contextStarts = []) {
     for (const raw of lines) {
       const line = raw.trimEnd();
       const trimmed = line.trim();
-      const m = trimmed.match(/^(\d{1,3})\s+(\S.*)$/);
+      const m =
+        trimmed.match(/^(\d{1,3})\s+(\S.*)$/) ||
+        (numeroSozinho && trimmed.match(/^(\d{1,3})()$/));
       // Item que abre um grupo vem depois do comando ("julgue os itens..."):
       // "1 voto." no meio do texto de apoio não é item.
       const afterCommand =
@@ -82,7 +91,12 @@ export function splitItems(columns, { first, last }, contextStarts = []) {
         !/^Texto \S/.test(current.lines[0]) ||
         /julg/i.test(current.lines.join(" "));
       if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
-        current = { kind: "item", number: expected, lines: [m[2]], page };
+        current = {
+          kind: "item",
+          number: expected,
+          lines: m[2] ? [m[2]] : [],
+          page,
+        };
         out.push(current);
         itemIndent = indentOf(line);
         expected++;
@@ -380,6 +394,7 @@ async function main() {
     columns,
     config.items,
     (config.contextStarts || []).map((r) => new RegExp(r)),
+    { numeroSozinho: config.numeroSozinho === true },
   );
   const fid = checkFidelity(columns, blocks, drop);
   if (!fid.ok)

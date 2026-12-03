@@ -1,0 +1,67 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-ace-administracao",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo – Administração / Gestão de Políticas Públicas / Gestão Pública (cargo 6)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 6: Auditor de Controle Externo – Administração / Gestão Pública",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/B3F1A6D892C73E57EA16095EDF4A6672273AC8C3CAC0DC492C5F579122A8F3BA.pdf",
+    "sha256": "0be0b0bc52da96cf6eee8f7bfbea63816041967b56853ed4dbe078639ca6f874"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/2486486605CFB0519A6B1940FBE1D91838ABFC3B7F20AA81108DA9CA7DFAB13A.pdf",
+    "sha256": "8d8e9fbb8100c2af0c4d91e7b4cefa9bf22638eeb6b46177fee7f082e84255e6"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao-publica",
+  "contextStarts": [
+    "^Um governo estadual brasileiro instituiu",
+    "^Certa secretaria estadual de mobilidade"
+  ],
+  "pageTop": {
+    "1": 62
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 85,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 86,
+      "ate": 95,
+      "discipline": "administracao"
+    },
+    {
+      "de": 96,
+      "ate": 120,
+      "discipline": "auditoria"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [5]
+}
