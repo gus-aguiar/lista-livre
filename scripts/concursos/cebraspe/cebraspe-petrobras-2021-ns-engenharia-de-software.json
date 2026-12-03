@@ -1,0 +1,176 @@
+{
+  "idPrefix": "cebraspe-petrobras-2021-ns-engenharia-de-software",
+  "edicao": 2021,
+  "cargo": "Profissional Petrobras de Nível Superior – Ênfase 4: Análise de Sistemas – Engenharia de Software",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Ênfase 4: Análise de Sistemas – Engenharia de Software",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/658_PETROBRAS_004_01.PDF",
+    "sha256": "1986b77b81973c666614aefd3b3a340cfc15c82fa622ab098ad22dfbeee76ab8"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/GAB_DEFINITIVO_658_PETROBRAS_004_01.PDF",
+    "sha256": "5c842e25b950d5f7854cea8bc912e17b163bc383906b9411fe862097dceaba4c"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| PETROBRAS – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^BLOCO I{1,3}$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 69
+  },
+  "faixas": [],
+  "questions": {
+    "53": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 209,
+            "w": 271,
+            "h": 199
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 409,
+            "w": 271,
+            "h": 35
+          }
+        ],
+        "reviewedSha256": "6047c6e0de9503799500c63f9d43525fce5748f707721e450a6905348ac2ab9b"
+      }
+    },
+    "54": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 209,
+            "w": 271,
+            "h": 199
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 447,
+            "w": 271,
+            "h": 25
+          }
+        ],
+        "reviewedSha256": "453801c6b5518485966098488520d8890f760c4ee35a75592313d403c59252dc"
+      }
+    },
+    "55": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 478,
+            "w": 271,
+            "h": 23
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 504,
+            "w": 271,
+            "h": 167
+          }
+        ],
+        "reviewedSha256": "df9e58e8c2a11082222ce8b2dd8b9f5d27257a02cc89e26ae68b8d2c0831db6a"
+      }
+    },
+    "77": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 544,
+            "w": 271,
+            "h": 26
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 651,
+            "w": 271,
+            "h": 114
+          }
+        ],
+        "reviewedSha256": "95be97051dad1bc44012dacc84c9e69705fb63ddbf6f4c8d45f9914e231619b2"
+      }
+    },
+    "84": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 322,
+            "w": 274,
+            "h": 13
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 339,
+            "w": 274,
+            "h": 60
+          }
+        ],
+        "reviewedSha256": "c844c7f5643936f41e5b41c26fcb232fc46a660414b3aeb26d2e86e922043fdf"
+      }
+    },
+    "93": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 96,
+            "w": 271,
+            "h": 25
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 122,
+            "w": 271,
+            "h": 69
+          }
+        ],
+        "reviewedSha256": "70ff6b7e5f9f210ce03794ac8e29c8a7941d3c9f1b63e385e9692e6762168f9b"
+      }
+    }
+  },
+  "larguraTotal": [4]
+}

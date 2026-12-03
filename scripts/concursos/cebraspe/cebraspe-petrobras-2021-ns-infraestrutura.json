@@ -1,0 +1,197 @@
+{
+  "idPrefix": "cebraspe-petrobras-2021-ns-infraestrutura",
+  "edicao": 2021,
+  "cargo": "Profissional Petrobras de Nível Superior – Ênfase 5: Análise de Sistemas – Infraestrutura",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Ênfase 5: Análise de Sistemas – Infraestrutura",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/658_PETROBRAS_005_01.PDF",
+    "sha256": "c080a1bb7a16495f5d69287e9856739f7ac75e1d067c7b487710e1c7eabd1ee0"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/GAB_DEFINITIVO_658_PETROBRAS_005_01.PDF",
+    "sha256": "4246b2c8f8945a9c1763cc40b56fa4a63ba8fbd65475ce3a15e6bdb0f2106258"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| PETROBRAS – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^BLOCO I{1,3}$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 69
+  },
+  "faixas": [],
+  "questions": {
+    "63": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 753,
+            "w": 271,
+            "h": 12
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 766,
+            "w": 271,
+            "h": 46
+          }
+        ],
+        "reviewedSha256": "592faf15f8c623f5e559ecf7a5c4afd3e7d92941499855e2e9aeb1d4a0a1b7a9"
+      }
+    },
+    "64": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 299,
+            "y": 82,
+            "w": 274,
+            "h": 208
+          },
+          {
+            "page": 1,
+            "x": 299,
+            "y": 291,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "0ac01eedbf990806eb5289f978edc80c251445cc2d677f6192abf8a0354a84d1"
+      }
+    },
+    "65": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 299,
+            "y": 82,
+            "w": 274,
+            "h": 208
+          },
+          {
+            "page": 1,
+            "x": 299,
+            "y": 318,
+            "w": 274,
+            "h": 14
+          }
+        ],
+        "reviewedSha256": "a1efd9f457382ed39d9473e79b11a98998cebbf736ba4455bf970e55afc2a6d3"
+      }
+    },
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 299,
+            "y": 82,
+            "w": 274,
+            "h": 208
+          },
+          {
+            "page": 1,
+            "x": 299,
+            "y": 333,
+            "w": 274,
+            "h": 13
+          }
+        ],
+        "reviewedSha256": "8f965f6a05025835f4139cd8925f71b4713f053bfde5286d2a5952cf245e32d4"
+      }
+    },
+    "113": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 173,
+            "w": 274,
+            "h": 483
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 659,
+            "w": 274,
+            "h": 26
+          }
+        ],
+        "reviewedSha256": "27b7ece351f2f44a59e336146f48d648ac87e9ba3f38d0dec24fee7642684dc5"
+      }
+    },
+    "114": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 173,
+            "w": 274,
+            "h": 483
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 686,
+            "w": 274,
+            "h": 37
+          }
+        ],
+        "reviewedSha256": "022828aa1812c813ae951dd9bd25bc8ccba1ac957ef7b9ff7ce20203852f6788"
+      }
+    },
+    "115": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 173,
+            "w": 274,
+            "h": 483
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 726,
+            "w": 274,
+            "h": 84
+          }
+        ],
+        "reviewedSha256": "6e7eff11a0825a00efdc3a03b77c82eb55ddb7ee4b250bcc8c2368ed14e8a88f"
+      }
+    }
+  },
+  "larguraTotal": [4]
+}
