@@ -1,0 +1,107 @@
+{
+  "idPrefix": "cebraspe-tcu-2025-aufc-ti-especificos",
+  "edicao": 2025,
+  "cargo": "Auditor Federal de Controle Externo – Auditoria de Tecnologia da Informação",
+  "exame": {
+    "nome": "TCU",
+    "source": "cebraspe-tcu",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas da União (TCU)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Auditoria de Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/9546624AF77A5D0A72692C2ACF3725FAF5033C9A8889BFC43D6665194D880172.pdf",
+    "sha256": "c21bb3e6dc41d964edb7429171f2a5fbe42911a1b42279e87d6d3fe506169b23"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/D599023DB31F3467DB9CC03BE3D58BFE91CD7351624DDF045C0FDB71B3569A51.pdf",
+    "sha256": "2cb8e3be32a148b12466369fa7654124d7d566ff0e772ea580e9cdc65d50924b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5, 6],
+  "items": {
+    "first": 101,
+    "last": 200
+  },
+  "dropLines": [
+    "CEBRASPE – TCU/AUFC – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [
+    "^Segundo relatório da McKinsey de 2024",
+    "^O Conselho Nacional de Justiça \\(CNJ\\) e a Universidade"
+  ],
+  "pageTop": {
+    "1": 64
+  },
+  "faixas": [],
+  "questions": {
+    "130": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 578,
+            "w": 271,
+            "h": 149
+          }
+        ],
+        "reviewedSha256": "afd41196b9421016799b0d0bea189b5145bfe084f0cb45063ddf58534e83c8e5"
+      }
+    },
+    "133": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 48,
+            "w": 274,
+            "h": 32
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 138,
+            "w": 274,
+            "h": 182
+          }
+        ],
+        "reviewedSha256": "c735aa42a5d22a1d24c3682d150fc9566d401dac01a5d8ce72c67ec841bc5376"
+      }
+    },
+    "136": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 48,
+            "w": 271,
+            "h": 27
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 122,
+            "w": 271,
+            "h": 433
+          }
+        ],
+        "reviewedSha256": "3c37130bb9e113311db4c73c9f5538afc35c977168daea166704f95b7f133720"
+      }
+    }
+  }
+}
