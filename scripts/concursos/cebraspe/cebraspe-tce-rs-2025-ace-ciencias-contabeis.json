@@ -1,0 +1,69 @@
+{
+  "idPrefix": "cebraspe-tce-rs-2025-ace-ciencias-contabeis",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo – Ciências Contábeis (cargo 2)",
+  "exame": {
+    "nome": "TCE-RS",
+    "source": "cebraspe-tce-rs",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Sul (TCE-RS)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Auditor de Controle Externo – Ciências Contábeis",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/FD83AE51F34342C493C9F56457B6F5D8389E342467CBCBB8EC3F06C8169F8922.pdf",
+    "sha256": "b014cb5157ba2e843ec09b44497bbdafdeca351d83f6355b5c51e08d05806bf7"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/9A072FA510173DBFAE65E47743579D54AE7BD542E75D991D1DC7E0335143F75B.pdf",
+    "sha256": "af69410a3d9ada39bedb7130acdcab1605bf6a7ec7247abd840006360c4b153d"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 1,
+    "last": 100
+  },
+  "dropLines": [
+    "CEBRASPE – TCERS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "contabilidade",
+  "contextStarts": [
+    "^A tabela a seguir apresenta a composição",
+    "^Em certo estado da Federação, regulamentou",
+    "^Em determinada entidade pública, foram",
+    "^Um auditor pretende utilizar inteligência",
+    "^Ao realizar auditoria de conformidade em"
+  ],
+  "pageTop": {
+    "1": 207
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 30,
+      "discipline": "contabilidade"
+    },
+    {
+      "de": 31,
+      "ate": 80,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 81,
+      "ate": 100,
+      "discipline": "auditoria"
+    }
+  ],
+  "questions": {}
+}

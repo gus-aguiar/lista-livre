@@ -1,0 +1,98 @@
+{
+  "idPrefix": "cebraspe-tce-rs-2025-cg-ace",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo (cargos 1 a 4)",
+  "exame": {
+    "nome": "TCE-RS",
+    "source": "cebraspe-tce-rs",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Sul (TCE-RS)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para os cargos de Auditor de Controle Externo (cargos 1 a 4)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf",
+    "sha256": "2a9aa8e3bb43ef63963b48058dcfef63be28bfbc4f1785e793b0f0247ed424c2"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf",
+    "sha256": "b9e5a6fae5558f638ae3ec7089c060f7472ce2132a92e9e284cb1ee7def29e9c"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 1,
+    "last": 80
+  },
+  "dropLines": [
+    "CEBRASPE – TCERS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Um edital de pregão eletrônico",
+    "^O prefeito de um município do interior",
+    "^Ricardo foi multado por órgão ambiental"
+  ],
+  "pageTop": {
+    "1": 195
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 28,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 29,
+      "ate": 36,
+      "discipline": "informatica"
+    },
+    {
+      "de": 37,
+      "ate": 39,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 40,
+      "ate": 42,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 43,
+      "ate": 48,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 49,
+      "ate": 60,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 61,
+      "ate": 70,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 71,
+      "ate": 80,
+      "discipline": "direito-administrativo"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [5]
+}

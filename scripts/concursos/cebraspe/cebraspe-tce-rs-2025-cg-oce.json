@@ -1,0 +1,76 @@
+{
+  "idPrefix": "cebraspe-tce-rs-2025-cg-oce",
+  "edicao": 2025,
+  "cargo": "Oficial de Controle Externo (cargo 5)",
+  "exame": {
+    "nome": "TCE-RS",
+    "source": "cebraspe-tce-rs",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Sul (TCE-RS)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo 5 (Oficial de Controle Externo)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/055D4A4B243CE5153990547DCA7C8366A58E7F84F2375349810A43265AF8A939.pdf",
+    "sha256": "0db42375f9d57030a068f8f8ec6ecf46d2b315f710c61594de9642b0597d65e6"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/B813ED4C7EC4364B0E065666A29B2C4419F35DCB17A247D60D0BE8344ED0ED96.pdf",
+    "sha256": "3961fa84c926b85384636fc52c0b439d5a9931ee5fda54cfacc0ca7f598b133f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TCERS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Uma equipe de 12 auditores",
+    "^Ao planejar uma auditoria, certo auditor"
+  ],
+  "pageTop": {
+    "1": 195
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 21,
+      "discipline": "informatica"
+    },
+    {
+      "de": 22,
+      "ate": 38,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 39,
+      "ate": 49,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 50,
+      "ate": 50,
+      "discipline": "direito-financeiro"
+    }
+  ],
+  "questions": {}
+}
