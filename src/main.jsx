@@ -90,6 +90,7 @@ const sourceNames = {
   "cebraspe-petrobras": "Petrobras (Cebraspe)",
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-tcu": "TCU (Cebraspe)",
+  "cebraspe-mec": "MEC (Cebraspe)",
   "cebraspe-tce-rn": "TCE-RN (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
@@ -222,6 +223,7 @@ const names = {
   "realidade-do-rn": "Realidade do RN",
   "indicadores-educacionais": "Indicadores educacionais",
   "legislacao-e-pedagogia": "Legislação e pedagogia",
+  "politicas-publicas": "Políticas públicas",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
 // Certo/errado (Cebraspe) numera itens, não questões.

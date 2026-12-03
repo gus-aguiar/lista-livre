@@ -1,0 +1,73 @@
+{
+  "idPrefix": "cebraspe-mec-2023-tecnico-em-assuntos-educacionais",
+  "edicao": 2023,
+  "cargo": "Técnico em Assuntos Educacionais",
+  "exame": {
+    "nome": "MEC",
+    "source": "cebraspe-mec",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério da Educação (MEC)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Técnico em Assuntos Educacionais",
+    "url": "https://cdn.cebraspe.org.br/concursos/MEC_23/arquivos/900_MEC_001_01.PDF",
+    "sha256": "051756ce59c6a35f79e0dccfa0b12d9613db9fb4ae91be7b2b02b9d086acaec7"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MEC_23/arquivos/GAB_DEFINITIVO_900_MEC_001_01.PDF",
+    "sha256": "35468063f266d80759da9e919df029c4160ad5c3d3b22b86df0a91b44f6b552f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MEC – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "educacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 66,
+      "discipline": "politicas-publicas"
+    },
+    {
+      "de": 67,
+      "ate": 108,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 109,
+      "ate": 111,
+      "discipline": "indicadores-educacionais"
+    },
+    {
+      "de": 112,
+      "ate": 112,
+      "discipline": "gestao-publica"
+    },
+    {
+      "de": 113,
+      "ate": 120,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}
