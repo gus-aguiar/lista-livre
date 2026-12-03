@@ -1,0 +1,359 @@
+{
+  "idPrefix": "transpetro-2023-superior-administracao",
+  "edicao": 2023,
+  "aplicacao": "29/09/2023",
+  "nivel": "superior",
+  "cargo": "Administração",
+  "discipline": "administracao",
+  "exame": {
+    "nome": "Transpetro, Edital 02 PSP/TERRA Nível Superior",
+    "source": "cesgranrio-transpetro",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Petrobras Transporte S.A. (Transpetro)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 1 – Administração (Conhecimentos Específicos, questões 21 a 70)",
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/a4d8ea8e-7696-4b19-9e31-dedfcc8a06e5.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "0498ac514aa8c43a6218baee84767eeb67032ed98d723c1196bac3a0808c0c33"
+  },
+  "gabarito": {
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/f5caa934-1a4a-47ea-a78d-773b3993d5be.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "09f5f1a75b11187de32a3a6f5a6bb3ab7f1a0237507fea9476ced084048adfd8",
+    "formato": "transcrito",
+    "nota": "Gabarito Final (ALTERADO EM 9/01/24), página 2, coluna PROVA 1 – Administração, transcrita e conferida; a 50 está ANULADA, como na resposta aos recursos.",
+    "respostas": {
+      "21": "C",
+      "22": "B",
+      "23": "C",
+      "24": "A",
+      "25": "D",
+      "26": "D",
+      "27": "E",
+      "28": "E",
+      "29": "A",
+      "30": "D",
+      "31": "C",
+      "32": "E",
+      "33": "B",
+      "34": "B",
+      "35": "C",
+      "36": "E",
+      "37": "C",
+      "38": "B",
+      "39": "D",
+      "40": "A",
+      "41": "C",
+      "42": "B",
+      "43": "A",
+      "44": "A",
+      "45": "C",
+      "46": "B",
+      "47": "A",
+      "48": "E",
+      "49": "E",
+      "50": null,
+      "51": "A",
+      "52": "E",
+      "53": "C",
+      "54": "E",
+      "55": "B",
+      "56": "C",
+      "57": "A",
+      "58": "A",
+      "59": "D",
+      "60": "B",
+      "61": "E",
+      "62": "E",
+      "63": "A",
+      "64": "B",
+      "65": "B",
+      "66": "D",
+      "67": "B",
+      "68": "B",
+      "69": "E",
+      "70": "D"
+    },
+    "recursos": {
+      "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/133af0f7-f709-4df6-82aa-bda61a940f70.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+      "sha256": "cdc68484af25d7047da9b332c94cdccadf28df63de24fbf6273cae8c7a02b44e",
+      "conclusao": "Prova 1 – Administração: só a Questão 50 anulada; nenhum gabarito alterado."
+    }
+  },
+  "expectedNumbers": [21, 70],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS ESPECÍFICOS)$",
+  "ignorar": [
+    "^TRANSPETRO$",
+    "^PROVA 1 - ADMINISTRAÇÃO$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 36
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 101,
+        "h": 13
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 114,
+        "h": 133,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 247,
+        "h": 533
+      },
+      {
+        "x": 298,
+        "w": 297
+      }
+    ],
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 21,
+      "ate": 70,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {
+    "21": {
+      "reviewedSha256": "ef422b9c9cd533ff7f0dc752812050db46a8a3145b49ae24c7e5f338d2df317e"
+    },
+    "22": {
+      "reviewedSha256": "a4608a3298f6934ffd62faad8eb4215c71598d7e3f56d137267a485b91f98094"
+    },
+    "23": {
+      "reviewedSha256": "bd7ce5f95af60d0e76bffc672b1d0b14354ba1517242360470de1131745cd0bc"
+    },
+    "24": {
+      "reviewedSha256": "5d25c9e37d8fbdd5ba97c3b948f7b37e602640f730fb856c091cf534dc26e8bb"
+    },
+    "25": {
+      "reviewedSha256": "411953684a21d8ee775a499bdb549c613072ed69424222856363ada008bdc945"
+    },
+    "26": {
+      "reviewedSha256": "42704df681fd58f1de8f6bd60604d6319d5cc7bf52769efde81de9720744259a"
+    },
+    "27": {
+      "reviewedSha256": "919d9e8df8c9d986cfe1eb08f58e4fc83e7fc8ec202a540d069fa4719da570c6"
+    },
+    "28": {
+      "reviewedSha256": "860c89ae39a547c9e5f5ef8aded193bcb662978a9d5f57f1e27ad696dcc5fbd3"
+    },
+    "29": {
+      "reviewedSha256": "c9d437a4e870ffed097fc58aba9e8b85f4eaa1f8413fe4d9eb8ec4e5b09e9a45"
+    },
+    "30": {
+      "reviewedSha256": "638f50a024df274ad8c156501f3322d808db945162e6dd372899182ec4ca5ec8"
+    },
+    "31": {
+      "reviewedSha256": "2e0478e44283cd757b68a5db53504cdac4c17e2084b0d3d26ac7d276160e80ac"
+    },
+    "32": {
+      "reviewedSha256": "2b7abafcbcb5cff433049247a0b832ce905c2bde69d7deb4009dee0836054e17"
+    },
+    "33": {
+      "reviewedSha256": "887385ae8a3d938a8d9245689aecfb9b11abf1e30f57a656a9551b854e1aa024"
+    },
+    "34": {
+      "reviewedSha256": "f31ed40c873721ec8d8afd4aeb7fc86ec21ed373624617ab53e7071d1e9fa608"
+    },
+    "35": {
+      "reviewedSha256": "4b901cd72d67960bc03cb47892542df0cf4cc8fbb70cd22a6d476f8e4fa94e2d"
+    },
+    "36": {
+      "reviewedSha256": "84b73581da026bd311b5640409ab1cecc3b22ce1f84397ec2229ef3eb17ff91b"
+    },
+    "37": {
+      "reviewedSha256": "c861689d762735e827babcd1c8513fa7ea22035c7c5247174b107e408e9c8788"
+    },
+    "38": {
+      "reviewedSha256": "4b0dbecc7bed1fcd06d08ec4d516f6b03f032ff0362d75fd941decf3a159aa3c"
+    },
+    "39": {
+      "reviewedSha256": "f56ce3913744de3823675c1f531c97a0b68603f8c92e32d374a38203e96d2732"
+    },
+    "40": {
+      "reviewedSha256": "7423fb15d8af0ef496d19a4a2045f886defd346c0fce340c47f3712f03184621"
+    },
+    "41": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 305,
+            "y": 73,
+            "w": 272,
+            "h": 318
+          }
+        ]
+      },
+      "reviewedSha256": "d689c6ac537e665998f12009605404253986d94779052022b4921d32edcf0cca"
+    },
+    "42": {
+      "reviewedSha256": "fb706d5bb32d37e2626ad7c443f21c310cedf9423d58f6a51d5144a481f13147"
+    },
+    "43": {
+      "reviewedSha256": "da48858f81ce47366cfdb86c1bda4a76fc183be6d009ef98683f3916c8aefa07"
+    },
+    "44": {
+      "reviewedSha256": "7327f41271dee0a568b9c3ca122e32bebb1b10bf5a5ebf3ed1f21673be2267e0"
+    },
+    "45": {
+      "reviewedSha256": "4ce90a27548b6b358cca6e6ab48c26cde78ec9458a6762e3ef9da48b53ee7567"
+    },
+    "46": {
+      "reviewedSha256": "5ecab5fdd4ae2513b510a603475e1f041f5f27bf60c8ee73a72b633e0437735c"
+    },
+    "47": {
+      "reviewedSha256": "62c581b698e75e321a695d1ceba294713fe1f1dc8add3503d41c2cdcc8f25b66"
+    },
+    "48": {
+      "reviewedSha256": "3f528547cfac0ab2f11c2b0d6fd26d881bf6411285511283e24a586462f3d109"
+    },
+    "49": {
+      "reviewedSha256": "8bcf9372c79b2348aca6bdfd6a778eb1be4c13301a609f946e8d8289d59bd068"
+    },
+    "50": {
+      "reviewedSha256": "3c643de8c5eccc44ce4d0e99d2d67e6547ee2777cfa71ca82e6985bad1f0ff1a"
+    },
+    "51": {
+      "reviewedSha256": "f72c6f597c9e9444523f91ff5c524cfcef8f732796d23bf284b39dbaa8b6ecd2"
+    },
+    "52": {
+      "reviewedSha256": "8af0805ab1f75e2052269e1cd56498ba8c4c68d4272057415ec9ccc3986a68d3"
+    },
+    "53": {
+      "reviewedSha256": "f7dc03c2bc223c0eff294582c9a47d83b1db7fd64511d96ef3885add4f760eeb"
+    },
+    "54": {
+      "reviewedSha256": "bd0e8d1ac3ce3c92b11b34dd7073f60009adc2fc98e53afe1ea5080479d290d4"
+    },
+    "55": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 305,
+            "y": 237,
+            "w": 272,
+            "h": 326
+          }
+        ]
+      },
+      "reviewedSha256": "ae2f7ef1e128883869246ad4bf12475b16748be95ff41b9d61ffb29e6a7bae0f"
+    },
+    "56": {
+      "reviewedSha256": "4032bcfa7bac6bf83de583489c5b109125f19af76a680af974c80519374d0b17"
+    },
+    "57": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 308
+          }
+        ]
+      },
+      "reviewedSha256": "0463cc00375aaacbdeacbfa7a83050a25b58c25b47c36e51177cf532889c082e"
+    },
+    "58": {
+      "reviewedSha256": "0678a1d67e75b2942147de53c0f59672da68510b42b8f8429566765782a29d11"
+    },
+    "59": {
+      "reviewedSha256": "5afd8d201dbaf83e0f6478415f09f84f2aa2cd5b54e8c9365242383e1ff54b4c"
+    },
+    "60": {
+      "reviewedSha256": "76f65b3c0449181e3a76c50ee03f766e01f50dc2116ca862e3414711497273ba"
+    },
+    "61": {
+      "reviewedSha256": "fac8084f14ce262be405deaa0522a5864b80d1db9481106ec87b924d6fc234ad"
+    },
+    "62": {
+      "reviewedSha256": "dee34bffe3c8c1936da3cd1703af341b1fb3d97c14da336f9819610f844d0c99"
+    },
+    "63": {
+      "reviewedSha256": "e0348b963d095863d361b5397923f8397c0e6c076dcb0835d1f06a8852f04caf"
+    },
+    "64": {
+      "reviewedSha256": "5045386616b2bb652a0b7db7a9727b1d8891a83f6c40d614d0162e0dabd9e669"
+    },
+    "65": {
+      "reviewedSha256": "5170e2fc53e57fad577eb35d58b3bbdcaefe8919b12b46fc9187da3be91a9449"
+    },
+    "66": {
+      "reviewedSha256": "2629d1f33b82585141501fcf5d26406b4f547e59a4e7dd4a6ebc9977d7856889"
+    },
+    "67": {
+      "reviewedSha256": "38ffed1a043f4c439b95dce80d97e5ffd009a4548ca310eca5ad3dd8aff02268"
+    },
+    "68": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 305,
+            "y": 538,
+            "w": 272,
+            "h": 230
+          }
+        ]
+      },
+      "reviewedSha256": "f52d8b80f6ee3d138785308ca2398dee6013292c68a4b3b6e2c8b1bde51ebb62"
+    },
+    "69": {
+      "reviewedSha256": "77f88776874c337c61aca9301f06b2ddec19fa3467a132e7ad686345b15c311f"
+    },
+    "70": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 254,
+            "w": 268,
+            "h": 251
+          }
+        ]
+      },
+      "reviewedSha256": "8e12c26113194840dfb59e309c4a4370c484a4ac8f96989f27e7da099b33f9eb"
+    }
+  }
+}
