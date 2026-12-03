@@ -1,0 +1,196 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-assistente",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Assistente Administrativo Educacional",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 10: Assistente Administrativo Educacional",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_010_01.PDF",
+    "sha256": "1c069fb0fbab8dc9d6cdbbf1feaf4c15030770cfc03353741041663bbfebf3b9"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_010_01.PDF",
+    "sha256": "dafa9fa6f6a063c9f171cad89ff24b6ad17f0c87f480a45eef0aa9da4a41e2a7"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": ["^Determinado gestor de estoques adota"],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 56,
+      "discipline": "administracao"
+    },
+    {
+      "de": 57,
+      "ate": 62,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 63,
+      "ate": 68,
+      "discipline": "administracao"
+    },
+    {
+      "de": 69,
+      "ate": 74,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 75,
+      "ate": 97,
+      "discipline": "arquivologia"
+    },
+    {
+      "de": 98,
+      "ate": 102,
+      "discipline": "administracao"
+    },
+    {
+      "de": 103,
+      "ate": 108,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 109,
+      "ate": 120,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {
+    "98": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 427,
+            "w": 272,
+            "h": 220
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 647,
+            "w": 272,
+            "h": 47
+          }
+        ],
+        "reviewedSha256": "3f1403558fb36935ded031d780cc0d5eebb57f102856b930ecc5185d4e770458"
+      }
+    },
+    "99": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 427,
+            "w": 272,
+            "h": 220
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 694,
+            "w": 272,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "ab4db4cb7d9f560d583349170ff8da028f53d0bb91d7e4caf5ed88e656b514c0"
+      }
+    },
+    "100": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 427,
+            "w": 272,
+            "h": 220
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 730,
+            "w": 272,
+            "h": 35
+          }
+        ],
+        "reviewedSha256": "a60b2b1effb292a68698fc72064e6453d749f16a677cc35ca351735bd1432091"
+      }
+    },
+    "101": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 427,
+            "w": 272,
+            "h": 220
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 765,
+            "w": 272,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "d754b1890c9af4e285637dd5bb0f390331f6bba58b85c12d25e5124321237d4c"
+      }
+    },
+    "102": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 427,
+            "w": 272,
+            "h": 220
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 789,
+            "w": 272,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "be6aac108f59ad1292983f7ad816cc031843c0105b9ea0fac1a615d0f13315ff"
+      }
+    }
+  }
+}

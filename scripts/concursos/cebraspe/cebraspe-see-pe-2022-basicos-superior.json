@@ -1,0 +1,91 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-basicos-superior",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Analista em Gestão Educacional (todas as especialidades, exceto Direito)",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais – nível superior (exceto cargo 4)",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_CG2_01.PDF",
+    "sha256": "06d655d5921c3255e65dbc95650d357d2927ecae2ff6e67483cc5ed33c6948d0"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_CG2_01.PDF",
+    "sha256": "916a939b478a6006c7e344775bc00867e411e027a8b24f04daf3c87e241e4d95"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 198
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 13,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 14,
+      "ate": 22,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 23,
+      "ate": 31,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 32,
+      "ate": 34,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 35,
+      "ate": 36,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 37,
+      "ate": 38,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 39,
+      "ate": 41,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 42,
+      "ate": 50,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}
