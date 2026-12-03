@@ -1,0 +1,133 @@
+{
+  "idPrefix": "cebraspe-petrobras-2021-ns-processos-de-negocio",
+  "edicao": 2021,
+  "cargo": "Profissional Petrobras de Nível Superior – Ênfase 6: Análise de Sistemas – Processos de Negócio",
+  "exame": {
+    "nome": "Petrobras",
+    "source": "cebraspe-petrobras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Petróleo Brasileiro S.A. (Petrobras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Ênfase 6: Análise de Sistemas – Processos de Negócio",
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/658_PETROBRAS_006_01.PDF",
+    "sha256": "9431b1364c7cac1ffc14d088efc6a29dc106b8299d83c76ff0c1d0943a0dca62"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_21_NS/arquivos/GAB_DEFINITIVO_658_PETROBRAS_006_01.PDF",
+    "sha256": "fd29401f6caac82d9830ecb75c5b6b512c582390c559ebe77bacf03dc65fc868"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| PETROBRAS – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^BLOCO I{1,3}$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": ["^Uma frase afirmativa que possa ser classificada"],
+  "pageTop": {
+    "1": 69
+  },
+  "faixas": [],
+  "questions": {
+    "57": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 91,
+            "w": 271,
+            "h": 22
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 405,
+            "w": 271,
+            "h": 139
+          }
+        ],
+        "reviewedSha256": "5377d138b5b7513bdc58af53a55e97915f9e2e9d9f018754d2017934a60b1a56"
+      }
+    },
+    "107": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 50,
+            "w": 271,
+            "h": 205
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 256,
+            "w": 271,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "7dda190ea5b4323c37b511df8c21f30bbf1615f2fbccd348e7ce283e623dc105"
+      }
+    },
+    "108": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 50,
+            "w": 271,
+            "h": 205
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 296,
+            "w": 271,
+            "h": 40
+          }
+        ],
+        "reviewedSha256": "24156f584296df4666d140671bbf9165c06e5154074a2c05a29e7a360098b2ce"
+      }
+    },
+    "109": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 50,
+            "w": 271,
+            "h": 205
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 338,
+            "w": 271,
+            "h": 38
+          }
+        ],
+        "reviewedSha256": "ddf40329c1df1799381b33b5de564cf5808cf1b39b8ab4247c4dffc71af56586"
+      }
+    }
+  }
+}
