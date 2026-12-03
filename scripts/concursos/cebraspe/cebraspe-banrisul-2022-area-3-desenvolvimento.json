@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-banrisul-2022-area-3-desenvolvimento",
+  "edicao": 2022,
+  "cargo": "Técnico em Tecnologia da Informação – Área 3: Desenvolvimento de Sistemas",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 3: Desenvolvimento de Sistemas",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/726_BANRISUL_003_01.PDF",
+    "sha256": "1753581306d198b015d3dd0cf386ec92126d240bf19dbf9ce58ebfb6fb98c53e"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/GAB_DEFINITIVO_726_BANRISUL_001_003_01.PDF",
+    "sha256": "feaf83f670f0b9f8be49e64d7dea9d96c5c4f2095398b78dafe7c5024dfdbf03"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – BANRISUL – Edital: 2022$",
+    "^726\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ],
+  "questions": {}
+}

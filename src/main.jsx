@@ -91,6 +91,7 @@ const sourceNames = {
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-tcu": "TCU (Cebraspe)",
   "cebraspe-mec": "MEC (Cebraspe)",
+  "cebraspe-mcom": "MCOM (Cebraspe)",
   "cebraspe-tce-rn": "TCE-RN (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-sesau-al": "SESAU-AL (Cebraspe)",
@@ -106,6 +107,7 @@ const sourceNames = {
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-icmbio": "ICMBio (Cebraspe)",
   "cebraspe-pc-mg": "PC-MG (Cebraspe)",
+  "cebraspe-pc-ro": "PC-RO (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
   "cebraspe-banrisul": "Banrisul (Cebraspe)",
   "cebraspe-sefaz-rj": "SEFAZ-RJ (Cebraspe)",
@@ -232,9 +234,12 @@ const names = {
   literatura: "Literatura",
   "realidade-de-sergipe": "Realidade de Sergipe",
   "realidade-do-rn": "Realidade do RN",
+  "realidade-de-rondonia": "Realidade de Rondônia",
   "indicadores-educacionais": "Indicadores educacionais",
   "legislacao-e-pedagogia": "Legislação e pedagogia",
   "politicas-publicas": "Políticas públicas",
+  "comunicacao-social": "Comunicação social",
+  telecomunicacoes: "Telecomunicações",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
 // Certo/errado (Cebraspe) numera itens, não questões.

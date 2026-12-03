@@ -1,0 +1,217 @@
+{
+  "idPrefix": "cebraspe-banrisul-2022-basicos",
+  "edicao": 2022,
+  "cargo": "Técnico em Tecnologia da Informação (todas as áreas)",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todas as áreas",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/726_BANRISUL_CB1_01.PDF",
+    "sha256": "0ea80b10c9fc42af0b462c9b70a71cfd8b6db4e7d04cb5f268ec682760cdc212"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/GAB_DEFINITIVO_726_BANRISUL_CB1_01.PDF",
+    "sha256": "8fb6e804b77b3402e3eecd60ed12190458a1d824cc70cabdf36c17c87f2d22e5"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – BANRISUL – Edital: 2022$",
+    "^726\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Uma das maiores festividades do Brasil",
+    "^There are several things to keep in mind",
+    "^In 1863, in an effort to reduce",
+    "^Uma pesquisa feita no Aeroporto",
+    "^De acordo com o organograma do BANRISUL",
+    "^Um aplicativo foi criado para"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "direitos-humanos"
+    }
+  ],
+  "questions": {
+    "18": {
+      "figure": true
+    },
+    "19": {
+      "figure": true
+    },
+    "20": {
+      "figure": true
+    },
+    "25": {
+      "figure": true
+    },
+    "26": {
+      "figure": true
+    },
+    "35": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 347,
+            "w": 272,
+            "h": 185
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 533,
+            "w": 272,
+            "h": 68
+          }
+        ],
+        "reviewedSha256": "40c8289e1112d7d3d63d145d4a57cca2400433c18ada3b6c44e3c2fcfb26d7ea"
+      }
+    },
+    "36": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 347,
+            "w": 272,
+            "h": 185
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 614,
+            "w": 272,
+            "h": 80
+          }
+        ],
+        "reviewedSha256": "25e2cf6911384cd20b38cc872a8f99f375ae92fcd1bc943c855efeb8dac0ff84"
+      }
+    },
+    "37": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 347,
+            "w": 272,
+            "h": 185
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 710,
+            "w": 272,
+            "h": 82
+          }
+        ],
+        "reviewedSha256": "d77b16bab10df9757949f4421ae98b73d5d0acb34b856aa10374a7109d868274"
+      }
+    },
+    "38": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 302
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 345,
+            "w": 272,
+            "h": 77
+          }
+        ],
+        "reviewedSha256": "70875ee071ab167869d1d0a83e401927e46c56099416770f3039fb16b299a296"
+      }
+    },
+    "39": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 302
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 421,
+            "w": 272,
+            "h": 40
+          }
+        ],
+        "reviewedSha256": "17d1984a20a4aee4caadd3363d07b9fd2630f7ff36bf1b2d15820ae33958f611"
+      }
+    },
+    "40": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 302
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 460,
+            "w": 272,
+            "h": 42
+          }
+        ],
+        "reviewedSha256": "b78d177a9a0d20ed1f1d7b3fdd00e71d01c0f6a80abfcfba540faae4f1fbd48e"
+      }
+    }
+  }
+}
