@@ -1,0 +1,88 @@
+{
+  "idPrefix": "cebraspe-tcu-2025-tefc-basicos",
+  "edicao": 2025,
+  "cargo": "Técnico Federal de Controle Externo",
+  "exame": {
+    "nome": "TCU",
+    "source": "cebraspe-tcu",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas da União (TCU)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_TEFC/arquivos/108_TCUTEFC_CB1_01.pdf",
+    "sha256": "3ef68be4d495f94f7a19b194b845c9eabb3507382323b2552c1d43730ddb153b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_TEFC/arquivos/03531F6DDD1179877F8BB0D4D4BCA28516CFFFFBC414219B25C23B6CB12E2102.pdf",
+    "sha256": "5bea2b6ab12d2a903d98c7b76fa48cf097f85ab88a73ce58fb96269e50ad82e4"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TCUTEFC – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": ["^A new scholarship aimed at developing the next"],
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 16,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 17,
+      "ate": 23,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 24,
+      "ate": 33,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 34,
+      "ate": 40,
+      "discipline": "informatica"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {
+    "34": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 48,
+            "w": 271,
+            "h": 218
+          }
+        ],
+        "reviewedSha256": "ae0614d7efe784de5cc8e7ab655d95b16cfb1c162319be2b7f75f19a88f58970"
+      }
+    }
+  }
+}

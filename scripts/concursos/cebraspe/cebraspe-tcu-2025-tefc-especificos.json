@@ -1,0 +1,75 @@
+{
+  "idPrefix": "cebraspe-tcu-2025-tefc-especificos",
+  "edicao": 2025,
+  "cargo": "Técnico Federal de Controle Externo",
+  "exame": {
+    "nome": "TCU",
+    "source": "cebraspe-tcu",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas da União (TCU)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_TEFC/arquivos/108_TCUTEFC_001_01.pdf",
+    "sha256": "e21da3b873b7e6efee58b28295789cbd93e5ab8fcf87c020883905d94415145b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_TEFC/arquivos/E53AB5C65454510E881F7667E620F44B6DDD1C083D5175412CF8725A3C9B9C9F.pdf",
+    "sha256": "0e0bfef8488d419bba2769df86b7889f5e3778daf26564acd08cb4c0b09fdbd0"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TCUTEFC – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "controle-externo",
+  "contextStarts": [
+    "^Caio apresentou requerimento administrativo perante",
+    "^Devido a inviabilidade de competição, determinado",
+    "^Determinado órgão público federal celebrou contrato",
+    "^Durante auditoria realizada pelo TCU em determinado",
+    "^Durante análise das contas anuais de determinado órgão"
+  ],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 65,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 66,
+      "ate": 90,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 91,
+      "ate": 101,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 102,
+      "ate": 120,
+      "discipline": "controle-externo"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [4]
+}
