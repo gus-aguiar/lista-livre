@@ -1,0 +1,195 @@
+{
+  "idPrefix": "cebraspe-serpro-2023-analista-tecnologia",
+  "edicao": 2023,
+  "cargo": "Analista – Especialização: Tecnologia",
+  "exame": {
+    "nome": "Serpro",
+    "source": "cebraspe-serpro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Serviço Federal de Processamento de Dados (Serpro)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Analista – Especialização: Tecnologia",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_23/arquivos/846_SERPRO_23_001_01.PDF",
+    "sha256": "18e69a0af590c85f7cbc4b34581ece87c8c8e53b735788fce1492c5b7ea314e1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_23/arquivos/GAB_DEFINITIVO_846_SERPRO_23_001_01.PDF",
+    "sha256": "c10cb8e88b20bb3fc81e79f52609b8be33370e6c8958e2ebec9a97ec88dee285"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SERPRO – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": ["^Um usuário solicitou a um programador"],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {
+    "72": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 492,
+            "w": 275,
+            "h": 118
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 610,
+            "w": 275,
+            "h": 101
+          }
+        ],
+        "reviewedSha256": "2c7c931a15f6c0a0a683e8f81c61c470e5836f1d879dca1b3bc8a8f50cd3fb86"
+      }
+    },
+    "78": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 409,
+            "w": 271,
+            "h": 26
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 435,
+            "w": 271,
+            "h": 217
+          }
+        ],
+        "reviewedSha256": "09d070db869fdace7ed99d6b778b5ac21acb724b0617b174b54e3cd4554f405a"
+      }
+    },
+    "106": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 318,
+            "w": 275,
+            "h": 17
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 334,
+            "w": 275,
+            "h": 203
+          }
+        ],
+        "reviewedSha256": "2dc480b42ad9744bbce93769d8698e82396bafa100f4fa98f1f3a22c0d2959fa"
+      }
+    },
+    "107": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 318,
+            "w": 275,
+            "h": 17
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 537,
+            "w": 275,
+            "h": 250
+          }
+        ],
+        "reviewedSha256": "9a07ace3615e031df063042d9a8a915867000818cb38a229bf64683ac64fc979"
+      }
+    },
+    "108": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 271,
+            "h": 280
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 324,
+            "w": 271,
+            "h": 73
+          }
+        ],
+        "reviewedSha256": "a2cd5c36010e0b4872fc960fe6d1cda82910fbe499a2853d6add099cfc05dde4"
+      }
+    },
+    "109": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 271,
+            "h": 280
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 396,
+            "w": 271,
+            "h": 72
+          }
+        ],
+        "reviewedSha256": "5c55ffe397ddad2a4db5ea089035d80417f47e888e1787e8867ec2a940d06744"
+      }
+    },
+    "110": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 271,
+            "h": 280
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 467,
+            "w": 271,
+            "h": 45
+          }
+        ],
+        "reviewedSha256": "e555548eb255c34ed43cd4b4e66ecaa9d90c8c805218f76f7b32872907c53a6d"
+      }
+    }
+  }
+}
