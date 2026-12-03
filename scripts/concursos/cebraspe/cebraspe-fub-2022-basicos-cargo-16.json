@@ -1,0 +1,82 @@
+{
+  "idPrefix": "cebraspe-fub-2022-basicos-cargo-16",
+  "edicao": 2022,
+  "cargo": "Técnico de Tecnologia da Informação",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para o cargo 16",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_CB2_01.PDF",
+    "sha256": "c44b0643d68df555c6e47b5141539cc0dd9264c8c96294dfcdf39035824c9444"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_CB2_01.PDF",
+    "sha256": "dfd6f82a15879ed0332bcdbc7bc01917ecb477c00c764b12f8431d1e0aae0e29"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [
+    "^A invasão da Ucrânia pela Rússia",
+    "^Os dois extremos gelados"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 16,
+      "ate": 19,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 20,
+      "ate": 22,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 23,
+      "ate": 30,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "conhecimentos-gerais"
+    }
+  ],
+  "questions": {}
+}

@@ -1,0 +1,87 @@
+{
+  "idPrefix": "cebraspe-fub-2022-basicos-cargos-15-e-17",
+  "edicao": 2022,
+  "cargo": "Assistente em Administração e Técnico em Contabilidade",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para os cargos 15 e 17",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_CB3_01.PDF",
+    "sha256": "30df6bbc18bd82bdee89bc40b08eff4fdc7dbebe512ab6a43c2d881046dfb146"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_CB3_01.PDF",
+    "sha256": "7fe4df8ed7bc7b5646622a153d8ab342811a58e9530d39b1a9903328495c96da"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [
+    "^A invasão da Ucrânia pela Rússia",
+    "^Os dois extremos gelados"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 13,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 14,
+      "ate": 16,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 17,
+      "ate": 18,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 19,
+      "ate": 26,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 27,
+      "ate": 34,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 35,
+      "ate": 42,
+      "discipline": "informatica"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "conhecimentos-gerais"
+    }
+  ],
+  "questions": {}
+}

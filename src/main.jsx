@@ -94,6 +94,7 @@ const sourceNames = {
   "cebraspe-tce-rn": "TCE-RN (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
+  "cebraspe-fub": "FUB (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
   "cebraspe-pc-pb": "PC-PB (Cebraspe)",
   "cebraspe-pc-ce": "PC-CE (Cebraspe)",

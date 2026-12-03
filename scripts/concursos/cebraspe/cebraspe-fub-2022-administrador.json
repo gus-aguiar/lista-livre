@@ -1,0 +1,128 @@
+{
+  "idPrefix": "cebraspe-fub-2022-administrador",
+  "edicao": 2022,
+  "cargo": "Administrador",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Administrador",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_001_01.PDF",
+    "sha256": "420286e525ddd6c5bbb004384f42a8c8d48ec489aa15b450dd71aa7a2e134998"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_001_01.PDF",
+    "sha256": "3c5bb1ddcd45e0eaa4d0b09b390acb669b3a014d6accf34347197fe50679b507"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 71,
+      "discipline": "administracao"
+    },
+    {
+      "de": 72,
+      "ate": 97,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 98,
+      "ate": 120,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {
+    "102": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.7,
+            "w": 272,
+            "h": 182.2
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 227.8,
+            "w": 272,
+            "h": 44
+          }
+        ],
+        "reviewedSha256": "d4620bb1fca67b0b57ee67a39c0a4b80047949035e1447b37b4004f61dbdb96f"
+      }
+    },
+    "103": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.7,
+            "w": 272,
+            "h": 182.2
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 271.9,
+            "w": 272,
+            "h": 44.2
+          }
+        ],
+        "reviewedSha256": "eb05a4ff631d2d932c41dd0a76079a0f937f21b5e3e579e68006e5ffc24ea876"
+      }
+    },
+    "104": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.7,
+            "w": 272,
+            "h": 182.2
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 316,
+            "w": 272,
+            "h": 37
+          }
+        ],
+        "reviewedSha256": "8b92830e0ab1f9d08d08ae364a2799bbe0c46420516d9dd05e27c431bf33e8de"
+      }
+    }
+  }
+}

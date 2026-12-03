@@ -1,0 +1,118 @@
+{
+  "idPrefix": "cebraspe-fub-2022-tecnico-de-ti",
+  "edicao": 2022,
+  "cargo": "Técnico de Tecnologia da Informação",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 16: Técnico de Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_016_01.PDF",
+    "sha256": "ec4d01ea469fb20c701366b2593f9305707284f606b93d32d8fb8614af69e0cf"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_016_01.PDF",
+    "sha256": "825a6c0b9b59627d03e3db9d52715d16a973a355747edf3f1e9e75ef8f1cd2bd"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ],
+  "questions": {
+    "52": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 69.1,
+            "w": 272,
+            "h": 31.5
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 199.1,
+            "w": 272,
+            "h": 163.4
+          }
+        ],
+        "reviewedSha256": "86ba7dd941c8ef4b6de988f157f9cf6fee3cd037ad5aa7149896a2526d0d788d"
+      }
+    },
+    "60": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 299,
+            "y": 272.7,
+            "w": 272,
+            "h": 31.2
+          },
+          {
+            "page": 1,
+            "x": 299,
+            "y": 387.9,
+            "w": 272,
+            "h": 237.2
+          }
+        ],
+        "reviewedSha256": "1b40d6738901d582887336b8e911b240a656f59c1ad99ff6e70637cddfb359ce"
+      }
+    },
+    "87": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 247
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 292,
+            "w": 272,
+            "h": 31.4
+          }
+        ],
+        "reviewedSha256": "a869e433c3041050d269ddf2d9b79a380cc774f8571f75e1f106b961c0b94f46"
+      }
+    }
+  }
+}
