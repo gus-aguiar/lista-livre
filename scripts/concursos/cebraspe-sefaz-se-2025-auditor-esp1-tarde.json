@@ -1,0 +1,188 @@
+{
+  "idPrefix": "cebraspe-sefaz-se-2025-auditor-esp1-tarde",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Auditor Fiscal Tributário (todas as especialidades)",
+  "exame": {
+    "nome": "SEFAZ-SE",
+    "source": "cebraspe-sefaz-se",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Fazenda de Sergipe (SEFAZ-SE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "direito-tributario",
+  "caderno": {
+    "nome": "Prova Objetiva – Conhecimentos Específicos I (tarde)",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEFAZ_SE_25_AUDITOR/arquivos/F927E8429BCFC0E728F26BDAE85D57CF3F739BB42B858C0C70373EBFBC83C62E.pdf",
+    "sha256": "c0abbcc68f44b9c0dd69046f3f061125f9c2b991da9ed7338b3fd8f284b25fc1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEFAZ_SE_25_AUDITOR/arquivos/29A13485F50D249D3CE2E2A030BB1426B825DCF596CE36F6DF2FCEFE797FD68B.pdf",
+    "sha256": "c8d79d5da4a84a6e4be5460cad8e3d50c731455072e5dd7c0ebc5fd7d804afff",
+    "formato": "grade"
+  },
+  "expectedNumbers": [61, 90],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – SEFAZ/SE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^DIREITO EMPRESARIAL, DIREITO CIVIL E$",
+    "^DIREITO PENAL$",
+    "^AUDITORIA FISCAL$",
+    "^LEGISLAÇÃO TRIBUTÁRIA ESTADUAL$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 135,
+        "h": 675
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 135,
+        "h": 675
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "61": {
+      "reviewedSha256": "a6497a4a84ba234af8ba4130830bb5ffafc375e1fb33aec7fc4f8b61cb5d0e5d"
+    },
+    "62": {
+      "reviewedSha256": "bd118d1252421dda6f82f8ea036a0b720c9301c75885205fbd6c3713e8e09401"
+    },
+    "63": {
+      "reviewedSha256": "2ec4d23203a48da26bd6f91437c453aeab65c8f3c384251d48bd6e53e9a161cf"
+    },
+    "64": {
+      "reviewedSha256": "c456c53b6ca872c78add1ba870bf7b694a089736ba7928a5d9af4a1691322a43"
+    },
+    "65": {
+      "reviewedSha256": "1f70740dda5a8245e7b1300a4d11c2adf5797fe35fa5b6ab27a5799f17bcd90e"
+    },
+    "66": {
+      "reviewedSha256": "0a664a058afec1bab2f5f9756e028a5d1801ce7dde419ddf73517a15bca67f10"
+    },
+    "67": {
+      "reviewedSha256": "9009be1fa1469864a9dc5a8179c2e06e4f78fd3eb2e4d65278c05cac3fd17311"
+    },
+    "68": {
+      "reviewedSha256": "0874d97dc60be5e1cb0deed512b6cd8cabc8157e30c471107a939d3bc4bbb08d"
+    },
+    "69": {
+      "reviewedSha256": "dec244a64e22d4c46c547bef432bcbbfa94c4f3a3ca92a022329ba30bc3e1411"
+    },
+    "70": {
+      "reviewedSha256": "969f142b81dfc3abab8fbaef63362fe6c835d6682607f3c23aa9f85d45b1f123"
+    },
+    "71": {
+      "reviewedSha256": "aa3603834cf4d59dc5444f95402be8a15d0a9719e82332283c6d40c21576ec28"
+    },
+    "72": {
+      "reviewedSha256": "5f2fa84a70e00f125e865ede19553c4f2e5daed01d83830470c5bef13acd74ba"
+    },
+    "73": {
+      "reviewedSha256": "b8f12864f74d5f25fd4b36c66132d80d20a4fc129c3e45ab800e183af9cb3883"
+    },
+    "74": {
+      "reviewedSha256": "05b48d9fa953a86de8e1153c97ad4462c9f2ef00d8b8a398ff4f8f116e0ac1d3"
+    },
+    "75": {
+      "reviewedSha256": "ca316b66e0fc9d13f43f2b3259dcb3fa3c35899dcf4fafb40c6cf331f3576614"
+    },
+    "76": {
+      "reviewedSha256": "619dfee14f1f37fa6f6ffe858a75c6e6549e6764e0813d8610db249e8f2eea7e"
+    },
+    "77": {
+      "reviewedSha256": "1fb2b31bf1edeb2c9ef69bdc9f6b8b60cae830639d44f231db6e42cbad17342c"
+    },
+    "78": {
+      "reviewedSha256": "a259ac335dc4918480d1564a5d764aaf4ccd2686449398a6bf5e2222ce684ce7"
+    },
+    "79": {
+      "reviewedSha256": "a6ee8b64c72d21d366c34e82ac879bd24405fccf2e5c05706972ded3394069e4"
+    },
+    "80": {
+      "reviewedSha256": "b7e06911ca0734cd998600e68b03fc934f7e3b810019c63d924db4acda2fbc78"
+    },
+    "81": {
+      "reviewedSha256": "dc22c524b6c56fa9d3269112632261be7db285f319682e116e2f17c6af75e43a"
+    },
+    "82": {
+      "reviewedSha256": "aca92f96cdce5a1055ba7ef891d1941bb69d838921f2ff29c8d1a5794e42fdc9"
+    },
+    "83": {
+      "reviewedSha256": "1943105a0230a68268fece0e88064cde6075d1096b52a33eb4e35450b3241c0b"
+    },
+    "84": {
+      "reviewedSha256": "814d77a81a4fbb78a325a6cee1bd9883d1eb61e91d5a8c6777806355933825df"
+    },
+    "85": {
+      "reviewedSha256": "00cb59f4db17cb4ce0f96648dfc3255113195b023f04e195ae1345be1aeae28a"
+    },
+    "86": {
+      "reviewedSha256": "13925cf2e6a6e797ba2cbada46663a5f0c8eb1c8d0fc759044c65e495d49db35"
+    },
+    "87": {
+      "reviewedSha256": "6de1c06c2ee2a1b8837826dc60e48d34bbc11944f953f142feb4076e3597502c"
+    },
+    "88": {
+      "reviewedSha256": "56d0380ac4315913e5742511efb1f05a4df38f968108871da730c71c05eb6019"
+    },
+    "89": {
+      "reviewedSha256": "415e47195dd730c267c03d665ccc018e5896e620e28d9da762e5369416b6c1c8"
+    },
+    "90": {
+      "reviewedSha256": "16d0d049b70c09c420888177ff069b3cbd3c9f183bcac56b8f6fd17f1d3a1bd5"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 61,
+      "ate": 61,
+      "discipline": "direito-empresarial"
+    },
+    {
+      "de": 62,
+      "ate": 63,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 64,
+      "ate": 65,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 66,
+      "ate": 80,
+      "discipline": "legislacao-tributaria"
+    },
+    {
+      "de": 81,
+      "ate": 90,
+      "discipline": "auditoria"
+    }
+  ]
+}
