@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-enfermeiro-urgencia-emergencia",
+  "edicao": 2021,
+  "cargo": "Enfermeiro – Urgência/Emergência (cargo 5)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 5: Enfermeiro – Urgência/Emergência",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_005_01.PDF",
+    "sha256": "fabf11fa7b789f5eacdb667e24e0d67e7b0c7dc88a6c1a9abb9afa6d70cdb4e6"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_005_01.PDF",
+    "sha256": "91cbe9ab90314fb624051f1ffc94a4e77c5ce1e0708d1f109c148bfead7184f5"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "enfermagem",
+  "contextStarts": [
+    "^O traumatismo craniano, ou traumatismo",
+    "^Paciente do sexo masculino, com 29 anos",
+    "^Uma menina de 1 ano e 7 meses",
+    "^Um ciclista de 69 anos",
+    "^De acordo com o Conselho Federal de Enfermagem"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

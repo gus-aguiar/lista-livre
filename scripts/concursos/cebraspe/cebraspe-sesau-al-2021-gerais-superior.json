@@ -1,0 +1,68 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-gerais-superior",
+  "edicao": 2021,
+  "cargo": "Todos os cargos de nível superior",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para os cargos de nível superior",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_CG1_01.PDF",
+    "sha256": "eb1b60d501d582a62ea22cae5497bf5f1cc030897358b63f0833b68d5f6f1e10"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_CG1_01.PDF",
+    "sha256": "68d71dfd602d7a76311a91c1533201f4cc9d54fa2aa95c0f41b4a4415136c306"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 176
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 18,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 19,
+      "ate": 30,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 31,
+      "ate": 38,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 39,
+      "ate": 50,
+      "discipline": "saude-publica"
+    }
+  ],
+  "questions": {}
+}
