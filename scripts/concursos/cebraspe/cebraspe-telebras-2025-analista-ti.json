@@ -1,0 +1,48 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-analista-ti",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Analista de Tecnologia da Informação (cargo 2)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Analista de Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/A6B9F82B9941174FD606106FBEF89D5B4FCEB698687057117320C717A8B496F6.pdf",
+    "sha256": "e4baae7e7ae9cddc82ffd9edba0d5375857775ed56ae1aace7faa1f7d683e4ee"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/2F385A3EB20206F89F80123EB84C9186EA423CBFA55B3034AACA7185735893BD.pdf",
+    "sha256": "2a1018e76ebc2ec00a1ef12d4fdb55b14509a49f809d9af0a5b6e9117a780437"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {},
+  "larguraTotal": [4]
+}

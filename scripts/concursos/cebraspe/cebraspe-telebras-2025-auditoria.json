@@ -1,0 +1,264 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-auditoria",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Analista Superior – Auditoria (cargo 4)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 4: Analista Superior – Auditoria",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/1DDB3EEB4D15DB93E90448F378BC811C4156BC8A7E2A6833CBCA093C21D2438B.pdf",
+    "sha256": "2203cf468ef97b6c6fa4846e536614e2c70fb825b35eda860605d9830540b88b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/E1566630CA1304B748046D66444C68F163B0046EA34620C0DB2B3A33E166983A.pdf",
+    "sha256": "caeed1263235db3afbb41f880ce3d2b4931b9cf812b1775cde58ad9d80b80231"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "auditoria",
+  "contextStarts": [
+    "^Em certa organização, a equipe de auditoria",
+    "^Durante a execução de uma auditoria interna",
+    "^Em uma auditoria operacional, foi avaliado",
+    "^Uma auditoria de conformidade será realizada"
+  ],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {
+    "93": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 212,
+            "w": 274,
+            "h": 207
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 418,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "c31d73227d61d68b5f7e5cbf66281abbbff42efb071fe0862a23c587e267fac4"
+      }
+    },
+    "94": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 212,
+            "w": 274,
+            "h": 207
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 441,
+            "w": 274,
+            "h": 13
+          }
+        ],
+        "reviewedSha256": "493ce1ef08023a7933f796a190c6469fe3f9ba8115883a9ceeb9d53174d07e74"
+      }
+    },
+    "95": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 212,
+            "w": 274,
+            "h": 207
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 453,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "a8905c280edbf61d18be8ed3474bd3f5d318ddb374e995f430c3e4b64b499698"
+      }
+    },
+    "96": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 212,
+            "w": 274,
+            "h": 207
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 476,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "a4449fde0ea44f7bb5f8e80a6905578861161c427707e7e3e8a7cacab34297d2"
+      }
+    },
+    "97": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 212,
+            "w": 274,
+            "h": 207
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 499,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "46657dd4e4b6b692aa5ed4e9e5100a6335229d3a13b44fd0e7376d2a46bf25a3"
+      }
+    },
+    "98": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 49,
+            "w": 271,
+            "h": 290
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 338,
+            "w": 271,
+            "h": 41
+          }
+        ],
+        "reviewedSha256": "71a1287ddf4d6ed0dd0345054027acb35254661ac708fe231d66830d08cd535b"
+      }
+    },
+    "99": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 49,
+            "w": 271,
+            "h": 290
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 380,
+            "w": 271,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "b8ff0d5de406eff0f35156e5a12fcf2820b60fb6527f2cd53cee746b32eb9ed6"
+      }
+    },
+    "100": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 49,
+            "w": 271,
+            "h": 290
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 409,
+            "w": 271,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "b4b7a6edf8468cb84f414fdee8665792f898fce23e49bf2f0574859d68cea500"
+      }
+    },
+    "101": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 49,
+            "w": 271,
+            "h": 290
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 438,
+            "w": 271,
+            "h": 41
+          }
+        ],
+        "reviewedSha256": "52fcf25c3e242c020eeba1ebede71a9c19dcb7470ef8f43461d121c61f2d3683"
+      }
+    },
+    "102": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 49,
+            "w": 271,
+            "h": 290
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 480,
+            "w": 271,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "ee684f469a0dd1da893f7a1d78d98229083dc68c32124bc74e20f7fd4d097cd3"
+      }
+    }
+  },
+  "larguraTotal": [4]
+}
