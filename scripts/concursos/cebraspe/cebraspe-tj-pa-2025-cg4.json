@@ -1,0 +1,84 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-cg4",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 11, 17, 19, 20 e 21 (Analista Judiciário)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 11, 17, 19, 20 e 21)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/40772BA304EA6A6E351C619D42DF49D2660EC0646704EEB621B55A36CA5CB10C.pdf",
+    "sha256": "8b3e870c259eb8edd8abdc0416f20056b90e35094f9a05489f52088e420bda85"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/8D0A7ED3F2BD0DFF8F10361914A587771344C03C0E5A49E025A6F58F07DAAFC7.pdf",
+    "sha256": "968460803f09ac9ebab98e6e97138d49fcee946802bb94da996a300c44c9db79"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 18,
+      "ate": 21,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 22,
+      "ate": 28,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 29,
+      "ate": 35,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 36,
+      "ate": 40,
+      "discipline": "informatica"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "saude-publica"
+    }
+  ]
+}

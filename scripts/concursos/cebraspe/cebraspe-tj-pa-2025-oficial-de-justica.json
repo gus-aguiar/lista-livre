@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-oficial-de-justica",
+  "edicao": 2025,
+  "cargo": "Oficial de Justiça Avaliador (cargo 22)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 22: Oficial de Justiça Avaliador",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/A1C4E9910233E9BD6F90DFF306B891A9189AF2D084816143803EC684136FBEF6.pdf",
+    "sha256": "48547587b8e01d5756da14b05067efec005d0152d4a035cdf1dbecb1d7a1e9d8"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/283A5B36A353CEA27C03850D8B92E15781C7682056B9557B2A88037406F56928.pdf",
+    "sha256": "a295961ad079802dfa00f3a2e1e86c604d02be0e5db478079258add4649cc785"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [
+    "^Durante a madrugada, Rogério ateou fogo no galpão$",
+    "^O Ministério Público ofereceu denúncia contra Roberto$",
+    "^Em 10/5/2025, Júlia, ao retornar para a sua casa em$",
+    "^Durante investigação sobre fraudes em licitação, a polícia$"
+  ],
+  "questions": {},
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": []
+}
