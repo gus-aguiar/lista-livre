@@ -1,0 +1,253 @@
+{
+  "idPrefix": "cebraspe-seres-pe-2021-especificos",
+  "edicao": 2021,
+  "aplicacao": "10/04/2022",
+  "nivel": "superior",
+  "cargo": "Policial Penal do Estado",
+  "exame": {
+    "nome": "SERES-PE",
+    "source": "cebraspe-seres-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria Executiva de Ressocialização de Pernambuco (SERES-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "direito-administrativo",
+  "caderno": {
+    "nome": "Conhecimentos Específicos (caderno com justificativas do gabarito)",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERES_PE_21/arquivos/671_SERESPE_NS_COM_JUSTIFICATIVA.PDF",
+    "sha256": "37024d244c7fe725bc9c283288a1d6bc4c6d1ffab1a18c139f3b028e29b98669"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERES_PE_21/arquivos/GAB_DEFINITIVO_671_SERESPE_001_01.PDF",
+    "sha256": "17cb24133625fc9b75cc242a1fa41eb12540691910126358deae97f8b592cb08",
+    "formato": "grade"
+  },
+  "expectedNumbers": [21, 60],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – SERES/PE – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "descartarBlocos": [
+    {
+      "inicio": "^JUSTIFICATIVAS$",
+      "ultimo": "^E [-–] ",
+      "fim": "^$",
+      "ateCabecalho": true
+    }
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "9": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 68,
+        "h": 742
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 68,
+        "h": 742
+      }
+    ],
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas",
+    "24": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "21": {
+      "reviewedSha256": "ea4cf3ac2873517abeae9fc007ae8b340f7b997a0bf1fa911451bec305dce081"
+    },
+    "22": {
+      "reviewedSha256": "191af7442fcd1965653164340168a70b2f4026d95568959339da59e31987a293"
+    },
+    "23": {
+      "reviewedSha256": "fb2a66770383b7aafbb219ddc7db769e14bf0d21912f6e148a2075ba6ade5572"
+    },
+    "24": {
+      "reviewedSha256": "9ec78b5f4a32371393661384ef3cf3417e7fb24f887143e59897c58a671c5b37"
+    },
+    "25": {
+      "reviewedSha256": "624dc14ec41eeb92da287e7b29688dc7a5a2e6960697588574f261b175908e4b"
+    },
+    "26": {
+      "reviewedSha256": "0d58cba508541070abe724951be73f59aa30949c076c95b18449333883c40214"
+    },
+    "27": {
+      "reviewedSha256": "e6f29cf85532e897394c6d9e2b3eacb43870dc2e0a36e729ac8a51223d5d412d"
+    },
+    "28": {
+      "reviewedSha256": "a197697551f95c3a835c5f570892f819dab0b724e47152e27625a5c59f03d8e1"
+    },
+    "29": {
+      "reviewedSha256": "f859e4b68bdb924fc01750790c6535698dea14d55f360cbfe3f31f4ab45ebc81"
+    },
+    "30": {
+      "reviewedSha256": "9349dc06f356b6246eca76e9500b68bbabbb8e2d87c6391400d2f4abe97f8e1d"
+    },
+    "31": {
+      "reviewedSha256": "fff0307f85ea007f007418e76eeb302344a8f4a12ecf6351b0dc95bd33e4c0d2"
+    },
+    "32": {
+      "reviewedSha256": "710c853560dbbf4f5ab1a2867168f4f7e4686b558dfadadb9bba520db7bd4f97"
+    },
+    "33": {
+      "reviewedSha256": "2b04e8650df50f7bb476589996968f6589562e65803f1984e8ca63a01f2889c1"
+    },
+    "34": {
+      "reviewedSha256": "72b334611daea2169f377158c164124a8b967616036c27f15b20ed7ed522365b"
+    },
+    "35": {
+      "reviewedSha256": "b11ad5d6b71e3957c475fea8fed7dad366c4a35617e6643478874f8b33746990"
+    },
+    "36": {
+      "reviewedSha256": "5f55be9da21b3665d0ed4ab58718618e474b2e49245bc6b56dad2841bd5993b0"
+    },
+    "37": {
+      "reviewedSha256": "147d9d5f5054176504b8ae474530649ea151065df6728f3819a2ed1a09538792"
+    },
+    "38": {
+      "reviewedSha256": "d76ef9ba1d9583239c569f29a5d99c15c075ba033c9633d28b0db67203be5e92"
+    },
+    "39": {
+      "reviewedSha256": "6fa01e3a3a4b2ceab1c1382378420996f47df8f078215d23b1544a125be137da"
+    },
+    "40": {
+      "reviewedSha256": "bddb5cd6d8db35f4dd3457c4fe1e5ceecda57f7d77d383ce5142354ddb26814d"
+    },
+    "41": {
+      "reviewedSha256": "4e071cfa7eee597137b90dd723d9ae093ce6e5a1713fc3db852bbd2574163c22"
+    },
+    "42": {
+      "reviewedSha256": "a18187e825ad5f55c50e580591fad482a9a2f7ae5c3b51a539ab0ce58b73eac2"
+    },
+    "43": {
+      "reviewedSha256": "cb12a8d6a2a3a7d8f68efbafc00cf91a7943f9af750703add867d72242037aea"
+    },
+    "44": {
+      "reviewedSha256": "62e1698a95b6ab1a9fbb6cd76da61cc6d03c75492827af18b6640c2c6d43543c"
+    },
+    "45": {
+      "reviewedSha256": "fc6226f3ed8d47e216938980e61cf4e2607b9c50e07849caad7b45ea02e97da2"
+    },
+    "46": {
+      "reviewedSha256": "bdc435c6fc34fa80d6492f8ff6fead17246785719cc526ec2bcb8aa98b3a2f6f"
+    },
+    "47": {
+      "reviewedSha256": "452390bcc608f367d814df3fa4671e0ec2ecdfcb89cdeb95043727035df16590"
+    },
+    "48": {
+      "reviewedSha256": "361141b38975642b7ffe16dd8e223a75a4d3ee14977c7b32f70887711add3fc7"
+    },
+    "49": {
+      "reviewedSha256": "937e31aa0c67ee52b44f402b3f97cb32ca2dad3910d771269c57ed126725fda4"
+    },
+    "50": {
+      "reviewedSha256": "b0a6a9d76e5f8e5c7765c98c28973cb511c7f91e8ddbb152d72a63abeb2e5f27"
+    },
+    "51": {
+      "reviewedSha256": "6d2f430b9fd58e41ebab8cb22891c6dbf109c6f339f43a03ee3520449cd4473b"
+    },
+    "52": {
+      "reviewedSha256": "f4e31e3f27710e5504302f3b7e00703384f7b984777e76aff72de083b3cfbe78"
+    },
+    "53": {
+      "reviewedSha256": "b893b09a9c4094217ff754ef37fd8a33c30225bbe003ee4b6f6659c8fd415d50"
+    },
+    "54": {
+      "reviewedSha256": "4e36fb543d2675fd505ba8a63929f89ca5a6cf8571adc5ad5db02d7ba4a948aa"
+    },
+    "55": {
+      "reviewedSha256": "05e2f7c1b79071085c16af3d735b713951b0dd2deae4dfc68743e4efc74ecdea"
+    },
+    "56": {
+      "reviewedSha256": "8096ae05bf28f48b1b0751b6b751becfe23f80a5b6542a93b4368fed06dd5122"
+    },
+    "57": {
+      "reviewedSha256": "845eb733b86d5feb3b157726fcf6e1fc3c279de48ad000daf280b5c71725d202"
+    },
+    "58": {
+      "reviewedSha256": "8ba0427212edb62b9d759543c870a891a52e0b78fbd3699bb738dd39839615b4"
+    },
+    "59": {
+      "reviewedSha256": "068111dc813d169d09f58d17f1fa275b892b32491532b088c26bcf89ad5eee33"
+    },
+    "60": {
+      "reviewedSha256": "e23cd69a0dcd10168e7382e5bf9a806f054fb6df6c07d995e91bf367a14eee0d"
+    }
+  },
+  "trechosNaPagina": 2,
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 26,
+      "ate": 31,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 32,
+      "ate": 36,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 37,
+      "ate": 42,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 43,
+      "ate": 47,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 48,
+      "ate": 55,
+      "discipline": "execucao-penal"
+    },
+    {
+      "de": 56,
+      "ate": 56,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 57,
+      "ate": 58,
+      "discipline": "execucao-penal"
+    },
+    {
+      "de": 59,
+      "ate": 60,
+      "discipline": "direitos-humanos"
+    }
+  ]
+}
