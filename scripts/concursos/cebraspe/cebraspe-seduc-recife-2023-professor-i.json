@@ -1,0 +1,50 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-professor-i",
+  "edicao": 2023,
+  "cargo": "Professor I (cargo 1)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Professor I",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_001_01.PDF",
+    "sha256": "40a96fab4e76d4ef057093f871fbc202a322e9a963a5b59116b81eec75995785"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_001_01.PDF",
+    "sha256": "f954f4e55ce31fb80b8cbcbaf036b2cd50bfedd25518c0577e542e51fd035355"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "legislacao-e-pedagogia",
+  "contextStarts": [
+    "^Pedro, diagnosticado",
+    "^Uma criança pode ainda não ser alfabetizada"
+  ],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {}
+}

@@ -105,6 +105,7 @@ const sourceNames = {
   "cebraspe-ibama": "IBAMA (Cebraspe)",
   "cebraspe-sefaz-rj": "SEFAZ-RJ (Cebraspe)",
   "cebraspe-sefaz-se": "SEFAZ-SE (Cebraspe)",
+  "cebraspe-seduc-recife": "SEDUC-Recife (Cebraspe)",
   "cebraspe-tj-pa": "TJ-PA (Cebraspe)",
   "cebraspe-tj-es": "TJ-ES (Cebraspe)",
   "cebraspe-trf6": "TRF-6 (Cebraspe)",
@@ -219,6 +220,7 @@ const names = {
   "realidade-de-sergipe": "Realidade de Sergipe",
   "realidade-do-rn": "Realidade do RN",
   "indicadores-educacionais": "Indicadores educacionais",
+  "legislacao-e-pedagogia": "Legislação e pedagogia",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
 // Certo/errado (Cebraspe) numera itens, não questões.

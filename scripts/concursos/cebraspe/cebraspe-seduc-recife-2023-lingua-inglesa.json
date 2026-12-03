@@ -1,0 +1,200 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-lingua-inglesa",
+  "edicao": 2023,
+  "cargo": "Professor II – Língua Inglesa (cargo 7)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Professor II – Língua Inglesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_007_01.PDF",
+    "sha256": "3bb2343a719facf2ccab2f18ff12dc319133daa95bf29c1d1bce3d4cd716fffc"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_007_01.PDF",
+    "sha256": "2a9a8f1d665ab76edc0fd9fbe904b32a28177af5357c817054c934504250f6ee"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-inglesa",
+  "contextStarts": [
+    "^Vale destacar que, no centro",
+    "^In many parts of the world colonial",
+    "^As new technologies take on",
+    "^Malachi Ray Rempen"
+  ],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {
+    "70": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 42,
+            "w": 271,
+            "h": 436
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 477,
+            "w": 271,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "ac68fc9339ac517a13746bdccdf9462375241a5580fa01e7dec6061da69cfb7b"
+      }
+    },
+    "71": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 42,
+            "w": 271,
+            "h": 436
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 491,
+            "w": 271,
+            "h": 14
+          }
+        ],
+        "reviewedSha256": "5fda868cbe916e64a00eff8c84dc252a9b56259cd2f50c26b388f4bbf010ec5d"
+      }
+    },
+    "72": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 42,
+            "w": 271,
+            "h": 436
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 505,
+            "w": 271,
+            "h": 14
+          }
+        ],
+        "reviewedSha256": "7e8c1b63558da3fde290242c0f98c26721e9d5e86280fd181e85ef595a4a8498"
+      }
+    },
+    "73": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 42,
+            "w": 271,
+            "h": 436
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 518,
+            "w": 271,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "b8d5ce6c1aa78187fc2012e9b0cc05c392a3e0ded5acf08e5229ae28795447c3"
+      }
+    },
+    "82": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 362,
+            "w": 271,
+            "h": 325
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 687,
+            "w": 271,
+            "h": 31
+          }
+        ],
+        "reviewedSha256": "4eab6225fccd056234b9b148b06a8dd23a94772688012c876df91b3f460c2a5e"
+      }
+    },
+    "83": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 362,
+            "w": 271,
+            "h": 325
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 721,
+            "w": 271,
+            "h": 31
+          }
+        ],
+        "reviewedSha256": "0abee95133048e4d0f86189aad459c8bd8c148c7c09f1e33753dfd3d35822abc"
+      }
+    },
+    "84": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 362,
+            "w": 271,
+            "h": 325
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 755,
+            "w": 271,
+            "h": 47
+          }
+        ],
+        "reviewedSha256": "fb31f801ea738878ca925e4ee3b541cf2012ad9980535555915bd032298bb3f3"
+      }
+    }
+  }
+}

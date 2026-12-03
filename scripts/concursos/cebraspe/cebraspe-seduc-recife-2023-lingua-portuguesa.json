@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-lingua-portuguesa",
+  "edicao": 2023,
+  "cargo": "Professor II – Língua Portuguesa (cargo 8)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 8: Professor II – Língua Portuguesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_008_01.PDF",
+    "sha256": "2387806718b344b3fee4ad03e71ecaa7be601ba749bec005e46dc5e0eed81065"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_008_01.PDF",
+    "sha256": "c2f25d52a238f8f1a8347565b1cebd75f01cf96d15f99955f46e652bf848f864"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {}
+}

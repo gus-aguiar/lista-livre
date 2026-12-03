@@ -1,0 +1,128 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-geografia",
+  "edicao": 2023,
+  "cargo": "Professor II – Geografia (cargo 5)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 5: Professor II – Geografia",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_005_01.PDF",
+    "sha256": "3f6706d5d629c8ce5eadffa117438bff9537ebfec199918716e2625a27347260"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_005_01.PDF",
+    "sha256": "e91404e2bfdcabd6432e36528aa63be8d02a6636cf8eeb81cf9fe81c20e3ff9f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "geografia",
+  "contextStarts": [
+    "^O uso da Internet atingiu",
+    "^Internet: <www.umbrasil.com>"
+  ],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {
+    "62": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 669,
+            "w": 271,
+            "h": 139
+          }
+        ],
+        "reviewedSha256": "51f985f60ad211ccdbb4278d3fc7f99aa83794c76f7fd60004c13d4ab84032e7"
+      }
+    },
+    "114": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 42,
+            "w": 274,
+            "h": 293
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 334,
+            "w": 274,
+            "h": 54
+          }
+        ],
+        "reviewedSha256": "13979e85fcc42d74d66fd10a7cb2b580a5a8865c3b4a588ef2a743f1154d6350"
+      }
+    },
+    "115": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 42,
+            "w": 274,
+            "h": 293
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 388,
+            "w": 274,
+            "h": 55
+          }
+        ],
+        "reviewedSha256": "65e4959bcdcf52b7e3c0b21bf511726d017a677242d716ff864809e4ea1b94a7"
+      }
+    },
+    "116": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 42,
+            "w": 274,
+            "h": 293
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 442,
+            "w": 274,
+            "h": 56
+          }
+        ],
+        "reviewedSha256": "dc5005e4079af693e5f65ddde697fb900f208a98576a3eec3d4f18149d6ecd62"
+      }
+    }
+  }
+}
