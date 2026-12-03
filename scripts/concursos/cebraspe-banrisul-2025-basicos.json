@@ -1,0 +1,253 @@
+{
+  "idPrefix": "cebraspe-banrisul-2025-basicos",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Técnico em Tecnologia da Informação II (todas as áreas)",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-basicos",
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todas as áreas",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/077_BANRISUL_CB1_01.pdf",
+    "sha256": "2a53e2ee420328c375a981040c746ec39483547c6b694cdfde2e9f20c3d1cb47"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/Gab_Definitivo_077_BANRISUL_CB1_01.pdf",
+    "sha256": "aa2df1e93c493fad8550e0ac417b23ba5199d71d828f4ef4cae3c79257e9d523",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 30],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – BANRISUL – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^LÍNGUA PORTUGUESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^LEGISLAÇÃO$",
+    "^LÍNGUA INGLESA$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 169,
+        "h": 641
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 169,
+        "h": 641
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "6c8d29598969e402f0d791ac4b25f5c783016b84561437901e97d6ce7c0066e5"
+    },
+    "2": {
+      "reviewedSha256": "be22cd1f2f9df0243d4f75d0b16581396d30092248fd7187413952f7b5860695"
+    },
+    "3": {
+      "reviewedSha256": "54cf2e63e1b37a01efe22a5d0723242f43d1919541827def632601163becd9c6"
+    },
+    "4": {
+      "reviewedSha256": "59992990a4ad33d98d9cd6dd7ec5aa9f7e9dd3766ffee0f5dddae369d59da0ba"
+    },
+    "5": {
+      "reviewedSha256": "4158ba5bc01e1c1f22b3b0834995d141a9ab8ac4a179bce66e8c5011f07c621b"
+    },
+    "6": {
+      "reviewedSha256": "bc3ab9dbdf7d08d11c424bf42b0cc5a5dcdbd8ab8cd5010b9bf53089732df177"
+    },
+    "7": {
+      "reviewedSha256": "fd22ece5af7d42eec9170060b451a1099088d6dfa28ad9513a0e35f0cc933f21"
+    },
+    "8": {
+      "reviewedSha256": "ed31724b07b73d69f2604fe42dcfe7eaa253d52851c2122ebead3940186bb091"
+    },
+    "9": {
+      "reviewedSha256": "056c8033361d587a5c1386f594d724c61485f44d34fe35518ddd9a2e5cd498ba"
+    },
+    "10": {
+      "reviewedSha256": "6934b6730e9749b5c062b911ca9232cf396c7f8e842d5039056d20958a86507f"
+    },
+    "11": {
+      "reviewedSha256": "fd40a18fbd3628228987fbfb4926c2a2486a7da52c6a5f334792b00bec7464ed"
+    },
+    "12": {
+      "reviewedSha256": "61ae0bf7c447a5a014d6c36a1a07ca62deccd1a2e906bdbe9478246773b46ba1"
+    },
+    "13": {
+      "reviewedSha256": "01e336e9298ed782656c75ab47d70c350d7e2db842e6be08b86c7f0d3650546c"
+    },
+    "14": {
+      "reviewedSha256": "fe28a94866bf1b87af0fbcb5449f28f68504b5bcf64a8fa37bd86c869a4d365c"
+    },
+    "15": {
+      "reviewedSha256": "bd3c103ac635ad4d08218dbe546a08c1d008aa6dc5bce50ae3e46054e6a4a58f"
+    },
+    "16": {
+      "imageOnly": {
+        "page": 4,
+        "x": 24,
+        "y": 75,
+        "w": 271,
+        "h": 317
+      },
+      "reviewedSha256": "8d0668cf9f0a063471c3f2e57e90075d73749479e53945ea9e6428c2084c4015"
+    },
+    "17": {
+      "reviewedSha256": "0d9cb56549ee33de6af5db9676e612a99fd96cc4f4a3ab9d03b2f370a768998f"
+    },
+    "18": {
+      "reviewedSha256": "e4793468819e47d59c76fcd9831a7012620b1cc3030ae36a43cf85cfc357d559"
+    },
+    "19": {
+      "reviewedSha256": "dc51c7a711b8e94b9c01225e1e7ab039b19b6c6abf26433566820cf829edf08f"
+    },
+    "20": {
+      "imageOnly": {
+        "page": 4,
+        "x": 299,
+        "y": 337,
+        "w": 274,
+        "h": 177
+      },
+      "reviewedSha256": "7feb69394ac7064972239d7ec49e131a2ba7afa156d9563e720f7072a97bd293"
+    },
+    "21": {
+      "reviewedSha256": "4bf64462260bc417e8208c6ad4d5c8010e212b588d8d8cbdd500f48d8394df26"
+    },
+    "22": {
+      "reviewedSha256": "b6695bbbdcbe3cafd5d9aaa3a0bcd76e52f86267cc085633fd5bd7c17855613c"
+    },
+    "23": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 466
+        },
+        {
+          "page": 5,
+          "x": 24,
+          "y": 512,
+          "w": 271,
+          "h": 137
+        }
+      ],
+      "reviewedSha256": "6019198711c109350df46895d0c10502809c89a1b7f83ab8a3f87f4007982550"
+    },
+    "24": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 466
+        },
+        {
+          "page": 5,
+          "x": 24,
+          "y": 667,
+          "w": 271,
+          "h": 136
+        }
+      ],
+      "reviewedSha256": "a94d3236207d9c51eff7d2c9ca34cb34bd74f03abeb70d8f6bc2445f6bd0e8e8"
+    },
+    "25": {
+      "reviewedSha256": "76cb49f3ab6af4b89bab88df8a719e6517da84be751b6c4e82363a139b480ff7"
+    },
+    "26": {
+      "imageOnly": {
+        "page": 5,
+        "x": 299,
+        "y": 240,
+        "w": 274,
+        "h": 256
+      },
+      "reviewedSha256": "2d802c0ea4ef8efe47207310d218ce71a84a62881e57a4acd97a4ded446be97b"
+    },
+    "27": {
+      "reviewedSha256": "fc587c8cbafcb36ff94d91c9dd6bbe0e0d960521e9de65c6f54b11d7b822b3ee"
+    },
+    "28": {
+      "reviewedSha256": "c01fed982813aafd4b3865eda1b05bcc893b6431ac47684b0554976dfc03e618"
+    },
+    "29": {
+      "reviewedSha256": "fde6a7dfcd3bed3f3c1399fd4b486a38a516a146e3293a791f32361a4db58c72"
+    },
+    "30": {
+      "reviewedSha256": "9abeffe820d8f195cdcfa4aefdff02dd4b373c8100c350671b619d111424225a"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    },
+    {
+      "de": 11,
+      "ate": 15
+    },
+    {
+      "de": 20,
+      "ate": 22
+    },
+    {
+      "de": 23,
+      "ate": 24
+    }
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 16,
+      "ate": 26,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 27,
+      "ate": 30,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "itensRomanos": true
+}

@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-contador",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Contador (cargo 10)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 10: Contador",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/E9833EC4FF5FC50CC007365ED3BCD842C5D20DD218A5EA4BE24EFB8E79FC7F91.pdf",
+    "sha256": "616a5049dff5b7b2a9674e06996b223aca7751c433bbb2ec1c9f88b013d4f309"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/84C9955A23036043A635DF3DA6316DEBC03E81B7FA33F44EC0E1A8711A8B4DDD.pdf",
+    "sha256": "4eaedf7d2295674168c7ab6dd276d9b414fe644e5e2dbd07a52b775fbb45c697"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "contabilidade",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {}
+}

@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-financas",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Analista Superior – Finanças (cargo 7)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Analista Superior – Finanças",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/92FB4B86D7C5AC2A5CC08DF9CD991140E639B55610EE5900A299D821FFFBB14F.pdf",
+    "sha256": "95f6331c0561ac2a46a129702f0ffe144b0e598c7ff5fdd8d16bfab41e73e7a1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/7005A9FEEB9349464573BE2F9826ED80F115614006AC46F3E7A33B893BF285A9.pdf",
+    "sha256": "992181f0030395bd42020700ce5596cd6d7e14cf370728a29d4d7899ca1d9590"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao-financeira-e-orcamentaria",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {}
+}
