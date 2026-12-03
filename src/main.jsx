@@ -103,6 +103,7 @@ const sourceNames = {
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-pc-mg": "PC-MG (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
+  "cebraspe-banrisul": "Banrisul (Cebraspe)",
   "cebraspe-sefaz-rj": "SEFAZ-RJ (Cebraspe)",
   "cebraspe-sefaz-se": "SEFAZ-SE (Cebraspe)",
   "cebraspe-seduc-recife": "SEDUC-Recife (Cebraspe)",

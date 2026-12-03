@@ -99,6 +99,47 @@ test("toParagraphs separates credits, titles and keeps verse breaks", () => {
   ]);
 });
 
+test("toParagraphs: sigla ou século no meio da frase não abre crédito", () => {
+  const prosa = [
+    "Contexto da questão.",
+    "",
+    "O salário mínimo deve ficar menor em função da variação do",
+    "INPC. Isso porque a regra de reajuste do mínimo prevê",
+    "a correção pelo INPC. Entre o final do século XVIII e do século",
+    "XIX, as implicações liberais foram rechaçadas.",
+    "KRUGMAN, P. R. Is free trade passé? 1987.",
+    "",
+    "Comando",
+  ];
+  assert.deepEqual(toParagraphs(prosa), [
+    { kind: "text", text: "Contexto da questão." },
+    {
+      kind: "text",
+      text:
+        "O salário mínimo deve ficar menor em função da variação do " +
+        "INPC. Isso porque a regra de reajuste do mínimo prevê " +
+        "a correção pelo INPC. Entre o final do século XVIII e do século " +
+        "XIX, as implicações liberais foram rechaçadas.",
+    },
+    { kind: "credit", text: "KRUGMAN, P. R. Is free trade passé? 1987." },
+    { kind: "text", text: "Comando" },
+  ]);
+  // Depois de frase encerrada, sigla em caixa alta continua sendo crédito.
+  assert.deepEqual(
+    toParagraphs([
+      "Texto do trecho.",
+      "IPEA. Avaliação da política.",
+      "",
+      "Comando",
+    ]),
+    [
+      { kind: "text", text: "Texto do trecho." },
+      { kind: "credit", text: "IPEA. Avaliação da política." },
+      { kind: "text", text: "Comando" },
+    ],
+  );
+});
+
 test("parseGabarito reads answers and annulled items", () => {
   assert.deepEqual(parseGabarito("  QUESTÕES GABARITO\n  31   B\n  32   *\n"), {
     31: "B",
