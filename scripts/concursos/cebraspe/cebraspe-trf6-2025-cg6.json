@@ -1,0 +1,83 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-cg6",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 27 e 28 (Técnico Judiciário, TI)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 27 e 28)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_CG6_01.PDF",
+    "sha256": "5b7022e1256e86aa07f81a685c8f3d16c24c73d3d9658f33f1fcd8e2835a8da2"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_CG6_01.PDF",
+    "sha256": "e738aae51fd1bffe487049a91de1ef999856a0feaf3fc2e2a1db59457f73c35f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Durante uma reunião em determinado tribunal, discutia-se",
+    "^Dois servidores estavam discutindo acerca do uso de",
+    "^The Moodbeam wristband, resembling a fitness tracker, is",
+    "^Switzerland-based startup FinalSpark claims to have built"
+  ],
+  "pageTop": {
+    "1": 209
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 18,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 19,
+      "ate": 25,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 26,
+      "ate": 32,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 33,
+      "ate": 42,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "lingua-estrangeira"
+    }
+  ],
+  "questions": {}
+}

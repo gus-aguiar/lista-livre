@@ -1,0 +1,100 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-analista-judiciaria",
+  "edicao": 2025,
+  "cargo": "Analista Judiciário – Área Judiciária (cargo 23)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 23: Analista Judiciário – Área Judiciária",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_023_01.PDF",
+    "sha256": "683f35a8f26748bf620a052e91bb467f440d14378cadc988f3a7c25a43637357"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_023_01.PDF",
+    "sha256": "53bd6e00f7e5019e35e824a3d20619b9dea2409a7b579ed1ed43dd9c50fee526"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^o$"
+  ],
+  "discipline": "direito",
+  "contextStarts": ["^Maria ajuizou ação indenizatória, pelo procedimento"],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 56,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 57,
+      "ate": 58,
+      "discipline": "legislacao-de-protecao-de-dados"
+    },
+    {
+      "de": 59,
+      "ate": 66,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 67,
+      "ate": 74,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 75,
+      "ate": 82,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 83,
+      "ate": 90,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 91,
+      "ate": 98,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 99,
+      "ate": 106,
+      "discipline": "direito-tributario"
+    },
+    {
+      "de": 107,
+      "ate": 113,
+      "discipline": "direito-previdenciario"
+    },
+    {
+      "de": 114,
+      "ate": 120,
+      "discipline": "direito-ambiental"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [4]
+}

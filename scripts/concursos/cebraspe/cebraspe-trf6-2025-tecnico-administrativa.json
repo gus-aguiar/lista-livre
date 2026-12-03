@@ -1,0 +1,83 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-tecnico-administrativa",
+  "edicao": 2025,
+  "cargo": "Técnico Judiciário – Área Administrativa (cargo 24)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 24: Técnico Judiciário – Área Administrativa",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_024_01.PDF",
+    "sha256": "a95030638d5a116ee5dc3682c9f1729bd8db35aed8559fed539480fd446ed658"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_024_01.PDF",
+    "sha256": "162a50d2c42fc4eb953c879c364872f49abe42f5fe9d450f903a4381e8f39f06"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 62,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 63,
+      "ate": 72,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 73,
+      "ate": 74,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 75,
+      "ate": 87,
+      "discipline": "administracao"
+    },
+    {
+      "de": 88,
+      "ate": 90,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 91,
+      "ate": 106,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 107,
+      "ate": 120,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {}
+}

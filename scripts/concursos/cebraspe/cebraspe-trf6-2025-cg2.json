@@ -1,0 +1,87 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-cg2",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 2, 3, 13 e 22 (Analista Judiciário, TI e dados)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 2, 3, 13 e 22)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_CG2_01.PDF",
+    "sha256": "4b7e6c4f8aaa84211ba24dab8c27c3a48c2ac1dda662e494716adfce7686609d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_CG2_01.PDF",
+    "sha256": "df387dbd6931994e44f03a1f7e0c3a751c732ab215e72ae2ffacb03d2a9dc1cb"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^De acordo com o Plano das Nações Unidas sobre",
+    "^Many believe the Internet negatively affects mental",
+    "^Ahead of the upcoming AI Safety Summit in Seoul,"
+  ],
+  "pageTop": {
+    "1": 208
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 15,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 16,
+      "ate": 18,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 19,
+      "ate": 25,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 26,
+      "ate": 32,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 33,
+      "ate": 42,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "lingua-estrangeira"
+    }
+  ],
+  "questions": {}
+}
