@@ -353,45 +353,164 @@
       "reviewedSha256": "7e373850baaad34beb1f86c0a7957d8b29ac69adca831e3944fb645233032c6a"
     },
     "2": {
-      "figure": true,
-      "reviewedSha256": "93f6a31050e58cc49449a8ff4b07036872a8f1a06dc0f1b5e9164594fa6a654c"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 375.6,
+            "w": 533,
+            "h": 362.4
+          }
+        ]
+      },
+      "reviewedSha256": "48146d9763b056123f6e2c96779b66ab8546aa03732a1882a8f65d60ad958d3f"
     },
     "3": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 171.9
+          }
+        ]
+      },
+      "reviewedSha256": "b0ad39df3be0d584429621172af74fb7ac634725e36d498f8e227c124766bdfb"
     },
     "4": {
       "reviewedSha256": "6b000a4c40f0462e7247001029644b992236cf53a9a62f2c2977e1c8faf74cc7"
     },
     "5": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 584.7,
+            "w": 533,
+            "h": 137.3
+          }
+        ]
+      },
+      "reviewedSha256": "d8cc23cf3e917258c4e9206272019b9152685bc6bd664631e9f8f5f762ed19f2"
     },
     "6": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 398.9
+          }
+        ]
+      },
+      "reviewedSha256": "604f24dca7526b3cec0f071df8ad8bb17acc2c2e8e45332cdad11112f6329e7d"
     },
     "7": {
       "reviewedSha256": "e74e043aa9a4df8f54d85b18b6e09e360847e1d458db93874e405a1e66ea23b1"
     },
     "8": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 272.9
+          }
+        ]
+      },
+      "reviewedSha256": "39fad999728bc59c7d7444205f85bd23f994792fb41daa95221b8dd85b215456"
     },
     "9": {
-      "figure": true,
-      "reviewedSha256": "fb80b2dc5b8ddf43d77c88fac4c4fcd8d5409895954c3bb4c80da709c0bc30e5"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 381.8,
+            "w": 533,
+            "h": 356.2
+          }
+        ]
+      },
+      "reviewedSha256": "647a76dffd49404e59c4bd73b43c6b1b2111f55dcf80f7779dde88dc321b825e"
     },
     "10": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 83.3,
+            "w": 533,
+            "h": 189.7
+          }
+        ]
+      },
+      "reviewedSha256": "c3bdc5957f64914000bffc02728607cdc5dc993bbbeab0beee0d13f466895676"
     },
     "11": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 277.7,
+            "w": 533,
+            "h": 225.3
+          }
+        ]
+      },
+      "reviewedSha256": "3032fb58b0179a10c7b76607d7a69e00553093c800503738c18e6e40b32f5263"
     },
     "12": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 505.6,
+            "w": 533,
+            "h": 232.4
+          }
+        ]
+      },
+      "reviewedSha256": "c0b94224fde0f0a282fcf5c97c02e2fe77bf1e9d2912d455e84fb1791bef8da5"
     },
     "13": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 83.3,
+            "w": 533,
+            "h": 511.7
+          }
+        ]
+      },
+      "reviewedSha256": "566c1e49cc235f8ec0442dddf2f9ee08e957f326c82b0bc8ded6c3b7f8c29ff6"
     },
     "14": {
-      "skip": "fórmula matemática (expoente, raiz, fração, matriz ou símbolo em fonte matemática) que o texto do PDF não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 600,
+            "w": 533,
+            "h": 134
+          }
+        ]
+      },
+      "reviewedSha256": "fb24440741160ff60edb5f5bc5bee942ea77dd70352701d20dfebf4944148626"
     },
     "15": {
       "reviewedSha256": "f937391ad8129e680a805a6ff88de91738866e53a519dc0adea02f8a776edfaf"
@@ -400,8 +519,18 @@
       "reviewedSha256": "41995b0c227832f6411d2ee4e1e712471e20fcdce229511e7852cc62a7ba8c28"
     },
     "17": {
-      "figure": true,
-      "reviewedSha256": "4e0424bf7d51d6b0179aa02c5904a0aa992c338b7fcfb7b09b6447fd0b570b40"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 654.9
+          }
+        ]
+      },
+      "reviewedSha256": "d1081a91d26ea29c393ca1b4e74ac98f2984dadc22bf62b44f3977111843842e"
     },
     "18": {
       "reviewedSha256": "1dfb18b511e14c4bedbd00c83412151aa4e4da3a2e0e616441c275bef9b273e9"
@@ -410,12 +539,32 @@
       "reviewedSha256": "bbac1944b04228c46bb039fe3baba5d3f085f42434928a6f6cea8a3fa59ddce2"
     },
     "20": {
-      "figure": true,
-      "reviewedSha256": "828434dc3993a3c3d2e0a985f8cbe155af3439141247980e05a586c5a849baba"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 653.9
+          }
+        ]
+      },
+      "reviewedSha256": "bbc90478a30bd961564d5c311087cd6e25bcd28da21c48fd62871fe4b7bd1b22"
     },
     "21": {
-      "figure": true,
-      "reviewedSha256": "7604f091fc890dbcd5cb2324fc320a893da52c0bc01824dc305b572927f363f2"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 83.3,
+            "w": 533,
+            "h": 440.7
+          }
+        ]
+      },
+      "reviewedSha256": "4b59b999e089e6c464ddac671bf536067302ed3ab398ac767329bf3dcaabf68a"
     },
     "22": {
       "reviewedSha256": "d9d1b9d35d7c8371a445661ff59d1b0cb395b7dbcbc4d620aacdf6746ad084e4"
@@ -441,80 +590,265 @@
     "29": {
       "reviewedSha256": "2aba0c9d24753da3a04e1b9a7a281dc613dc59bcdcbfd6efb3fc18a570a0303d"
     },
-    "29-es": {
-      "reviewedSha256": "65ab01777a9981154ac78bbaee0a95fa35535ca1e88a3688b74f4e0e21ce4848"
-    },
     "30": {
       "reviewedSha256": "d93314292fd1b41d84ad9fd41c438e3a7620d4b5612683a7ee348821efb17b37"
     },
-    "30-es": {
-      "reviewedSha256": "af20aeda339ca7839789719f781a4e1d0b2d01f892b8b4c799d0b8562b9cecc6"
-    },
     "31": {
-      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
-    },
-    "31-es": {
-      "reviewedSha256": "62163130f22bce4587d9bf776f122f8072c2075cb207231682d29ee507325a09"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 21,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 181.9
+          }
+        ]
+      },
+      "reviewedSha256": "e6cceea95e4eb5463ae4811816df22eb2b5e045b418ba5b6cfd3abc5a6a95466"
     },
     "32": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
-    },
-    "32-es": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 21,
+            "x": 24,
+            "y": 272,
+            "w": 533,
+            "h": 322
+          },
+          {
+            "page": 21,
+            "x": 24,
+            "y": 602.8,
+            "w": 533,
+            "h": 134.2
+          }
+        ]
+      },
+      "reviewedSha256": "a7f1f26a3b67fad911665558e65f826d6b9db310962de4793935df2ecb101563"
     },
     "33": {
       "reviewedSha256": "d159b28d01834cbddb716c5d9659d81e05a88099889f209ef804cdb269cce2aa"
     },
-    "33-es": {
-      "reviewedSha256": "a1a095e9828414d28ed2eae15b918adcd86622d501eef21de0f9742d481d6056"
-    },
     "34": {
-      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
-    },
-    "34-es": {
-      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 21,
+            "x": 24,
+            "y": 272,
+            "w": 533,
+            "h": 322
+          },
+          {
+            "page": 22,
+            "x": 24,
+            "y": 192.3,
+            "w": 533,
+            "h": 122.7
+          }
+        ]
+      },
+      "reviewedSha256": "12064b7c8ce41a89e6bc96f8772bd9bdbbcf62a9b80080a78e7c1c869ba3e57d"
     },
     "35": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
-    },
-    "35-es": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 22,
+            "x": 24,
+            "y": 313,
+            "w": 533,
+            "h": 203
+          },
+          {
+            "page": 22,
+            "x": 24,
+            "y": 519.5,
+            "w": 533,
+            "h": 109.5
+          }
+        ]
+      },
+      "reviewedSha256": "1026aa42f7f6482042ade6d02008a3b0842fe7f8b1e3a443ec7f54c3731cbf18"
     },
     "36": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
-    },
-    "36-es": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 22,
+            "x": 24,
+            "y": 313,
+            "w": 533,
+            "h": 203
+          },
+          {
+            "page": 22,
+            "x": 24,
+            "y": 633.3,
+            "w": 533,
+            "h": 105.7
+          }
+        ]
+      },
+      "reviewedSha256": "b06cc0f0cac66efe327a38806684589a3691be7f98d278fc43ac51cb6861dfef"
     },
     "37": {
       "reviewedSha256": "d2bfe388082eb4e8c049a0a606a806d7aad15feb87f86254766c187b77ebe912"
     },
     "38": {
-      "skip": "a questão depende de palavras sublinhadas ou em negrito, que o texto do PDF não marca"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 27,
+            "x": 24,
+            "y": 110.5,
+            "w": 533,
+            "h": 626.5
+          },
+          {
+            "page": 28,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 90
+          },
+          {
+            "page": 28,
+            "x": 24,
+            "y": 318.3,
+            "w": 533,
+            "h": 147.7
+          }
+        ]
+      },
+      "reviewedSha256": "bc489073565cbfecbdf198b2dbab1802cf46056a7a6b7cb8ba1e6c6e0980acc6"
     },
     "39": {
-      "skip": "depende de mais de um texto-base (o caderno cita textos anteriores); a faixa anexa só o bloco imediatamente anterior"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 27,
+            "x": 24,
+            "y": 110.5,
+            "w": 533,
+            "h": 626.5
+          },
+          {
+            "page": 28,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 90
+          },
+          {
+            "page": 28,
+            "x": 24,
+            "y": 467,
+            "w": 533,
+            "h": 85
+          },
+          {
+            "page": 28,
+            "x": 24,
+            "y": 551.2,
+            "w": 533,
+            "h": 165.8
+          }
+        ]
+      },
+      "reviewedSha256": "39109cd5638fb6711eaf1e9b9659ff152125eaee787071077f730a8e5f045ef9"
     },
     "40": {
       "reviewedSha256": "c35ef8c82ca5991fef24263af1235567e4e2bcbe6d0790fb17dadd25846903bb"
     },
     "41": {
-      "figure": true,
-      "reviewedSha256": "5172b48997c4fb20f54fcc4e1151aa9195190f46fd2cebbff563ddf8e9c2d124"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 30,
+            "x": 24,
+            "y": 83,
+            "w": 533,
+            "h": 293
+          },
+          {
+            "page": 30,
+            "x": 24,
+            "y": 375.5,
+            "w": 533,
+            "h": 148.5
+          }
+        ]
+      },
+      "reviewedSha256": "9ae0b5370f172bb4960e901e457cc7d746449d4ba798ad9da99ef566a0343545"
     },
     "42": {
       "reviewedSha256": "e7f85d9c03a6764ceea58139fe2aaa20eb270f74858db504c318bc2aa1954c38"
     },
     "43": {
-      "figure": true,
-      "reviewedSha256": "4d044a6b74bca6eda9ac2eedae8a3048aff691b9b273b32bf4701a0a05e2b2c4"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 31,
+            "x": 24,
+            "y": 348,
+            "w": 533,
+            "h": 234
+          },
+          {
+            "page": 31,
+            "x": 24,
+            "y": 582.1,
+            "w": 533,
+            "h": 154.9
+          }
+        ]
+      },
+      "reviewedSha256": "37a369ba9252aa909d0f9bbb2801401751c395ef113dcb552135c91a62f93fdf"
     },
     "44": {
-      "skip": "Textos 8 e 9 em colunas lado a lado; a extração intercala os dois"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 32,
+            "x": 24,
+            "y": 83,
+            "w": 533,
+            "h": 206
+          },
+          {
+            "page": 32,
+            "x": 24,
+            "y": 291.1,
+            "w": 533,
+            "h": 250.9
+          }
+        ]
+      },
+      "reviewedSha256": "5666088887f379066a29b563aa58bf9510f7639a2057a04ee5ba0e120c42c5af"
     },
     "45": {
-      "figure": true,
-      "reviewedSha256": "ea933e874c93019c67fd67fc50424c6ee54187754e7750bc2a633d459cd47aff"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 32,
+            "x": 24,
+            "y": 552,
+            "w": 533,
+            "h": 173
+          },
+          {
+            "page": 33,
+            "x": 24,
+            "y": 83.3,
+            "w": 533,
+            "h": 154.7
+          }
+        ]
+      },
+      "reviewedSha256": "e9a383d01360ee898705a31e30859d22b557ad17683358827aa73f4c92162ed5"
     },
     "46": {
       "reviewedSha256": "f1f11710bbfca9dbd76b6bfbd687b9596512fdb0c124f5290828e9d305f64165"
@@ -530,7 +864,142 @@
       "reviewedSha256": "881b8f17532a851da57912bff471584c06f3445f77396df0ebf0a9f584b58422"
     },
     "50": {
-      "skip": "tabela de duas colunas (COLUNA 1 / COLUNA 2); a extração intercala as colunas"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 36,
+            "x": 24,
+            "y": 349,
+            "w": 533,
+            "h": 389
+          }
+        ]
+      },
+      "reviewedSha256": "593e516be92d8ad0974d15d80adc3573629c9013e3db26e8d7f10ad8257b3088"
+    },
+    "29-es": {
+      "reviewedSha256": "65ab01777a9981154ac78bbaee0a95fa35535ca1e88a3688b74f4e0e21ce4848"
+    },
+    "30-es": {
+      "reviewedSha256": "af20aeda339ca7839789719f781a4e1d0b2d01f892b8b4c799d0b8562b9cecc6"
+    },
+    "31-es": {
+      "reviewedSha256": "62163130f22bce4587d9bf776f122f8072c2075cb207231682d29ee507325a09"
+    },
+    "32-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 23,
+            "x": 24,
+            "y": 124,
+            "w": 533,
+            "h": 404
+          },
+          {
+            "page": 24,
+            "x": 24,
+            "y": 408.6,
+            "w": 533,
+            "h": 133.4
+          }
+        ]
+      },
+      "reviewedSha256": "ca3317b60151136c0d7a378608100c0d72e7299968e66e67db18de077ff0460e"
+    },
+    "33-es": {
+      "reviewedSha256": "a1a095e9828414d28ed2eae15b918adcd86622d501eef21de0f9742d481d6056"
+    },
+    "34-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 24,
+            "x": 24,
+            "y": 553,
+            "w": 533,
+            "h": 175
+          },
+          {
+            "page": 25,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 171
+          },
+          {
+            "page": 25,
+            "x": 24,
+            "y": 423.4,
+            "w": 533,
+            "h": 129.6
+          }
+        ]
+      },
+      "reviewedSha256": "7f70e23348fe6a54e676ec1ca33bf5be9a57897e04605976873ce3574ad66a51"
+    },
+    "35-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 24,
+            "x": 24,
+            "y": 553,
+            "w": 533,
+            "h": 175
+          },
+          {
+            "page": 25,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 171
+          },
+          {
+            "page": 25,
+            "x": 24,
+            "y": 566,
+            "w": 533,
+            "h": 156
+          }
+        ]
+      },
+      "reviewedSha256": "577288c86b744c64df66ad24f41a60dcfbf8b7eb4ba3b28cbffbf97a5eda26cc"
+    },
+    "36-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 23,
+            "x": 24,
+            "y": 124,
+            "w": 533,
+            "h": 404
+          },
+          {
+            "page": 24,
+            "x": 24,
+            "y": 553,
+            "w": 533,
+            "h": 175
+          },
+          {
+            "page": 25,
+            "x": 24,
+            "y": 80,
+            "w": 533,
+            "h": 171
+          },
+          {
+            "page": 26,
+            "x": 24,
+            "y": 83.1,
+            "w": 533,
+            "h": 222.9
+          }
+        ]
+      },
+      "reviewedSha256": "bb1fc94b8199099f7bd26ea023bbdae0143601d9e9a1046137ca780769acf9df"
     }
   },
   "variantes": {
