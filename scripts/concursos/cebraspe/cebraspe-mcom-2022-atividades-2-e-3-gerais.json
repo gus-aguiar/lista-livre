@@ -1,0 +1,155 @@
+{
+  "idPrefix": "cebraspe-mcom-2022-atividades-2-e-3-gerais",
+  "edicao": 2022,
+  "cargo": "Atividades 2 e 3: Complexidade Intelectual e Suporte",
+  "exame": {
+    "nome": "MCOM",
+    "source": "cebraspe-mcom",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério das Comunicações (MCOM)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais – Atividades 2 e 3",
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/677_MCOM_CG1_01.PDF",
+    "sha256": "86758392025aaca016d23aaa8fc0a42d18fa5bd9368f06d7862b7518c52ee075"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/GAB_DEFINITIVO_677_MCOM_CG1_01.PDF",
+    "sha256": "70fb6de79424436f9e1e2ba1e270e4247479dcb638cd91ad85e9182f65161e55"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – MCOM – Edital: 2022$",
+    "^677\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Três engenheiros — um eletricista",
+    "^Uma pesquisa foi feita com 1.400",
+    "^O agronegócio brasileiro tem grande",
+    "^Synthetic media technologies are"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 22,
+      "discipline": "informatica"
+    },
+    {
+      "de": 23,
+      "ate": 32,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 33,
+      "ate": 38,
+      "discipline": "realidade-brasileira"
+    },
+    {
+      "de": 39,
+      "ate": 41,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 42,
+      "ate": 45,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 30
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 74,
+            "w": 272,
+            "h": 67
+          }
+        ],
+        "dedupe": "mcom-2022-cg-edge-leitura",
+        "reviewedSha256": "94469045a82dada9586517dc5a88734d668aab0f82a0fd3a34658cc29461d91b"
+      }
+    },
+    "31": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 549,
+            "w": 272,
+            "h": 157
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 706,
+            "w": 272,
+            "h": 54
+          }
+        ],
+        "dedupe": "mcom-2022-cg-5g-chances",
+        "reviewedSha256": "1e334c9346873cd1c9ddc769dd572b6f2a28923a1e03966c99a0e6bf19f84ece"
+      }
+    },
+    "32": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 549,
+            "w": 272,
+            "h": 157
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 759.5,
+            "w": 272,
+            "h": 41
+          }
+        ],
+        "dedupe": "mcom-2022-cg-5g-probabilidade",
+        "reviewedSha256": "517a78040c3f0e31d1b0ddf7fe661dffaf206f7d5730381f8aa9a1197b9f737f"
+      }
+    }
+  }
+}
