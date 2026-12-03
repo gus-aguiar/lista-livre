@@ -202,6 +202,7 @@ const names = {
   "conhecimentos-transversais": "Conhecimentos transversais",
   "realidade-brasileira": "Realidade brasileira",
   "infraestrutura-e-engenharia": "Infraestrutura e engenharia",
+  "trabalho-e-saude-do-servidor": "Trabalho e saúde do servidor",
   "lingua-inglesa": "Língua inglesa",
   "comportamentos-digitais": "Conhecimentos e comportamentos digitais",
   "etica-e-compliance": "Comportamentos éticos e compliance",

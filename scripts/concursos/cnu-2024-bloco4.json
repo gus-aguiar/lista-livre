@@ -1,0 +1,456 @@
+{
+  "idPrefix": "cnu-2024-bloco4",
+  "edicao": 2024,
+  "aplicacao": "18/08/2024",
+  "nivel": "superior",
+  "cargo": "Bloco 4 – Trabalho e Saúde do Servidor (Conhecimentos Específicos)",
+  "discipline": "trabalho-e-saude-do-servidor",
+  "exame": {
+    "nome": "CNU 2024 (Concurso Público Nacional Unificado)",
+    "source": "cesgranrio-cnu",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Ministério da Gestão e da Inovação em Serviços Públicos (MGI)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 12 – Bloco 4, tarde, Gabarito 1 (Conhecimentos Específicos, questões 1 a 50, Eixos 1 a 5)",
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/caderno-de-provas/tarde/prova-12-gabarito-1-trabalho-e-saude-do-servidor-tarde.pdf",
+    "sha256": "14b9da144a993a6ab3eb920a9a4cd8721c31cb8f68318c501cd1b21f45494f2a"
+  },
+  "gabarito": {
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_gabaritosoficiais_todos-os-blocos-tarde.pdf",
+    "sha256": "14aca23753d1ba50626557d85f9be1a1c2fa059ac719c09f97963c0c30ec74de",
+    "formato": "transcrito",
+    "nota": "Gabaritos Oficiais finais, turno da tarde, Bloco 4 – Trabalho e Saúde do Servidor – Gabarito 1, transcrito e conferido.",
+    "respostas": {
+      "1": "E",
+      "2": "B",
+      "3": "A",
+      "4": "B",
+      "5": "E",
+      "6": "D",
+      "7": "D",
+      "8": "A",
+      "9": "B",
+      "10": "D",
+      "11": "E",
+      "12": "C",
+      "13": "D",
+      "14": "A",
+      "15": "B",
+      "16": "C",
+      "17": "C",
+      "18": "E",
+      "19": "C",
+      "20": "D",
+      "21": "A",
+      "22": "C",
+      "23": "A",
+      "24": "C",
+      "25": "D",
+      "26": "D",
+      "27": "E",
+      "28": "B",
+      "29": "D",
+      "30": "D",
+      "31": "E",
+      "32": "B",
+      "33": "A",
+      "34": null,
+      "35": "E",
+      "36": "D",
+      "37": "C",
+      "38": "C",
+      "39": "D",
+      "40": "D",
+      "41": "B",
+      "42": "A",
+      "43": "A",
+      "44": "D",
+      "45": "E",
+      "46": "C",
+      "47": "B",
+      "48": "E",
+      "49": "D",
+      "50": "D"
+    },
+    "recursos": {
+      "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_respostas_recursos_todos-os-blocos.pdf",
+      "sha256": "7f8381721e3da44b04b035d4979edba8d459dcea96a55d2ff855d6d5bb043b1f",
+      "conclusao": "Turno da tarde, Bloco 4, Gabarito 1: questões 34 anuladas; sem alteração de gabarito."
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^EIXO [1-5]$",
+  "ignorar": [
+    "^CONCURSO PÚBLICO$",
+    "^NACIONAL UNIFICADO$",
+    "^BLOCO 4 - TARDE$",
+    "^PROVA 12 - GABARITO 1 - TRABALHO E$",
+    "^SAÚDE DO SERVIDOR$",
+    "^(?:O|H|N|U|SC|A|R|C|S|RA|SCU|NHO)$",
+    "^Continua$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "paragrafoEntreColunas": true,
+  "layout": {
+    "3": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "4": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "5": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "6": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "7": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "8": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "9": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "10": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "11": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "12": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ],
+    "13": [
+      {
+        "x": 0,
+        "w": 298,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 715,
+        "recuo": 10
+      }
+    ]
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 50,
+      "discipline": "trabalho-e-saude-do-servidor"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "fd270de0c7e067b020205b3e68b102e6ac5bd25a626984639798eb76801a7a14"
+    },
+    "2": {
+      "reviewedSha256": "06720244324376240da85ac5379868adcfc0a994b513810bc5f95b022d7c148c"
+    },
+    "3": {
+      "reviewedSha256": "eafefbcf009c43bd2fd5b306ad1650812a3b563b8d3f1d12e8b062d60a7e825c"
+    },
+    "4": {
+      "reviewedSha256": "a8219672b7a08a66b9918cb4be453936e432b12133297b8afb4fc64fb2431b70"
+    },
+    "5": {
+      "reviewedSha256": "087c7ddfd2c7ab4fd3e5ee452682f4b718749aed97cea5df80766297eb3cebac"
+    },
+    "6": {
+      "reviewedSha256": "3d5c7c573c3902d0669318c2dfec16410d9fd2ba6b286c96855d9c055b934753"
+    },
+    "7": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 399
+          }
+        ]
+      },
+      "reviewedSha256": "f9e47e07c1a509123d5860ef8338c985ab2826fe033c389515791e2ffdc1d72e"
+    },
+    "8": {
+      "reviewedSha256": "39f39cd70567e409faa4eb61c6d81133c6ef1f1dfbcb87eb65ca8a4560668f5a"
+    },
+    "9": {
+      "reviewedSha256": "c19ea86405a9dd6eb2b648fd917e2b6a116b108d4e2a52db4870e04f93a7a849"
+    },
+    "10": {
+      "reviewedSha256": "3ad63c7a40adb8ee78004f33384c235507165323cfed34f2668b88abfd3dd910"
+    },
+    "11": {
+      "reviewedSha256": "6be8968f6e21f40fcd7ea39478befbbb35a4e2f588c9d0a09d222975ddd16be6"
+    },
+    "12": {
+      "reviewedSha256": "e11da3d08579e12d2c162bce9d4302b3e207a579d7c748c8d2fa51504db44c67"
+    },
+    "13": {
+      "reviewedSha256": "78b493ec6fa69ff4131089134763372b0a9278c5849c9041251ea4fb953a7a21"
+    },
+    "14": {
+      "reviewedSha256": "683ec4ec058a2cb0e7837e25f7e5c917a050628b5483a8cf222c01013212c7e8"
+    },
+    "15": {
+      "reviewedSha256": "4e43baddf9759cb78d742d06dbfd9dbfc04d72c01067e8bdcced958b5ecef04c"
+    },
+    "16": {
+      "reviewedSha256": "d7ac689a260f32e3c58b984f0dfc74923eaeb7e22a8ea91ee510e5e589cb695a"
+    },
+    "17": {
+      "reviewedSha256": "4b4e4aad4680e6b84dacc62a61443bdc68cd70249c0449749e553e60bf95404c"
+    },
+    "18": {
+      "reviewedSha256": "0955000d33a7dbecc4d6b130fc006f70e835f2308d780f0484f56d86c30dffe2"
+    },
+    "19": {
+      "reviewedSha256": "2ee6d106f88b67176f53cb6285dea3921e0507adc57be17c496307e412836818"
+    },
+    "20": {
+      "reviewedSha256": "0c08e089af28c6ffe8bacb0b71c31efd0c255d044ed99855dbf8623988c07be0"
+    },
+    "21": {
+      "reviewedSha256": "a72980945be879e95bce7c03f9fc5143c34446d508056959532c37ec9993b2b3"
+    },
+    "22": {
+      "reviewedSha256": "9271b57e154fc75f1fda8b469e8b17fe43041e32fbb729f4fbefd3f67968a38f"
+    },
+    "23": {
+      "reviewedSha256": "fe234ec6dc6f309849283b119b1746bc13a2af513a2a6222676dd0660571ec13"
+    },
+    "24": {
+      "reviewedSha256": "9423e26536c2496f0a4152d8ff7d78d25dfa6c8bd0d8df25c75b2f7ec5e80ad2"
+    },
+    "25": {
+      "reviewedSha256": "aab85ac1916d57531b72a3a78577b287e8cf3093bf44f2f69a586d8d759b8657"
+    },
+    "26": {
+      "reviewedSha256": "1db35f1f3e58fc3232747f52a850d98b452fec9c8fb8ed954c940a98249c8cf4"
+    },
+    "27": {
+      "reviewedSha256": "ea685890f81a08acba0688b40b574ee8538bd788547d5a6064b582f3ad621e12"
+    },
+    "28": {
+      "reviewedSha256": "e5b9a57ae94c586bf97946821c29161e011511d677c68705039d2d2bd1fd8f89"
+    },
+    "29": {
+      "reviewedSha256": "5989c89fb5d1d757c2773e517e04b15448cd6d64a389ef7aadffe6267f1e0d36"
+    },
+    "30": {
+      "reviewedSha256": "c6bcaf7d604dadb4f7a0cac7abdd6aa94dfac72a8722aa6aba8b2e6cbaf633cb"
+    },
+    "31": {
+      "reviewedSha256": "e35d8c1f397a80fb63dad6a3df01ed62883a64d9962b95a169d9f01c24976503"
+    },
+    "32": {
+      "reviewedSha256": "f1152b3e1e387dca0b4b39780f0d4f3b346edceda546f54e58f9fa3889681252"
+    },
+    "33": {
+      "reviewedSha256": "2717219539342c028637ffa1713fc7fb6221635c4487ef9e7d435a6d9106858d"
+    },
+    "34": {
+      "reviewedSha256": "e9201e9ed94df98d7be39f894e986c9e62ca4675426fe50c897b6c9b3f1dd4fd"
+    },
+    "35": {
+      "reviewedSha256": "0789f074ef67c4292432dc9e371dd26e0d7fc6e4a84b06f389269f5b03bd3c92"
+    },
+    "36": {
+      "reviewedSha256": "138a0f7745e2aeba516e2802f63d034d2fbf8e9c4fbb20dcef5d43044f121d87"
+    },
+    "37": {
+      "reviewedSha256": "59e3bc3994369dc9ef5f078dfc1db492b6418c1736e773981be795a32fa83899"
+    },
+    "38": {
+      "reviewedSha256": "2c46a913cd72b01cd70c17c0bc9703c305f4455f5b7fef8978d9835ded10bddc"
+    },
+    "39": {
+      "reviewedSha256": "ab314baaff8b9a23932d66980d1e6bc01ab70a874d51b289292f39dc9306f883"
+    },
+    "40": {
+      "reviewedSha256": "3aca9a5c516485b351b8972f49b8b727b79ebce837b90f48206866b69762b737"
+    },
+    "41": {
+      "reviewedSha256": "948eb12df0f5e9ef0c90d7b8d715948ad4e744209db575d52f7e931682513187"
+    },
+    "42": {
+      "reviewedSha256": "4462cf4202d0c11e3c32f1e3eaa5846d4cb4c56d3769baa6bc70474a65af88bb"
+    },
+    "43": {
+      "reviewedSha256": "112f66c8793e4c8719c2e4e016b5a46d6dcbaba7f5e3dd32a17a04289a1f778d"
+    },
+    "44": {
+      "reviewedSha256": "dac07013a4fd73cbee6fbb822301106447f226b5aa958e9b367f32f2d4972d09"
+    },
+    "45": {
+      "reviewedSha256": "5f3c4f04b48eba3c69616fbe7175d74ee547b27ef15b639f7c3880092694d7af"
+    },
+    "46": {
+      "reviewedSha256": "97e1d8adedf20bb7da967c6f5cd36e6b4fb8b1f84e89f605f6813c5ab7de56d1"
+    },
+    "47": {
+      "reviewedSha256": "1e11c6063f8626b3b805389a23de9fe84325fbf864d2690204ca876cfd75c2ae"
+    },
+    "48": {
+      "reviewedSha256": "32074da469400977d63a3fa3efe2de209b3f38232217c7a509e878d9fcffcb9b"
+    },
+    "49": {
+      "reviewedSha256": "dd700aa449b47a94771f6f877e72e9ece08ee2a09061d33855cc22cfdbd079b3"
+    },
+    "50": {
+      "reviewedSha256": "289adea9d49231d39c91ec05793c0bae6b609a1c192aa786ab1e626b45d375f8"
+    }
+  }
+}
