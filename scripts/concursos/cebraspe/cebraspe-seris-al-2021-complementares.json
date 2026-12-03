@@ -1,0 +1,64 @@
+{
+  "idPrefix": "cebraspe-seris-al-2021-complementares",
+  "edicao": 2021,
+  "cargo": "Agente Penitenciário",
+  "exame": {
+    "nome": "SERIS-AL",
+    "source": "cebraspe-seris-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado de Ressocialização e Inclusão Social de Alagoas (SERIS-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Complementares",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/597_SERIS_CB1_01.PDF",
+    "sha256": "87ffb2da8f0c552943c27426e07a394c4271c292f04c4ff54cb9ded4ff699c5c"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/GAB_DEFINITIVO_597_SERIS_CB1_01.PDF",
+    "sha256": "dfa5eccb0dc233afa57dde1f13d54dccf2c5e3ef850044f48c01eda94ad3c4a4"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2],
+  "items": {
+    "first": 31,
+    "last": 60
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SERIS/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "execucao-penal",
+  "contextStarts": ["^Determinado cidadão, réu primário"],
+  "pageTop": {
+    "1": 74
+  },
+  "faixas": [
+    {
+      "de": 31,
+      "ate": 42,
+      "discipline": "execucao-penal"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [2]
+}

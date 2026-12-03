@@ -1,0 +1,177 @@
+{
+  "idPrefix": "cebraspe-seris-al-2021-gerais",
+  "edicao": 2021,
+  "cargo": "Agente Penitenciário",
+  "exame": {
+    "nome": "SERIS-AL",
+    "source": "cebraspe-seris-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado de Ressocialização e Inclusão Social de Alagoas (SERIS-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/597_SERIS_CG1_01.PDF",
+    "sha256": "baf7ca83f25976008f61554026ad43093f24ed854123599ace225d1e07727a46"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/GAB_DEFINITIVO_597_SERIS_CG1_01.PDF",
+    "sha256": "109965c09ad6445cd4652c59e341f5feaca72d9e527c24d67344458d81988d76"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2],
+  "items": {
+    "first": 1,
+    "last": 30
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SERIS/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [
+    "^A segurança é direito social",
+    "^Em uma feira de ciências, cinco crianças"
+  ],
+  "pageTop": {
+    "1": 188
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "informatica"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "raciocinio-logico"
+    }
+  ],
+  "questions": {
+    "26": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 50,
+            "w": 274,
+            "h": 310
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 361,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "53cf2a8b12d05c310c2dde1998f57e1c728bc98ec82e78692c0d750999346470"
+      }
+    },
+    "27": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 50,
+            "w": 274,
+            "h": 310
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 381,
+            "w": 274,
+            "h": 26
+          }
+        ],
+        "reviewedSha256": "d62bf491ab88d56f0600bc5041ea006fcfebac8aea16e7658f5f8b73ec008ba3"
+      }
+    },
+    "28": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 50,
+            "w": 274,
+            "h": 310
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 408,
+            "w": 274,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "163bc14babe10819123b1b3e5ddc6f214662cd4ff57bf340f9b9f9e37196b3d5"
+      }
+    },
+    "29": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 50,
+            "w": 274,
+            "h": 310
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 431,
+            "w": 274,
+            "h": 35
+          }
+        ],
+        "reviewedSha256": "8f3a1a38753877535ac4e5d6db3964e17aaa178161441ea45be66f01dfda2124"
+      }
+    },
+    "30": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 50,
+            "w": 274,
+            "h": 310
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 462,
+            "w": 274,
+            "h": 27
+          }
+        ],
+        "reviewedSha256": "6a91999e288cc0b19d0821e657b484f1a58bec19e13ee19a2edadd5d4027cf7c"
+      }
+    }
+  }
+}
