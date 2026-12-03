@@ -1,0 +1,54 @@
+{
+  "idPrefix": "cebraspe-banrisul-2022-area-6-infraestrutura",
+  "edicao": 2022,
+  "cargo": "Técnico em Tecnologia da Informação – Área 6: Suporte à Infraestrutura de TI",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 6: Suporte à Infraestrutura de Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/726_BANRISUL_006_01.PDF",
+    "sha256": "34a16c18c00e0857fe26c249702042eee6ff70c021e3bb44ff22084999dd9ecf"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/GAB_DEFINITIVO_726_BANRISUL_001_006_01.PDF",
+    "sha256": "b5bd116f9f8cd4952f00fd08fe1872f34f7b0638605d25867385b23bf37040c1"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – BANRISUL – Edital: 2022$",
+    "^726\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ],
+  "questions": {}
+}
