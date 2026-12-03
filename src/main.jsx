@@ -94,6 +94,7 @@ const sourceNames = {
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
   "cebraspe-dataprev": "Dataprev (Cebraspe)",
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
+  "cebraspe-pc-mg": "PC-MG (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
   "cebraspe-tj-pa": "TJ-PA (Cebraspe)",
   "cebraspe-trf6": "TRF-6 (Cebraspe)",
@@ -160,6 +161,8 @@ const names = {
   "direito-penal-militar": "Direito penal militar",
   "direito-processual-penal-militar": "Direito processual penal militar",
   "realidade-do-df": "Realidade do DF",
+  "medicina-legal": "Medicina legal",
+  biosseguranca: "Biossegurança",
   "direito-financeiro": "Direito financeiro",
   "direito-tributario": "Direito tributário",
   "legislacao-de-protecao-de-dados":
