@@ -195,6 +195,7 @@ const names = {
   "administracao-financeira-e-orcamentaria":
     "Administração financeira e orçamentária",
   "seguranca-institucional": "Segurança institucional",
+  "seguranca-do-trabalho": "Segurança do trabalho",
   "lingua-estrangeira": "Língua estrangeira",
   arte: "Arte",
   "educacao-fisica": "Educação física",

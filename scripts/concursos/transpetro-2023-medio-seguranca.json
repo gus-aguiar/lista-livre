@@ -1,0 +1,297 @@
+{
+  "idPrefix": "transpetro-2023-medio-seguranca",
+  "edicao": 2023,
+  "aplicacao": "29/09/2023",
+  "nivel": "medio",
+  "cargo": "Segurança",
+  "discipline": "seguranca-do-trabalho",
+  "exame": {
+    "nome": "Transpetro, Edital 01 PSP/TERRA Nível Médio",
+    "source": "cesgranrio-transpetro",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Petrobras Transporte S.A. (Transpetro)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 13 – Segurança (Conhecimentos Específicos, questões 21 a 60)",
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/e061317d-b5b9-4eb3-8962-b753ae773817.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "f38be585c908110f60cab26fc66aba308fdc87cedbffebf1cb9fd853f159f29a"
+  },
+  "gabarito": {
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/8529f465-fe7f-456a-9528-57138cbb5c93.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "39d7d8c867ed29970f6a371b638c07066b5ee26df60ab4bc58c5806adbb8ff7e",
+    "formato": "transcrito",
+    "nota": "Gabarito Final (ALTERADO EM 9/01/2024), página 2, bloco PROVA 13 – Segurança, transcrito e conferido; já traz a Questão 30 com a resposta (E), alterada nos recursos.",
+    "respostas": {
+      "21": "D",
+      "22": "A",
+      "23": "D",
+      "24": "B",
+      "25": "D",
+      "26": "A",
+      "27": "E",
+      "28": "B",
+      "29": "E",
+      "30": "E",
+      "31": "B",
+      "32": "C",
+      "33": "D",
+      "34": "C",
+      "35": "C",
+      "36": "D",
+      "37": "D",
+      "38": "C",
+      "39": "C",
+      "40": "A",
+      "41": "E",
+      "42": "D",
+      "43": "B",
+      "44": "E",
+      "45": "D",
+      "46": "D",
+      "47": "E",
+      "48": "C",
+      "49": "B",
+      "50": "E",
+      "51": "C",
+      "52": "B",
+      "53": "A",
+      "54": "E",
+      "55": "E",
+      "56": "B",
+      "57": "E",
+      "58": "E",
+      "59": "C",
+      "60": "B"
+    },
+    "recursos": {
+      "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/4d59425d-fdc7-4bbc-85c1-82c4c9b41356.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+      "sha256": "10428f1a970c553a78ae7b37f18bd2a6dc81ae6680d75f15b03f4e41e0c76711",
+      "conclusao": "Prova 13 – Segurança: Questão 30, gabarito alterado, a resposta correta é (E); nenhuma anulada."
+    }
+  },
+  "expectedNumbers": [21, 60],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS ESPECÍFICOS)$",
+  "ignorar": [
+    "^TRANSPETRO$",
+    "^PROVA 13 - SEGURANÇA$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 21,
+      "ate": 60,
+      "discipline": "seguranca-do-trabalho"
+    }
+  ],
+  "questions": {
+    "21": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 95,
+            "w": 268,
+            "h": 325
+          }
+        ]
+      },
+      "reviewedSha256": "824d1a3fbc5735df7a8405b233e5265dbbfeb278a7b630a861b08d5e9ecbb689"
+    },
+    "22": {
+      "reviewedSha256": "4a0906cb3fafc37d03ef4c09e6f546c8006138d1a5f8112bd1c4d78572d37c90"
+    },
+    "23": {
+      "reviewedSha256": "c6d970f4c1a3e498b5fc65c62e984b39654cf8a04491c2789f40b314709987ca"
+    },
+    "24": {
+      "reviewedSha256": "8295bd19add81d08937bc26bd64373744e78fa2eafefced543c75c48170c8fa8"
+    },
+    "25": {
+      "reviewedSha256": "411575f9564ff1ed2d1addc4b0ec80e359eefe126a409eb319082950f7f9d8f5"
+    },
+    "26": {
+      "reviewedSha256": "54cd2fc26c9977bc6165384a6a1b4a8242d6ef80e44df15fcc15c934896cfa32"
+    },
+    "27": {
+      "reviewedSha256": "893cc72f4d57775b10ed750226f1de7dac6efba64e163ede7191ac74e1147602"
+    },
+    "28": {
+      "reviewedSha256": "d08772a5374582f9e1cb7a7505711466554a59bce152abd9bdbf6a8049195cd0"
+    },
+    "29": {
+      "reviewedSha256": "4c0758abf95fa600d9ef175294250880fb6ea9db582751f4890e9c66802672a0"
+    },
+    "30": {
+      "reviewedSha256": "d7a28963ef64d56666c37cb1e4d7f64a6972e51fd6726540991dcf3cac4fc25a"
+    },
+    "31": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 305,
+            "y": 342,
+            "w": 272,
+            "h": 421
+          }
+        ]
+      },
+      "reviewedSha256": "612ebd7b74c89390d90d19f45868dd989851070719a3598c3d4ca44dd87d2ed6"
+    },
+    "32": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 179
+          }
+        ]
+      },
+      "reviewedSha256": "44d8bf4b30b8801069160ebf7d8b44694feece3aaee3a9931211981cc7363b46"
+    },
+    "33": {
+      "reviewedSha256": "717b4fd6981975e327bfb252f1b82966ad623621af88e92effacc90f5a0f3182"
+    },
+    "34": {
+      "reviewedSha256": "9e8303d25e058d3a3cb86fc94677f72f85a9c5a68317a87b218bf278639a73dc"
+    },
+    "35": {
+      "reviewedSha256": "d57e40206ed71ec03a994d7af7f1ede16ee1480a15d682629578b986888c1c65"
+    },
+    "36": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 265
+          }
+        ]
+      },
+      "reviewedSha256": "99e2bd4aa0adf3c49f634a981da3e2d0c6136399ea6c14dc72db9ae28d86f6ae"
+    },
+    "37": {
+      "reviewedSha256": "d8d1b7ee7aae7e1fb7002b0b9f4a5a9c10b39bdea913aa5afe96aa024458c73e"
+    },
+    "38": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 305,
+            "y": 537,
+            "w": 272,
+            "h": 229
+          }
+        ]
+      },
+      "reviewedSha256": "3f3cebd947ed067aed83a85ca344fc10a1117c52cd4c0fed74b119fcdf41c186"
+    },
+    "39": {
+      "reviewedSha256": "5899673a239b6dc8bffd04f027be6b4e625759405bf1e4a1f286dfed511a8c10"
+    },
+    "40": {
+      "reviewedSha256": "d23d5f86672182e2e00acb0267b68cc8489a2183d6b5b3a81e6955c2e5e4da11"
+    },
+    "41": {
+      "reviewedSha256": "b6c3333b59ecde856895a22cc1aa012b6300b7eb3ff571684fc563352e91689b"
+    },
+    "42": {
+      "reviewedSha256": "2e44ea443882f12154c6e7764b8c59d1a078913bb1c4ca3b224f3bd03624a6ed"
+    },
+    "43": {
+      "reviewedSha256": "4c062db12deb80bfa8d59de6ecd7ac944ef95a3f4d7889eb514dbf8414c3a941"
+    },
+    "44": {
+      "reviewedSha256": "8d896590ce0180734557ac3518539349a90f6f6f8a45282236996940b16749e0"
+    },
+    "45": {
+      "reviewedSha256": "59bbcb5be035d86dcf5dc83de5dda9166f79d5959e5942890164439980c2e44d"
+    },
+    "46": {
+      "reviewedSha256": "cda7edc484cc829367baca9fef1160752e64a7515314f0b548af8e634030c0f9"
+    },
+    "47": {
+      "reviewedSha256": "3d229ff27756ca17569a24c7a0fe34e9bc724641ad46879833a8eaf72a8b7f4c"
+    },
+    "48": {
+      "reviewedSha256": "5ba93eec579b5b12ee7ac1f0db92e596b83ce028028f82fc8970e72900a5f705"
+    },
+    "49": {
+      "reviewedSha256": "d1f65e123edda9b61c88e1078eb17ba0fb2c58f5f35e04ada46a0586d902ceea"
+    },
+    "50": {
+      "reviewedSha256": "6508d309f490e09cbc75601de90b74204eb0f132302fd052d858feb9af11c80d"
+    },
+    "51": {
+      "reviewedSha256": "b3c807b2d9b3d3f2328fc214619d4977cf0c9f115b9afd5c88cdd8ccfeb32b3d"
+    },
+    "52": {
+      "reviewedSha256": "1e67dec7568ca6f16e26d1d98e6a775479f066f70d14a091d4f164c71f89ae72"
+    },
+    "53": {
+      "reviewedSha256": "c57e57e1f779e95d61651bd0347098e461bf988e023bd9c845b29ca2d0528b80"
+    },
+    "54": {
+      "reviewedSha256": "559adda558b737219b336bb3ca08c7dcff4fe9e1b88631fb14baa5a4d9ddfe06"
+    },
+    "55": {
+      "reviewedSha256": "09be65849d67d073a21fdf4020b08fe24184170540d4607d964e252e9cce55dc"
+    },
+    "56": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 272
+          }
+        ]
+      },
+      "reviewedSha256": "d4a3e259cc3b3a2a9aa89ddfd5251e38106c10e90fb9c726e19a2626ab8133c9"
+    },
+    "57": {
+      "reviewedSha256": "30755989a1a9a7181ac274f9bb290a8b0621968b44f93ef553f75bd61e3834d7"
+    },
+    "58": {
+      "reviewedSha256": "c3e8e46f09d4ca5f6fb99c3ea85bd0c64a1bd1f35ee3be9d3ec4a33fb5ffbd76"
+    },
+    "59": {
+      "reviewedSha256": "9a33228947c22cfc14573df762d88bec1e62a7fffbe06cde5f7c8772a0746aae"
+    },
+    "60": {
+      "reviewedSha256": "7420d2dc215b024da84e12ba90294bdb8d057c4e94ac7d823804491104bed092"
+    }
+  }
+}
