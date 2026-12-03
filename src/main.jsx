@@ -113,6 +113,7 @@ const sourceNames = {
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "cesgranrio-transpetro": "Transpetro (Cesgranrio)",
   "cesgranrio-bndes": "BNDES (Cesgranrio)",
+  "cesgranrio-cnu": "CNU 2024 (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",
   uem: "UEM",
   ueg: "UEG",
