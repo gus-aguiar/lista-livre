@@ -1,0 +1,201 @@
+{
+  "idPrefix": "cebraspe-mcom-2022-atividade-1",
+  "edicao": 2022,
+  "cargo": "Atividade 1: Atividades Técnicas de Complexidade Gerencial, de TI e de Engenharia Sênior",
+  "exame": {
+    "nome": "MCOM",
+    "source": "cebraspe-mcom",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério das Comunicações (MCOM)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Atividade 1: Atividades Técnicas de Complexidade Gerencial, de TI e de Engenharia Sênior",
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/677_MCOM_001_01.PDF",
+    "sha256": "f727bb9adbeec76b75105977d688232a4d78e38075982c2fccdfacf5dc00bace"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/GAB_DEFINITIVO_677_MCOM_001_01.PDF",
+    "sha256": "5128fc7b7a98461d367435c62cf2bf924da41cf28ae78ee49deb316577c1fd56"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MCOM – Edital: 2022$",
+    "^677\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ],
+  "questions": {
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 299,
+            "y": 362,
+            "w": 272,
+            "h": 238
+          },
+          {
+            "page": 1,
+            "x": 299,
+            "y": 597,
+            "w": 272,
+            "h": 134
+          }
+        ],
+        "reviewedSha256": "ec6a628ebb03828d49855f19b8732244cedc1b3d1c299c9c50ea0c6e2cda8f3f"
+      }
+    },
+    "91": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 268,
+            "w": 272,
+            "h": 30
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 346,
+            "w": 272,
+            "h": 219
+          }
+        ],
+        "reviewedSha256": "c5b37fc30b64254ac55af189438cd698128d43378f6f3bb131cd283c31467318"
+      }
+    },
+    "93": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 577,
+            "w": 272,
+            "h": 18
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 631,
+            "w": 272,
+            "h": 165
+          }
+        ],
+        "reviewedSha256": "95d9937b9add2bd57c2478ce087355c2b0ea395a26d72e941eedc05f8282198e"
+      }
+    },
+    "94": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 43,
+            "w": 272,
+            "h": 74
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 117,
+            "w": 272,
+            "h": 50
+          }
+        ],
+        "reviewedSha256": "df8989b3c6482076e79a83c3b05ad30d6bfbed507e158175fa78307b0d294fe5"
+      }
+    },
+    "95": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 178,
+            "w": 272,
+            "h": 229
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 405,
+            "w": 272,
+            "h": 105
+          }
+        ],
+        "reviewedSha256": "5d805c4f1377836ed34b310464e2be22e783bedd3a7f25b832e2eb9d38e9a426"
+      }
+    },
+    "96": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 299,
+            "y": 178,
+            "w": 272,
+            "h": 229
+          },
+          {
+            "page": 3,
+            "x": 299,
+            "y": 510,
+            "w": 272,
+            "h": 39
+          }
+        ],
+        "reviewedSha256": "b40e369d496fd494e445110ceb28eea3743787071a14bf4a743b897d2f76fb9b"
+      }
+    },
+    "100": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 45.7,
+            "w": 272,
+            "h": 35.8
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 81.4,
+            "w": 272,
+            "h": 51
+          }
+        ],
+        "reviewedSha256": "bac163c1445f290d1d4ca490ccab023a653d914ceaad279f9f73b954ab319b38"
+      }
+    }
+  }
+}

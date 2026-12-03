@@ -1,0 +1,69 @@
+{
+  "idPrefix": "cebraspe-banrisul-2022-area-4-gestao-de-ti",
+  "edicao": 2022,
+  "cargo": "Técnico em Tecnologia da Informação – Área 4: Gestão de TI",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 4: Gestão de Tecnologia da Informação",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/726_BANRISUL_004_01.PDF",
+    "sha256": "9631704ebb71775d03b7da3a22a89e8eb1bd9dd283523e12e7595f56f7b9bf22"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_22/arquivos/GAB_DEFINITIVO_726_BANRISUL_001_004_01.PDF",
+    "sha256": "8a4e21075230601f960c3f24fa1058d1b19d959d5704ed42fd821938f9041351"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – BANRISUL – Edital: 2022$",
+    "^726\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 75,
+      "discipline": "tecnologia-da-informacao"
+    },
+    {
+      "de": 76,
+      "ate": 100,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 101,
+      "ate": 119,
+      "discipline": "administracao"
+    },
+    {
+      "de": 120,
+      "ate": 120,
+      "discipline": "direito-administrativo"
+    }
+  ],
+  "questions": {}
+}

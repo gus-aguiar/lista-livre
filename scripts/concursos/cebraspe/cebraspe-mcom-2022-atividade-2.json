@@ -1,0 +1,252 @@
+{
+  "idPrefix": "cebraspe-mcom-2022-atividade-2",
+  "edicao": 2022,
+  "cargo": "Atividade 2: Atividades Técnicas de Complexidade Intelectual",
+  "exame": {
+    "nome": "MCOM",
+    "source": "cebraspe-mcom",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério das Comunicações (MCOM)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Atividade 2: Atividades Técnicas de Complexidade Intelectual",
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/677_MCOM_002_01.PDF",
+    "sha256": "4965690dd0218bdd3f577c665b2edaa303a1997b90b4e1a8bd88d72a47011b33"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/GAB_DEFINITIVO_677_MCOM_002_01.PDF",
+    "sha256": "e2d7af6ebb49b95c0e8bff2e0b43bf64611aacda4daacd9a9c45a181a87fd225"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MCOM – Edital: 2022$",
+    "^677\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao-publica",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 56,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 57,
+      "ate": 62,
+      "discipline": "estatistica"
+    },
+    {
+      "de": 63,
+      "ate": 68,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 69,
+      "ate": 69,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 70,
+      "ate": 75,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 76,
+      "ate": 81,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 82,
+      "ate": 88,
+      "discipline": "informatica"
+    },
+    {
+      "de": 89,
+      "ate": 94,
+      "discipline": "arquivologia"
+    },
+    {
+      "de": 95,
+      "ate": 108,
+      "discipline": "comunicacao-social"
+    },
+    {
+      "de": 109,
+      "ate": 120,
+      "discipline": "telecomunicacoes"
+    }
+  ],
+  "questions": {
+    "57": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 427.9,
+            "w": 272,
+            "h": 90.8
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 518.7,
+            "w": 272,
+            "h": 11.9
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-intervalo",
+        "reviewedSha256": "46ade7be3b501c7f12d39e4deab2123a4c5d955685416cc7edff318d54fa815b"
+      }
+    },
+    "58": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 427.9,
+            "w": 272,
+            "h": 90.8
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 530.6,
+            "w": 272,
+            "h": 51.6
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-teste-hipotese",
+        "reviewedSha256": "464ed194d4716af6644ed3c79bef283751347033865e209549eaec09b94d0ec6"
+      }
+    },
+    "59": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 427.9,
+            "w": 272,
+            "h": 90.8
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 582.2,
+            "w": 272,
+            "h": 43.7
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-desvio-amostral",
+        "reviewedSha256": "a6fdab3b0d99b7fefd312b8bd9b743da345ba1ab37969f5414a8569134fbd0bd"
+      }
+    },
+    "60": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 624.4,
+            "w": 272,
+            "h": 41.9
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 666.3,
+            "w": 272,
+            "h": 0
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-variancia-razao",
+        "reviewedSha256": "df43f2a4cb1ae86400e9c19de99166698db77f0ddd9e729361f8ce92aa3497af"
+      }
+    },
+    "61": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 624.4,
+            "w": 272,
+            "h": 41.9
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 666.3,
+            "w": 272,
+            "h": 14.3
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-media-produto",
+        "reviewedSha256": "6412b53c2d34a310d147d8e19aad879362f2771cd86311c263cd7c48c603d393"
+      }
+    },
+    "62": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 624.4,
+            "w": 272,
+            "h": 41.9
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 680.6,
+            "w": 272,
+            "h": 20.5
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-desvio-soma",
+        "reviewedSha256": "5ed9c6b6c77e894387f56b61aaf0cb295bc9c3ced80de68eca2dabadb1ce6df5"
+      }
+    },
+    "82": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 329,
+            "w": 272,
+            "h": 27
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 355,
+            "w": 272,
+            "h": 45
+          }
+        ],
+        "reviewedSha256": "e488ddcb15db9fbd2d07a180618e9c7d7d73aee19b91b1f4cc6d4134b879bbd1"
+      }
+    }
+  }
+}

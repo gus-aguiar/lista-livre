@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-tecnico-de-enfermagem-aph",
+  "edicao": 2021,
+  "cargo": "Técnico de Enfermagem/APH (cargo 52)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 52: Técnico de Enfermagem/APH",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_052_01.PDF",
+    "sha256": "b35e989de0cc54d264cfe4308d3f66ecc6eabe7a4900e7f061912a68e783a3cd"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_052_01.PDF",
+    "sha256": "263d0d25afe5350cd1577356e6669427c1b31d0ab3199c219a298f13c4a61ec2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "enfermagem",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

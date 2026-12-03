@@ -91,8 +91,10 @@ const sourceNames = {
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-tcu": "TCU (Cebraspe)",
   "cebraspe-mec": "MEC (Cebraspe)",
+  "cebraspe-mcom": "MCOM (Cebraspe)",
   "cebraspe-tce-rn": "TCE-RN (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
+  "cebraspe-sesau-al": "SESAU-AL (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
   "cebraspe-fub": "FUB (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
@@ -203,6 +205,13 @@ const names = {
   "administracao-publica": "Administração pública",
   "meio-ambiente": "Meio ambiente",
   "saude-publica": "Saúde pública",
+  enfermagem: "Enfermagem",
+  "servico-social": "Serviço social",
+  farmacia: "Farmácia",
+  fisioterapia: "Fisioterapia",
+  nutricao: "Nutrição",
+  "analises-clinicas": "Análises clínicas",
+  radiologia: "Radiologia",
   "administracao-financeira-e-orcamentaria":
     "Administração financeira e orçamentária",
   "seguranca-institucional": "Segurança institucional",
@@ -230,6 +239,8 @@ const names = {
   "indicadores-educacionais": "Indicadores educacionais",
   "legislacao-e-pedagogia": "Legislação e pedagogia",
   "politicas-publicas": "Políticas públicas",
+  "comunicacao-social": "Comunicação social",
+  telecomunicacoes: "Telecomunicações",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
 // Certo/errado (Cebraspe) numera itens, não questões.

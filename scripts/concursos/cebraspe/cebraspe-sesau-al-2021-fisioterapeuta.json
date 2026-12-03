@@ -1,0 +1,50 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-fisioterapeuta",
+  "edicao": 2021,
+  "cargo": "Fisioterapeuta (cargo 7)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Fisioterapeuta",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_007_01.PDF",
+    "sha256": "c376a1b562caf4cca7933aaa5b88ddd54ef1bad4531caaf7c612657fd1adb4a4"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_007_01.PDF",
+    "sha256": "d525ec37a6c984c92540921b4b1c94188e4df1f257e1f165a92a8472d55e8cf5"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "fisioterapia",
+  "contextStarts": [
+    "^De acordo com a Organização das Nações Unidas",
+    "^Homem de 60 anos de idade, peso ideal"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}
