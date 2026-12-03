@@ -1,0 +1,238 @@
+{
+  "idPrefix": "cnu-2024-bloco8-portugues",
+  "edicao": 2024,
+  "aplicacao": "18/08/2024",
+  "nivel": "medio",
+  "cargo": "Bloco 8 – Nível Intermediário (Língua Portuguesa)",
+  "discipline": "lingua-portuguesa",
+  "exame": {
+    "nome": "CNU 2024 (Concurso Público Nacional Unificado)",
+    "source": "cesgranrio-cnu",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Ministério da Gestão e da Inovação em Serviços Públicos (MGI)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 8 – Bloco 8 (Nível Intermediário), manhã, Gabarito 1 (Língua Portuguesa, questões 1 a 15)",
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/caderno-de-provas/manha/prova-8-gabarito-1-nivel-intermediario-manha.pdf",
+    "sha256": "a78636c138f04bf8cb20fb0dcda591104faadf28009920b2ac2c2b9fb8c2a699"
+  },
+  "gabarito": {
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_gabaritosoficiais_todos-os-blocos-manha.pdf",
+    "sha256": "18cd8ddb92883ba6e6b036dd31eb258b12b028f5108819cc30533a67545278c4",
+    "formato": "transcrito",
+    "nota": "Gabaritos Oficiais finais, turno da manhã, Bloco 8 – Nível Intermediário – Língua Portuguesa – Gabarito 1, transcrito e conferido.",
+    "respostas": {
+      "1": "C",
+      "2": "C",
+      "3": "B",
+      "4": "A",
+      "5": "E",
+      "6": "D",
+      "7": "E",
+      "8": "A",
+      "9": "B",
+      "10": "C",
+      "11": "D",
+      "12": "B",
+      "13": "A",
+      "14": "B",
+      "15": "B"
+    },
+    "recursos": {
+      "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_respostas_recursos_todos-os-blocos.pdf",
+      "sha256": "7f8381721e3da44b04b035d4979edba8d459dcea96a55d2ff855d6d5bb043b1f",
+      "conclusao": "Turno da manhã: nos Blocos 1 a 8 não houve questão anulada nem alteração de gabarito."
+    }
+  },
+  "expectedNumbers": [1, 15],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^LÍNGUA PORTUGUESA$",
+  "ignorar": [
+    "^CONCURSO PÚBLICO$",
+    "^NACIONAL UNIFICADO$",
+    "^BLOCO 8 - MANHÃ$",
+    "^PROVA 8 - GABARITO 1 - NÍVEL INTERMEDIÁRIO$",
+    "^(?:O|H|N|U|SC|A|R|C|S|RA|SCU|NHO)$",
+    "^Continua$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "paragrafoEntreColunas": true,
+  "layout": {
+    "2": [
+      {
+        "x": 40,
+        "w": 258,
+        "y": 65,
+        "h": 68
+      },
+      {
+        "x": 40,
+        "w": 258,
+        "y": 133,
+        "h": 647,
+        "recuo": 10
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "y": 65,
+        "h": 418,
+        "recuo": 10
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "y": 483,
+        "h": 40
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 523,
+        "h": 257
+      }
+    ],
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "lingua-portuguesa"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "33459b793366dc322658d920cff0e8d6670c033b2c89498245af7cf76ead7b07"
+    },
+    "2": {
+      "reviewedSha256": "355b78a5209c5347c8446e90268965d74696e1b4c2367ec598f17ff52f2b0b07"
+    },
+    "3": {
+      "reviewedSha256": "ea211179d7145d6ea03e5b6a2d863f18289dbcb2265fdabe60915aed8dc39f25"
+    },
+    "4": {
+      "reviewedSha256": "000ab3e6d8935622d43d3e756a1a1c9385f774495351f3b4989eb8c1476d776a"
+    },
+    "5": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 322
+          }
+        ]
+      },
+      "reviewedSha256": "818357fe6775b1186d25a2bf863d7bbcd3bac030a3a213f773fcbedd9d1c64c1"
+    },
+    "6": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 397,
+            "w": 272,
+            "h": 238
+          }
+        ]
+      },
+      "reviewedSha256": "f4b23603feea6d215982e04c423a33cb273f82343c8d62c6d32eb95f5c080ba4"
+    },
+    "7": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 226
+          }
+        ]
+      },
+      "reviewedSha256": "e83283ccf8c90d027ff3e361f47026c2af6d01b69e0a7fdc6f6f9f0fc3c05c1c"
+    },
+    "8": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 301,
+            "w": 268,
+            "h": 248
+          }
+        ]
+      },
+      "reviewedSha256": "0048cddfe0e67573eab6364b91f0fdb1f396a8d54e6cd28e7de3cf4750ed9272"
+    },
+    "9": {
+      "reviewedSha256": "3368d508f8aac9f638361520f2d529b9524bdb483fc5e9a62839f76975458166"
+    },
+    "10": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 142
+          }
+        ]
+      },
+      "reviewedSha256": "568669ae43a3cc67b96cbee416756424f41ceea4ede238e3ab4586cb6aaf168d"
+    },
+    "11": {
+      "reviewedSha256": "5d40a1d4e5dd9cad3bb274a478e2de8153bfa4b8b0492463a30bc4422bf72ff8"
+    },
+    "12": {
+      "reviewedSha256": "1d96c2a9b91ef8b10394e25188c7485e3d6f69d2b541779bcd35524b829118c9"
+    },
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 286
+          }
+        ]
+      },
+      "reviewedSha256": "bb1e4de5c013df78dcae233342bf379ceb2dd788c170512ee0ac4aa6e71934d2"
+    },
+    "14": {
+      "reviewedSha256": "46f1b64285328cb84347addbf446223dadbe8ece8ef1d1c0f91dc22b11589bc5"
+    },
+    "15": {
+      "reviewedSha256": "9bc5fa13da93695bf34def3d1335427123950792348b96282cd129ec811725cd"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 15
+    }
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?"
+}

@@ -200,6 +200,7 @@ const names = {
   "seguranca-institucional": "Segurança institucional",
   "seguranca-do-trabalho": "Segurança do trabalho",
   "conhecimentos-transversais": "Conhecimentos transversais",
+  "realidade-brasileira": "Realidade brasileira",
   "lingua-inglesa": "Língua inglesa",
   "comportamentos-digitais": "Conhecimentos e comportamentos digitais",
   "etica-e-compliance": "Comportamentos éticos e compliance",
