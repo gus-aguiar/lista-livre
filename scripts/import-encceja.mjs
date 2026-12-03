@@ -1011,6 +1011,10 @@ export function bboxLines(xml, box) {
     else {
       const [x0, y0, x1, y1] = m.slice(1, 5).map(Number);
       if (!inside(x0, y0, x1, y1)) continue;
+      // Palavra só de espaço (tabulação antes do recuo, Caixa 2025): não tem
+      // texto e, se entrasse, puxaria `left` da linha para a margem e a linha
+      // seguinte pareceria recuo de parágrafo.
+      if (!unescape(m[5]).trim()) continue;
       if (!line) {
         line = { words: [], top: y0, bottom: y1, left: x0, blockStart };
         blockStart = false;
