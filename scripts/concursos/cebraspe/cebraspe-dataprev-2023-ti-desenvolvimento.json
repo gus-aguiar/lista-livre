@@ -1,0 +1,97 @@
+{
+  "idPrefix": "cebraspe-dataprev-2023-ti-desenvolvimento",
+  "edicao": 2023,
+  "cargo": "Analista de Tecnologia da Informação – Perfil: Desenvolvimento de Software (cargo 7)",
+  "exame": {
+    "nome": "Dataprev",
+    "source": "cebraspe-dataprev",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Empresa de Tecnologia e Informações da Previdência (Dataprev)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Analista de TI, Perfil Desenvolvimento de Software",
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/893_DATAPREV_007_01.PDF",
+    "sha256": "9d7f91d127e6e07f447495ebb80a0de221f73fcc91eeda9b526ae99b4918e058"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/GAB_DEFINITIVO_893_DATAPREV_007_01.PDF",
+    "sha256": "a986eb575f7d44fcbf17d54bfe4de264c8ee2829dc5655b92356e7e3530a77e0"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^89300701791870",
+    "CEBRASPE – DATAPREV – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "questions": {
+    "119": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 270,
+            "w": 272,
+            "h": 70
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 340,
+            "w": 272,
+            "h": 205
+          }
+        ],
+        "reviewedSha256": "fc35086f4e5cd5be9955cc69fdc077325bf1c310d09fc486abc9816dbf04e8d4"
+      }
+    },
+    "120": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 270,
+            "w": 272,
+            "h": 70
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 558,
+            "w": 272,
+            "h": 237
+          }
+        ],
+        "reviewedSha256": "554470a4e6d647cc3a191019f8c3344fe8c3f68f208837da5170d2dd6c2a09f3"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ]
+}

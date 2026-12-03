@@ -1,0 +1,265 @@
+{
+  "idPrefix": "cebraspe-dataprev-2023-ti-sustentacao",
+  "edicao": 2023,
+  "cargo": "Analista de Tecnologia da Informação – Perfil: Sustentação Tecnológica (cargo 21)",
+  "exame": {
+    "nome": "Dataprev",
+    "source": "cebraspe-dataprev",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Empresa de Tecnologia e Informações da Previdência (Dataprev)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 21: Analista de TI, Perfil Sustentação Tecnológica",
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/893_DATAPREV_021_01.PDF",
+    "sha256": "d543869fd0e8e75fe684f7afa970e777813d67858b826964f0cdbb94745592fa"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/GAB_DEFINITIVO_893_DATAPREV_021_01.PDF",
+    "sha256": "c4725c43ddfbaa35bf07bc11e514c39044d2a686cebf7de0d69e92ebb45ab31f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^8930210133347",
+    "CEBRASPE – DATAPREV – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "questions": {
+    "65": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 150,
+            "w": 272,
+            "h": 176
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 326,
+            "w": 272,
+            "h": 70
+          }
+        ],
+        "reviewedSha256": "4591e106a8347705be98594d545fba28871c7c1e5ae34ea34cc14ff0c8792078"
+      }
+    },
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 397,
+            "w": 272,
+            "h": 190
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 587,
+            "w": 272,
+            "h": 45
+          }
+        ],
+        "reviewedSha256": "1b3ffd3527c601cf7050ab8b718bf5e0621749d291058691f2899b28b2bc41ca"
+      }
+    },
+    "67": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 397,
+            "w": 272,
+            "h": 190
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 632,
+            "w": 272,
+            "h": 45
+          }
+        ],
+        "reviewedSha256": "80691f4565bf810c5fa733caa46f208e6399beeffd6b9ab4c840b859041623a5"
+      }
+    },
+    "68": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 397,
+            "w": 272,
+            "h": 190
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 677,
+            "w": 272,
+            "h": 56
+          }
+        ],
+        "reviewedSha256": "854de4f6c8801b6a096dcc55f2b9981a89c7670639198cf2e934d7556a522307"
+      }
+    },
+    "69": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 397,
+            "w": 272,
+            "h": 190
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 733,
+            "w": 272,
+            "h": 67
+          }
+        ],
+        "reviewedSha256": "1ad5c9662b4f9f8a2cd1baeaaeae6baeafb1e67f341f2efdbf2b86a7d318e230"
+      }
+    },
+    "80": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 157,
+            "w": 272,
+            "h": 32
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 189,
+            "w": 272,
+            "h": 149
+          }
+        ],
+        "reviewedSha256": "45a156e7fe64547adfe9111c864e6b091f73724e704cd47aee52963cbd2f1334"
+      }
+    },
+    "88": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 40
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 85,
+            "w": 272,
+            "h": 81
+          }
+        ],
+        "reviewedSha256": "bb63322c4ba6522afd5dc7e8453af8f447ae4add276543546e4dcd8901d716d6"
+      }
+    },
+    "89": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 40
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 166,
+            "w": 272,
+            "h": 89
+          }
+        ],
+        "reviewedSha256": "fc43fbb3f525f9f4eac9a89c2c09dd7c4922122aacadcb9217b996f28105b6d7"
+      }
+    },
+    "116": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 403,
+            "w": 272,
+            "h": 16
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 419,
+            "w": 272,
+            "h": 183
+          }
+        ],
+        "reviewedSha256": "2595d26e60797d991e42336463aee63e9148b5178793a69d02255a3433c684a6"
+      }
+    },
+    "117": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 403,
+            "w": 272,
+            "h": 16
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 602,
+            "w": 272,
+            "h": 69
+          }
+        ],
+        "reviewedSha256": "5dfb80fda95c052c0d372c5f69f1e0530f1cdd58f506aa0ed0b6bcada68d53bd"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ]
+}

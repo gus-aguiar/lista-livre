@@ -92,6 +92,7 @@ const sourceNames = {
   "cebraspe-pc-pb": "PC-PB (Cebraspe)",
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
+  "cebraspe-dataprev": "Dataprev (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",
@@ -154,6 +155,9 @@ const names = {
   criminologia: "Criminologia",
   "direito-financeiro": "Direito financeiro",
   "direito-tributario": "Direito tributário",
+  "legislacao-de-protecao-de-dados":
+    "Legislação de segurança da informação e proteção de dados",
+  "tecnologia-da-informacao": "Tecnologia da informação",
   "lingua-estrangeira": "Língua estrangeira",
   arte: "Arte",
   "educacao-fisica": "Educação física",

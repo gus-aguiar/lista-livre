@@ -139,14 +139,14 @@ const CE = [
 
 // Comando de um grupo de itens ("Julgue os itens...", "Considerando o texto...").
 const COMMAND =
-  /^(?:Julgue|Considerando|Com (?:base|relação|referência)|Em relação|A respeito|Acerca|No que|Tendo|De acordo|A partir|Quanto|Ainda|Mantendo)/;
+  /^(?:Julgue|Considerando|Com (?:base|relação|referência)|Em relação|A respeito|Acerca|No que|Tendo|De acordo|A partir|Quanto|Ainda|Mantendo|Judge|Based on)/;
 
 // Texto de apoio rotulado ("Texto CB1A1-I") sem o comando que vem colado nele.
 export function labeledTexts(blocks) {
   const texts = {};
   for (const b of blocks) {
     const m =
-      b.kind === "context" && b.lines[0].match(/^Texto (\S+)$|^Texto (\S+) /);
+      b.kind === "context" && b.lines[0].match(/^Texto? (\S+)$|^Texto? (\S+) /);
     if (!m) continue;
     let end = b.lines.length;
     for (let i = b.lines.length - 1; i > 0; i--)
@@ -160,10 +160,13 @@ export function labeledTexts(blocks) {
 }
 
 // Grupo de itens cujo comando cita um texto rotulado de outro bloco ("do
-// texto CB1A1-I") recebe esse texto antes do comando.
+// texto CB1A1-I") recebe esse texto antes do comando. Em língua inglesa o
+// rótulo é "Text CG2A2" e o comando cita "in text CG2A2".
 export function withCitedText(context, texts) {
-  if (/^Texto \S/.test(context[0] || "")) return context;
-  const m = context.join(" ").match(/\btexto\s+([A-Z0-9]+[A-Z0-9-]*[A-Z0-9])/i);
+  if (/^Texto? \S/.test(context[0] || "")) return context;
+  const m = context
+    .join(" ")
+    .match(/\btexto?\s+([A-Z0-9]+[A-Z0-9-]*[A-Z0-9])/i);
   const cited = m && texts[m[1].toUpperCase()];
   return cited ? [...cited, ...context] : context;
 }
