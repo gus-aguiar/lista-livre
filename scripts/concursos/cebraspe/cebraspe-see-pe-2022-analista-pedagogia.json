@@ -1,0 +1,58 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-analista-pedagogia",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Analista em Gestão Educacional – Pedagogia",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 7: Analista em Gestão Educacional – Pedagogia",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_007_01.PDF",
+    "sha256": "400952c86efd9b5fb0259e4566eec143f49f56e67ae4e13edff1d282ed4a8daa"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_007_01.PDF",
+    "sha256": "a58d415263e89129e815ee9c1c917b2ddf92ce26fde7557809f725862bc79e71"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "legislacao-e-pedagogia",
+  "contextStarts": [
+    "^José Carlos Libâneo situa",
+    "^Os objetos de aprendizagem são qualquer"
+  ],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}

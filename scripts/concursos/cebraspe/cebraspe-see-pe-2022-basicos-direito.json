@@ -1,0 +1,81 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-basicos-direito",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Analista em Gestão Educacional – Direito",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais – Cargo 4: Analista em Gestão Educacional – Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_CG1_01.PDF",
+    "sha256": "1b74bd56939c5192b6601ed786871e84a57845d847cea1befe8a920e2fde4ff4"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_CG1_01.PDF",
+    "sha256": "ca99c2ff439e6b17c422194a32be02cfaa6e363d5d3a9e4fe4c9aa1e3af056a6"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 198
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 17,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 18,
+      "ate": 21,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 22,
+      "ate": 25,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 26,
+      "ate": 28,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 29,
+      "ate": 34,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 35,
+      "ate": 50,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}
