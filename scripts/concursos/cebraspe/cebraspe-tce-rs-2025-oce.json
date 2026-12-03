@@ -1,0 +1,69 @@
+{
+  "idPrefix": "cebraspe-tce-rs-2025-oce",
+  "edicao": 2025,
+  "cargo": "Oficial de Controle Externo (cargo 5)",
+  "exame": {
+    "nome": "TCE-RS",
+    "source": "cebraspe-tce-rs",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Sul (TCE-RS)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 5: Oficial de Controle Externo",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/877A4AC2DDD6EBE7E2BFD3D7547822BF761DF6F2473F18041246B3886C9CB15E.pdf",
+    "sha256": "4e748478c980c8d838aa8cfa4d087e31e9f443a3e6c381418a46481368da2355"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/9C04C8B977600E25B7AD360E5A7BCB75DA6AF6ADE848CA618CE19F7330C0C4EA.pdf",
+    "sha256": "12a9d10ae1bc44d59ba31de2606022c7b05354a9e245226173555152c8850a56"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 100
+  },
+  "dropLines": [
+    "CEBRASPE – TCERS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "controle-externo",
+  "contextStarts": ["^Determinado município realizou processo"],
+  "pageTop": {
+    "1": 64
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 61,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 62,
+      "ate": 69,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 70,
+      "ate": 90,
+      "discipline": "administracao"
+    },
+    {
+      "de": 91,
+      "ate": 100,
+      "discipline": "direito-administrativo"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [3]
+}

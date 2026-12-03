@@ -85,6 +85,7 @@ const sourceNames = {
   "cebraspe-tse": "Justiça Eleitoral (Cebraspe)",
   "cebraspe-stj": "STJ (Cebraspe)",
   "cebraspe-tce-mg": "TCE-MG (Cebraspe)",
+  "cebraspe-tce-rs": "TCE-RS (Cebraspe)",
   "cebraspe-pf": "PF (Cebraspe)",
   "cebraspe-petrobras": "Petrobras (Cebraspe)",
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
