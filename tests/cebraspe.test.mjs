@@ -6,6 +6,9 @@ import {
   buildItems,
   labeledTexts,
   withCitedText,
+  cutJustificativa,
+  blocksFromCrops,
+  stripLineNumbers,
 } from "../scripts/import-cebraspe.mjs";
 
 test("gabarito C/E: X é anulado e 0 é célula vazia", () => {
@@ -193,4 +196,107 @@ test("texto rotulado em inglês (Text CG2A2) é citado sem o comando dos itens a
       "Concerning grammar in text CG2A2, judge the items.",
     ],
   );
+});
+
+test("cortarJustificativa: a justificativa sai do item, mesmo no meio da linha", () => {
+  const blocks = [
+    { kind: "context", lines: ["Julgue os itens."] },
+    {
+      kind: "item",
+      number: 51,
+      lines: [
+        "A pena é incabível pelo ato",
+        "praticado.JUSTIFICATIVA - ERRADO. A",
+        "Lei n.º 8.112/1990 prevê.",
+      ],
+    },
+    {
+      kind: "item",
+      number: 52,
+      lines: ["O ato cumpre o requisito.", "JUSTIFICATIVA", "- CERTO. Sim."],
+    },
+    {
+      kind: "item",
+      number: 53,
+      lines: ["Suporta Linux.", "ERRADO. O Hyper-V dá suporte."],
+    },
+    {
+      kind: "item",
+      number: 54,
+      lines: ["X e S são não correlacionadas.", "ITEM ANULADO."],
+    },
+    { kind: "item", number: 55, lines: ["Sem justificativa."] },
+  ];
+  assert.deepEqual(cutJustificativa(blocks), [55]);
+  assert.deepEqual(blocks[1].lines, [
+    "A pena é incabível pelo ato",
+    "praticado.",
+  ]);
+  assert.deepEqual(blocks[2].lines, ["O ato cumpre o requisito."]);
+  assert.deepEqual(blocks[3].lines, ["Suporta Linux."]);
+  assert.deepEqual(blocks[4].lines, ["X e S são não correlacionadas."]);
+  assert.deepEqual(blocks[0].lines, ["Julgue os itens."]);
+});
+
+test("semCamadaDeTexto: itens saem dos recortes; item sem recorte é erro", () => {
+  const box = (page) => ({ page, x: 24, y: 50, w: 272, h: 20 });
+  const config = {
+    items: { first: 1, last: 2 },
+    questions: {
+      1: { imageOnly: { recortes: [box(2), box(2)] } },
+      2: { imageOnly: { recortes: [box(2), box(3)] } },
+    },
+  };
+  assert.deepEqual(
+    blocksFromCrops(config).map((b) => [b.number, b.page, b.lines.length]),
+    [
+      [1, 2, 0],
+      [2, 3, 0],
+    ],
+  );
+  delete config.questions[2];
+  assert.throws(
+    () => blocksFromCrops(config),
+    /Item 2: caderno sem camada de texto/,
+  );
+});
+
+test("numeracaoDeLinha: número de linha não abre item e sai do texto", () => {
+  const text = [
+    "\\t/1      Nova Iorque já foi vista como uma das",
+    "     metrópoles mais perigosas. Mas esse",
+    " 4   cenário mudou.",
+    "          Uma das medidas adotadas pela",
+    " 7   prefeitura ficou conhecida.",
+    "                   Internet: <www.bbc.com> (com",
+    "                   adaptações).",
+    "No que se refere ao texto, julgue os itens.",
+    "4 Seria mantida a correção.",
+  ].join("\n");
+  const columns = [{ page: 2, text }];
+  // Sem a opção, a linha 4 do texto vira o item 4.
+  const sem = splitItems(columns, { first: 4, last: 4 });
+  assert.equal(sem[1].number, 4);
+  assert.equal(sem[1].lines[0], "cenário mudou.");
+  const blocks = splitItems(columns, { first: 4, last: 4 }, [], {
+    numeracaoDeLinha: true,
+  });
+  assert.deepEqual(
+    blocks.map((b) => b.kind + (b.number ?? "")),
+    ["context", "item4"],
+  );
+  stripLineNumbers(blocks);
+  assert.deepEqual(blocks[0].lines, [
+    "Nova Iorque já foi vista como uma das",
+    "metrópoles mais perigosas. Mas esse",
+    "cenário mudou.",
+    "",
+    "Uma das medidas adotadas pela",
+    "prefeitura ficou conhecida.",
+    "",
+    "Internet: <www.bbc.com> (com",
+    "adaptações).",
+    "",
+    "No que se refere ao texto, julgue os itens.",
+  ]);
 });

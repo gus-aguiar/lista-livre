@@ -64,11 +64,15 @@ const indentOf = (line) => line.match(/^ */)[0].length;
 // recuada como continuação de item (ex.: 1º parágrafo de situação hipotética).
 // `numeroSozinho` (opt-in): o número esperado sozinho na linha também abre o
 // item (caderno que põe o número acima de uma planilha ou figura).
+// `numeracaoDeLinha` (opt-in): texto com a numeração de linha na margem (PC-DF
+// 2019). O número de linha que coincide com o item esperado não abre item
+// enquanto o texto não chegou ao comando ("julgue"/"judge"); o contexto guarda
+// as linhas cruas (`raw`) para `stripLineNumbers`.
 export function splitItems(
   columns,
   { first, last },
   contextStarts = [],
-  { numeroSozinho = false } = {},
+  { numeroSozinho = false, numeracaoDeLinha = false } = {},
 ) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
@@ -88,8 +92,8 @@ export function splitItems(
       // "1 voto." no meio do texto de apoio não é item.
       const afterCommand =
         current?.kind !== "context" ||
-        !/^Texto \S/.test(current.lines[0]) ||
-        /julg/i.test(current.lines.join(" "));
+        (!numeracaoDeLinha && !/^Texto \S/.test(current.lines[0])) ||
+        /julg|judge/i.test(current.lines.join(" "));
       if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
         current = {
           kind: "item",
@@ -103,7 +107,7 @@ export function splitItems(
         continue;
       }
       if (contextStarts.some((re) => re.test(trimmed))) {
-        current = { kind: "context", lines: [trimmed], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page };
         out.push(current);
         continue;
       }
@@ -116,10 +120,12 @@ export function splitItems(
         // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
         if (indentOf(line) - margin >= 4) current.lines.push("");
         current.lines.push(trimmed);
+        current.raw.push(line);
       } else if (current?.kind === "context" && atMargin) {
         current.lines.push(trimmed);
+        current.raw.push(line);
       } else {
-        current = { kind: "context", lines: [trimmed], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page };
         out.push(current);
       }
     }
@@ -324,6 +330,63 @@ export function buildItems(
 
 // Todo token da coluna (menos as linhas descartadas) tem de aparecer, na mesma
 // ordem, no texto dos blocos: nada se perde nem se inventa.
+// cortarJustificativa (caderno "com justificativa", PC-DF): a justificativa do
+// gabarito vem logo depois do item, às vezes na mesma linha ("...praticado.
+// JUSTIFICATIVA - CERTO. ..."), e vai até o próximo item ou texto. Sai do item
+// (entregaria a resposta). Às vezes vem sem o rótulo ("ERRADO. O Hyper-V...")
+// ou, no anulado, só "ITEM ANULADO.". Devolve os itens sem justificativa.
+const JUSTIFICATIVA =
+  /JUSTIFICATIVA(?=\s*(?:[-–:]|$))|ITEM ANULADO\.|^(?:CERTO|ERRADO)\.(?=\s|$)/;
+export function cutJustificativa(blocks) {
+  const sem = [];
+  for (const b of blocks) {
+    if (b.kind !== "item") continue;
+    const i = b.lines.findIndex((l) => JUSTIFICATIVA.test(l));
+    if (i < 0) {
+      sem.push(b.number);
+      continue;
+    }
+    const head = b.lines[i].slice(0, b.lines[i].search(JUSTIFICATIVA)).trim();
+    b.lines = [...b.lines.slice(0, i), ...(head ? [head] : [])];
+  }
+  return sem;
+}
+
+// numeracaoDeLinha: depois da fidelidade, o contexto com número de linha na
+// margem ("4    tanque", e a linha 1 como "\\t/1") é refeito sem os números,
+// que não entram na transcrição (como na UEM). Parágrafo novo: linha com recuo
+// além do recuo dominante do texto, ou volta à margem (comando).
+const LINE_NUMBER = /^(\s*)(?:\\t\/\d{1,3}|\d{1,3})(?=\s{2,}\S)/;
+export function stripLineNumbers(blocks) {
+  for (const b of blocks) {
+    if (b.kind !== "context" || !b.raw?.some((l) => LINE_NUMBER.test(l)))
+      continue;
+    const raw = b.raw.map((l) =>
+      l.replace(LINE_NUMBER, (m) => " ".repeat(m.length)),
+    );
+    const count = {};
+    for (const l of raw) count[indentOf(l)] = (count[indentOf(l)] || 0) + 1;
+    const body = Number(
+      Object.entries(count).sort((a, c) => c[1] - a[1] || a[0] - c[0])[0][0],
+    );
+    const lines = [];
+    let prev = body;
+    for (const l of raw) {
+      const ind = indentOf(l);
+      // Fonte (recuo bem maior) em várias linhas continua o mesmo parágrafo.
+      const fonte = ind >= body + 12 && Math.abs(ind - prev) <= 2;
+      const novo =
+        lines.length &&
+        !fonte &&
+        (ind >= body + 4 || (ind < body - 2 && prev >= body - 2));
+      if (novo) lines.push("");
+      lines.push(l.trim());
+      prev = ind;
+    }
+    b.lines = lines;
+  }
+}
+
 export function checkFidelity(columns, blocks, drop) {
   const src = tokens(
     joinHyphenated(
@@ -349,17 +412,9 @@ export function checkFidelity(columns, blocks, drop) {
   return { ok: true };
 }
 
-async function main() {
-  const [configPath, flag] = process.argv.slice(2);
-  const config = JSON.parse(await readFile(configPath, "utf8"));
-  const cad = await fetchOficial(config.caderno.url);
-  const gab = await fetchOficial(config.gabarito.url);
-  for (const [k, r] of [
-    ["caderno", cad],
-    ["gabarito", gab],
-  ])
-    if (config[k].sha256 && config[k].sha256 !== r.sha256)
-      throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
+// Texto das colunas do caderno, em blocos de contexto e itens, conferido token
+// a token contra a página.
+function textBlocks(file, config) {
   const { w: pw, h: ph, top = 40, bottom = 40, split } = config.page;
   const columns = [];
   // pageTop: topo próprio de uma página (ex.: p. 1 com o quadro de instruções
@@ -376,7 +431,7 @@ async function main() {
     for (const [x, w] of faixas)
       columns.push({
         page,
-        text: columnText(cad.file, page, {
+        text: columnText(file, page, {
           x,
           y,
           w,
@@ -394,13 +449,58 @@ async function main() {
     columns,
     config.items,
     (config.contextStarts || []).map((r) => new RegExp(r)),
-    { numeroSozinho: config.numeroSozinho === true },
+    {
+      numeroSozinho: config.numeroSozinho === true,
+      numeracaoDeLinha: config.numeracaoDeLinha === true,
+    },
   );
   const fid = checkFidelity(columns, blocks, drop);
   if (!fid.ok)
     throw new Error(
       `Texto não é literal no token ${fid.at}: "${fid.got}" ≠ "${fid.expected}".`,
     );
+  if (config.numeracaoDeLinha) stripLineNumbers(blocks);
+  if (config.cortarJustificativa) {
+    const sem = cutJustificativa(blocks);
+    if (sem.length) console.warn(`Itens sem justificativa: ${sem.join(", ")}`);
+  }
+  return blocks;
+}
+
+// semCamadaDeTexto: caderno só de imagem (PC-DF 2020, Conhecimentos Básicos).
+// Não há texto para transcrever: todo item precisa de recorte revisado
+// (imageOnly), e a página do item é a do último recorte.
+export function blocksFromCrops(config) {
+  const { first, last } = config.items;
+  const blocks = [];
+  for (let n = first; n <= last; n++) {
+    const crop = config.questions?.[n]?.imageOnly;
+    const list = Array.isArray(crop)
+      ? crop
+      : (crop?.recortes ?? (crop ? [crop] : []));
+    if (!list.length)
+      throw new Error(
+        `Item ${n}: caderno sem camada de texto exige recorte (imageOnly).`,
+      );
+    blocks.push({ kind: "item", number: n, lines: [], page: list.at(-1).page });
+  }
+  return blocks;
+}
+
+async function main() {
+  const [configPath, flag] = process.argv.slice(2);
+  const config = JSON.parse(await readFile(configPath, "utf8"));
+  const cad = await fetchOficial(config.caderno.url);
+  const gab = await fetchOficial(config.gabarito.url);
+  for (const [k, r] of [
+    ["caderno", cad],
+    ["gabarito", gab],
+  ])
+    if (config[k].sha256 && config[k].sha256 !== r.sha256)
+      throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
+  const blocks = config.semCamadaDeTexto
+    ? blocksFromCrops(config)
+    : textBlocks(cad.file, config);
   const numbers = blocks.filter((b) => b.kind === "item").map((b) => b.number);
   const want = config.items.last - config.items.first + 1;
   if (numbers.length !== want)

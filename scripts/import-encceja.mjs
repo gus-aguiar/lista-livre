@@ -69,7 +69,9 @@ export const tokens = (text) =>
 //   (justificativas do gabarito preliminar com o caderno): da linha `inicio`
 //   até a primeira linha `fim` depois da linha `ultimo` (a da última letra),
 //   mesmo que passe para outra coluna ou página. Cabeçalho de questão dentro
-//   do trecho interrompe a importação.
+//   do trecho interrompe a importação, salvo com `ateCabecalho` (caderno com
+//   justificativas da SERES-PE): depois da linha `ultimo`, o cabeçalho da
+//   questão seguinte também fecha o trecho e abre a questão.
 export function splitQuestions(pages, header = HEADER, options = {}) {
   const {
     secao,
@@ -109,6 +111,13 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
         const bloco = descartarBlocos.find((b) => b.inicio.test(trimmed));
         if (bloco) descartando = { bloco, ultimo: false, page };
       }
+      if (
+        descartando &&
+        descartando.ultimo &&
+        descartando.bloco.ateCabecalho &&
+        header.test(trimmed)
+      )
+        descartando = null;
       if (descartando) {
         if (header.test(trimmed))
           throw new Error(
@@ -1377,6 +1386,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           inicio: new RegExp(b.inicio),
           ultimo: new RegExp(b.ultimo),
           fim: new RegExp(b.fim),
+          ateCabecalho: Boolean(b.ateCabecalho),
         })),
         variantesEmOrdem: config.variantesEmOrdem && {
           ...config.variantesEmOrdem,
