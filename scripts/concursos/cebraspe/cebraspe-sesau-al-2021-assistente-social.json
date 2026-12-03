@@ -1,0 +1,52 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-assistente-social",
+  "edicao": 2021,
+  "cargo": "Assistente Social (cargo 1)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Assistente Social",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_001_01.PDF",
+    "sha256": "5dfe790491cd4ff5845c45a9ed88a6ea1252b509385ce551c45a150cd7ff9c63"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_001_01.PDF",
+    "sha256": "d05873e646e7aba953295db3e20e6138824dca1e90e841542f128e6998d4e1fb"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "servico-social",
+  "contextStarts": [
+    "^A assistente social Ana dirige",
+    "^O CRESS de determinada região",
+    "^Na instituição onde trabalha, a assistente social"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {},
+  "larguraTotal": [4]
+}

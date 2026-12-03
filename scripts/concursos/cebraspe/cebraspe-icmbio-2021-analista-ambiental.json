@@ -1,0 +1,133 @@
+{
+  "idPrefix": "cebraspe-icmbio-2021-analista-ambiental",
+  "edicao": 2021,
+  "cargo": "Analista Ambiental",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Ambiental",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/654_ICMBIO_001_01.PDF",
+    "sha256": "1abd0d51652fdc88bd0356d3b83ef0532eae0fda6f7531e5aaba92a177cb8a09"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/GAB_DEFINITIVO_654_ICMBIO_001_01.PDF",
+    "sha256": "9bd35007d1fad1a1a9a7d3da886c2d543dba6a1563adf4ecc60d3cc9f510d824"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 41,
+    "last": 100
+  },
+  "dropLines": [
+    "CEBRASPE \\| ICMBio – Edital: 2021$",
+    "^654\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "meio-ambiente",
+  "contextStarts": [
+    "^O Brasil é o país com a maior quantidade",
+    "^Aproximadamente um quarto de todas as espécies",
+    "^A Amazônia compreende um dos maiores",
+    "^verdade de campo$"
+  ],
+  "pageTop": {
+    "1": 69
+  },
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 41,
+      "ate": 58,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 59,
+      "ate": 63,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 64,
+      "ate": 69,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 70,
+      "ate": 71,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 72,
+      "ate": 73,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 74,
+      "ate": 78,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 79,
+      "ate": 100,
+      "discipline": "meio-ambiente"
+    }
+  ],
+  "questions": {
+    "72": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 62.7,
+            "w": 272,
+            "h": 126.6
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 189.3,
+            "w": 272,
+            "h": 13.5
+          }
+        ],
+        "reviewedSha256": "62df447267bb698dadced34624dc6226f64da40486f3578644d51202c7afce5e"
+      }
+    },
+    "73": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 62.7,
+            "w": 272,
+            "h": 126.6
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 202.8,
+            "w": 272,
+            "h": 42.2
+          }
+        ],
+        "reviewedSha256": "5b881b1518674e3b3ea7054ff45223e2cab55635a5de154ae3ee14ab02324ea6"
+      }
+    }
+  }
+}

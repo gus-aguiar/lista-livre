@@ -1,0 +1,160 @@
+{
+  "idPrefix": "cebraspe-mcom-2022-atividade-1-gerais",
+  "edicao": 2022,
+  "cargo": "Atividade 1: Atividades Técnicas de Complexidade Gerencial, de TI e de Engenharia Sênior",
+  "exame": {
+    "nome": "MCOM",
+    "source": "cebraspe-mcom",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério das Comunicações (MCOM)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais – Atividade 1",
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/677_MCOM_CG2_01.PDF",
+    "sha256": "611c66aef5b00e91d255c7999b401f74cf790beaf9d9067ea6bf6ab7c711528f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/GAB_DEFINITIVO_677_MCOM_CG2_01.PDF",
+    "sha256": "c42a47cd1bc014607e7971a43235169b4279421d103f2b360ab1af9612397d9a"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – MCOM – Edital: 2022$",
+    "^677\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Três engenheiros — um eletricista",
+    "^Uma pesquisa foi feita com 1.400",
+    "^O agronegócio brasileiro tem grande",
+    "^Synthetic media technologies are"
+  ],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 11,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 12,
+      "ate": 18,
+      "discipline": "informatica"
+    },
+    {
+      "de": 19,
+      "ate": 28,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 29,
+      "ate": 34,
+      "discipline": "realidade-brasileira"
+    },
+    {
+      "de": 35,
+      "ate": 36,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 37,
+      "ate": 38,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 39,
+      "ate": 43,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 44,
+      "ate": 50,
+      "discipline": "lingua-inglesa"
+    }
+  ],
+  "questions": {
+    "12": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 26
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 70,
+            "w": 272,
+            "h": 59
+          }
+        ],
+        "dedupe": "mcom-2022-cg-edge-leitura",
+        "reviewedSha256": "cd85ab90034c014a7215b53384e926bb303c0a9d10c7660f2d734c5ed7d8e62c"
+      }
+    },
+    "27": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 193,
+            "w": 272,
+            "h": 144
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 337,
+            "w": 272,
+            "h": 46
+          }
+        ],
+        "dedupe": "mcom-2022-cg-5g-chances",
+        "reviewedSha256": "e5fbd0f85666cc6b98a193ce3edf1be23f375c19de3f4266107fbe31b16eee7e"
+      }
+    },
+    "28": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 193,
+            "w": 272,
+            "h": 144
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 383,
+            "w": 272,
+            "h": 38
+          }
+        ],
+        "dedupe": "mcom-2022-cg-5g-probabilidade",
+        "reviewedSha256": "7ed8780f5d78a043331f74b8d9b3e32adea5b3f6dbf795525ce7f427063886df"
+      }
+    }
+  }
+}

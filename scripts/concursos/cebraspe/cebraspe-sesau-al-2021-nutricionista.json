@@ -1,0 +1,54 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-nutricionista",
+  "edicao": 2021,
+  "cargo": "Nutricionista (cargo 48)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 48: Nutricionista",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_048_01.PDF",
+    "sha256": "d374f0a3cf73e6b17892cdb1540aa571f17a9689c235ed944e1a75d6c860b418"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_048_01.PDF",
+    "sha256": "1d5cbb568e0ca711274eb85640f8b103733cdb924ea11d0721c460e2a5f06997"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "nutricao",
+  "contextStarts": [
+    "^Um paciente idoso, de 76 anos",
+    "^Um paciente portador de doença renal crônica",
+    "^Maria, durante anamnese alimentar",
+    "^Cinco consumidores almoçaram",
+    "^Para o preparo de refeições oferecidas em creches",
+    "^O fluxograma a seguir refere-se"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

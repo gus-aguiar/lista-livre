@@ -1,0 +1,116 @@
+{
+  "idPrefix": "cebraspe-seed-pr-2020-conhecimentos-basicos",
+  "edicao": 2020,
+  "nivel": "superior",
+  "cargo": "Professor (todas as funções e disciplinas)",
+  "exame": {
+    "nome": "SEED-PR",
+    "source": "cebraspe-seed-pr",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação e do Esporte do Paraná (SEED-PR)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_PR_20_PROFESSOR/arquivos/566_SEED_CB1_01.PDF",
+    "sha256": "07349e596a3213c1a02c178e5c8852f0cd9a22761425a1ef09279e8147213cf1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_PR_20_PROFESSOR/arquivos/GAB_DEFINITIVO_566_SEED_CB1_01.PDF",
+    "sha256": "1c8cf6bd587c87bbf8eee1e1b2369677ab63793c53570df9dfd767c229db9eaa",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 8],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^566\\S+$",
+    "^CEBRASPE – SEED/PARANÁ – Edital: 2020$",
+    "^ESPAÇO LIVRE$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^!FimDoTexto!$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 182,
+        "h": 628
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 182,
+        "h": 628
+      }
+    ],
+    "2": "duas-colunas",
+    "3": [
+      {
+        "x": 0,
+        "w": 595,
+        "y": 40,
+        "h": 770
+      }
+    ]
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 4,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 5,
+      "ate": 8,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 4
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "d7ef27a72c1de992a9a6b92ddc1b34dc8ded1574c67c0f3474d4d2ddd6bff1e6"
+    },
+    "2": {
+      "reviewedSha256": "4ec7c9fbe0004b7fbafd186b163f23cd5781f41f24095575c527f5a45742bd88"
+    },
+    "3": {
+      "reviewedSha256": "6e40dc1f985ede234acbe221457f2402bee35e751abe34706e7e5282bdd7446e"
+    },
+    "4": {
+      "reviewedSha256": "bdf2dd84697b99c9ce89ae62d90ae7c3d721ca1419c5b03508207d3918f68934"
+    },
+    "5": {
+      "reviewedSha256": "68a55c6f61b72492acca7db5a6dbb4039d644c965fa4e3f614693b4bfe7f8b8a"
+    },
+    "6": {
+      "reviewedSha256": "8d0af41fe79b8a9cb39f542fe593c93f59d935b58a3c45edce9f07cf1d4c61cf"
+    },
+    "7": {
+      "reviewedSha256": "a86ba80f66349265d6e77d727a48850cd42c65032ec1c6e6fafed534113a232b"
+    },
+    "8": {
+      "reviewedSha256": "1665a2c566aef2555fc5bd242d2f677559994af5bca5e4913fb49beef57258f4"
+    }
+  }
+}

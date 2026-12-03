@@ -1,0 +1,85 @@
+{
+  "idPrefix": "cebraspe-fub-2022-tecnico-em-assuntos-educacionais",
+  "edicao": 2022,
+  "cargo": "Técnico em Assuntos Educacionais",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 14: Técnico em Assuntos Educacionais",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_014_01.PDF",
+    "sha256": "3ed2b145c2808dd18c0b26ff5565e82a6edca5c1aa3f5a7c6f7c81c182487d6d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_014_01.PDF",
+    "sha256": "6cded9203a8076bf9ee8e8e6247a68eeea89c3202d28756afda23d4b2927f827"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "legislacao-e-pedagogia",
+  "contextStarts": ["^Em face da implantação de um novo sistema"],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 58,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 59,
+      "ate": 62,
+      "discipline": "gestao-recursos-humanos"
+    },
+    {
+      "de": 63,
+      "ate": 74,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 75,
+      "ate": 95,
+      "discipline": "gestao-recursos-humanos"
+    },
+    {
+      "de": 96,
+      "ate": 107,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 108,
+      "ate": 111,
+      "discipline": "gestao-recursos-humanos"
+    },
+    {
+      "de": 112,
+      "ate": 120,
+      "discipline": "legislacao-e-pedagogia"
+    }
+  ],
+  "questions": {}
+}

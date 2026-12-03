@@ -1,0 +1,80 @@
+{
+  "idPrefix": "cebraspe-serpro-2021-basicos",
+  "edicao": 2021,
+  "cargo": "Analista (todas as especializações)",
+  "exame": {
+    "nome": "Serpro",
+    "source": "cebraspe-serpro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Serviço Federal de Processamento de Dados (Serpro)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_21/arquivos/MATRIZ__CARGO_1.PDF",
+    "sha256": "6b4becc4f49a2fa64e894af2d6a15f0f8028c7abc567e1891cb066c1c1d9b8c1"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_21/arquivos/GAB_DEFINITIVO_MATRIZ_589_SERPRO_CB1_00_PAG_3.PDF",
+    "sha256": "4e35b47992c97f53068848b10c6bb124eca274a9cbc9a4caa592a304aa256171"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SERPRO – Edital: 2021$",
+    "^589\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^Língua Portuguesa$",
+    "^Língua Inglesa$",
+    "^Estatuto Social do SERPRO$",
+    "^Raciocínio Lógico$",
+    "^Legislação acerca de privacidade e$",
+    "^proteção de dados pessoais$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": ["^The pandemic has exposed a contradiction"],
+  "pageTop": {
+    "2": 188
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 36,
+      "ate": 50,
+      "discipline": "legislacao-de-protecao-de-dados"
+    }
+  ],
+  "questions": {}
+}

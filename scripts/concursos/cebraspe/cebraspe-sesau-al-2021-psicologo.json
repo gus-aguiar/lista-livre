@@ -1,0 +1,50 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-psicologo",
+  "edicao": 2021,
+  "cargo": "Psicólogo (cargo 49)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 49: Psicólogo",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_049_01.PDF",
+    "sha256": "b330a03615d3603cbec7a0c1abf10d3eba234146cbaf6363cc5f9a3eacae55bf"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_049_01.PDF",
+    "sha256": "a1d7ac30473ecf0214118c0b76b4f4a6102146f8734693830265d285beccb1b2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "psicologia",
+  "contextStarts": [
+    "^Determinado psicólogo está oferecendo",
+    "^Determinado funcionário público procurou"
+  ],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}

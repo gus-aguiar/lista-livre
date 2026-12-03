@@ -1,0 +1,222 @@
+{
+  "idPrefix": "cebraspe-mcom-2022-atividade-3",
+  "edicao": 2022,
+  "cargo": "Atividade 3: Atividades Técnicas de Suporte",
+  "exame": {
+    "nome": "MCOM",
+    "source": "cebraspe-mcom",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério das Comunicações (MCOM)",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Atividade 3: Atividades Técnicas de Suporte",
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/677_MCOM_003_01.PDF",
+    "sha256": "ee40cfdb5956afae8ba6fb874b7c59aca67054b6a6efbb9d74ffc157d4d92f9d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MCOM_22/arquivos/GAB_DEFINITIVO_677_MCOM_003_01.PDF",
+    "sha256": "6c0bc67b73cb5c6cecd3597364e5f4bfe1f51537b369ba33487c9cd810a4b569"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MCOM – Edital: 2022$",
+    "^677\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao-publica",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [3],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 61,
+      "ate": 66,
+      "discipline": "estatistica"
+    },
+    {
+      "de": 67,
+      "ate": 74,
+      "discipline": "contabilidade-publica"
+    },
+    {
+      "de": 75,
+      "ate": 76,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 77,
+      "ate": 86,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 87,
+      "ate": 96,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 97,
+      "ate": 106,
+      "discipline": "arquivologia"
+    },
+    {
+      "de": 107,
+      "ate": 120,
+      "discipline": "comunicacao-social"
+    }
+  ],
+  "questions": {
+    "61": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 560.5,
+            "w": 272,
+            "h": 69.1
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 629.6,
+            "w": 272,
+            "h": 47.3
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-teste-hipotese",
+        "reviewedSha256": "6e148b6cfd8c52ce011c670722f769472297e2a1f4e3a78e1bbee416134e1641"
+      }
+    },
+    "62": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 560.5,
+            "w": 272,
+            "h": 69.1
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 676.9,
+            "w": 272,
+            "h": 22.7
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-intervalo",
+        "reviewedSha256": "548bc028fe1ece867464fecabf45171fe5b05a3293596bc8ac5e789e437832d3"
+      }
+    },
+    "63": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 560.5,
+            "w": 272,
+            "h": 69.1
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 699.5,
+            "w": 272,
+            "h": 39.4
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-desvio-amostral",
+        "reviewedSha256": "235b5c2b84c70a99041b92de5a89da6336bc19973f1e4f26b505ed62b3607240"
+      }
+    },
+    "64": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 737.5,
+            "w": 272,
+            "h": 25.4
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 762.9,
+            "w": 272,
+            "h": 13.8
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-media-produto",
+        "reviewedSha256": "eea2159956d924a943dede7c66ddc11b2f8e56347b41ad5417434e30fb36cc66"
+      }
+    },
+    "65": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 737.5,
+            "w": 272,
+            "h": 25.4
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 776.7,
+            "w": 272,
+            "h": 13
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-variancia-razao",
+        "reviewedSha256": "1590880e9c44b00024d3af37fa043fbfa7ffd6cd8e397c7bbc822b8e9dedaa63"
+      }
+    },
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 24,
+            "y": 737.5,
+            "w": 272,
+            "h": 25.4
+          },
+          {
+            "page": 1,
+            "x": 24,
+            "y": 789.7,
+            "w": 272,
+            "h": 16
+          }
+        ],
+        "dedupe": "mcom-2022-estatistica-desvio-soma",
+        "reviewedSha256": "117cde166ff86547910c24c2e53e19a90f1bc5114eb78e951e87b766d34ea715"
+      }
+    }
+  }
+}
