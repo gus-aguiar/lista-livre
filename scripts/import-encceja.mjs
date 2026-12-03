@@ -29,6 +29,20 @@ const DISCURSIVE = /^QUESTÃO DISCURSIVA\b/;
 // não crédito.
 const CREDIT_START =
   /^(?:(?![IVXL]+\. )[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] |Disponível em|Disponible en|Available at:|Fonte:)|(?:Acesso em:|\((?:adaptado|fragmento)\)\.)/;
+// Sobrenome em caixa alta ("KRUGMAN, P.", "IPEA. Avaliação…") abre crédito;
+// mas sigla ou século no começo de uma linha que continua a frase da anterior
+// ("…em função da variação do" / "INPC. Isso…", "…do século" / "XIX, as…",
+// CNU 2024) é texto: a linha anterior termina em letra minúscula ou vírgula.
+const CAPS_CREDIT =
+  /^(?![IVXL]+\. )[A-ZÀ-Ý][A-ZÀ-Ý'’-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’-]+)*[,.] /;
+const MID_SENTENCE = /[a-zß-ÿ,]$/;
+export const isCreditStart = (line, previous = "") =>
+  CREDIT_START.test(line) &&
+  !(
+    CAPS_CREDIT.test(line) &&
+    !/Acesso em:|\((?:adaptado|fragmento)\)\./.test(line) &&
+    MID_SENTENCE.test(String(previous).trimEnd())
+  );
 
 export const tokens = (text) =>
   text.normalize("NFC").split(/\s+/).filter(Boolean);
@@ -369,7 +383,11 @@ export function toParagraphs(
     const creditAt = command
       ? -1
       : lines.findIndex(
-          (l) => CREDIT_START.test(l) || creditLines.includes(lineHash(l)),
+          (l, i) =>
+            // Verso termina sem pontuação: no poema, a linha anterior não
+            // diz se a frase continua.
+            isCreditStart(l, verse ? "" : lines[i - 1]) ||
+            creditLines.includes(lineHash(l)),
         );
     const main = creditAt >= 0 ? lines.slice(0, creditAt) : lines;
     const credit = creditAt >= 0 ? lines.slice(creditAt) : [];
