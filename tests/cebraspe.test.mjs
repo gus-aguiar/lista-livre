@@ -8,6 +8,7 @@ import {
   withCitedText,
   cutJustificativa,
   blocksFromCrops,
+  stripLineNumbers,
 } from "../scripts/import-cebraspe.mjs";
 
 test("gabarito C/E: X é anulado e 0 é célula vazia", () => {
@@ -258,4 +259,44 @@ test("semCamadaDeTexto: itens saem dos recortes; item sem recorte é erro", () =
     () => blocksFromCrops(config),
     /Item 2: caderno sem camada de texto/,
   );
+});
+
+test("numeracaoDeLinha: número de linha não abre item e sai do texto", () => {
+  const text = [
+    "\\t/1      Nova Iorque já foi vista como uma das",
+    "     metrópoles mais perigosas. Mas esse",
+    " 4   cenário mudou.",
+    "          Uma das medidas adotadas pela",
+    " 7   prefeitura ficou conhecida.",
+    "                   Internet: <www.bbc.com> (com",
+    "                   adaptações).",
+    "No que se refere ao texto, julgue os itens.",
+    "4 Seria mantida a correção.",
+  ].join("\n");
+  const columns = [{ page: 2, text }];
+  // Sem a opção, a linha 4 do texto vira o item 4.
+  const sem = splitItems(columns, { first: 4, last: 4 });
+  assert.equal(sem[1].number, 4);
+  assert.equal(sem[1].lines[0], "cenário mudou.");
+  const blocks = splitItems(columns, { first: 4, last: 4 }, [], {
+    numeracaoDeLinha: true,
+  });
+  assert.deepEqual(
+    blocks.map((b) => b.kind + (b.number ?? "")),
+    ["context", "item4"],
+  );
+  stripLineNumbers(blocks);
+  assert.deepEqual(blocks[0].lines, [
+    "Nova Iorque já foi vista como uma das",
+    "metrópoles mais perigosas. Mas esse",
+    "cenário mudou.",
+    "",
+    "Uma das medidas adotadas pela",
+    "prefeitura ficou conhecida.",
+    "",
+    "Internet: <www.bbc.com> (com",
+    "adaptações).",
+    "",
+    "No que se refere ao texto, julgue os itens.",
+  ]);
 });
