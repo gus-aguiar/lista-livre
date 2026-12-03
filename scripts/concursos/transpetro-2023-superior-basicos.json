@@ -1,0 +1,214 @@
+{
+  "idPrefix": "transpetro-2023-superior-basicos",
+  "edicao": 2023,
+  "aplicacao": "29/09/2023",
+  "nivel": "superior",
+  "cargo": "Conhecimentos Básicos (comuns aos 28 cargos de Nível Superior)",
+  "discipline": "conhecimentos-basicos",
+  "exame": {
+    "nome": "Transpetro, Edital 02 PSP/TERRA Nível Superior",
+    "source": "cesgranrio-transpetro",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Petrobras Transporte S.A. (Transpetro)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 1 – Administração (Conhecimentos Básicos, questões 1 a 20, comuns às 28 provas)",
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/a4d8ea8e-7696-4b19-9e31-dedfcc8a06e5.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "0498ac514aa8c43a6218baee84767eeb67032ed98d723c1196bac3a0808c0c33"
+  },
+  "gabarito": {
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/f5caa934-1a4a-47ea-a78d-773b3993d5be.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "09f5f1a75b11187de32a3a6f5a6bb3ab7f1a0237507fea9476ced084048adfd8",
+    "formato": "pares",
+    "paginas": [1, 1],
+    "trecho": {
+      "de": "CONHECIMENTOS BÁSICOS"
+    },
+    "recursos": {
+      "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/133af0f7-f709-4df6-82aa-bda61a940f70.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+      "sha256": "cdc68484af25d7047da9b332c94cdccadf28df63de24fbf6273cae8c7a02b44e",
+      "conclusao": "As anulações e alterações de gabarito da resposta aos recursos são todas de Conhecimentos Específicos; nos Conhecimentos Básicos (1 a 20) o Gabarito Final, alterado em 9/01/24, é o definitivo."
+    }
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS BÁSICOS|LÍNGUA PORTUGUESA|LÍNGUA INGLESA)$",
+  "ignorar": [
+    "^TRANSPETRO$",
+    "^PROVA 1 - ADMINISTRAÇÃO$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    },
+    {
+      "de": 11,
+      "ate": 20
+    }
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "2": [
+      {
+        "x": 44,
+        "w": 254,
+        "recuo": 10
+      },
+      {
+        "x": 328,
+        "w": 267,
+        "y": 65,
+        "h": 240,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 310,
+        "h": 470
+      }
+    ],
+    "3": "duas-colunas",
+    "4": [
+      {
+        "x": 44,
+        "w": 254,
+        "y": 65,
+        "h": 62
+      },
+      {
+        "x": 44,
+        "w": 254,
+        "y": 127,
+        "h": 653,
+        "recuo": 10
+      },
+      {
+        "x": 328,
+        "w": 267,
+        "y": 65,
+        "h": 323,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 390,
+        "h": 390
+      }
+    ],
+    "5": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 20,
+      "discipline": "lingua-inglesa"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "04ccdd57c71d07ff7ee7e0b5f230782b2e7a12076c0a809a0caf337f3e2d06a1"
+    },
+    "2": {
+      "reviewedSha256": "ea533e85367d7346a802015f8f27045371685feb453c9927060c538d1bb6995c"
+    },
+    "3": {
+      "reviewedSha256": "eb096a84438e128603a9b36671ff8c850a1310f12a01cd374b05f41f0fcfb38d"
+    },
+    "4": {
+      "reviewedSha256": "1194349a0180dec79742e2811e22776debb21a95d371b332486bab61dd060d4e"
+    },
+    "5": {
+      "reviewedSha256": "28b164198ba8b8e3f9ea69dc2ce119bf136af3cba98ed1a66f92c919ebcd8dd7"
+    },
+    "6": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 193,
+            "w": 264,
+            "h": 167
+          }
+        ]
+      },
+      "reviewedSha256": "44e2e81d3db44c985f6bded766d08934cb3225e436429ce35a0435e61f0c11b1"
+    },
+    "7": {
+      "reviewedSha256": "36f34b45162ac8341cb03fffb8cac652babc8be889db22e80acfa1f448437bcf"
+    },
+    "8": {
+      "reviewedSha256": "de4341509eb479d7acbe375369e80a02494079da396276a980ec4d476b261fb9"
+    },
+    "9": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 146
+          }
+        ]
+      },
+      "reviewedSha256": "3be2b37c2deeeef229d36a177321d50a539a4cc1e07f620bc0c8bf4f9eaee5c1"
+    },
+    "10": {
+      "reviewedSha256": "1593adf14b7d1feb4114438b90462be4592f3496b14e87f9df17ca84c8c14a0d"
+    },
+    "11": {
+      "reviewedSha256": "107e1b49b6d797ac2b5708f95b467a9153443ae4d7fd153522230835ec89eda9"
+    },
+    "12": {
+      "reviewedSha256": "7b3ff573caa51aaa48b574e8c290042c45a640c9d3b905e2bb4d91e47fab6fbd"
+    },
+    "13": {
+      "reviewedSha256": "c26df75ff51a9ad4b85699a332fe10a1164d1e995732e28583ca0b1d5bc20ac9"
+    },
+    "14": {
+      "reviewedSha256": "4af2dddbc775acbb9e4520ccf8b10f212986873d8b457bd9843a902e16f36a10"
+    },
+    "15": {
+      "reviewedSha256": "0831b1bd008ee0cde48e4c58d84509d2d00a6fb05ef9d2bddd1a2e36ee12d097"
+    },
+    "16": {
+      "reviewedSha256": "ad048c8c795d2464833de27fa0447f9ac169a55a07c9d1751cec016cf68f31bc"
+    },
+    "17": {
+      "reviewedSha256": "c8240243d6c9f750952d0a954d0ff6eff360f2326ebb93bb414acf1915d29316"
+    },
+    "18": {
+      "reviewedSha256": "5d7bf6b9d1daf4f2814a6486cbbfa08146103fc179295c2717f828c02c505f76"
+    },
+    "19": {
+      "reviewedSha256": "84059aec219d286822797412ce1d7bddafde3ebf40d28553f779aa117859478e"
+    },
+    "20": {
+      "reviewedSha256": "653080d8361a8060d643896fff9470399a2d032e947a65207f05b9df89e35875"
+    }
+  },
+  "hifenReal": ["real-time"]
+}

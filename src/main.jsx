@@ -110,6 +110,7 @@ const sourceNames = {
   "cebraspe-mp-ce": "MP-CE (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
+  "cesgranrio-transpetro": "Transpetro (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",
   uem: "UEM",
   ueg: "UEG",

@@ -1,0 +1,284 @@
+{
+  "idPrefix": "transpetro-2023-medio-basicos",
+  "edicao": 2023,
+  "aplicacao": "29/09/2023",
+  "nivel": "medio",
+  "cargo": "Conhecimentos Básicos (comuns aos 13 cargos de Nível Médio)",
+  "discipline": "conhecimentos-basicos",
+  "exame": {
+    "nome": "Transpetro, Edital 01 PSP/TERRA Nível Médio",
+    "source": "cesgranrio-transpetro",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Petrobras Transporte S.A. (Transpetro)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 1 – Ambiental (Conhecimentos Básicos, questões 1 a 20, comuns às 13 provas)",
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/f1c6a0bc-3518-4384-84c1-c08ad6d88959.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "c318288d07b798d6d00f09f8f318a56bbf0b3e31ed6c0eef33696b7ce6415f64"
+  },
+  "gabarito": {
+    "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/8529f465-fe7f-456a-9528-57138cbb5c93.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+    "sha256": "39d7d8c867ed29970f6a371b638c07066b5ee26df60ab4bc58c5806adbb8ff7e",
+    "formato": "pares",
+    "paginas": [1, 1],
+    "trecho": {
+      "de": "CONHECIMENTOS BÁSICOS",
+      "ate": "CONHECIMENTOS ESPECÍFICOS"
+    },
+    "recursos": {
+      "url": "https://transpetro.cesgranrio.org.br/media/gpoweb-prd/eventos/12/conteudos/4d59425d-fdc7-4bbc-85c1-82c4c9b41356.pdf?sv=2021-08-06&se=2036-11-30T02%3A00%3A20Z&sr=c&sp=r&sig=Zumc0aCg2nX5Kuy89yAcY2pEVUz4VaZghZfoU%2BkZJJ8%3D",
+      "sha256": "10428f1a970c553a78ae7b37f18bd2a6dc81ae6680d75f15b03f4e41e0c76711",
+      "conclusao": "As anulações e alterações de gabarito da resposta aos recursos são todas de Conhecimentos Específicos; nos Conhecimentos Básicos (1 a 20) o Gabarito Final, alterado em 9/01/2024, é o definitivo."
+    }
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS BÁSICOS|LÍNGUA PORTUGUESA|MATEMÁTICA)$",
+  "ignorar": [
+    "^TRANSPETRO$",
+    "^PROVA 1 - AMBIENTAL$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    }
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "2": [
+      {
+        "x": 44,
+        "w": 254,
+        "recuo": 10
+      },
+      {
+        "x": 325,
+        "w": 270,
+        "y": 65,
+        "h": 388,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 460,
+        "h": 320
+      }
+    ],
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 20,
+      "discipline": "matematica"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "3067d99b7ea767fcedeeab0743b8c5b88d77e7332ea52420d414551b2ca1ec25"
+    },
+    "2": {
+      "reviewedSha256": "f3e2c891ddb65e7c9ce5aa36422b893b105265c92416402caae1d4210db7023a"
+    },
+    "3": {
+      "reviewedSha256": "b7053902e896d2769fe7a3e63ee3e0d69281811f65e7bfeabdf20465836de789"
+    },
+    "4": {
+      "reviewedSha256": "976fd3b7d0b32b1991515cfe95afdaa6e3d18dd31116674362663d7f74a82420"
+    },
+    "5": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 142
+          }
+        ]
+      },
+      "reviewedSha256": "4b44647dfa9213d84f56a318aeb6074401948686c12fa998c655d4aeefc4f5f7"
+    },
+    "6": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 218,
+            "w": 272,
+            "h": 118
+          }
+        ]
+      },
+      "reviewedSha256": "131445bc7ab33eed4f0a405473c231767431f93ae584f57e81f7dfc163a2d49e"
+    },
+    "7": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 343,
+            "w": 272,
+            "h": 226
+          }
+        ]
+      },
+      "reviewedSha256": "908cfbb6ba2672f149df6b2304fdaa43c29cf78f94a5d4084dd5bb995dd0690a"
+    },
+    "8": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 250
+          }
+        ]
+      },
+      "reviewedSha256": "ee4ed30cfeacc095126c6b2b0c185d4296b9369f822690bd342d5fc7fbbded09"
+    },
+    "9": {
+      "reviewedSha256": "8404d7f6f78a801984f8a44f787156deebc40f4c4206dc1505b66c8a60d221e7"
+    },
+    "10": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 286
+          }
+        ]
+      },
+      "reviewedSha256": "47691e534d8aad49e4ad102f8e216ddd401b36a0624f18b474649786049296db"
+    },
+    "11": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 97,
+            "w": 268,
+            "h": 121
+          }
+        ]
+      },
+      "reviewedSha256": "1a92369f1e4b325c1d3e0d26437df3a861d52576c1fbc72b6b8c3ba59a8eff2a"
+    },
+    "12": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 223.7,
+            "w": 268,
+            "h": 539.3
+          }
+        ]
+      },
+      "reviewedSha256": "812d3925f23b15bdbc3097494d9b49c4b7bd3b7546b7e7a3236a458cc42004a4"
+    },
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 443
+          }
+        ]
+      },
+      "reviewedSha256": "7f72d7b3f1fd0e0ca99d7f01272c8cde3806effce265bcc841bc797d1c25256f"
+    },
+    "14": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 182
+          }
+        ]
+      },
+      "reviewedSha256": "f364fff3fb2655e940eb8fc2375216c5b579c65e84a54a0db715260b2bd63d15"
+    },
+    "15": {
+      "reviewedSha256": "4ab57d4b20ce898cb41023f5ee9af66c48d2b9caa4b076fea6d5ff3f1e21628c"
+    },
+    "16": {
+      "reviewedSha256": "3f5bdb976faa75ab6a3888b4fa70fc50aa085b27b6e4541571aaec6223bac967"
+    },
+    "17": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 193
+          }
+        ]
+      },
+      "reviewedSha256": "7eb80a04aa4ba9ee7e33bc20e2bd32b286a5d4352834160c3bf9781be7ad9a5e"
+    },
+    "18": {
+      "reviewedSha256": "f583b2c6a386c9959e193961a243094afc6f820a344b716604bdffd9d18864ef"
+    },
+    "19": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 446,
+            "w": 268,
+            "h": 133
+          }
+        ]
+      },
+      "reviewedSha256": "9ef6277f17d8b0c3e89b6b1d8daad8fabe9611ca56f150f2329c3b6d0a51297d"
+    },
+    "20": {
+      "reviewedSha256": "6c459631cb4da1664976de331972797f808efd55baf7c76b88074d0f20653b6b"
+    }
+  }
+}
