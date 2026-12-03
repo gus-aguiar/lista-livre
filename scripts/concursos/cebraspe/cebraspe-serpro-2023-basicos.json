@@ -1,0 +1,231 @@
+{
+  "idPrefix": "cebraspe-serpro-2023-basicos",
+  "edicao": 2023,
+  "cargo": "Analista – Especialização: Tecnologia",
+  "exame": {
+    "nome": "Serpro",
+    "source": "cebraspe-serpro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Serviço Federal de Processamento de Dados (Serpro)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_23/arquivos/846_SERPRO_23_CB1_01.PDF",
+    "sha256": "2cbdd08d37c9ee9f37a667aa988315075c3541b2688ba2cf29913561662c0d0f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERPRO_23/arquivos/GAB_DEFINITIVO_846_SERPRO_23_CB1_01.PDF",
+    "sha256": "1c351b687563a9b7bbb624e271d3f332ca088cd814bb3fc54afb2be7163a70c2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SERPRO – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^LÍNGUA PORTUGUESA$",
+    "^LÍNGUA INGLESA$",
+    "^NOÇÕES DE ESTATÍSTICA / PROBABILIDADE$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^LEGISLAÇÃO ACERCA DE PRIVACIDADE E$",
+    "^PROTEÇÃO DE DADOS PESSOAIS$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Data art is a form of digital art",
+    "^Tracy Chou is a 31-year-old",
+    "^Em um polígono regular de s lados"
+  ],
+  "pageTop": {
+    "1": 211
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 18,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 19,
+      "ate": 30,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "probabilidade-e-estatistica"
+    },
+    {
+      "de": 36,
+      "ate": 45,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "legislacao-de-protecao-de-dados"
+    }
+  ],
+  "questions": {
+    "31": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 612,
+            "w": 271,
+            "h": 41
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 652,
+            "w": 271,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "0be44e54538591e677f7990c6ae7eff9f3d07e59b68dd52e75d101a2e764713d"
+      }
+    },
+    "32": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 612,
+            "w": 271,
+            "h": 41
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 666,
+            "w": 271,
+            "h": 16
+          }
+        ],
+        "reviewedSha256": "95909b44a4d9f13bea9c85683ad6734864c68c7f762cfb93975b85ec70c182e2"
+      }
+    },
+    "33": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 685,
+            "w": 271,
+            "h": 51
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 735,
+            "w": 271,
+            "h": 16
+          }
+        ],
+        "reviewedSha256": "946075fb3e154e87eaac482d871decf1fcf3b61ca3e4e782b47812e92a6ab52b"
+      }
+    },
+    "34": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 685,
+            "w": 271,
+            "h": 51
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 749,
+            "w": 271,
+            "h": 29
+          }
+        ],
+        "reviewedSha256": "4731ef3674660e7165c233f84c3424f9956d6d89830950f2f6929827ad500ff4"
+      }
+    },
+    "35": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 685,
+            "w": 271,
+            "h": 51
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 775,
+            "w": 271,
+            "h": 30
+          }
+        ],
+        "reviewedSha256": "91e2dd955e5e135b0a29a003ea2cc6b7950896cc23a60a3b86bc7d48456a441c"
+      }
+    },
+    "44": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 271,
+            "h": 424
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 468,
+            "w": 271,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "8b671728bcb7ae2690909d8163028b6e266808f4e60c33d8e0080634b79f98c5"
+      }
+    },
+    "45": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 44,
+            "w": 271,
+            "h": 424
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 502,
+            "w": 271,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "fc9984a67d8fea06d179e6650e76df08c5e5b6e51b89a6206013dbf8fbfaac19"
+      }
+    }
+  }
+}

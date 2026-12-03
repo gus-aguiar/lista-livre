@@ -100,6 +100,7 @@ const sourceNames = {
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
   "cebraspe-dataprev": "Dataprev (Cebraspe)",
+  "cebraspe-serpro": "Serpro (Cebraspe)",
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-pc-mg": "PC-MG (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
