@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-artes",
+  "edicao": 2023,
+  "cargo": "Professor II – Artes (cargo 2)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Professor II – Artes",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_002_01.PDF",
+    "sha256": "8566383fb6f85fdcbc84b65f0f8d14575af7eafea9aec7b7f7cd7cc2b1c88ba3"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_002_01.PDF",
+    "sha256": "5b7e05322ac3ec0c050c8bf340ccca27f065df1b5dcdf596baf24c196360b2bf"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "arte",
+  "contextStarts": ["^O Paço do Frevo é um centro"],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {}
+}

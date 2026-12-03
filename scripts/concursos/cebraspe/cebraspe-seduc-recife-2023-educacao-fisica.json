@@ -1,0 +1,50 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-educacao-fisica",
+  "edicao": 2023,
+  "cargo": "Professor II – Educação Física (cargo 4)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 4: Professor II – Educação Física",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_004_01.PDF",
+    "sha256": "af0ba3175ca619f2f9922895dc0a9e9933fbf8afb3169bf22855c34ccf3d26b2"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_004_01.PDF",
+    "sha256": "dbade7cde9c11e39502b6f8658b1b57689e46da79076693972c6dda1741593cc"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "educacao-fisica",
+  "contextStarts": [
+    "^As situações que envolvem a percepção",
+    "^Em uma aula de educação física, os estudantes foram"
+  ],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {}
+}

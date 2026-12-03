@@ -1,0 +1,64 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-basicos",
+  "edicao": 2023,
+  "cargo": "Professor I e Professor II (todos os cargos)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_CB1_01.PDF",
+    "sha256": "cb1edffa9a97ae4e49a314d9947955a167746e4c8c3d45189048a5f43c0bfb27"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_CB1_01.PDF",
+    "sha256": "cc8b85d8a10446fed7ebc695e29d5c113d18f79590bdd8dca078e966da82f41e"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "legislacao-e-pedagogia",
+  "contextStarts": ["^Murilo é professor de matemática"],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 38,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 39,
+      "ate": 50,
+      "discipline": "informatica"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [3]
+}

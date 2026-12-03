@@ -1,0 +1,48 @@
+{
+  "idPrefix": "cebraspe-seduc-recife-2023-historia",
+  "edicao": 2023,
+  "cargo": "Professor II – História (cargo 6)",
+  "exame": {
+    "nome": "SEDUC-Recife",
+    "source": "cebraspe-seduc-recife",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação do Município do Recife (SEDUC/Recife)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 6: Professor II – História",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/829_SEDUC_RECIFE_23_006_01.PDF",
+    "sha256": "312d0c3a180f13197dda35f166556f479da091e56c42a16c7ab7a8525507bf70"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEDUC_RECIFE_23_PROFESSOR/arquivos/GAB_DEFINITIVO_829_SEDUC_RECIFE_23_006_01.PDF",
+    "sha256": "f940c796afd6af907577f49b73ec42bf7fefb9c7dc84f984f7eb35ab644b37f8"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEDUC/RECIFE – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "historia",
+  "contextStarts": ["^O Alcorão foi escrito"],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [],
+  "questions": {},
+  "larguraTotal": [3]
+}
