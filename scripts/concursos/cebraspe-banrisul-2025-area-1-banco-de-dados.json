@@ -1,0 +1,285 @@
+{
+  "idPrefix": "cebraspe-banrisul-2025-area-1-banco-de-dados",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Técnico em Tecnologia da Informação II – Área 1: Administração de Banco de Dados",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "tecnologia-da-informacao",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 1: Administração de Banco de Dados",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/077_BANRISUL_001_01.pdf",
+    "sha256": "1e94802c94b6905e0ac4ab6f2e5d8d0a16c37a08e1b8f4e32d1c6b9d446a4fed"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/Gab_Definitivo_077_BANRISUL_001_01.pdf",
+    "sha256": "4a76212a0c33781ccd588fee07db04284e7789530624de7bd2c887456d1873d4",
+    "formato": "grade"
+  },
+  "expectedNumbers": [31, 80],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – BANRISUL – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^CONCEITOS BÁSICOS$",
+    "^ADMINISTRAÇÃO DE BANCO DE$",
+    "^BANCO DE DADOS$",
+    "^DADOS RELACIONAIS$",
+    "^FUNDAMENTOS DE BANCO DE DADOS$",
+    "^MODELAGEM DE DADOS$",
+    "^PERFORMANCE E TUNING$",
+    "^TÉCNICAS E LINGUAGENS DE PROGRAMAÇÃO$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 67,
+        "h": 743
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 67,
+        "h": 743
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "31": {
+      "reviewedSha256": "8a79eacf023cbb608ca6e8efa2e98679d542be9e0fd4c9c7f3e3f86bfcf5bf45"
+    },
+    "32": {
+      "reviewedSha256": "5b182b953a60f307d4536781e7307cbf7ebaa54bd1b6444d2a707e8561785fe4"
+    },
+    "33": {
+      "reviewedSha256": "26058903422cc499c34dfb35ee39d5607c2da02ace8a45bc30f0ceee390ec579"
+    },
+    "34": {
+      "reviewedSha256": "0f1155e5e438006495039f91eed6a6cd6546052bcbb4003d7a3d2657438638d9"
+    },
+    "35": {
+      "reviewedSha256": "9dff90e3dd3b6a494ec99b6d01d53e3349aef64d2a919ec0142b28ad4ce116bc"
+    },
+    "36": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 316,
+        "w": 274,
+        "h": 286
+      },
+      "reviewedSha256": "b233a85d1155426dcd55f28c663f47e26825e6a88d045e10af88bdb690b40627"
+    },
+    "37": {
+      "reviewedSha256": "da2707571271e804efcbef2c8fbacb5f70f7cd1b3a1adfe52df5215a6e29bf27"
+    },
+    "38": {
+      "imageOnly": {
+        "page": 2,
+        "x": 24,
+        "y": 59,
+        "w": 271,
+        "h": 327
+      },
+      "reviewedSha256": "b18b4cc9eaafca29825d96aca1b602f2e5f134016b39622e2229ffc3d845b8a0"
+    },
+    "39": {
+      "reviewedSha256": "c291cce992f97869302a9ea10e5087a409a4146dafe067ae1051ed1720dd4ab0"
+    },
+    "40": {
+      "reviewedSha256": "e128c5d0b63ef17a5ed5f10a1afb840c855482201b903c37dba05c98d8747998"
+    },
+    "41": {
+      "reviewedSha256": "9079ec300ba1feac5f257e5eff7a09290f89a63a76ff524514f6c5726b9c7c1a"
+    },
+    "42": {
+      "reviewedSha256": "0574acab5a051d4fb907f12fac818f507cece778689255b6a701e97632d6a2a3"
+    },
+    "43": {
+      "imageOnly": {
+        "page": 2,
+        "x": 299,
+        "y": 405,
+        "w": 274,
+        "h": 254
+      },
+      "reviewedSha256": "2d966988b1e827e510109aeb1383c8a4455e65bd5e0aca0f2a8918edbc13981e"
+    },
+    "44": {
+      "reviewedSha256": "a6f90487dfb3eedf290114fe9fedb97a0ce4e6495b5806d51fc0ee0808c89867"
+    },
+    "45": {
+      "reviewedSha256": "060e6b3beeeec151660beef74952c7ea92549eaa5297c5765fa1f16f3054a3f1"
+    },
+    "46": {
+      "reviewedSha256": "47c9775a6fafef3ac76b681ea068ff6af5920045c834c6d4c79cba1138c19330"
+    },
+    "47": {
+      "reviewedSha256": "4b0fce533a0de61b738b13f3063c31780189bdc60779282d77448051d7f5bfcf"
+    },
+    "48": {
+      "reviewedSha256": "388c8bb29226260f197698873df87b05cf11b18653d72b0820766649f0531612"
+    },
+    "49": {
+      "reviewedSha256": "e40b50f12ce7fc0aed44a5b718b864e8ec51b250627b8d74c91a23ef3301db8c"
+    },
+    "50": {
+      "reviewedSha256": "cc7e3dcb4034d1bf449ddcd19cf2bc31191ea656643d4c611a2372927d57fa4e"
+    },
+    "51": {
+      "reviewedSha256": "086450737c03aa665ec8aa8eef38fa8809144ec923da5928ab6614f0485a0ea1"
+    },
+    "52": {
+      "reviewedSha256": "880500ac39d555023b39136b30e7f3719d778635d4cb17229861acd1656d55fa"
+    },
+    "53": {
+      "reviewedSha256": "0c368bb4a9939e6b19b1f9568874c05590af9d3d933261c04ee809c4f1bf8fb6"
+    },
+    "54": {
+      "reviewedSha256": "e70403be5246ad5ae4dbecf7d47c2a11182c646cb62996bb3c592a8c15a9099c"
+    },
+    "55": {
+      "reviewedSha256": "05a7902d24f84a155c4b06da5942b99a60e6b87d4aaace68cc3aa5701c117f9d",
+      "juntarComAnterior": ["d5524532f474b8f7"]
+    },
+    "56": {
+      "imageOnly": {
+        "page": 4,
+        "x": 299,
+        "y": 62,
+        "w": 274,
+        "h": 278
+      },
+      "reviewedSha256": "e1196ea62eac6362254113b6ca26bea0d4d2cd9ff794eca32d053e8df762dd4e"
+    },
+    "57": {
+      "reviewedSha256": "73c5a42a9cdfc4fbe0a78dc6cd019e3c316e0b828310c864a83225e7ec59ab15"
+    },
+    "58": {
+      "reviewedSha256": "341ba0f20115ec4090d930427a22b10cd92cd0f557c005fd667af4c87c1d0b17",
+      "juntarComAnterior": ["fc5c7d6769023809", "9f50e371aecb0934"]
+    },
+    "59": {
+      "reviewedSha256": "0d43d8ad5e6fd9e1981b7ada396c3bc6ea9871cb04d1b94b0a9aa1e9709cee48"
+    },
+    "60": {
+      "reviewedSha256": "ac0b1b3913a7e3b4d1cccdf74bb778eac25d5c458fe5dc34906c25662fcdee41",
+      "imageOnly": {
+        "page": 6,
+        "x": 299,
+        "y": 59,
+        "w": 274,
+        "h": 245
+      }
+    },
+    "61": {
+      "reviewedSha256": "d80f878f83d917728a65dca8e2a15bd990bc81ba47b9915b785c30ab9b37bd30"
+    },
+    "62": {
+      "reviewedSha256": "b9cec1f531e88c30fb3dddb2e6f9d2333eefd9a2576acd5f8f6030cbe8cd9d20"
+    },
+    "63": {
+      "reviewedSha256": "a6c8bc9ffb3c38eecb6b97388d08b2e7202f3ea79dd709acf9faf6286696473c"
+    },
+    "64": {
+      "reviewedSha256": "301ab89beac76739012218b0cffa031ce48f83f3aba7523bfcd4f5dab0049327"
+    },
+    "65": {
+      "reviewedSha256": "dbc63fad9c4ecd3dd773a9f63894ae6eac51aeac281756639ad789a8b0135d16"
+    },
+    "66": {
+      "reviewedSha256": "61900db3c9144874f3bc3f8381a5ccfc20bf7041d98fea0077feca96034b7bc7"
+    },
+    "67": {
+      "reviewedSha256": "b6e5f6fbaa23b88a75168eb1aeb7ef7b2c5b2cbfa990bc6e99988db00a1eec29"
+    },
+    "68": {
+      "reviewedSha256": "1a7b8d42a3187677466aa0c83145dd17a68434089b37350909bc88fcced36ab8"
+    },
+    "69": {
+      "reviewedSha256": "7197d4fe9c14c2c04aeaea848c8fb81da1793405a13460247edbb895634002ce"
+    },
+    "70": {
+      "reviewedSha256": "549778caa63b2ae9db3cc5b669160dd620bccdd07a0dae36ccccf056b02364d7"
+    },
+    "71": {
+      "reviewedSha256": "9b565822b1906eaf8f22939cf5f721bb20f096a8fbd4a270000cedacd12ed488"
+    },
+    "72": {
+      "reviewedSha256": "86cd79c0330430462c2209add04426d82b48a6871013afe29d060416efdbbe76"
+    },
+    "73": {
+      "reviewedSha256": "ebfd4a20bc58d2d99f904f349cb9cad0fce93c086563620cad3b3b3a9cd18804"
+    },
+    "74": {
+      "reviewedSha256": "c2e9aa8d2880634e88d3ea8f689a774e373f5b5b9107d71bf2909db53cfa0aee"
+    },
+    "75": {
+      "reviewedSha256": "77216dd3d5192c57f6eb74a93a29f4b1d0c3e516785500472a182ad825230632"
+    },
+    "76": {
+      "imageOnly": {
+        "page": 8,
+        "x": 24,
+        "y": 359,
+        "w": 271,
+        "h": 446
+      },
+      "reviewedSha256": "44a25701db007a85a3ca3e7748bfff0111ef4d6ad793cc7a56fde08814ed6b52"
+    },
+    "77": {
+      "imageOnly": {
+        "page": 8,
+        "x": 299,
+        "y": 63,
+        "w": 274,
+        "h": 742
+      },
+      "reviewedSha256": "2f7350043cbf9c797bf4ee853c6955ca91de8678094a1dc6030047593a699cff"
+    },
+    "78": {
+      "imageOnly": {
+        "page": 9,
+        "x": 24,
+        "y": 63,
+        "w": 271,
+        "h": 739
+      },
+      "reviewedSha256": "f0843c42deeaf529f8a13a6626de1cc62baa85d2b81c6a2278678550e64836f0"
+    },
+    "79": {
+      "reviewedSha256": "0078e62d0ff33214cc9dce86d2b958ce0c23e1d43769da371c9667b65cdffa23"
+    },
+    "80": {
+      "reviewedSha256": "16867fc0c2943c2237151e2eb46b276b007c19efcc2263d72e47801a00d481d8"
+    }
+  },
+  "itensRomanos": true
+}

@@ -1,0 +1,235 @@
+{
+  "idPrefix": "cebraspe-banrisul-2025-area-2-desenvolvimento",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Técnico em Tecnologia da Informação II – Área 2: Desenvolvimento de Software",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "tecnologia-da-informacao",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 2: Desenvolvimento de Software",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/077_BANRISUL_002_01.pdf",
+    "sha256": "e4d5aa75235ef01860e51a7f24045a762d26733c6a6169cd7cda03708a044033"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/Gab_Definitivo_077_BANRISUL_002_01.pdf",
+    "sha256": "7bbb2ebc539a22862925ee77008245df1baff5f0c9f9a84d227c13784e035535",
+    "formato": "grade"
+  },
+  "expectedNumbers": [31, 80],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – BANRISUL – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^ARQUITETURA$",
+    "^BANCO DE DADOS$",
+    "^ENGENHARIA DE SOFTWARE$",
+    "^PROCESSO$",
+    "^TÉCNICAS E LINGUAGENS DE PROGRAMAÇÃO$",
+    "^TECNOLOGIAS EMERGENTES$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 67,
+        "h": 743
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 67,
+        "h": 743
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "31": {
+      "reviewedSha256": "dea566d3117251a19e62fe88835e1e7c37e1581842f5467e8745e4b8559db016"
+    },
+    "32": {
+      "reviewedSha256": "1acdee3b4d9be357b692b266735baeea814f2c454afd8c320bd0f81b25011a5b"
+    },
+    "33": {
+      "reviewedSha256": "5f54d0800dbda23c76fa4c3a7ceecbe3053bc324a43ee0f044f4eb420578748d"
+    },
+    "34": {
+      "reviewedSha256": "660801ecd84562abb0f1cdcf259a7b4ce6de00c4a6da563210585b1db54afb4a"
+    },
+    "35": {
+      "reviewedSha256": "d471526ceda5eed7023bd7d7284bd436f2492aea0ad6b1ccc72ade53785bf3b0"
+    },
+    "36": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 217,
+        "w": 274,
+        "h": 588
+      },
+      "reviewedSha256": "c2106839b4d0f64c670e69ef9b9e23a3b9f1d01a75e77081e900e87a9fddd4eb"
+    },
+    "37": {
+      "reviewedSha256": "687483f342d49304ce44348ab77eb627a7e171ed8810d4683a43f482aa4a0f13"
+    },
+    "38": {
+      "reviewedSha256": "86481d994e70d7cf7ea2c39032615901fa22833dd9122e016ea67058afaf0611"
+    },
+    "39": {
+      "reviewedSha256": "b8ce8d0a642829d6a1fdf9e8894c6f4918ce8368e94c18ba1ab4ba454a07e67c"
+    },
+    "40": {
+      "reviewedSha256": "74f94ad7afbce4b7ec71f0685921e9eb681d348ba4071492c92dfb0641462233"
+    },
+    "41": {
+      "reviewedSha256": "e9371cd288016a44c6dbb9cc0e674777e84d8abaa648f62e42d8de02c4dcd5f5"
+    },
+    "42": {
+      "reviewedSha256": "6db9deeb379410835ad553aaf67746fb9d2f779a6e8697b5f082dd03c1e38a50"
+    },
+    "43": {
+      "reviewedSha256": "3917568cbce8e3182d44544048e68ee6652a0d5b113078a4373766eb3b7b9f6f"
+    },
+    "44": {
+      "reviewedSha256": "63d45462baf6e386c780c50722b9b4fc64910b5d13ce1ea2aa8f215eb5bead1e",
+      "verse": true
+    },
+    "45": {
+      "reviewedSha256": "881acd32dd8f2d8feec921cb3d4251ca6b4825432e3609e23eba476d57e47ca3",
+      "verse": true
+    },
+    "46": {
+      "reviewedSha256": "9a72749d1691e4b6bbb25de65e32d31455f5d5b14f5e1cf6b4c84f6942f11aa1",
+      "verse": true
+    },
+    "47": {
+      "reviewedSha256": "64021b18cc09b77cd175b8e022052d3d3e2a0e79dacfa665d07c34efac607d6a"
+    },
+    "48": {
+      "reviewedSha256": "a7060ad1f5f4813619f56c62608de4a061169bb65bbb1ab3206045d6db089a8d"
+    },
+    "49": {
+      "reviewedSha256": "0f0dd4268bc35212f17761c4a5b452e5771ba619d9c1e3341808478f86cad58b"
+    },
+    "50": {
+      "reviewedSha256": "ed74ae176e9a9b822d2f37c64431d8da2fa92df0c1bc5507745227a19b21dfac"
+    },
+    "51": {
+      "reviewedSha256": "67bed1253f2aa7e14a0c8d3435cc10028f6130366f6d5cf533a342037d7b9c42"
+    },
+    "52": {
+      "reviewedSha256": "c4a394eca90ec5bbf0522f426ed550d7ca8420505c4bf277b178266468fc72ed"
+    },
+    "53": {
+      "reviewedSha256": "facb562ffcdc47a3c74311715961ecc2364ed1bdf27395d038d1738e70464421"
+    },
+    "54": {
+      "reviewedSha256": "92560e5f12ba04a170e4f579db8cbbb7c77ec45c7c922b1eb5e3393cf8739f15"
+    },
+    "55": {
+      "reviewedSha256": "fd404a104cc84fc6377dbefe82b35f6af6e0cd89f249c2dccfe9e57c4747062b"
+    },
+    "56": {
+      "reviewedSha256": "3f6955a44a1eaea62f301ad8252e3d7f293d5b05f56f50295b15b29ae04f3045"
+    },
+    "57": {
+      "reviewedSha256": "89d3595a6919db0ed336f487e6a539971dc9b1ec7767aefc0dfc311ccd3f1e48"
+    },
+    "58": {
+      "reviewedSha256": "61da85da226de18323efac8122869a329ac7b6f4e44dbdcc37797799754cc840"
+    },
+    "59": {
+      "reviewedSha256": "5bf01a9de375d33ee2603fbbe66bb6aee09e8cf20c5b1ce224fa2d11beb693a6"
+    },
+    "60": {
+      "reviewedSha256": "8b05ce8cd5a71429779e377e68e27933facd702b72feac3c882a9e54c4219bc1"
+    },
+    "61": {
+      "reviewedSha256": "4ac984430b3391914af97afd1d69d9455a0a3acdc97f66d8ed0dbdafe3929695"
+    },
+    "62": {
+      "reviewedSha256": "01f06604fd9c3ed674c188a33d4c31aac30c3aff37f7073aeb299963fe53475a"
+    },
+    "63": {
+      "reviewedSha256": "97406ec4c227f2b71698588a598e4ee15339adb7917300649fd9787f83f7121e"
+    },
+    "64": {
+      "reviewedSha256": "5f001d250985f9dc75b53090c5d201ffe640a18ec11846b3d9928f00e7031d16"
+    },
+    "65": {
+      "reviewedSha256": "6377d22c2751599a7079229d6bf03ab0747417f38316f6380ae81a8e053905d0"
+    },
+    "66": {
+      "reviewedSha256": "9b6a2c5122cea36185fdec07caecb484fff269ba9e6db9d1db457bac13fdac4d"
+    },
+    "67": {
+      "reviewedSha256": "5dc1b16fbd513af847cd6348a7d4b5bd67574b13aae993b7dd9f1207bda5a8b3"
+    },
+    "68": {
+      "reviewedSha256": "deb88edd5574cdcf9df41e74b460ce37dc8aa9f86ae1d27d52cef943c76c1681"
+    },
+    "69": {
+      "reviewedSha256": "06a746e6554947695be33432dbf91c3b766de4b9187cf339e86bcf8fd4ae054a",
+      "verse": true
+    },
+    "70": {
+      "reviewedSha256": "8d8e64ceabe024185c935cbb0a3ab950a3e3e57755c14bd43dfcba4f03e5a043"
+    },
+    "71": {
+      "reviewedSha256": "ed64912cb7bd8180914b4152486e2dc9efb49731e91d88aed0e887afa24e0e71"
+    },
+    "72": {
+      "reviewedSha256": "d0827e1618bab334f76252b1466084f219b9fa811905d514362095fe821f66bf"
+    },
+    "73": {
+      "reviewedSha256": "5057113237600b2f137629c24847a46afe7f700d4019624824c083262912d77a"
+    },
+    "74": {
+      "reviewedSha256": "bd4cef905a26e88f106252267c6ff9af50be89e2454e3d6b0e6cf07d62905b32"
+    },
+    "75": {
+      "reviewedSha256": "06ece65f2102412ea26334e0b4c67c306b358b14182153612ef4ae69db3b9077"
+    },
+    "76": {
+      "reviewedSha256": "241f44c9dc871c2c8dca6b62441f56f12c3d5e940fe1d08296bad9f7afc0c6b9"
+    },
+    "77": {
+      "reviewedSha256": "d8f6d7edfe920351e872c877a03e83c520283d1451dcb863a1bf9cb1cab25f79"
+    },
+    "78": {
+      "reviewedSha256": "199803c1bacee6fbb4798ceae640d3bc10a579f2345f1d455ae21f8f39c9edc3"
+    },
+    "79": {
+      "reviewedSha256": "da49fbbeaef67b6a4a40ea920fee4e6e3d4db16ff0c14b4fe6d9768fe070e44c"
+    },
+    "80": {
+      "reviewedSha256": "fca162b1e01dfe32fb59f450abcaaa4276ae2b0644b92cd4c11415c9d953b026"
+    }
+  },
+  "itensRomanos": true
+}

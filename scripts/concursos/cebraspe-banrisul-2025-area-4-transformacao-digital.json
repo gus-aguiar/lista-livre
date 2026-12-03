@@ -1,0 +1,250 @@
+{
+  "idPrefix": "cebraspe-banrisul-2025-area-4-transformacao-digital",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Técnico em Tecnologia da Informação II – Área 4: Transformação Digital e Gestão de TI",
+  "exame": {
+    "nome": "Banrisul",
+    "source": "cebraspe-banrisul",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Banco do Estado do Rio Grande do Sul (Banrisul)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "tecnologia-da-informacao",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Área 4: Transformação Digital e Gestão de TI",
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/077_BANRISUL_004_01.pdf",
+    "sha256": "9bdb284b6835f8cb76b81a61244518c82dd0f71461d6db04eccb22255d45cb86"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/BANRISUL_25/arquivos/Gab_Definitivo_077_BANRISUL_004_01.pdf",
+    "sha256": "ab96477c05d98831761382b74647f933c30a4f2ec364257be49dda20b2de1711",
+    "formato": "grade"
+  },
+  "expectedNumbers": [31, 80],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – BANRISUL – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^ESTRATÉGIA$",
+    "^GESTÃO DE PRODUTOS$",
+    "^GESTÃO DE PROJETOS$",
+    "^GESTÃO E GOVERNANÇA$",
+    "^INOVAÇÃO EM TI NO SISTEMA FINANCEIRO$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 67,
+        "h": 743
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 67,
+        "h": 743
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "31": {
+      "reviewedSha256": "cf14d98c60e53cfdce35b237564d0b4b479bf8060de3a020b6b5e88e5776e822"
+    },
+    "32": {
+      "reviewedSha256": "dfd67cdace02e0e5afad4c3e5aa353c2730d4ddd7387f01995cdc87c0617fe0a"
+    },
+    "33": {
+      "reviewedSha256": "cefa4c2b490121d0c04798f1702dfd2099c6eda21316e1ed63ab21a9f54ec11e"
+    },
+    "34": {
+      "reviewedSha256": "07a2954f4b4409b87c49489628ceb2cea75364a2ce3535ff190c49ffc6340048"
+    },
+    "35": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 81,
+        "w": 274,
+        "h": 123
+      },
+      "reviewedSha256": "94a51010f287d14cb3c17bf0e1011ac08b7dca8be0d40ed3a9200a1871266777"
+    },
+    "36": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 218,
+        "w": 274,
+        "h": 140
+      },
+      "reviewedSha256": "7d20273226673d6492198ff149b9ae46058cf78828d5c788ea02ddd20c63a10f"
+    },
+    "37": {
+      "reviewedSha256": "4da3ab54779ffb7f7b6934bbb35063fd0d52701d465453c1149069f9c1497be0"
+    },
+    "38": {
+      "reviewedSha256": "65d4d75624312322b69053e63ae266c8d9dd6ccb9e425b6663bf5a9f6cfca4ac"
+    },
+    "39": {
+      "reviewedSha256": "7020b9867ac0fdfd1bd2c7d970bfec48b96a3ed2b40079edf187b08bc844a038"
+    },
+    "40": {
+      "reviewedSha256": "762b2a6e8ed4aa4abdd024ef576bd38b64456d6fed0eb09940fef0dfae64d37f"
+    },
+    "41": {
+      "reviewedSha256": "ad2aaf9cda13c5a2fcd3dad2d75022e2675d4909bbde8856f68b1a216f4ce1de"
+    },
+    "42": {
+      "reviewedSha256": "313cb85fb0a20d9793174cd57ac1c3fa1c65861f6f98e5944027a46e36dea751"
+    },
+    "43": {
+      "reviewedSha256": "f92abe29e87d4e442efcbe6158f822fb9f92f1e762104132d10b93c904dd9608"
+    },
+    "44": {
+      "reviewedSha256": "9f8cf32c72bcd66a51bb11a3912d9ccbeacd9fc755938b6ca63087c8d5f8f162"
+    },
+    "45": {
+      "reviewedSha256": "36ba0a0f86053264385defefaac3137b2916799bd24e59e55519b316d4d942ce"
+    },
+    "46": {
+      "reviewedSha256": "08ef7bc3a267ca40a1a209aa7715ead558111f55ba64858d917886a0dbaca2a2"
+    },
+    "47": {
+      "reviewedSha256": "934018600c16aa11967ce7322f1249ce927c84da2bd79a8a0352f9a15436418a"
+    },
+    "48": {
+      "reviewedSha256": "479027e0215187675dd727a02503d9244118593e6750585800876ac4c0d0dfab",
+      "imageOnly": {
+        "page": 3,
+        "x": 24,
+        "y": 61,
+        "w": 271,
+        "h": 240
+      }
+    },
+    "49": {
+      "reviewedSha256": "62f010641f20d858a7e46bf8bc3fe3f934391fdcfe049af09855e2817fb5e2ae"
+    },
+    "50": {
+      "reviewedSha256": "5a5ecbac78ea80916f0fca89dd967fd2a65a80e8fcbc0e926615e439244d4818"
+    },
+    "51": {
+      "reviewedSha256": "55ebcc3877b0dc37920f4779c8c9fc95fe2cce06c3a2e60e5d8131432fbd736d"
+    },
+    "52": {
+      "reviewedSha256": "18fbd3c67f7a7ae33da43a15763a47270508f2b24fa9b7f8c4e07cf53cc10f14"
+    },
+    "53": {
+      "reviewedSha256": "b14a58f76aaf039cb577666844be82e85d5cd32881165eb2ccc70fecb58873bb"
+    },
+    "54": {
+      "reviewedSha256": "f8d7bca4b1f085fbe4aec9a7b4f46839d4162b4e765ebb6d51167eb60f153d9e"
+    },
+    "55": {
+      "reviewedSha256": "00b01daf077ec99027697ca901eac4b729705a8605489b459247f872e74137e8"
+    },
+    "56": {
+      "reviewedSha256": "81f0c5d2eea2dce19170c9f0de537a99c1be5cdc9359e5177a57e3e429e33cbe"
+    },
+    "57": {
+      "reviewedSha256": "95d2db7a6d77f300bccf329320ea85c76fdf662e52bea5d1131aa4e0edad767e"
+    },
+    "58": {
+      "reviewedSha256": "8800f4b9cbf874ab9a893174073389aa305d3f0dfa97fb0396c2a90d04fd9e8a"
+    },
+    "59": {
+      "reviewedSha256": "1923ae161abef81bd04d21f45ebd0994c04207949317a1f9cfcb123ccffeb870"
+    },
+    "60": {
+      "reviewedSha256": "d3b2a6c0ace46bbdb23a26e02e53626c25cacbc2c0f9a33f4951cc4db6b4ca3c"
+    },
+    "61": {
+      "reviewedSha256": "cbfe40f466584dc711994031efb95f6d6a60035f400fa3ed8203b9dde1e1786c"
+    },
+    "62": {
+      "reviewedSha256": "13df16b4fc7783da3c9ff4e35ddbd55e42cea32919259da21e00087580e70b6f"
+    },
+    "63": {
+      "reviewedSha256": "c3ad2b6872d420da626b9e8e47530641cfd19b233966df3c84ab69318e282140"
+    },
+    "64": {
+      "reviewedSha256": "523c631461fab172daa89526746cab0c1f45a5574daacfb9dd05f66acbb5a2c1"
+    },
+    "65": {
+      "reviewedSha256": "8c6827494e57a98d16731aa6d46c7ea747e1b7875a31480696388a955b22544d"
+    },
+    "66": {
+      "reviewedSha256": "dc2743101969b7201191f1ac59643917c6ec81c8907f2a814deb9ca5ddf11a39"
+    },
+    "67": {
+      "reviewedSha256": "15f389ff603d169eb661baeb28fcf8122f3d64b88a8a60f9d75f71e0b5967ebf"
+    },
+    "68": {
+      "reviewedSha256": "0a419e4fdbd0a505bebdeca96507d1280fe87b6dd13897a258efbe24f7a3db54"
+    },
+    "69": {
+      "imageOnly": {
+        "page": 6,
+        "x": 24,
+        "y": 62,
+        "w": 271,
+        "h": 266
+      },
+      "reviewedSha256": "8fac8deedac03788a33af9adbd8077dcf9a511371cad1159bf77222b09ec7828"
+    },
+    "70": {
+      "reviewedSha256": "87e99691d8f01c1601b6c129ada96fafc2224899ad958aef549d293a320d64a0"
+    },
+    "71": {
+      "reviewedSha256": "743d974e130ced99767890218654c580a2e9b12fc3ac64374b757f5ac7ee7f5e"
+    },
+    "72": {
+      "reviewedSha256": "cfb84ae6d8c64613885af6705b0e1aeac758d5b1645ba813acfbcd4f9e7dd0c3"
+    },
+    "73": {
+      "reviewedSha256": "9fda8fcfdbfdad3d0db7ff31b45fc9c970578f4008feb001d0ad857fb09eedbb"
+    },
+    "74": {
+      "reviewedSha256": "268c17b3bbec60d9ed1de7b5bca5ff33d770a38b083f6b273102d684fc28c18b"
+    },
+    "75": {
+      "reviewedSha256": "894231449230301ba43e64a93e079239dee345268bcec992ba41fb6222758af7"
+    },
+    "76": {
+      "reviewedSha256": "169f91689676fa10d826d73f3a192c1241775409cc46daef983c84d777329138"
+    },
+    "77": {
+      "reviewedSha256": "300a1e1280efb6022a988ee7ffd9bf7cf5c1ca03e70df26fbc42822101c700be"
+    },
+    "78": {
+      "reviewedSha256": "f34e7981f54e461ce1dd321ba0335c5165e262a764cdcdd7841200002a2d00a2"
+    },
+    "79": {
+      "reviewedSha256": "4a991bfa11487b3db914f9a09185c6e67fd5ea5da33cd7b29242640e92111066"
+    },
+    "80": {
+      "reviewedSha256": "dd06f2aa48d124e6a53b1c85c4e463ef1565550875cc5fa5b8444646bf8059c2"
+    }
+  },
+  "itensRomanos": true
+}
