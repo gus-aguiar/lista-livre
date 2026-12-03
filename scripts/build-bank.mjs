@@ -36,6 +36,7 @@ export const RESTRICTED = new Set([
   "cebraspe-tce-rs",
   "cesgranrio-bb",
   "cesgranrio-caixa",
+  "cesgranrio-transpetro",
   "cebraspe-pf",
   "cebraspe-petrobras",
   "cebraspe-trt10",

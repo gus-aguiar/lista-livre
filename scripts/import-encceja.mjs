@@ -651,9 +651,11 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
   // tokens, ordem de leitura do caderno).
   // Hífen real no fim da linha: junta depois de tirar as linhas de figura, para
   // os hashes de dropLineHashes continuarem valendo.
-  const joined = joinHyphenated(lines.join("\n"), config.hifenizacao).split(
-    "\n",
-  );
+  const joined = joinHyphenated(
+    lines.join("\n"),
+    config.hifenizacao,
+    config.hifenReal,
+  ).split("\n");
   const paired = pairBareLetters(joined, config.letters);
   let split;
   try {
@@ -1093,7 +1095,10 @@ export function withParagraphBreaks(text, lines) {
 // ("Começa-" / "-se"). Então hífen no fim seguido de linha com "-" é real (fica
 // um só); sem o "-" na seguinte é quebra silábica e sai. Linha em branco
 // inserida entre as duas (falso parágrafo) também sai.
-export function joinHyphenated(text, mode) {
+// hifenReal (config): palavras cujo hífen o caderno não repetiu na linha
+// seguinte (texto em inglês da Transpetro: "real-" / "time"); nelas o hífen
+// fica. Conferidas contra o PDF, uma a uma.
+export function joinHyphenated(text, mode, hifenReal = []) {
   const lines = text.split("\n");
   // "repete-hifen-url" (UEL): igual, mas hífen no fim de um endereço é do
   // endereço (na Cesgranrio a URL também leva quebra silábica sem hífen).
@@ -1118,7 +1123,21 @@ export function joinHyphenated(text, mode) {
       const [first, ...rest] = (
         next.startsWith("-") ? next.slice(1) : next
       ).split(/\s+/);
-      lines[i] = lines[i].trimEnd().slice(0, real ? undefined : -1) + first;
+      // Compara por sufixo/prefixo: no modo -raw a linha justificada pode
+      // vir sem espaços ("…willmeannearreal-").
+      const keep =
+        real ||
+        hifenReal.some((w) =>
+          [...w.matchAll(/-/g)].some(
+            ({ index }) =>
+              lastToken.endsWith(w.slice(0, index + 1)) &&
+              new RegExp(
+                `^${w.slice(index + 1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`,
+                "u",
+              ).test(first),
+          ),
+        );
+      lines[i] = lines[i].trimEnd().slice(0, keep ? undefined : -1) + first;
       lines[j] = rest.join(" ");
       // Linha consumida inteira sai (não vira parágrafo falso), e a linha
       // juntada é conferida de novo: pode terminar em hífen outra vez.
@@ -1393,6 +1412,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           "",
         ),
         config.hifenizacao,
+        config.hifenReal,
       );
       // limparPagina (UEM): o que a transcrição não leva e o modo -raw intercala
       // no texto (rodapé, número de linha da margem colado no início da
