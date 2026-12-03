@@ -54,20 +54,20 @@ Ordem: inscritos × (formato pronto) × (fonte limpa).
 
 Fonte: a API pública `apis.cebraspe.org.br/cebraspe/eventos/<SIGLA>` lista cada caderno e cada `GAB_DEFINITIVO`. Os PDFs ficam em `cdn.cebraspe.org.br/concursos/<SIGLA>/arquivos/`. Não há robots nem login, e o catálogo `eventos/tipo/concursos/` tem 500 eventos desde 2014.
 
-| #   | Prova (sigla)                                                                                                                          | Inscritos |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 16  | INSS Técnico 2022 (`INSS_22`)                                                                                                          | 1,02 mi   |
-| 17  | CPNU Justiça Eleitoral 2024 (`CPNUJE_24`, 26 cadernos)                                                                                 | 637 mil   |
-| 18  | PF 2021 (`PF_21`)                                                                                                                      | 321 mil   |
-| 19  | PRF 2021 (`PRF_21`)                                                                                                                    | 303 mil   |
-| 20  | PF administrativo 2025 (`PF_25_ADM`)                                                                                                   | 294 mil   |
-| 21  | PF 2025 (`PF_25`)                                                                                                                      | 219 mil   |
-| 22  | STJ 2024, TRT-10 2024 (cargo 14 feito), TCU 2025                                                                                       | —         |
-| 23  | Petrobras 2023 (`PETROBRAS_23_NTJ`: CB e Ênfase 8; `PETROBRAS_23_NM`: CB e Ênfase 7 feitos), Petrobras 2021, Dataprev 2023, IBAMA 2021 | —         |
-| 24  | Professores: SEE-PE 2022 (CG e Língua Portuguesa feitos), SEDUC-PI 2025 (CG e Português feitos), Recife 2023                           | —         |
-| 25  | Polícias: PC-PB 2021 (Agente de Investigação feito), PM-AL 2021 (Soldado feito), PC-AL 2021 (Agente feito)                             | —         |
-| 26  | UnB vestibular e PAS (`VESTUNB_25/26`, `pas`)                                                                                          | —         |
-| 27  | Restante do catálogo Cebraspe, do mais recente para o mais antigo                                                                      | —         |
+| #   | Prova (sigla)                                                                                                                                                                                                                | Inscritos |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 16  | INSS Técnico 2022 (`INSS_22`)                                                                                                                                                                                                | 1,02 mi   |
+| 17  | CPNU Justiça Eleitoral 2024 (`CPNUJE_24`, 26 cadernos)                                                                                                                                                                       | 637 mil   |
+| 18  | PF 2021 (`PF_21`)                                                                                                                                                                                                            | 321 mil   |
+| 19  | PRF 2021 (`PRF_21`)                                                                                                                                                                                                          | 303 mil   |
+| 20  | PF administrativo 2025 (`PF_25_ADM`)                                                                                                                                                                                         | 294 mil   |
+| 21  | PF 2025 (`PF_25`)                                                                                                                                                                                                            | 219 mil   |
+| 22  | STJ 2024, TRT-10 2024 (cargo 14 feito), TCU 2025                                                                                                                                                                             | —         |
+| 23  | Petrobras 2023 (`PETROBRAS_23_NTJ`: CB e Ênfase 8; `PETROBRAS_23_NM`: CB e Ênfase 7 feitos), Petrobras 2021, Dataprev 2023 (CG1, CG2 e Analista de TI: Desenvolvimento, Análise de Negócios, Sustentação feitos), IBAMA 2021 | —         |
+| 24  | Professores: SEE-PE 2022 (CG e Língua Portuguesa feitos), SEDUC-PI 2025 (CG e Português feitos), Recife 2023                                                                                                                 | —         |
+| 25  | Polícias: PC-PB 2021 (Agente de Investigação feito), PM-AL 2021 (Soldado feito), PC-AL 2021 (Agente feito)                                                                                                                   | —         |
+| 26  | UnB vestibular e PAS (`VESTUNB_25/26`, `pas`)                                                                                                                                                                                | —         |
+| 27  | Restante do catálogo Cebraspe, do mais recente para o mais antigo                                                                                                                                                            | —         |
 
 ### Onda 3: somatória (depende do tipo somatória)
 

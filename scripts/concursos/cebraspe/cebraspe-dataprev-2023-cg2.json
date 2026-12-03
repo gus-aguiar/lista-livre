@@ -1,0 +1,123 @@
+{
+  "idPrefix": "cebraspe-dataprev-2023-cg2",
+  "edicao": 2023,
+  "cargo": "Conhecimentos Gerais – cargos de nível médio",
+  "exame": {
+    "nome": "Dataprev",
+    "source": "cebraspe-dataprev",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Empresa de Tecnologia e Informações da Previdência (Dataprev)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos de nível médio)",
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/893_DATAPREV_CG2_01.PDF",
+    "sha256": "8b8ae8b31c196f37ffbaa3dcbd3b0dce1193bd90b2aaaca097b0c95673b7648c"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/GAB_DEFINITIVO_893_DATAPREV_CG2_01.PDF",
+    "sha256": "b5bd08cddbb83eac499a2cf171154201c7a7a676b7dd2242eab4d8b3fc2fb287"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^893CG201452691",
+    "CEBRASPE – DATAPREV – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^LÍNGUA PORTUGUESA$",
+    "^LÍNGUA INGLESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^ATUALIDADES$",
+    "^LEGISLAÇÃO ACERCA DE SEGURANÇA DE$",
+    "^INFORMAÇÕES E PROTEÇÃO DE DADOS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": ["^A transição energética é uma mudança de paradigma que$"],
+  "questions": {
+    "31": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 208,
+            "w": 272,
+            "h": 110
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 318,
+            "w": 272,
+            "h": 23
+          }
+        ],
+        "reviewedSha256": "033faa251ad2b7fd826d8e70a5f37434b53800f48faf4f3d1806d1fd5983ae09"
+      }
+    },
+    "32": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 208,
+            "w": 272,
+            "h": 110
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 341,
+            "w": 272,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "99a1513c4da9b029c0872a33455a689423072637ffbcdcd09452f949acfa6de4"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 234
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 31,
+      "ate": 35,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 36,
+      "ate": 40,
+      "discipline": "conhecimentos-gerais"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "legislacao-de-protecao-de-dados"
+    }
+  ]
+}

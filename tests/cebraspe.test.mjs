@@ -4,6 +4,8 @@ import {
   parseGabaritoCE,
   splitItems,
   buildItems,
+  labeledTexts,
+  withCitedText,
 } from "../scripts/import-cebraspe.mjs";
 
 test("gabarito C/E: X é anulado e 0 é célula vazia", () => {
@@ -143,4 +145,30 @@ test("número no meio de texto rotulado, antes do comando, não abre item", () =
   const blocks = splitItems([{ page: 1, text }], { first: 1, last: 1 });
   assert.equal(blocks.filter((b) => b.kind === "item").length, 1);
   assert.equal(blocks.at(-1).lines[0], "Item um.");
+});
+
+test("texto rotulado em inglês (Text CG2A2) é citado sem o comando dos itens anteriores", () => {
+  const texts = labeledTexts([
+    {
+      kind: "context",
+      lines: [
+        "Text CG2A2",
+        "Once upon a time.",
+        "Judge the following items according to the ideas presented in",
+        "text CG2A2.",
+      ],
+    },
+  ]);
+  assert.deepEqual(texts, { CG2A2: ["Text CG2A2", "Once upon a time."] });
+  assert.deepEqual(
+    withCitedText(
+      ["Concerning grammar in text CG2A2, judge the items."],
+      texts,
+    ),
+    [
+      "Text CG2A2",
+      "Once upon a time.",
+      "Concerning grammar in text CG2A2, judge the items.",
+    ],
+  );
 });

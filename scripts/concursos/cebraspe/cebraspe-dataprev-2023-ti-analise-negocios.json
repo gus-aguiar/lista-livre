@@ -1,0 +1,54 @@
+{
+  "idPrefix": "cebraspe-dataprev-2023-ti-analise-negocios",
+  "edicao": 2023,
+  "cargo": "Analista de Tecnologia da Informação – Perfil: Análise de Negócios (cargo 3)",
+  "exame": {
+    "nome": "Dataprev",
+    "source": "cebraspe-dataprev",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Empresa de Tecnologia e Informações da Previdência (Dataprev)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 3: Analista de TI, Perfil Análise de Negócios",
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/893_DATAPREV_003_01.PDF",
+    "sha256": "ece537f004e5ea748700b5db4926475c5429f61016301fea293d5a76b7ba37e8"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/GAB_DEFINITIVO_893_DATAPREV_003_01.PDF",
+    "sha256": "4b43ada3ea1bad55bed14cbfb17719c2e1944e85da46feced03d7faacaccafbd"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^89300301302004",
+    "CEBRASPE – DATAPREV – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "tecnologia-da-informacao",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "tecnologia-da-informacao"
+    }
+  ]
+}

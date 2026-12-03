@@ -1,0 +1,51 @@
+{
+  "idPrefix": "cebraspe-dataprev-2023-cg1",
+  "edicao": 2023,
+  "cargo": "Conhecimentos Gerais – cargos de nível superior",
+  "exame": {
+    "nome": "Dataprev",
+    "source": "cebraspe-dataprev",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Empresa de Tecnologia e Informações da Previdência (Dataprev)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos de nível superior)",
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/893_DATAPREV_CG1_01.PDF",
+    "sha256": "7e2d38d530b8b6990a62ce5fb3d0e11ce4ef3926b01fdfacdc3639f780e75897"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DATAPREV_23/arquivos/GAB_DEFINITIVO_893_DATAPREV_CG1_01.PDF",
+    "sha256": "c0ef267b0adc18c20bc7f7ec28be4fdaf991e5a6e6fd677a273d101cef42699d"
+  },
+  "page": { "w": 595, "h": 842, "top": 40, "bottom": 30, "split": 297 },
+  "pages": [1, 2, 3, 4],
+  "items": { "first": 1, "last": 50 },
+  "dropLines": [
+    "^893CG101198586",
+    "CEBRASPE – DATAPREV – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^LÍNGUA PORTUGUESA$",
+    "^LÍNGUA INGLESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^ATUALIDADES$",
+    "^LEGISLAÇÃO ACERCA DE SEGURANÇA DE$",
+    "^INFORMAÇÕES E PROTEÇÃO DE DADOS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^A expectativa de vida da população brasileira ao nascer$"
+  ],
+  "questions": {},
+  "pageTop": { "1": 233 },
+  "faixas": [
+    { "de": 1, "ate": 20, "discipline": "lingua-portuguesa" },
+    { "de": 21, "ate": 30, "discipline": "lingua-estrangeira" },
+    { "de": 31, "ate": 35, "discipline": "raciocinio-logico" },
+    { "de": 36, "ate": 40, "discipline": "conhecimentos-gerais" },
+    { "de": 41, "ate": 50, "discipline": "legislacao-de-protecao-de-dados" }
+  ]
+}
