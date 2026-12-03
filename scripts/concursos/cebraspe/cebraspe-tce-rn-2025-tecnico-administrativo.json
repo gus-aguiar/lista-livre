@@ -1,0 +1,87 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-tecnico-administrativo",
+  "edicao": 2025,
+  "cargo": "Técnico Administrativo (cargo 14)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 14: Técnico Administrativo",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/F54A0419EB01FBE9DDCF0D2EA8BBF7D53FBCCB54E8E1D07527F43E8358319F2B.pdf",
+    "sha256": "de4fe6df3e0795239313ad0e92cc97c9c700b5c7d3fff02b0b067b5f17dbc559"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/150E3571CEBF5D8FEA989A9FEBE539A3BE39D6005DAFCC46C963C36296DD14FE.pdf",
+    "sha256": "a67f99afd02e64f06f34a93f837b893250b4141a5b9020e50f64ee1bd581f420"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": [
+    "^João, servidor público da administração direta",
+    "^Em junho de 2025, o tribunal de contas",
+    "^Em 2026, um órgão da administração pública"
+  ],
+  "pageTop": {
+    "1": 62
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 52,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 53,
+      "ate": 56,
+      "discipline": "administracao"
+    },
+    {
+      "de": 57,
+      "ate": 60,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 61,
+      "ate": 80,
+      "discipline": "administracao"
+    },
+    {
+      "de": 81,
+      "ate": 90,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 91,
+      "ate": 110,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 111,
+      "ate": 120,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    }
+  ],
+  "questions": {}
+}

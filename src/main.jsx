@@ -89,6 +89,7 @@ const sourceNames = {
   "cebraspe-petrobras": "Petrobras (Cebraspe)",
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-tcu": "TCU (Cebraspe)",
+  "cebraspe-tce-rn": "TCE-RN (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
@@ -197,6 +198,7 @@ const names = {
   geografia: "Geografia",
   literatura: "Literatura",
   "realidade-de-sergipe": "Realidade de Sergipe",
+  "realidade-do-rn": "Realidade do RN",
   "indicadores-educacionais": "Indicadores educacionais",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
