@@ -89,6 +89,7 @@ const sourceNames = {
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
+  "cebraspe-seed-se": "SEED-SE (Cebraspe)",
   "cebraspe-pc-pb": "PC-PB (Cebraspe)",
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
@@ -185,6 +186,8 @@ const names = {
   historia: "História",
   geografia: "Geografia",
   literatura: "Literatura",
+  "realidade-de-sergipe": "Realidade de Sergipe",
+  "indicadores-educacionais": "Indicadores educacionais",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
 // Certo/errado (Cebraspe) numera itens, não questões.

@@ -1,0 +1,182 @@
+{
+  "idPrefix": "cebraspe-seed-se-2025-basicos",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Professor de Educação Básica (todos os cargos)",
+  "exame": {
+    "nome": "SEED-SE",
+    "source": "cebraspe-seed-se",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação de Sergipe (SEED-SE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Básicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/47838AF2978470E6A30B1B91CEFF7E58A51246F18B337F0A08721E6A808A45D5.pdf",
+    "sha256": "f96fdbce4ff5a4e3f76f936fb7a6965f76effa1363727638fa465ffc090eb918"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/343EF1F6EE7282049E2D7887790FC9DC98C3813EAAA624D9F05EC22D64DBFBDD.pdf",
+    "sha256": "7d66e87756be1f50eb8d563415eb8b16c69277bc83e5d28d5438cdbd8e20fd81",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEEDSE\\S+>$",
+    "^CEBRASPE – SEED/SE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS? OBJETIVAS?$",
+    "^CONHECIMENTOS DO ESTADO DO SERGIPE$",
+    "^¦$",
+    "^LÍNGUA PORTUGUESA$",
+    "^RACIOCÍNIO LÓGICO E MATEMÁTICO$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 130,
+        "h": 680
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 130,
+        "h": 680
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "4d42d6ec0b97a4588343eb8d648bf63468a8b327c3de12c363af694f44a7ae4c"
+    },
+    "2": {
+      "reviewedSha256": "1ab80ba089225f3e8e5c6b4e98b17c00629c00c27a6ac378f9b25ae6f6b1d2be"
+    },
+    "3": {
+      "reviewedSha256": "ddd1ed4c6e4803c7ac00a5fea454368c98c8fe8c64b39236339a9b441dc9cb98"
+    },
+    "4": {
+      "reviewedSha256": "6c6c3905edc141936fe107dc9352591f3230f6317deb4a722a81cf697c5b3d7a"
+    },
+    "5": {
+      "reviewedSha256": "3f6898ccef166f8b2bd88c38936cfe97d843f2073eb1e864f891070a6cba3f24"
+    },
+    "6": {
+      "reviewedSha256": "72248d2f87b068da0877448572ffb89246295d9b28861169b784fbfb44cfc496"
+    },
+    "7": {
+      "reviewedSha256": "1587b8457af6c926688d26a50ba96eea7243717f7e99196b9f66a2358e280aad"
+    },
+    "8": {
+      "reviewedSha256": "a0081d6a6f3e1aca9d951837bcb09aeb3679a536223cdd469d4e0a85a632861b"
+    },
+    "9": {
+      "reviewedSha256": "c94c56cd195458c6ed6f1958a01b1e397397511b6a28583dd8f64b27697cfb60"
+    },
+    "10": {
+      "reviewedSha256": "7b3a866fbd201c47e7e9b61786ef9508efec51299ca961e9076f2712bf75c35d"
+    },
+    "11": {
+      "imageOnly": {
+        "page": 2,
+        "x": 24,
+        "y": 654,
+        "w": 271,
+        "h": 150
+      },
+      "reviewedSha256": "a5b55c79ab4f30306c67c29c667cb9e56fe452601dc5140b8a62be8e3e828f79"
+    },
+    "12": {
+      "reviewedSha256": "97102ed255d6608ec8ef7fce9908cc5003bcb217a60e591041e62fe44091c7b3"
+    },
+    "13": {
+      "imageOnly": {
+        "page": 2,
+        "x": 299,
+        "y": 188,
+        "w": 274,
+        "h": 162
+      },
+      "reviewedSha256": "c24b83d0ca3536a9a813b8047e985c3643473e63762c6ad3bf790151f966c368"
+    },
+    "14": {
+      "imageOnly": {
+        "page": 3,
+        "x": 24,
+        "y": 65,
+        "w": 271,
+        "h": 479
+      },
+      "reviewedSha256": "5dc87370af0b1e7006c4abb5e77b2eec411876547dfcbe6f03cb2805be418f78"
+    },
+    "15": {
+      "reviewedSha256": "af72763149fadd5b0f5f067aa48e1b9eb79dd92e8ea7f3a0af389e171e05bc28"
+    },
+    "16": {
+      "reviewedSha256": "01a8b46ecc88e40177f8fbfd8eb0f21bb6d9b7858b1abaaf9629b8425acfa2d5"
+    },
+    "17": {
+      "reviewedSha256": "89c50d7882fcc7f24e461a99eefa7c3acdd2d26e96fa7b7cad528c4fe390a85d"
+    },
+    "18": {
+      "reviewedSha256": "5c1e93bb64ab787494705789fe9261fad5729f6332d7a12f9e08b35366c4549b"
+    },
+    "19": {
+      "imageOnly": {
+        "page": 4,
+        "x": 299,
+        "y": 65,
+        "w": 274,
+        "h": 388
+      },
+      "reviewedSha256": "10a08f07088ee9dcda609d9c835d0949a3df50afa62e20e61e9558f8ded6454d"
+    },
+    "20": {
+      "reviewedSha256": "5d69f22fe6e9e3d0a9cb0f9b6e590b7d2dd7897ac3dbcf036c314875784e11d8"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 8,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 9,
+      "ate": 16,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 17,
+      "ate": 20,
+      "discipline": "realidade-de-sergipe"
+    }
+  ],
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 8
+    }
+  ]
+}

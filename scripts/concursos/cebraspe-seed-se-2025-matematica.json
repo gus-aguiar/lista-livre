@@ -1,0 +1,199 @@
+{
+  "idPrefix": "cebraspe-seed-se-2025-matematica",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Professor de Educação Básica – Matemática (cargo 13)",
+  "exame": {
+    "nome": "SEED-SE",
+    "source": "cebraspe-seed-se",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação de Sergipe (SEED-SE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "matematica",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 13: Matemática",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/DDCCB2D6C93E02A802A690A7C98E518E08986ADFB0B2C3AD114DF022300F6BF4.pdf",
+    "sha256": "eff2c5b154f0f2f68540dfb8895240524802a6b11332766187c7700c218cd063"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/733946B0E293525196DB5CDBCBF3A2A3D5715D0464792F4634410E3838FA6FBC.pdf",
+    "sha256": "b3a0645a639806179bdc6bfcd104fb36b0048d696469c58dff3a2c93fdc39547",
+    "formato": "grade"
+  },
+  "expectedNumbers": [41, 60],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEEDSE\\S+>$",
+    "^CEBRASPE – SEED/SE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS? OBJETIVAS?$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 62,
+        "h": 748
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 62,
+        "h": 748
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "41": {
+      "reviewedSha256": "89daf86fd3732beede88d8e176eb6082e0a95ae1f4da9ed12c23e3890f56145e"
+    },
+    "42": {
+      "imageOnly": {
+        "page": 1,
+        "x": 24,
+        "y": 266,
+        "w": 271,
+        "h": 210
+      },
+      "reviewedSha256": "b2e1cc962c282db2073e223da502336a31e17d0716fadb331a979626420202cf"
+    },
+    "43": {
+      "imageOnly": {
+        "page": 1,
+        "x": 24,
+        "y": 494,
+        "w": 271,
+        "h": 103
+      },
+      "reviewedSha256": "319d432bb89d2334030bf7f55b3d0a0510888a4fa06c2d85306a934ca898a64a"
+    },
+    "44": {
+      "imageOnly": {
+        "page": 1,
+        "x": 24,
+        "y": 614,
+        "w": 271,
+        "h": 190
+      },
+      "reviewedSha256": "165f685ae808c1237a62e62a9d41cac2d41080510b1dd18089beea347c1f83d3"
+    },
+    "45": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 92,
+        "w": 274,
+        "h": 95
+      },
+      "reviewedSha256": "0077acfa2d0e1e62d23bcee06701115f2331da23b0585b19fbc6b649ba24ad68"
+    },
+    "46": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 204,
+        "w": 274,
+        "h": 258
+      },
+      "reviewedSha256": "d210f0830fa441731f4763fe88d80b0539f344930ab76d2cd042dce5d28ffb9f"
+    },
+    "47": {
+      "reviewedSha256": "d0e3c02be19c43892513024a6ca62e3a72c837af438289b1835b89330fa3d975"
+    },
+    "48": {
+      "reviewedSha256": "7baffe97cb202c98c237f6d00e7220d4c3305a40afbff7c9bff555f73489f49a"
+    },
+    "49": {
+      "reviewedSha256": "9993ffe73f6560e84bb17e67ebe6833856fa24d88f6dfb0899c0548f3ddf79c6"
+    },
+    "50": {
+      "imageOnly": {
+        "page": 2,
+        "x": 24,
+        "y": 257,
+        "w": 271,
+        "h": 216
+      },
+      "reviewedSha256": "d70379c215d9e0bdc8f38dbf081356225dd7f059f64f7f012ce51d659f83f7f0"
+    },
+    "51": {
+      "imageOnly": {
+        "page": 2,
+        "x": 24,
+        "y": 491,
+        "w": 271,
+        "h": 313
+      },
+      "reviewedSha256": "5e4b8c02d731e8314bde810153f5ed0b6615a1884124ba22256b056e7878425a"
+    },
+    "52": {
+      "imageOnly": {
+        "page": 2,
+        "x": 299,
+        "y": 64,
+        "w": 274,
+        "h": 345
+      },
+      "reviewedSha256": "912e80418caa30dcc7c7f3d598f2c8959e6f448101532155f4cdf88216c8e5a4"
+    },
+    "53": {
+      "reviewedSha256": "076141c7564f461e48c3db18fed0653bd801a05a0964c293e3ca7bce14571401"
+    },
+    "54": {
+      "reviewedSha256": "e0a36352da298adfa67458008585b9e0ca3551cc6b4a3535dfcb6939c60b7704"
+    },
+    "55": {
+      "reviewedSha256": "dba74795e989d3189a1f3b29fed6614fce6f40259dddb12176b9963fbe6b9381"
+    },
+    "56": {
+      "imageOnly": {
+        "page": 3,
+        "x": 24,
+        "y": 64,
+        "w": 271,
+        "h": 212
+      },
+      "reviewedSha256": "f7a96464feaec574b63fa3ec2c85e99a9e4fae3975d239e5d52572a74321ba41"
+    },
+    "57": {
+      "reviewedSha256": "899fb0ae0f6b83a8a12d2def9bb7baf9464fb449133344c642e8fb65e611bc95"
+    },
+    "58": {
+      "reviewedSha256": "ec32ecd1da11f501c602d843b16b833cf22e1f47a4ab13dd8a2ef152f86235d0"
+    },
+    "59": {
+      "creditLines": ["ae1ceee28ae189df"],
+      "reviewedSha256": "cc3167692c19d1af910b693303a288d5fa21253bdf4e5bcf658e54282879742c"
+    },
+    "60": {
+      "imageOnly": {
+        "page": 4,
+        "x": 24,
+        "y": 63,
+        "w": 548,
+        "h": 238
+      },
+      "reviewedSha256": "5544fab93a94adcddcce63e6b9ea0f1cc75b24f2dc7ab0fa64e2fece9b233fa2"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": []
+}
