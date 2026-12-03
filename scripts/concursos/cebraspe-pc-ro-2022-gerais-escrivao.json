@@ -1,0 +1,283 @@
+{
+  "idPrefix": "cebraspe-pc-ro-2022-gerais-escrivao",
+  "edicao": 2022,
+  "nivel": "superior",
+  "cargo": "Escrivão de Polícia Civil (cargo 4)",
+  "exame": {
+    "nome": "PC-RO",
+    "source": "cebraspe-pc-ro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Rondônia (PC-RO)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo 4: Escrivão de Polícia Civil",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/733_PCROAGENTE_CG2_01.PDF",
+    "sha256": "c5a115bb7f362d5641bdc9c5e14d2aa3449e2e3c88e71a7f3164a387835adb1a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_CG2_01.PDF",
+    "sha256": "70e46f464140f2fe9953fa99f61d1e3b345f2d6a53555f81c1b7e94ce83c7526",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 30],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – PC/RO – Edital: 2022$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^CONHECIMENTOS GERAIS$",
+    "^CONHECIMENTOS ESPECÍFICOS$",
+    "^PROVAS OBJETIVAS$",
+    "^HISTÓRIA E GEOGRAFIA DE RONDÔNIA$",
+    "^LÍNGUA PORTUGUESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE INFORMÁTICA$",
+    "^NOÇÕES DE DIREITO PENAL$",
+    "^E PROCESSUAL PENAL$",
+    "^NOÇÕES DE ADMINISTRAÇÃO$",
+    "^NOÇÕES DE CONTABILIDADE$",
+    "^NOÇÕES DE DIREITO ADMINISTRATIVO$",
+    "^NOÇÕES DE DIREITO CONSTITUCIONAL$",
+    "^NOÇÕES DE ESTATÍSTICA$",
+    "^NOÇÕES DE MEDICINA LEGAL$",
+    "^NOÇÕES DE BIOLOGIA$",
+    "^NOÇÕES DE FÍSICA$",
+    "^NOÇÕES DE QUÍMICA$",
+    "^CRIMINOLOGIA$",
+    "^DIREITO ADMINISTRATIVO$",
+    "^DIREITO AMBIENTAL$",
+    "^DIREITO CIVIL$",
+    "^DIREITO CONSTITUCIONAL$",
+    "^DIREITO FINANCEIRO E TRIBUTÁRIO$",
+    "^DIREITO PENAL$",
+    "^DIREITO PROCESSUAL PENAL$",
+    "^LEGISLAÇÃO PENAL$",
+    "^E PROCESSUAL PENAL EXTRAVAGANTE$",
+    "^NOÇÕES ?DE ?DIREITO ?PENAL ?E ?PROCESSUAL ?PENAL$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 175,
+        "h": 635
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 175,
+        "h": 635
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "itensRomanos": true,
+  "questions": {
+    "1": {
+      "reviewedSha256": "f61dd3c7368f1240ff79850157bef35b21673f1538d1d8bd1f63f68d3a626c39"
+    },
+    "2": {
+      "reviewedSha256": "387be7f5f5931754e5792457e05eb1453a5e32531092b46353c6b7ec0b4adf02"
+    },
+    "3": {
+      "imageOnly": {
+        "page": 1,
+        "x": 299,
+        "y": 186,
+        "w": 274,
+        "h": 90
+      },
+      "reviewedSha256": "d4e4ec0718a4b87c08c39a88724e3b72c54406667e89724e5b447db4bd04514f"
+    },
+    "4": {
+      "reviewedSha256": "80e0c282e42b475ec58b62f93d4e28e005c29068705c44a823750ff595378c51"
+    },
+    "5": {
+      "reviewedSha256": "ad1429ab11fd9db1100dadddbb12902cc595b11dce612153ad84e292ecf1d011"
+    },
+    "6": {
+      "reviewedSha256": "fd3246536598bf42cd644956e89b059987efc758cc53cc24e9018172494d8c98"
+    },
+    "7": {
+      "reviewedSha256": "79a32cbc73e6221bcd17332d4875f95797f95b11978ba73fb58d48d01f1fe4b0"
+    },
+    "8": {
+      "reviewedSha256": "a11f59991c28baaddfba348e53a99b90a980ed24c21f936e29fafb9c078f7cbc"
+    },
+    "9": {
+      "reviewedSha256": "22fc0a2f60125f1fc4e5b64e87217e1a7888b564ea539dd72811739aa03954a1"
+    },
+    "10": {
+      "reviewedSha256": "e1d96788b89b1e7f3656f6f097a1b5546b68c5b87f8b0e3dba5023161518605e"
+    },
+    "11": {
+      "reviewedSha256": "cc7a4245a8171b2a0e5cb57351e04964520903e6aff44f5dd46298ad4f1a7df9"
+    },
+    "12": {
+      "reviewedSha256": "b20ab6c59f0a3361da0f238fa2ac08d37dabd9e3688f4736b0063f54c63af3b1"
+    },
+    "13": {
+      "reviewedSha256": "5ce439717a4971b787974ede1290375196e3e686e8185de07ee1835677b43ef5"
+    },
+    "14": {
+      "reviewedSha256": "97c919b212d83ea1b7f64dc6881bec3724bca33d84c10eaddaeb8e9e8b596631"
+    },
+    "15": {
+      "reviewedSha256": "a5ae0a960c4498ab6030a8e73e461637dbca33da2336165472cb0166fedb66e8"
+    },
+    "16": {
+      "reviewedSha256": "fa55c56fcc84e353a57c6f87ec3384c3ecc73efe86e9dc610b458986128e0968"
+    },
+    "17": {
+      "reviewedSha256": "2ee1324e53ee109e52bc14dbac826b3da0715af24a267bdf8c0abcc38a9a23e0",
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 83
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 147,
+          "w": 271,
+          "h": 103
+        }
+      ]
+    },
+    "18": {
+      "reviewedSha256": "204d4a0ae7ab84316c30593f3e4584a06600134c9410c4c1ace6d312f1d8833f",
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 83
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 265,
+          "w": 271,
+          "h": 184
+        }
+      ]
+    },
+    "19": {
+      "reviewedSha256": "553768a9201ab98c258d26cbe4ff0e253d64cc5e2b5dbcccaf0b4a82920fd2e6",
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 83
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 464,
+          "w": 271,
+          "h": 198
+        }
+      ]
+    },
+    "20": {
+      "reviewedSha256": "bb41ff2bc6567778f291f42dc8bed51ed3db374699f2b5a7ced269def6248bd1",
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 24,
+          "y": 45,
+          "w": 271,
+          "h": 83
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 677,
+          "w": 271,
+          "h": 131
+        }
+      ]
+    },
+    "21": {
+      "reviewedSha256": "6d517d4480079187396b78b5b0d54b9dcc96b5be688ee40ae2667aec01b8de83"
+    },
+    "22": {
+      "reviewedSha256": "78bbcef5e4415a7438fab9ebf69f33158b583aa3ec2129e406bbe3a5cfed443f"
+    },
+    "23": {
+      "reviewedSha256": "3cb4ce487dd9e922cefd93eeb30d0f9fea271fefb89836778b838a275ae4c071"
+    },
+    "24": {
+      "reviewedSha256": "fa34887d6538a03a4d5b9a6a6fb21021ac68f6755df011772ce15c4739b57175"
+    },
+    "25": {
+      "reviewedSha256": "e7f5b1a49aa7b491bfba92ef00d55da6e4509eec03af8db580ad08e75af88616"
+    },
+    "26": {
+      "reviewedSha256": "626be7f2ee043068f347c89c938874f7c178c1a2d4d478c2311fc1cd5c2a5484"
+    },
+    "27": {
+      "reviewedSha256": "83e7396cfe916aae01e5728c0be1c0f79d91cad582b3afa1a869999390da0f2e"
+    },
+    "28": {
+      "reviewedSha256": "b8bb61529f61c5d8a9512457eee53a2f65861576b793cf1eaa336889f816d418"
+    },
+    "29": {
+      "reviewedSha256": "fb4f95cbfe8ede5154597b678cb1d5b276a32a0e34852ed214d5665c57711e40"
+    },
+    "30": {
+      "reviewedSha256": "ea720b0fd4bb61221113fab479de94eefcb50167aaa66cc5d55f68d8a10ba0a0"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 14
+    },
+    {
+      "de": 17,
+      "ate": 20
+    }
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "realidade-de-rondonia"
+    }
+  ]
+}
