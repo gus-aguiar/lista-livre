@@ -1,0 +1,315 @@
+{
+  "idPrefix": "bndes-2024-economia",
+  "edicao": 2024,
+  "aplicacao": "13/10/2024",
+  "nivel": "superior",
+  "cargo": "Analista / Economia",
+  "discipline": "economia",
+  "exame": {
+    "nome": "BNDES 01/2024",
+    "source": "cesgranrio-bndes",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Banco Nacional de Desenvolvimento Econômico e Social (BNDES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 11 – Analista / Economia (Conhecimentos Específicos, questões 36 a 70)",
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/9240c091-9599-4257-8823-fe1faf5243bb.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "d269ce492326770bce04101c3450cfd0982aa1a33b92394349fcfd40cf9fef76"
+  },
+  "gabarito": {
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/6b451d7a-bf6a-4252-92a8-bef76c3d47db.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "96df518c44c57ccb18f631bdbf2d11a78a933c04557d1015d268cf690d89b89a",
+    "formato": "transcrito",
+    "nota": "Gabarito Final (após avaliação dos recursos), página 3, coluna Prova 11 – Analista / Economia, transcrita e conferida.",
+    "respostas": {
+      "36": "D",
+      "37": "E",
+      "38": "A",
+      "39": "A",
+      "40": "C",
+      "41": "B",
+      "42": "B",
+      "43": "D",
+      "44": "D",
+      "45": "C",
+      "46": "B",
+      "47": "E",
+      "48": "E",
+      "49": "D",
+      "50": "A",
+      "51": "A",
+      "52": "B",
+      "53": "A",
+      "54": "A",
+      "55": "D",
+      "56": "A",
+      "57": "E",
+      "58": "C",
+      "59": "E",
+      "60": "E",
+      "61": "B",
+      "62": "E",
+      "63": "A",
+      "64": "D",
+      "65": "B",
+      "66": "B",
+      "67": "E",
+      "68": "B",
+      "69": "D",
+      "70": "C"
+    },
+    "recursos": {
+      "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/171d2372-6f5e-4dc2-bcaa-f712111c9567.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+      "sha256": "5dbe77cda7685fe893f358cb827486ad6edc336b1fe999d302268a984b4e4183",
+      "conclusao": "Prova 11 – Economia não aparece na resposta aos recursos: nenhuma questão anulada nem gabarito alterado."
+    }
+  },
+  "expectedNumbers": [36, 70],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS ESPECÍFICOS)$",
+  "ignorar": [
+    "^BNDES$",
+    "^PROVA 11 - ANALISTA / ECONOMIA$",
+    "^MANHÃ$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "12": "duas-colunas",
+    "13": "largura-total",
+    "14": "duas-colunas",
+    "15": "largura-total",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total"
+  },
+  "faixas": [
+    {
+      "de": 36,
+      "ate": 70,
+      "discipline": "economia"
+    }
+  ],
+  "questions": {
+    "36": {
+      "reviewedSha256": "7ff39c3107213d4a44f71eca912f7122fce17910bf2e94cfb143ef6ea3c27b25"
+    },
+    "37": {
+      "reviewedSha256": "bb24d4a1f3f172711c5ccf2b2df11125b3f3cb280199a9b83f4e8bb19e75823d"
+    },
+    "38": {
+      "reviewedSha256": "93f69165a078ca38d3cf018416328c83115e760e2dc18f10d0c280a33b4696b0"
+    },
+    "39": {
+      "reviewedSha256": "39b220961211003c3a263d121faeafd6bf6925e797dc89394ffb010c9eeb76ac"
+    },
+    "40": {
+      "reviewedSha256": "755cb1ef754c133c95ba3857e52b05e4be539eb180c344fa7ddbd57d98cc7d66"
+    },
+    "41": {
+      "reviewedSha256": "e669c9ed7e9d6043f13e5a04353d5b8528451601714a834b8a61e68bc213a3c3"
+    },
+    "42": {
+      "reviewedSha256": "23fc3ce697f22b4391738b410ff639421bf9a74bea61d0ad0317164cd52f31d2"
+    },
+    "43": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 349,
+            "w": 547,
+            "h": 238
+          }
+        ]
+      },
+      "reviewedSha256": "cc8513b4e84d458165c5169f02f9ef3ef4e284e35f64a77f89979b06f2a511cf"
+    },
+    "44": {
+      "reviewedSha256": "d774d377631a53f5bfd024c7899a933dd5d73ba9beda543b6296bc9d67683d3a"
+    },
+    "45": {
+      "reviewedSha256": "45203c89e83bbc919372c288752de0e385d6fc7aaed1682131423d1bb2d8ac15"
+    },
+    "46": {
+      "reviewedSha256": "df03b9989cfc0a6de5bc0f1d933ed24b3d048652844af1d8447a8f588d1d60cf"
+    },
+    "47": {
+      "reviewedSha256": "fd6c26bf49953db3add46d012a9cfff335d09012b75ada65174b5d2d6be923ab"
+    },
+    "48": {
+      "reviewedSha256": "fb01f9c8855651c32b478a9c9f73799ad92f41d442846004de325b0219b7d6c3"
+    },
+    "49": {
+      "reviewedSha256": "7a8ee79b717e26eab6501a700aa1cb27150c96557fce270960f3e555e3a8c64c"
+    },
+    "50": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 70,
+            "w": 547,
+            "h": 192
+          }
+        ]
+      },
+      "reviewedSha256": "70ee9d46e8f00ab4a6682aac389ff47c61d5c1e6be4720497cd57263ad785cb4"
+    },
+    "51": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 267,
+            "w": 547,
+            "h": 301
+          }
+        ]
+      },
+      "reviewedSha256": "9ac3c25b511544e3879c10ee26774fc14afe8fc5703bac138e42bb624c70b273"
+    },
+    "52": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 575,
+            "w": 547,
+            "h": 191
+          }
+        ]
+      },
+      "reviewedSha256": "23e1fb283958f2a0ea5deb5a9e1669a30daeadfdd709e0fa76123cf642597d2c"
+    },
+    "53": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 535
+          }
+        ]
+      },
+      "reviewedSha256": "0add301fc8a6bc5923e33d43be95abaf77aba99b009ffc81cbfba69bf2d68784"
+    },
+    "54": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 696
+          }
+        ]
+      },
+      "reviewedSha256": "56b4735d2734531886987cb1b2fca3b9ab30bf2efe98830d47be1ada59e9c313"
+    },
+    "55": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 497
+          }
+        ]
+      },
+      "reviewedSha256": "13fafcf735d495e1a4a460caed9d267d6430dabf0b1214f671a6e10fbd486ec2"
+    },
+    "56": {
+      "reviewedSha256": "39193f96ad842326ca3be22c49b568943e81ab9564d6c16b5cca33eeb8c1123c"
+    },
+    "57": {
+      "reviewedSha256": "aa80d444f884c25c6505712c5222b02aa6b64e1a380d31bc6fbd7351a03d909b"
+    },
+    "58": {
+      "reviewedSha256": "6104663e969f99f22c4fa5662eedd151d9910c0e85492ac3f452442f395904a4"
+    },
+    "59": {
+      "reviewedSha256": "3c51a7de84b2a7339f5f07928937d74a1bf093da4eea81d7daebc342a8ac928c"
+    },
+    "60": {
+      "reviewedSha256": "b1dd567145156db54e3b4e67e817e1572defc952e7a6942051c8b5ce46168d56"
+    },
+    "61": {
+      "reviewedSha256": "226731bdac159d13b91a5baf92ba30fd40286d48dda7ecd0bcccca36ca047185"
+    },
+    "62": {
+      "reviewedSha256": "4919f7b59fdc75ab999e0391b963bcdfaa22c797469c9d716aad4efd0138451e"
+    },
+    "63": {
+      "reviewedSha256": "55928a6946e2b9cf132830f70347f10043c50ae8bcbfa4bd8748da5691e18915"
+    },
+    "64": {
+      "reviewedSha256": "10419f457a67b6d901a871fd7e34623f8c553936251e6dc2d92827ede2955fb7"
+    },
+    "65": {
+      "reviewedSha256": "81f2e59fc503c0a4b52e7f512718df33b54cb46c18725a063fa6bc455a73aa4b"
+    },
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 20,
+            "x": 24,
+            "y": 430,
+            "w": 547,
+            "h": 216
+          }
+        ]
+      },
+      "reviewedSha256": "482b2c6e09a4598028c2ecd3c1b23bc240e4535cc99952d6dacf80825d60d06f"
+    },
+    "67": {
+      "reviewedSha256": "2a41ca18ec2ae55eeb43c4e2a7b3cea81222201371b1a0f5dbed9695f5e64ae0"
+    },
+    "68": {
+      "reviewedSha256": "5711518c7fec7ae569ff00916947733a98b90a7cf06e3a8db6373d346e3806d9"
+    },
+    "69": {
+      "reviewedSha256": "a665be1f16f1ca846bb15ccf850cdc42564920365d60a3cda98e129f467f6599"
+    },
+    "70": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 22,
+            "x": 24,
+            "y": 358,
+            "w": 547,
+            "h": 407
+          }
+        ]
+      },
+      "reviewedSha256": "2f1db77f34fce38566a191d071875bc4ba95646668e29e3326d4f19aadee7ebb"
+    }
+  }
+}

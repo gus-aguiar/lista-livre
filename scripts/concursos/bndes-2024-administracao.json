@@ -1,0 +1,305 @@
+{
+  "idPrefix": "bndes-2024-administracao",
+  "edicao": 2024,
+  "aplicacao": "13/10/2024",
+  "nivel": "superior",
+  "cargo": "Analista / Administração",
+  "discipline": "administracao",
+  "exame": {
+    "nome": "BNDES 01/2024",
+    "source": "cesgranrio-bndes",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Banco Nacional de Desenvolvimento Econômico e Social (BNDES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 1 – Analista / Administração (Conhecimentos Específicos, questões 36 a 70)",
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/f19d2dd4-c981-4d8d-87d0-1958503bbb20.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "203cf5a7236e1af71ca76c3401f5790d9bf5739c252c4855262693bcffba1ae4"
+  },
+  "gabarito": {
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/6b451d7a-bf6a-4252-92a8-bef76c3d47db.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "96df518c44c57ccb18f631bdbf2d11a78a933c04557d1015d268cf690d89b89a",
+    "formato": "transcrito",
+    "nota": "Gabarito Final (após avaliação dos recursos), página 2, coluna Prova 1 – Analista / Administração, transcrita e conferida; já traz a 55 anulada e a 58 com (A).",
+    "respostas": {
+      "36": "B",
+      "37": "C",
+      "38": "C",
+      "39": "E",
+      "40": "D",
+      "41": "D",
+      "42": "A",
+      "43": "A",
+      "44": "D",
+      "45": "B",
+      "46": "C",
+      "47": "B",
+      "48": "A",
+      "49": "D",
+      "50": "D",
+      "51": "C",
+      "52": "D",
+      "53": "A",
+      "54": "D",
+      "55": null,
+      "56": "B",
+      "57": "E",
+      "58": "A",
+      "59": "C",
+      "60": "C",
+      "61": "E",
+      "62": "A",
+      "63": "D",
+      "64": "E",
+      "65": "A",
+      "66": "C",
+      "67": "D",
+      "68": "D",
+      "69": "D",
+      "70": "A"
+    },
+    "recursos": {
+      "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/171d2372-6f5e-4dc2-bcaa-f712111c9567.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+      "sha256": "5dbe77cda7685fe893f358cb827486ad6edc336b1fe999d302268a984b4e4183",
+      "conclusao": "Prova 1 – Administração: Questão 55 anulada; Questão 58, a resposta correta é (A)."
+    }
+  },
+  "expectedNumbers": [36, 70],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS ESPECÍFICOS)$",
+  "ignorar": [
+    "^BNDES$",
+    "^PROVA 1 - ANALISTA / ADMINISTRAÇÃO$",
+    "^MANHÃ$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas",
+    "18": [
+      {
+        "x": 0,
+        "w": 298
+      }
+    ]
+  },
+  "faixas": [
+    {
+      "de": 36,
+      "ate": 70,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {
+    "36": {
+      "reviewedSha256": "34caea8aea9065536e3d804349e7473cd82bb0ff903327994bab2d101d9b85a2"
+    },
+    "37": {
+      "reviewedSha256": "e94fc08f4f02b7dc9b14abcdd206a6245e32a526083bea6b06f8362bd37c1ab8"
+    },
+    "38": {
+      "reviewedSha256": "35b772ad8db9e282461d2eb483cd05ae152c77b8f0a248f4d3da75a588c940a0"
+    },
+    "39": {
+      "reviewedSha256": "df9d13a75f46eec05e09bdae57052db546b1382410f95d7eaadd8a9433e5caf9"
+    },
+    "40": {
+      "reviewedSha256": "2f5829d18d0c2b3b6e843a4933b7167d4ca58cb80c1d7bd1dec568849e24581d"
+    },
+    "41": {
+      "reviewedSha256": "506aedd3ab6c6cca26cbcf4168dfd2976e2d0415a57ce639b18c165eb873f1da"
+    },
+    "42": {
+      "reviewedSha256": "b5fdfdc3b7f5ac82cc70ce367ae430acd0c5d60be2506d6192933f3327aa452c"
+    },
+    "43": {
+      "reviewedSha256": "2562f0ef1539ff98a484e810102aa470b5ddc31ac55bfed17ac9494c76f6f0d3"
+    },
+    "44": {
+      "reviewedSha256": "ab24c57973df55c82ca1dd67de2216aa486fe62ba0898505d020b5fc5839494c"
+    },
+    "45": {
+      "reviewedSha256": "4b097ded70161eb72010118def6e6bf99f5deddb84572f905a0f540c00bba469"
+    },
+    "46": {
+      "reviewedSha256": "b3ad542c203266fb93b06fb523bea4d737df3fd18fabeea815ac7454020974c3"
+    },
+    "47": {
+      "reviewedSha256": "5d6bfc9e42cc9a8b53ad4df007e8fd2d47267102ddbca0fd6a0196e355da4b0b"
+    },
+    "48": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 395
+          }
+        ]
+      },
+      "reviewedSha256": "224911047a078ce047033e12b65af7b4db8249af126038597dfe7ab73e8f85f3"
+    },
+    "49": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 472,
+            "w": 268,
+            "h": 290
+          }
+        ]
+      },
+      "reviewedSha256": "194471fa00672b2a5f057f36775731e6f887136387633697b5f092a993d830b4"
+    },
+    "50": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 211
+          }
+        ]
+      },
+      "reviewedSha256": "6231708c3a4fb82718eb83502f635da4714130fc0251c539ef20140f330fd35d"
+    },
+    "51": {
+      "reviewedSha256": "7963f7c0f6f4596acb4fd62c6fe52edfcb656b21eead2b8fa7cbf6774678582c"
+    },
+    "52": {
+      "reviewedSha256": "3ed87716df3de47279e588359a76835476bae0d22a7850a82065cacda5036134"
+    },
+    "53": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 333
+          }
+        ]
+      },
+      "reviewedSha256": "4227e7b2c03f3becfde567f3c28735a9014d6c51146e99797e55fe88a5798eac"
+    },
+    "54": {
+      "reviewedSha256": "ada9200ee70219c499e46ae3f7e7d8c0663e6b75be0607b84ceeaa2085ce592d"
+    },
+    "55": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 345
+          }
+        ]
+      },
+      "reviewedSha256": "e5519b7fe09afeef6460f424d050b227f641e4db1a0c6635c82cc5ffc99371c7"
+    },
+    "56": {
+      "reviewedSha256": "ca9ba0e60c52f26dd129a7b1923f9a55408cf2398028749c0015ce54868e437f"
+    },
+    "57": {
+      "reviewedSha256": "048832581e0df47da8f532ab6eb529961b46d01e4b00cdec6aef5c6a8e45babd"
+    },
+    "58": {
+      "reviewedSha256": "3ae8e7106fd7330c77be73066952dbf0a95ad959cec444150a0b0c763f7dd5ff"
+    },
+    "59": {
+      "reviewedSha256": "f4eafe89c784a7aa1338a0816ad1a0bded4287f6e8feca19433c60faaf89417e"
+    },
+    "60": {
+      "reviewedSha256": "7ca94c7b598bfd48fa7e93456ef7de47827daa8bd8cf4de72a8436a81c6ee117"
+    },
+    "61": {
+      "reviewedSha256": "ee3ee33e2cae4f86199d44b61b2c6fbc166b16de3e0f08c99062c22897d97eac"
+    },
+    "62": {
+      "reviewedSha256": "2028ff1956d1afa0758740e711374be514e0a365c7ee4354d44db175638f3f6b"
+    },
+    "63": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 305,
+            "y": 238,
+            "w": 272,
+            "h": 299
+          }
+        ]
+      },
+      "reviewedSha256": "dc38d0dd5c347a96fcf896906d067fc43969d57ad17f6734fae5eb3cb5c0b7ce"
+    },
+    "64": {
+      "reviewedSha256": "ee7357fc785b9b4292d8c9fc12eaced8749c4ab676d4aad33c4b4af382f7c840"
+    },
+    "65": {
+      "reviewedSha256": "a23b1036448af0995f3ebce09b6d092f709f0bed36520d15123795ce14097df3"
+    },
+    "66": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 447,
+            "w": 268,
+            "h": 306
+          }
+        ]
+      },
+      "reviewedSha256": "9acdbeb1fe5b6eda767a9f7f5a847c7b3aad5bee7e6f93e1fe1c0caaf073a020"
+    },
+    "67": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 684
+          }
+        ]
+      },
+      "reviewedSha256": "e9726c5da088edb7289fce9ecadef2b33699940f71d25f2d3d2fe76423ae4b61"
+    },
+    "68": {
+      "reviewedSha256": "60be8dcd1beaa56b901364696f47284a27e8497c779dda1e84e49a0e94e62d77"
+    },
+    "69": {
+      "reviewedSha256": "ddf0cf8e8347d26d1eda27e949cc489144adb075407d1e7e5be5495224a541d9"
+    },
+    "70": {
+      "reviewedSha256": "deb03b7a5fc8d6d652ed915075f387021ec15ff59294b52a84702bd9563aad2d"
+    }
+  }
+}

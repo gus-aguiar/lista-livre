@@ -1,0 +1,303 @@
+{
+  "idPrefix": "bndes-2024-contabilidade",
+  "edicao": 2024,
+  "aplicacao": "13/10/2024",
+  "nivel": "superior",
+  "cargo": "Analista / Ciências Contábeis",
+  "discipline": "contabilidade",
+  "exame": {
+    "nome": "BNDES 01/2024",
+    "source": "cesgranrio-bndes",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Banco Nacional de Desenvolvimento Econômico e Social (BNDES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 7 – Analista / Ciências Contábeis (Conhecimentos Específicos, questões 36 a 70)",
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/237a5cf5-b259-43d5-9db1-639fc1041607.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "fd35590cf6fc70e581d1d7b8f1de9178d323c41a6d9189a6c2eef381c9c27d3c"
+  },
+  "gabarito": {
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/6b451d7a-bf6a-4252-92a8-bef76c3d47db.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+    "sha256": "96df518c44c57ccb18f631bdbf2d11a78a933c04557d1015d268cf690d89b89a",
+    "formato": "transcrito",
+    "nota": "Gabarito Final (após avaliação dos recursos), página 3, coluna Prova 7 – Analista / Ciências Contábeis, transcrita e conferida.",
+    "respostas": {
+      "36": "B",
+      "37": "C",
+      "38": "D",
+      "39": "A",
+      "40": "C",
+      "41": "B",
+      "42": "E",
+      "43": "D",
+      "44": "A",
+      "45": "D",
+      "46": "E",
+      "47": "B",
+      "48": "E",
+      "49": "C",
+      "50": "E",
+      "51": "C",
+      "52": "C",
+      "53": "D",
+      "54": "B",
+      "55": "A",
+      "56": "E",
+      "57": "B",
+      "58": "B",
+      "59": "D",
+      "60": "C",
+      "61": "A",
+      "62": "E",
+      "63": "A",
+      "64": "B",
+      "65": "D",
+      "66": "C",
+      "67": "A",
+      "68": "D",
+      "69": "A",
+      "70": "D"
+    },
+    "recursos": {
+      "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/14/conteudos/171d2372-6f5e-4dc2-bcaa-f712111c9567.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A02Z&sr=c&sp=r&sig=zDWg8Dx5%2B9WWoGVcO84t4XvTbLBs8aONO0hAP%2BRgHB4%3D",
+      "sha256": "5dbe77cda7685fe893f358cb827486ad6edc336b1fe999d302268a984b4e4183",
+      "conclusao": "Prova 7 – Ciências Contábeis: Questão 37, a resposta correta é (C)."
+    }
+  },
+  "expectedNumbers": [36, 70],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS ESPECÍFICOS)$",
+  "ignorar": [
+    "^BNDES$",
+    "^PROVA 7 - ANALISTA / CIÊNCIAS CONTÁBEIS$",
+    "^MANHÃ$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "12": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas"
+  },
+  "faixas": [
+    {
+      "de": 36,
+      "ate": 70,
+      "discipline": "contabilidade"
+    }
+  ],
+  "questions": {
+    "36": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 24,
+            "y": 97,
+            "w": 547,
+            "h": 579
+          }
+        ]
+      },
+      "reviewedSha256": "53c2e566ef67765ac94ebe17d571c68b4ad37e7d2dcd95aa3c96bdbae2babb6b"
+    },
+    "37": {
+      "reviewedSha256": "20b6bff295c8167a8aa9ec36d2de3114c1e83b24db2e2efdb54ecc9c64ec1a61"
+    },
+    "38": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 281,
+            "w": 547,
+            "h": 350
+          }
+        ]
+      },
+      "reviewedSha256": "4ba2e0d1d4de95e20adabcabc370abceaebb6f157340d92817dd98c035ec0c2c"
+    },
+    "39": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 70,
+            "w": 547,
+            "h": 346
+          }
+        ]
+      },
+      "reviewedSha256": "b68c7b32accf3f276c37b84a1a4ef63a3edda2b162a0de9f9232e88345e1ba71"
+    },
+    "40": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 423,
+            "w": 547,
+            "h": 250
+          }
+        ]
+      },
+      "reviewedSha256": "c1ece0b5fab1299560968d27e052206637c29ba5a792d451aa1fcfcab110c3d5"
+    },
+    "41": {
+      "reviewedSha256": "f33dc5e3a60520dfd047a5c3d0a35006dc40eb1a852195edf2e10cd588df90d3"
+    },
+    "42": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 281,
+            "w": 547,
+            "h": 484
+          }
+        ]
+      },
+      "reviewedSha256": "69d6336bbecab292ccd5d15b7fd177b475799e63721e6d35b4b75bcf5b2ba73d"
+    },
+    "43": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 24,
+            "y": 70,
+            "w": 547,
+            "h": 526
+          }
+        ]
+      },
+      "reviewedSha256": "1ea0b2d25023e09bcc1484e3f53f3cf5c77202c7c93161174dd1b16414da3ad1"
+    },
+    "44": {
+      "reviewedSha256": "d160a616fec88d0aede4ea5a77f34d58fc90397b0b89ec272889baf8e0a100b7"
+    },
+    "45": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 70,
+            "w": 547,
+            "h": 262
+          }
+        ]
+      },
+      "reviewedSha256": "89ce52641d179bd252c92332af7e76f6680b707acd7e2cf5c8e5d2baa662b95e"
+    },
+    "46": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 338,
+            "w": 547,
+            "h": 229
+          }
+        ]
+      },
+      "reviewedSha256": "3a6b4c53320fd56d05e9746b2f572a310a7df3f5bc2708d3fdcdee91086cc66b"
+    },
+    "47": {
+      "reviewedSha256": "9ecb884f67e2c44edfd57802e1d1869bf2dbd8e08e1be524e98f6f63eb8773ce"
+    },
+    "48": {
+      "reviewedSha256": "aab4703ad12ec7219c8e45fbbca2ea54d956a6ec765e33a99e63c270b212c418"
+    },
+    "49": {
+      "reviewedSha256": "a76ba8f486257d3ba65227556c4a30554a3ae4693d8b9e1d99fd1aa4f312f3c1"
+    },
+    "50": {
+      "reviewedSha256": "d61251b22d13bb7af1a48fe079a71f24accfbf7dd8970d815f9e909c2d8496e1"
+    },
+    "51": {
+      "reviewedSha256": "9c80f78c135e66e1ce72bc6d515335e93258a235ab51f47093cfffc35f197f8f"
+    },
+    "52": {
+      "reviewedSha256": "d19ee4c927007a7f8e13c42c4382373e4d53db004227fccb21565d8ab08ff9d4"
+    },
+    "53": {
+      "reviewedSha256": "4ef46e007cf414974c8833708a84c0e93d26037486f04b6620d76a833496dbb7"
+    },
+    "54": {
+      "reviewedSha256": "dec6e468cc465ab06651971ad4c59f550d0df8b70f453d2bfcd01c420f7388de"
+    },
+    "55": {
+      "reviewedSha256": "d62271b4b1e54e5a1f0c2899dc7c2f443ebc94766f0278a28da0743721e031e6"
+    },
+    "56": {
+      "reviewedSha256": "d2b0086e5d522cc031e79d9b66788e88ca684ad9acd09a75dbb4030de5fb0484"
+    },
+    "57": {
+      "reviewedSha256": "3cf82e71533290c1fa5ec2f894a9849fb22a23d9eadb4c34062a89fc2d08e953"
+    },
+    "58": {
+      "reviewedSha256": "134da82adb5b90ebc2e19f7a13d704ad5aa179e781a796e5d1898bb300a915c3"
+    },
+    "59": {
+      "reviewedSha256": "4db8397e2ce40e3580a0b90ee02abb28dbb1452679439891c502c12799155d09"
+    },
+    "60": {
+      "reviewedSha256": "d70c9e5c9b9fd0ff37f71f6382e6c13148adf5f2c5b56f1b7c8f08da5a736fd0"
+    },
+    "61": {
+      "reviewedSha256": "d272d8e4925836d2fdb3a4ab9d9bf62a4ab1ad8a6ae995c7f34d2cd7bf887e6d"
+    },
+    "62": {
+      "reviewedSha256": "1d56cc3b92e672eb22a2327ebb9f9fa209bedc697b8dcaaab442da3f59932dfc"
+    },
+    "63": {
+      "reviewedSha256": "5af9bfd0184b5651ed05e076268e5c0426fceba3b59ca0b8b525941f921a3428"
+    },
+    "64": {
+      "reviewedSha256": "77a230f788b5a67a4016b43833e4c501c0c909787c1e707d7afbd40c302da05c"
+    },
+    "65": {
+      "reviewedSha256": "213c8e3338b2dcb25891cabefdedeea65fadb51d7f2f8c8621410608131c9a03"
+    },
+    "66": {
+      "reviewedSha256": "b2c2eca079fb9279d304d8147aa33c48b47b78e03c2f2acb4e4bb3436316fc50"
+    },
+    "67": {
+      "reviewedSha256": "d3c13d03a6223ae5781ccbfc62a5788b4d02942c978119575fdf4a7264613e2f"
+    },
+    "68": {
+      "reviewedSha256": "c153b7804e4a2debb08fe605b44ca14130b81a8ca2cd5023de3c47eeb8b8bb04"
+    },
+    "69": {
+      "reviewedSha256": "7327641321de456c11bd7832ce7b813eb34c690cf715bcacd8f20778d640760d"
+    },
+    "70": {
+      "reviewedSha256": "6de8d7a47412302baa8952338a2ab31df8b0b0b3a6127cf7e1308ebeb9a83bbc"
+    }
+  }
+}
