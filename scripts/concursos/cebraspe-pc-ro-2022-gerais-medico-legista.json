@@ -1,0 +1,242 @@
+{
+  "idPrefix": "cebraspe-pc-ro-2022-gerais-medico-legista",
+  "edicao": 2022,
+  "nivel": "superior",
+  "cargo": "Médico-Legista (cargo 5)",
+  "exame": {
+    "nome": "PC-RO",
+    "source": "cebraspe-pc-ro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Rondônia (PC-RO)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo 5: Médico-Legista",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/732_PCRO_CG3_01.PDF",
+    "sha256": "e1215ac2a5e845cd3089f3dd949c566910286073eb618b02dd017154247539c4"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_732_PCRO_CG3_01.PDF",
+    "sha256": "0e68d69a41a6a7b46c20a994193e2a582cca540e5c9b69af77dc6be964e86c57",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – PC/RO – Edital: 2022$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^CONHECIMENTOS GERAIS$",
+    "^CONHECIMENTOS ESPECÍFICOS$",
+    "^PROVAS OBJETIVAS$",
+    "^HISTÓRIA E GEOGRAFIA DE RONDÔNIA$",
+    "^LÍNGUA PORTUGUESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE INFORMÁTICA$",
+    "^NOÇÕES DE DIREITO PENAL$",
+    "^E PROCESSUAL PENAL$",
+    "^NOÇÕES DE ADMINISTRAÇÃO$",
+    "^NOÇÕES DE CONTABILIDADE$",
+    "^NOÇÕES DE DIREITO ADMINISTRATIVO$",
+    "^NOÇÕES DE DIREITO CONSTITUCIONAL$",
+    "^NOÇÕES DE ESTATÍSTICA$",
+    "^NOÇÕES DE MEDICINA LEGAL$",
+    "^NOÇÕES DE BIOLOGIA$",
+    "^NOÇÕES DE FÍSICA$",
+    "^NOÇÕES DE QUÍMICA$",
+    "^CRIMINOLOGIA$",
+    "^DIREITO ADMINISTRATIVO$",
+    "^DIREITO AMBIENTAL$",
+    "^DIREITO CIVIL$",
+    "^DIREITO CONSTITUCIONAL$",
+    "^DIREITO FINANCEIRO E TRIBUTÁRIO$",
+    "^DIREITO PENAL$",
+    "^DIREITO PROCESSUAL PENAL$",
+    "^LEGISLAÇÃO PENAL$",
+    "^E PROCESSUAL PENAL EXTRAVAGANTE$",
+    "^NOÇÕES ?DE ?DIREITO ?PENAL ?E ?PROCESSUAL ?PENAL$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 176,
+        "h": 634
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 176,
+        "h": 634
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "itensRomanos": true,
+  "questions": {
+    "1": {
+      "reviewedSha256": "28c1984a88197f8a4512cf67e3f44c5cec77b0547e963f4ca948886c40bfd69e"
+    },
+    "2": {
+      "reviewedSha256": "f42f6a5e6de9533b71eec21a35e802846867b1bc8219c9d38937877dd07abbb4"
+    },
+    "3": {
+      "reviewedSha256": "0b0ad9ec6f60e0ecae53986c8a4d5402fcf2feeb4a594628cfd9eb87466674e8"
+    },
+    "4": {
+      "reviewedSha256": "56359c38972849b513d5abd9ca97711851ea807c112a96d9dbde1dfe1d4d21bb"
+    },
+    "5": {
+      "reviewedSha256": "b0caaee8d68c14f04e224d2f6004a79097429f6782674c5028b55676091f8726"
+    },
+    "6": {
+      "reviewedSha256": "775e40c1a3e24e17fb9ab471f4001b172c1f56f0b431d8aad86d6094016e2608"
+    },
+    "7": {
+      "reviewedSha256": "310dfd5406e21fdaf0fdecb48208906ddc9822bd9153815e4eb3d4389db05de2"
+    },
+    "8": {
+      "reviewedSha256": "344fd706c396a5dcb0fc681ada4b8da0ab52f7aa55d0bdac453df5f1dbab8645"
+    },
+    "9": {
+      "reviewedSha256": "e6c13e5c7f74eefbe0b838211286ee77f674c31af0dc0344c7f2c9462ced011b"
+    },
+    "10": {
+      "imageOnly": {
+        "page": 2,
+        "x": 299,
+        "y": 297,
+        "w": 274,
+        "h": 206
+      },
+      "reviewedSha256": "6c196591f94e81f8f789959443ba01f2681bc95b9096e77175eda0ab26636788"
+    },
+    "11": {
+      "reviewedSha256": "16922c7a3dc77360b4e130fdd62a1a3cf23d236880772f4914badc735de2e933",
+      "imageOnly": [
+        {
+          "page": 2,
+          "x": 299,
+          "y": 519,
+          "w": 274,
+          "h": 54
+        },
+        {
+          "page": 2,
+          "x": 299,
+          "y": 585,
+          "w": 274,
+          "h": 110
+        }
+      ]
+    },
+    "12": {
+      "reviewedSha256": "afe2523bb26225ba83574d66b1d47f54272fcbfd4b64b07196058285d6df017c",
+      "imageOnly": [
+        {
+          "page": 2,
+          "x": 299,
+          "y": 519,
+          "w": 274,
+          "h": 54
+        },
+        {
+          "page": 2,
+          "x": 299,
+          "y": 710,
+          "w": 274,
+          "h": 98
+        }
+      ]
+    },
+    "13": {
+      "reviewedSha256": "fc4a88ac3a9abf68e64969621a18690c90186797af5d6231be1883dbf4e627e3",
+      "imageOnly": [
+        {
+          "page": 2,
+          "x": 299,
+          "y": 519,
+          "w": 274,
+          "h": 54
+        },
+        {
+          "page": 3,
+          "x": 24,
+          "y": 63,
+          "w": 271,
+          "h": 108
+        }
+      ]
+    },
+    "14": {
+      "imageOnly": {
+        "page": 3,
+        "x": 24,
+        "y": 294,
+        "w": 271,
+        "h": 150
+      },
+      "reviewedSha256": "87151e50b4f8a26499c02e55b98181a5f41dc4770188450757d690216d2af95d"
+    },
+    "15": {
+      "reviewedSha256": "01d00a1e27cc3122bbc4111b91fbab3e9b35628c20ef10a493480ffd699a58ae"
+    },
+    "16": {
+      "reviewedSha256": "b6147595b75643bc3ce66eabb49c949d0a444224bcbab263857d6b9110d1096c"
+    },
+    "17": {
+      "reviewedSha256": "c711e93690efd79a697abced62bb11d03b19e5550082128adc10d10d9a5afcef"
+    },
+    "18": {
+      "reviewedSha256": "71a993d6fd6e88ff3ae5ac450b43ff36221040c165e75faa914cc5b35506bc8f"
+    },
+    "19": {
+      "reviewedSha256": "fb0c20733a487e3461c0d4a46327bd688c349e9902d9b892032da03513e4c789"
+    },
+    "20": {
+      "reviewedSha256": "4d389b39b840d3bc21ba22fcd5a909764949609ffe858b2b8145ffa9bb1cba2b"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 11,
+      "ate": 13
+    },
+    {
+      "de": 14,
+      "ate": 14
+    }
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "realidade-de-rondonia"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "informatica"
+    }
+  ]
+}
