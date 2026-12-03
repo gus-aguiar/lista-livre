@@ -1,0 +1,54 @@
+{
+  "idPrefix": "cebraspe-depen-2020-complementares-superior",
+  "edicao": 2020,
+  "aplicacao": 2021,
+  "cargo": "Especialista Federal em Assistência à Execução Penal",
+  "exame": {
+    "nome": "DEPEN",
+    "source": "cebraspe-depen",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Departamento Penitenciário Nacional (DEPEN)",
+    "restricted": true,
+    "nivel": "superior"
+  },
+  "caderno": {
+    "nome": "Conhecimentos Complementares – cargos de nível superior",
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/MATRIZ_541_DEPEN_001_00.PDF",
+    "sha256": "e9c018061d71cc7816705a1ca1dda073de695635711c80ac8f40ef55344b7706"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/GAB_DEFINITIVO_MATRIZ_541_DEPEN_CG1_00.PDF",
+    "sha256": "ba05512045e6ec67ceadd37f4090ce0836c4c082b034cd55d9662b2b5fa77766"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 45,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [8, 9],
+  "items": {
+    "first": 91,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – DEPEN – Aplicação: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [],
+  "pageTop": {
+    "8": 68
+  },
+  "faixas": [
+    {
+      "de": 91,
+      "ate": 120,
+      "discipline": "execucao-penal"
+    }
+  ],
+  "questions": {}
+}
