@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-sesau-al-2021-enfermeiro",
+  "edicao": 2021,
+  "cargo": "Enfermeiro (cargo 4)",
+  "exame": {
+    "nome": "SESAU-AL",
+    "source": "cebraspe-sesau-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Saúde de Alagoas (SESAU-AL)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 4: Enfermeiro",
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_004_01.PDF",
+    "sha256": "c5338dd5b1cc8583179218d721dfde5a77f1d2c8b2aa07e77930465179b8cb3a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_004_01.PDF",
+    "sha256": "896e46add1ebe244545547e71f1e502342bdb3d45f9db60a10f529b97106e2a0"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SESAU/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "enfermagem",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 70
+  },
+  "faixas": [],
+  "questions": {}
+}
