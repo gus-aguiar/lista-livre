@@ -51,6 +51,11 @@ export const tokens = (text) =>
 // - faixas de textoBase ({ de, ate }): texto-base que não cita as questões
 //   ("LÍNGUA PORTUGUESA" + texto + questões 1 a 10) serve às questões de..ate
 //   quando vem logo antes da questão `de`.
+// - descartarBlocos ({ inicio, ultimo, fim }): trecho que não é da prova
+//   (justificativas do gabarito preliminar com o caderno): da linha `inicio`
+//   até a primeira linha `fim` depois da linha `ultimo` (a da última letra),
+//   mesmo que passe para outra coluna ou página. Cabeçalho de questão dentro
+//   do trecho interrompe a importação.
 export function splitQuestions(pages, header = HEADER, options = {}) {
   const {
     secao,
@@ -62,7 +67,9 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     faixasTextoBase = [],
     blocoInicio = [],
     variantesEmOrdem,
+    descartarBlocos = [],
   } = options;
+  let descartando = null;
   let ordem = 0;
   let faixaVariante = null;
   const questions = [];
@@ -84,6 +91,20 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       const trimmed = line.trim();
       if (BARCODE.test(trimmed)) continue;
       if (ignorar.some((r) => r.test(trimmed))) continue;
+      if (!descartando) {
+        const bloco = descartarBlocos.find((b) => b.inicio.test(trimmed));
+        if (bloco) descartando = { bloco, ultimo: false, page };
+      }
+      if (descartando) {
+        if (header.test(trimmed))
+          throw new Error(
+            `Bloco descartado da p. ${descartando.page} sem fim antes de "${trimmed}".`,
+          );
+        if (descartando.bloco.ultimo.test(trimmed)) descartando.ultimo = true;
+        if (descartando.ultimo && descartando.bloco.fim.test(trimmed))
+          descartando = null;
+        continue;
+      }
       // variantesEmOrdem (UEM): a mesma linha ("Leia o texto a seguir para
       // responder as questões de 11 a 14.") abre, em ordem, a versão de cada
       // língua. A linha não é consumida: ela é o começo do texto-base.
@@ -267,10 +288,20 @@ export function splitAlternatives(lines, letters = ["A", "B", "C", "D"]) {
 // parágrafo (quebra de linha do Markdown); o texto não muda.
 export const LIST_ITEM =
   /^(?:[•▪●◦–]\s|[IVX]{1,4}[.)]\s|[IVX]{1,4}\s[–-]\s|[a-e]\)\s)/;
-export const joinProse = (lines) =>
+// itensRomanos (Cebraspe, múltipla escolha): "II A gravidade…", sem ponto
+// depois do algarismo, também é item de lista. Só com a opção, porque "I" no
+// começo de linha pode ser o pronome inglês.
+const ROMAN_ITEM = /^[IVX]{1,4}\s/;
+export const joinProse = (lines, itensRomanos = false) =>
   lines.reduce(
     (text, line, i) =>
-      i === 0 ? line : text + (LIST_ITEM.test(line) ? "  \n" : " ") + line,
+      i === 0
+        ? line
+        : text +
+          (LIST_ITEM.test(line) || (itensRomanos && ROMAN_ITEM.test(line))
+            ? "  \n"
+            : " ") +
+          line,
     "",
   );
 
@@ -300,6 +331,7 @@ export function toParagraphs(
     titleLines = 0,
     creditLines = [],
     comandoPrimeiro = false,
+    itensRomanos = false,
   } = {},
 ) {
   // titleLines: as N primeiras linhas não vazias formam um parágrafo próprio
@@ -336,7 +368,8 @@ export function toParagraphs(
     if (main.length)
       paragraphs.push({
         kind: "text",
-        text: verse && !command ? main.join("  \n") : joinProse(main),
+        text:
+          verse && !command ? main.join("  \n") : joinProse(main, itensRomanos),
       });
     if (credit.length)
       paragraphs.push({ kind: "credit", text: credit.join(" ") });
@@ -592,6 +625,28 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     throw new Error(
       `Questão ${raw.number}: ${dropped} linhas de figura removidas, esperado ${expectedDrop}.`,
     );
+  // itensRomanos: o algarismo que o bbox separa do texto do item ("I", linha
+  // em branco, "O compromisso…") volta para a linha do item.
+  if (config.itensRomanos)
+    for (let i = 0; i < lines.length; i++) {
+      if (!/^[IVX]{1,4}$/.test(lines[i])) continue;
+      let j = i + 1;
+      while (j < lines.length && !lines[j]) j++;
+      if (j < lines.length && j > i)
+        lines.splice(i, j - i + 1, `${lines[i]} ${lines[j]}`);
+    }
+  // juntarComAnterior: a linha listada continua o parágrafo anterior; tira a
+  // quebra que o bbox pôs antes dela (entrelinha irregular no meio da frase).
+  for (const h of review.juntarComAnterior || []) {
+    const at = lines.findIndex((l) => l && lineHash(l) === h);
+    if (at < 1 || lines[at - 1])
+      throw new Error(
+        `Questão ${raw.number}: juntarComAnterior sem quebra antes da linha ${h}.`,
+      );
+    let from = at - 1;
+    while (from > 0 && !lines[from - 1]) from--;
+    lines.splice(from, at - from);
+  }
   // A conferência de literalidade usa as linhas já reemparelhadas (mesmos
   // tokens, ordem de leitura do caderno).
   // Hífen real no fim da linha: junta depois de tirar as linhas de figura, para
@@ -612,6 +667,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     titleLines: review.titleLines,
     creditLines: review.creditLines,
     comandoPrimeiro: review.comandoPrimeiro,
+    itensRomanos: config.itensRomanos,
   });
   const intro = review.comandoPrimeiro ? paragraphs[0] : paragraphs.at(-1);
   if (!intro || intro.kind !== "text")
@@ -1253,6 +1309,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         ultimaLetra: config.textoBase && config.letters?.at(-1),
         faixasTextoBase: config.faixasTextoBase,
         blocoInicio: (config.blocoInicio || []).map((r) => new RegExp(r)),
+        descartarBlocos: (config.descartarBlocos || []).map((b) => ({
+          inicio: new RegExp(b.inicio),
+          ultimo: new RegExp(b.ultimo),
+          fim: new RegExp(b.fim),
+        })),
         variantesEmOrdem: config.variantesEmOrdem && {
           ...config.variantesEmOrdem,
           inicio: new RegExp(config.variantesEmOrdem.inicio),
