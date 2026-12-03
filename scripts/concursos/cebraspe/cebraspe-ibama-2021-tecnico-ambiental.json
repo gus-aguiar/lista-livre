@@ -1,0 +1,252 @@
+{
+  "idPrefix": "cebraspe-ibama-2021-tecnico-ambiental",
+  "edicao": 2021,
+  "cargo": "Técnico Ambiental (cargo 5)",
+  "exame": {
+    "nome": "IBAMA",
+    "source": "cebraspe-ibama",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 5: Técnico Ambiental",
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/651_IBAMA_005_01.PDF",
+    "sha256": "e14792b893c608fa1577b5c87871a7fc776cfc94a63fbee3fccc452655b4ea1a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/GAB_DEFINITIVO_651_IBAMA_005_01.PDF",
+    "sha256": "ae6122b0e6ceb73e1d591fb621d34bf83e2e0526706f0d885d40876dd09ca986"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^651005_01N300974",
+    "CEBRASPE \\| IBAMA – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-especificos",
+  "contextStarts": [
+    "^As fortes chuvas ocorridas na cidade de São Paulo nos$",
+    "^Um dos métodos de tratamento do lixo urbano é a$"
+  ],
+  "questions": {
+    "100": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 415,
+            "w": 272,
+            "h": 258
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 673,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "6b859c9988eb84bc8ff8edc7774d34acc40352583b4e3d38abb030bc55683335"
+      }
+    },
+    "101": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 415,
+            "w": 272,
+            "h": 258
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 701,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "c8361ee2c6d371e3e543d371c88c9911eb45dafc918da38ff199e9b1b170667f"
+      }
+    },
+    "102": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 415,
+            "w": 272,
+            "h": 258
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 729,
+            "w": 272,
+            "h": 40
+          }
+        ],
+        "reviewedSha256": "2480e7f0cbc382455db5f0ba7c5a9ebfc2e686f19a03c106212f1cb8a2e962ea"
+      }
+    },
+    "103": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 415,
+            "w": 272,
+            "h": 258
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 769,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "5445a8633e49ba0cd00d655eecae97afce652f66f1a9465302b6dc359f1546cb"
+      }
+    },
+    "104": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 415,
+            "w": 272,
+            "h": 258
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 797,
+            "w": 272,
+            "h": 19
+          }
+        ],
+        "reviewedSha256": "d96d64aff20284a808e4647ef6dceaa5eb9f4c374a1194da5a9220103afa01e9"
+      }
+    },
+    "105": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 274
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 319,
+            "w": 272,
+            "h": 24
+          }
+        ],
+        "reviewedSha256": "3b6c28fc49f177348e593738f9a3e4b5473385d8ee0298f80d4aa40b821b0f59"
+      }
+    },
+    "106": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 274
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 343,
+            "w": 272,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "a6a29fcb5899fe81bd11308e80b800be37cc467cfd8e40870d93a0da23782a80"
+      }
+    },
+    "107": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 274
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 379,
+            "w": 272,
+            "h": 13
+          }
+        ],
+        "reviewedSha256": "8de166da928b3f744934548f3b7fb2fb851d7ea5e6f9c97722c3baba7d4757f6"
+      }
+    },
+    "108": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45,
+            "w": 272,
+            "h": 274
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 392,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "reviewedSha256": "f6cce39ab07d062f346774b6d5fd185fc67759329e59d0e889045bcefbc4538f"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 82,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 83,
+      "ate": 120,
+      "discipline": "meio-ambiente"
+    }
+  ]
+}

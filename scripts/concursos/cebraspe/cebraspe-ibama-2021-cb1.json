@@ -1,0 +1,89 @@
+{
+  "idPrefix": "cebraspe-ibama-2021-cb1",
+  "edicao": 2021,
+  "cargo": "Conhecimentos Básicos – cargos de nível superior",
+  "exame": {
+    "nome": "IBAMA",
+    "source": "cebraspe-ibama",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos (cargos de nível superior)",
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/651_IBAMA_CB1_01.PDF",
+    "sha256": "41fbab11df7f5c41571762a6a4700a87c98d5cd48dd114c4a7482bc08d5832b7"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/GAB_DEFINITIVO_651_IBAMA_CB1_01.PDF",
+    "sha256": "af5ba3db83afb9a86cea42f7fd89bbcab80fd4863f95065382a47662f071477a"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^651CB1_01N129080",
+    "CEBRASPE \\| IBAMA – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 212
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "informatica"
+    },
+    {
+      "de": 16,
+      "ate": 17,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 18,
+      "ate": 21,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 22,
+      "ate": 26,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 27,
+      "ate": 40,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 41,
+      "ate": 45,
+      "discipline": "regulacao"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "etica-no-servico-publico"
+    }
+  ]
+}
