@@ -581,6 +581,24 @@ test("recuo: pedaços de linha justificada na mesma altura viram uma linha", asy
   );
 });
 
+test("recuo: tabulação antes da primeira linha não vira margem da linha", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t, w = 20) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + w}" yMax="${y + 8}">${t}</word>`;
+  // Caixa 2025: "\t\t" em x 312–335, texto do parágrafo recuado em 348 e
+  // linhas seguintes em 329.
+  const xml = `<block><line>${word(312, 100, "\t\t", 23)}</line></block><block><line>${word(348, 100, "Access")}</line><line>${word(329, 112, "personal")}</line><line>${word(348, 124, "This")}</line></block>`;
+  const out = bboxLines(xml, { x: 322, y: 0, w: 273, h: 800, recuo: 10 });
+  assert.deepEqual(
+    out.map((l) => [l.key, l.breakBefore]),
+    [
+      ["Access", false],
+      ["personal", false],
+      ["This", true],
+    ],
+  );
+});
+
 test("parágrafo entre colunas: até dois trechos contíguos da página", async () => {
   const { containsRun, containsRuns } =
     await import("../scripts/import-encceja.mjs");

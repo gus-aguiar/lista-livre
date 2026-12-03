@@ -1,0 +1,372 @@
+{
+  "idPrefix": "caixa-2025-ns-basicos",
+  "edicao": 2025,
+  "aplicacao": "01/02/2026",
+  "nivel": "superior",
+  "cargo": "Conhecimentos Básicos (comuns às 6 provas de Nível Superior)",
+  "discipline": "conhecimentos-basicos",
+  "exame": {
+    "nome": "Caixa 01/2025/NS",
+    "source": "cesgranrio-caixa",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Caixa Econômica Federal",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 1 – Arquiteto (Conhecimentos Básicos, questões 1 a 30, comuns às 6 provas)",
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/19/conteudos/f996fb6c-5b19-42b4-ac76-2f8814ab31ce.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A05Z&sr=c&sp=r&sig=eadOBGgfCP0a6OjOhJ2r1kFq4XVpqvkxxPwv1aZsXY0%3D",
+    "sha256": "ef9cd15ffec8ff06736d0f1d2684c88f66cb61391e6d3452d40878242d91268d"
+  },
+  "gabarito": {
+    "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/19/conteudos/0b084351-b3ed-48e3-9dde-900782fb635c.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A05Z&sr=c&sp=r&sig=eadOBGgfCP0a6OjOhJ2r1kFq4XVpqvkxxPwv1aZsXY0%3D",
+    "sha256": "8189b0ac77a69867edf43319e01f2e50baeb21a9087101170bc139bf9fdf2ad3",
+    "formato": "pares",
+    "paginas": [1, 1],
+    "trecho": {
+      "de": "CONHECIMENTOS BÁSICOS"
+    },
+    "recursos": {
+      "url": "https://concursos.cesgranrio.org.br/media/gpoweb-prd-hibrido3/eventos/19/conteudos/89c0843c-0a80-45ea-b6b6-f4107ede7893.pdf?sv=2025-01-05&se=2036-11-30T02%3A41%3A05Z&sr=c&sp=r&sig=eadOBGgfCP0a6OjOhJ2r1kFq4XVpqvkxxPwv1aZsXY0%3D",
+      "sha256": "b085c82a63614579159ec43ed0dea0cf060a53097ac533a6b87e425103f23d63",
+      "conclusao": "Os recursos só anulam questões de Conhecimentos Específicos (Prova 2, Q69; Prova 4, Q39); Conhecimentos Básicos sem anulação nem alteração."
+    }
+  },
+  "expectedNumbers": [1, 30],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^(?:CONHECIMENTOS BÁSICOS|LÍNGUA PORTUGUESA|LÍNGUA INGLESA|CONHECIMENTOS|E COMPORTAMENTOS DIGITAIS|COMPORTAMENTOS ÉTICOS|E COMPLIANCE|NOÇÕES DE PROBABILIDADE|E ESTATÍSTICA)$",
+  "ignorar": [
+    "^CAIXA ECONÔMICA FEDERAL$",
+    "^ARQUITETO$",
+    "^PROVA 1$",
+    "^(?:O|H|N|U|SC|A|R|C|S)$"
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 10
+    },
+    {
+      "de": 11,
+      "ate": 15
+    }
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "2": [
+      {
+        "x": 40,
+        "w": 258,
+        "y": 65,
+        "h": 78
+      },
+      {
+        "x": 40,
+        "w": 258,
+        "y": 143,
+        "h": 637,
+        "recuo": 10
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "recuo": 10
+      }
+    ],
+    "3": "duas-colunas",
+    "4": [
+      {
+        "x": 0,
+        "w": 298
+      },
+      {
+        "x": 322,
+        "w": 273,
+        "recuo": 10
+      }
+    ],
+    "5": [
+      {
+        "x": 40,
+        "w": 258,
+        "y": 65,
+        "h": 225,
+        "recuo": 10
+      },
+      {
+        "x": 0,
+        "w": 298,
+        "y": 290,
+        "h": 490
+      },
+      {
+        "x": 298,
+        "w": 297
+      }
+    ],
+    "6": "duas-colunas",
+    "7": [
+      {
+        "x": 0,
+        "w": 298
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 65,
+        "h": 47
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 112,
+        "h": 87
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 199,
+        "h": 63
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 262,
+        "h": 42
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "y": 304,
+        "h": 476
+      }
+    ],
+    "8": "duas-colunas",
+    "9": [
+      {
+        "x": 0,
+        "w": 298
+      }
+    ]
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "comportamentos-digitais"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "etica-e-compliance"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "probabilidade-e-estatistica"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "14b2acd3c436992204ab6afdff0b549a8b22a956f7ccdce895c64734005009bc"
+    },
+    "2": {
+      "reviewedSha256": "554e33fd3f3a87dac72aa469af6bdc46a8ec48d75efa28cec84db71f2cd0d615"
+    },
+    "3": {
+      "reviewedSha256": "14106304552801937acf99e57095b2d3417132484a801aa3085f5c01e1c22d4c"
+    },
+    "4": {
+      "reviewedSha256": "b40ffc855cefa61ed012e7d4aa95126f78a22ef40da227d04eb09ee77568b7e7"
+    },
+    "5": {
+      "reviewedSha256": "89319c390e47651c3206f841b4afee748734dd6409bdd0b6ca9dc0c4a304db10"
+    },
+    "6": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 305,
+            "y": 392,
+            "w": 272,
+            "h": 215
+          }
+        ]
+      },
+      "reviewedSha256": "fc0ec3700b0ba2c375413b41ad59543ed2228bbfd130f3dc92b3e898e2334810"
+    },
+    "7": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 189
+          }
+        ]
+      },
+      "reviewedSha256": "227f7cd6189f8bad827f1682845bb5872581cf6cae69729267f66c301edee928"
+    },
+    "8": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 266,
+            "w": 268,
+            "h": 188
+          }
+        ]
+      },
+      "reviewedSha256": "a34890fe1329ff42cbe6e42e9ae747d674175bf2701abce87389a0d5b2a4c93b"
+    },
+    "9": {
+      "reviewedSha256": "87ce701e7ba6019e5e5acef640fd04e89af05772b57729f493befcb0b3aec4ea"
+    },
+    "10": {
+      "reviewedSha256": "4d2b34d3c7fa695088f690a846d2e9e46274b210de0ca3f3d8b4f25b4742091a"
+    },
+    "11": {
+      "reviewedSha256": "1c454373cf641580b38c7f8db9c200eb7dd9c21bc4cff15761920263afad71e4"
+    },
+    "12": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 512,
+            "w": 268,
+            "h": 118
+          }
+        ]
+      },
+      "reviewedSha256": "b566b3d9ddfe3e89e5d9a824c73774fb16e394fc5166a2aa6ff7b3128db39484"
+    },
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 636,
+            "w": 268,
+            "h": 130
+          }
+        ]
+      },
+      "reviewedSha256": "023a263df4fe1b9cdaa5e2af442c425438e845ee7bc23b79e1472ed412fd0db6"
+    },
+    "14": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 305,
+            "y": 70,
+            "w": 272,
+            "h": 130
+          }
+        ]
+      },
+      "reviewedSha256": "40be1f09387e7457021e65b75ba168074b08057400ca6c1265ce05d9e1ab8df9"
+    },
+    "15": {
+      "reviewedSha256": "e5f9406b10de8c62d42b1f928a8c87952d9417545f1dfd4869a6e61c1a79e290"
+    },
+    "16": {
+      "reviewedSha256": "cd127be2d1bf29b692d5d8dd99a14a73ab41f5166184a44fca6dbb01229ff34c"
+    },
+    "17": {
+      "reviewedSha256": "d4a522dcc6fb1295987cc8c117d35e7689b6702db7a23bbba8cbb145737c7cc6"
+    },
+    "18": {
+      "reviewedSha256": "cb8aedd8a878ceff16fcfd573997d9b4536f2df9a7e46b48e4feb7336707c923"
+    },
+    "19": {
+      "reviewedSha256": "9bbe4e335d561dcf5bf2b043aa05ae7bea22ec963e5f68f008ef30bacfb4f0f0"
+    },
+    "20": {
+      "reviewedSha256": "365e977efb1fbc70be303b80e940879988b120b16f46a4e834fa70bbaa5408a0"
+    },
+    "21": {
+      "reviewedSha256": "54d6274dc4399ceec96ddb72c2bac057de722c69584360dcde9741686ad5a694"
+    },
+    "22": {
+      "reviewedSha256": "f6aba8df4b6284df862232ef8c7367d0f29fb5fe28c66ed8f91ef27046615cff"
+    },
+    "23": {
+      "reviewedSha256": "2cdda8b64a302e8b555b92f24105f00dd21c4c64e1a65fc720f4d3673ffa2ab4"
+    },
+    "24": {
+      "reviewedSha256": "592bd044a5bad8b3ca06cc817020ace3cf975f0af88a3ecb9bfc619bb21550b1"
+    },
+    "25": {
+      "reviewedSha256": "acf70052f1fa18c6102275369b1d44efbb95a56670684bf7bbdffb97de2cef60"
+    },
+    "26": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 305,
+            "y": 115,
+            "w": 272,
+            "h": 296
+          }
+        ]
+      },
+      "reviewedSha256": "9b407c70e29c38ea11dc30c071a2fcaf9ffc91c2477c93691952295f07f6a83a"
+    },
+    "27": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 305,
+            "y": 414,
+            "w": 272,
+            "h": 318
+          }
+        ]
+      },
+      "reviewedSha256": "5cd0a59b83700c4aa81d5775dea038364781ea5faff17b012dc98ec535f37d47"
+    },
+    "28": {
+      "reviewedSha256": "fc9f1251a02a65a232ca548d62238adeba2d5ddb638ba9c107b396dab588aaaa"
+    },
+    "29": {
+      "reviewedSha256": "b2fe129f8ca8c8cc5f31871f763251282926294119cc5072b905b5a9a44e2657"
+    },
+    "30": {
+      "reviewedSha256": "fb57aff41352725b09da8033749b516276b9a90a0216d82817001d97d2d72b82"
+    }
+  },
+  "paragrafoEntreColunas": true,
+  "hifenReal": ["ao-Compromisso"]
+}
