@@ -324,6 +324,28 @@ export function buildItems(
 
 // Todo token da coluna (menos as linhas descartadas) tem de aparecer, na mesma
 // ordem, no texto dos blocos: nada se perde nem se inventa.
+// cortarJustificativa (caderno "com justificativa", PC-DF): a justificativa do
+// gabarito vem logo depois do item, às vezes na mesma linha ("...praticado.
+// JUSTIFICATIVA - CERTO. ..."), e vai até o próximo item ou texto. Sai do item
+// (entregaria a resposta). Às vezes vem sem o rótulo ("ERRADO. O Hyper-V...")
+// ou, no anulado, só "ITEM ANULADO.". Devolve os itens sem justificativa.
+const JUSTIFICATIVA =
+  /JUSTIFICATIVA(?=\s*(?:[-–]|$))|ITEM ANULADO\.|^(?:CERTO|ERRADO)\.(?=\s|$)/;
+export function cutJustificativa(blocks) {
+  const sem = [];
+  for (const b of blocks) {
+    if (b.kind !== "item") continue;
+    const i = b.lines.findIndex((l) => JUSTIFICATIVA.test(l));
+    if (i < 0) {
+      sem.push(b.number);
+      continue;
+    }
+    const head = b.lines[i].slice(0, b.lines[i].search(JUSTIFICATIVA)).trim();
+    b.lines = [...b.lines.slice(0, i), ...(head ? [head] : [])];
+  }
+  return sem;
+}
+
 export function checkFidelity(columns, blocks, drop) {
   const src = tokens(
     joinHyphenated(
@@ -349,17 +371,9 @@ export function checkFidelity(columns, blocks, drop) {
   return { ok: true };
 }
 
-async function main() {
-  const [configPath, flag] = process.argv.slice(2);
-  const config = JSON.parse(await readFile(configPath, "utf8"));
-  const cad = await fetchOficial(config.caderno.url);
-  const gab = await fetchOficial(config.gabarito.url);
-  for (const [k, r] of [
-    ["caderno", cad],
-    ["gabarito", gab],
-  ])
-    if (config[k].sha256 && config[k].sha256 !== r.sha256)
-      throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
+// Texto das colunas do caderno, em blocos de contexto e itens, conferido token
+// a token contra a página.
+function textBlocks(file, config) {
   const { w: pw, h: ph, top = 40, bottom = 40, split } = config.page;
   const columns = [];
   // pageTop: topo próprio de uma página (ex.: p. 1 com o quadro de instruções
@@ -376,7 +390,7 @@ async function main() {
     for (const [x, w] of faixas)
       columns.push({
         page,
-        text: columnText(cad.file, page, {
+        text: columnText(file, page, {
           x,
           y,
           w,
@@ -401,6 +415,47 @@ async function main() {
     throw new Error(
       `Texto não é literal no token ${fid.at}: "${fid.got}" ≠ "${fid.expected}".`,
     );
+  if (config.cortarJustificativa) {
+    const sem = cutJustificativa(blocks);
+    if (sem.length) console.warn(`Itens sem justificativa: ${sem.join(", ")}`);
+  }
+  return blocks;
+}
+
+// semCamadaDeTexto: caderno só de imagem (PC-DF 2020, Conhecimentos Básicos).
+// Não há texto para transcrever: todo item precisa de recorte revisado
+// (imageOnly), e a página do item é a do último recorte.
+export function blocksFromCrops(config) {
+  const { first, last } = config.items;
+  const blocks = [];
+  for (let n = first; n <= last; n++) {
+    const crop = config.questions?.[n]?.imageOnly;
+    const list = Array.isArray(crop)
+      ? crop
+      : (crop?.recortes ?? (crop ? [crop] : []));
+    if (!list.length)
+      throw new Error(
+        `Item ${n}: caderno sem camada de texto exige recorte (imageOnly).`,
+      );
+    blocks.push({ kind: "item", number: n, lines: [], page: list.at(-1).page });
+  }
+  return blocks;
+}
+
+async function main() {
+  const [configPath, flag] = process.argv.slice(2);
+  const config = JSON.parse(await readFile(configPath, "utf8"));
+  const cad = await fetchOficial(config.caderno.url);
+  const gab = await fetchOficial(config.gabarito.url);
+  for (const [k, r] of [
+    ["caderno", cad],
+    ["gabarito", gab],
+  ])
+    if (config[k].sha256 && config[k].sha256 !== r.sha256)
+      throw new Error(`${k}: SHA-256 mudou (${r.sha256}). Revise de novo.`);
+  const blocks = config.semCamadaDeTexto
+    ? blocksFromCrops(config)
+    : textBlocks(cad.file, config);
   const numbers = blocks.filter((b) => b.kind === "item").map((b) => b.number);
   const want = config.items.last - config.items.first + 1;
   if (numbers.length !== want)
