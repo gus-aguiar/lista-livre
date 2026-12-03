@@ -1,0 +1,88 @@
+{
+  "idPrefix": "cebraspe-mp-ce-2025-analista-direito",
+  "edicao": 2025,
+  "cargo": "Analista Ministerial – Especialidade: Direito (cargo 6)",
+  "exame": {
+    "nome": "MP-CE",
+    "source": "cebraspe-mp-ce",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério Público do Estado do Ceará (MPCE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 6: Analista Ministerial – Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/055_MPCE_006_01.pdf",
+    "sha256": "530dff3bceeebdc219fa24979fd12b2304ad24990864bf6f6e27bd3db0aad505"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/Gab_Definitivo_055_MPCE_006_01.PDF",
+    "sha256": "769abe1694dca57202bfe19793eaab4aa55b6d9071c5058d016822f2e6e953a2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MPCE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [
+    "^No ano de 2001, Gustavo recebeu procuração, em termos",
+    "^A empresa Beta, promotora de eventos com sede em",
+    "^Antenor e Januário decidiram iniciar um negócio juntos e,"
+  ],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 63,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 64,
+      "ate": 75,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 76,
+      "ate": 88,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 89,
+      "ate": 98,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 99,
+      "ate": 107,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 108,
+      "ate": 110,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 111,
+      "ate": 120,
+      "discipline": "direito-processual-penal"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [4]
+}

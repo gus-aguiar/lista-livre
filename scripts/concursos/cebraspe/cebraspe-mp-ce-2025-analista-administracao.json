@@ -1,0 +1,63 @@
+{
+  "idPrefix": "cebraspe-mp-ce-2025-analista-administracao",
+  "edicao": 2025,
+  "cargo": "Analista Ministerial – Especialidade: Administração (cargo 1)",
+  "exame": {
+    "nome": "MP-CE",
+    "source": "cebraspe-mp-ce",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério Público do Estado do Ceará (MPCE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Ministerial – Administração",
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/055_MPCE_001_01.pdf",
+    "sha256": "9698f0107800c4792fffd158094f10a926c1961e798d7c2f998987afefaf06cb"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/Gab_Definitivo_055_MPCE_001_01.PDF",
+    "sha256": "3dc48609799d33f5e3213a88f4cf9d7eb6d21ccd202541aaedf4134a7b59ff90"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – MPCE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 80,
+      "discipline": "administracao"
+    },
+    {
+      "de": 81,
+      "ate": 95,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 96,
+      "ate": 120,
+      "discipline": "administracao-publica"
+    }
+  ],
+  "questions": {}
+}
