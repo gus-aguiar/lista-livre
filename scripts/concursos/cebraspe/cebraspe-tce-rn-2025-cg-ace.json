@@ -1,0 +1,142 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-cg-ace",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo (cargos 6, 7, 8, 10 e 11)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para os cargos de Auditor de Controle Externo (cargos 6, 7, 8, 10 e 11)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/817D8E39F7F2017E2178CE8F60CDE211BBD7A624CD4346BB9629DE218961322D.pdf",
+    "sha256": "fc888ba668f109dfa8223557632482b4a0a68d171b28adf501cd64adf59cf28a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/60ADE27374AD468712F6BDC0146976AE5B212A6EEF1AB4AC468EB903586C7DA1.pdf",
+    "sha256": "271c6268ddfa4d966dda876171dec3b31527d99c0ec0cade71b52dc5e1443405"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^The changes to Earth’s natural patterns",
+    "^O Código Filipino passou a vigorar"
+  ],
+  "pageTop": {
+    "1": 196
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 17,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 18,
+      "ate": 20,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 21,
+      "ate": 21,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 22,
+      "ate": 22,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 23,
+      "ate": 26,
+      "discipline": "informatica"
+    },
+    {
+      "de": 27,
+      "ate": 31,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 32,
+      "ate": 34,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 35,
+      "ate": 36,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 37,
+      "ate": 41,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 42,
+      "ate": 45,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "realidade-do-rn"
+    }
+  ],
+  "questions": {
+    "23": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 367,
+            "w": 274,
+            "h": 228
+          }
+        ],
+        "reviewedSha256": "bac3a1ff8c85b353042fd82cc8033925fe202d7872b4847e378be804e44300ee"
+      }
+    },
+    "49": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 115,
+            "w": 548,
+            "h": 26
+          }
+        ],
+        "reviewedSha256": "1fa5ca1fab5396f260e7aeb8449ba1cee75706a6bb29f60b36540b3758fd34f5"
+      }
+    }
+  },
+  "numeroSozinho": true,
+  "larguraTotal": [4]
+}

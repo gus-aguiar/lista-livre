@@ -1,0 +1,97 @@
+{
+  "idPrefix": "cebraspe-tce-rn-2025-ace-direito",
+  "edicao": 2025,
+  "cargo": "Auditor de Controle Externo – Direito (cargo 9)",
+  "exame": {
+    "nome": "TCE-RN",
+    "source": "cebraspe-tce-rn",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado do Rio Grande do Norte (TCE-RN)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 9: Auditor de Controle Externo – Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/361EF1E1F67D6BA00F5FF942DEB12899120042A4355EBAEB4966FEFFD970832D.pdf",
+    "sha256": "ac3938db9d9d18ffbf003e3ea2598931ea2f220fcf49678f1304e49dd6d888fd"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/6F2A7444B2D884D74F7FAA21083CF8D4F5342036A955C80C1AA293A4C118882C.pdf",
+    "sha256": "62ddbd55ce583d651974bca6d4796bf2ea9afd5317a068477d2e17a5ae58b579"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TCE/RN – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito-administrativo",
+  "contextStarts": [
+    "^Aos 28 anos de idade, após anos",
+    "^Dois irmãos celebraram entre si contrato",
+    "^Em ação de indenização por danos morais"
+  ],
+  "pageTop": {
+    "1": 62
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 56,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 57,
+      "ate": 62,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 63,
+      "ate": 72,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 73,
+      "ate": 82,
+      "discipline": "direito-tributario"
+    },
+    {
+      "de": 83,
+      "ate": 87,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 88,
+      "ate": 92,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 93,
+      "ate": 97,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 98,
+      "ate": 102,
+      "discipline": "direito-previdenciario"
+    },
+    {
+      "de": 103,
+      "ate": 120,
+      "discipline": "auditoria"
+    }
+  ],
+  "questions": {}
+}
