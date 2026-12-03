@@ -1,0 +1,145 @@
+{
+  "idPrefix": "cebraspe-seed-se-2025-lingua-portuguesa",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Professor de Educação Básica – Língua Portuguesa (cargo 12)",
+  "exame": {
+    "nome": "SEED-SE",
+    "source": "cebraspe-seed-se",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação de Sergipe (SEED-SE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 12: Língua Portuguesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/23229BCCC4BA5ECDD8E5262CC7D93887FEFB1C3709B832F3364606E26B618F85.pdf",
+    "sha256": "a29d11057507cb992b0b3260d224d25ec156e290080a767b67f7e79983f1cbac"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/68C9E9E775E555E8FD2CF6C913004FF1F06F69C44B72DFF14A0B4AE404774D65.pdf",
+    "sha256": "4dc9687972b4ad9e748f3a7ab024056fb4d67c09856dbc9ef1534459645646a5",
+    "formato": "grade"
+  },
+  "expectedNumbers": [41, 60],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEEDSE\\S+>$",
+    "^CEBRASPE – SEED/SE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS? OBJETIVAS?$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 62,
+        "h": 748
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 62,
+        "h": 748
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "41": {
+      "reviewedSha256": "8cedc5cb62c4fb72b23235210d06f6697ca34dc5128f563b76d51866434e83f1"
+    },
+    "42": {
+      "reviewedSha256": "5b6e6d7f4b9b93947b861314bf480f9b4f5c4bc1fa279d0f88ed286b11c30aa1"
+    },
+    "43": {
+      "reviewedSha256": "b2ed7928f60631ed6e81ec57f00dffd1a20dd39af742971b09514cae402af6dc"
+    },
+    "44": {
+      "reviewedSha256": "5f6906c5c5f1553619506fc825476b1c6563f46b7f80e9ddd808e981c6ffb26d"
+    },
+    "45": {
+      "reviewedSha256": "5ff9c959ad9111f98033f38c0960aa7ed3e1166d28bde79fca5163b045884128"
+    },
+    "46": {
+      "reviewedSha256": "c6f924202854aed9b1a094e7d736dfec99758bb720dbc6ff952b076d07272d44"
+    },
+    "47": {
+      "reviewedSha256": "6f744151addbbd92a334eac2b4b20ec088e84dbe003837e3a44dd6de0ede66ac"
+    },
+    "48": {
+      "reviewedSha256": "807bb8e9e5793dddad150efb51562e7d466caac63768fb957abac008bfe45a74"
+    },
+    "49": {
+      "reviewedSha256": "38b9eeae1c6e69224025e0e2355cbd1690542a1d93d76d1b3881d46405ab6a01"
+    },
+    "50": {
+      "reviewedSha256": "7bc4f5c0531186396138c108f3ef59b38f1283866b9c1e5d3a1cc31340ca737e"
+    },
+    "51": {
+      "reviewedSha256": "0a0c25a5634ba04754b63dc210a8887136a8c905364117c7313cf44e74853191"
+    },
+    "52": {
+      "reviewedSha256": "308df3d05ac95540f03145a30a45fde08afd12c311bb45a5fe92e94cb9032429"
+    },
+    "53": {
+      "reviewedSha256": "211f1e87e02cdc99f9a2df5441a71f1e8ff315ae3fee7f66c88d7917df785e66"
+    },
+    "54": {
+      "reviewedSha256": "5abf68f78c212c6cf3c628afd9190b4f7cdb1d13accb7bb36f4078ae53a1bc68"
+    },
+    "55": {
+      "reviewedSha256": "98aee4d65b0fb922a25a23557cdeafeb5e8a501cd80e96baa90183df1f155594"
+    },
+    "56": {
+      "juntarComAnterior": ["4089274d086cf8be"],
+      "reviewedSha256": "3b3dd7d8373b2f6588717b26604565f1ceefae77619cffe7fcd6d5268758cf1b"
+    },
+    "57": {
+      "juntarComAnterior": ["4089274d086cf8be"],
+      "reviewedSha256": "133b686ef45cc33c7f5d0965a3b71cf0dc2039f07a1bcafd1874dc2fba29980f"
+    },
+    "58": {
+      "reviewedSha256": "11f0744107a971532e404a4a91810113b188b55f49c849b5a93ca39c364f9362"
+    },
+    "59": {
+      "reviewedSha256": "a95c5533280152e69dcba252ada3c3b39970b969f76dd5186e53eec9dc40e3e6"
+    },
+    "60": {
+      "reviewedSha256": "21ea1d36b85faa101bb8f956d42a271a4c3b91b7be4022a3839f92904dc86f54"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [],
+  "faixasTextoBase": [
+    {
+      "de": 41,
+      "ate": 50
+    },
+    {
+      "de": 51,
+      "ate": 53
+    },
+    {
+      "de": 56,
+      "ate": 57
+    }
+  ]
+}

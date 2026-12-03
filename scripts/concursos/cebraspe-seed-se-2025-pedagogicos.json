@@ -1,0 +1,152 @@
+{
+  "idPrefix": "cebraspe-seed-se-2025-pedagogicos",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Professor de Educação Básica (todos os cargos)",
+  "exame": {
+    "nome": "SEED-SE",
+    "source": "cebraspe-seed-se",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação de Sergipe (SEED-SE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "legislacao-e-pedagogia",
+  "caderno": {
+    "nome": "Conhecimentos Pedagógicos para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/4E607B546D239545DD6493504156B84A6BE4D218F608D9911AE7F8775E52420E.pdf",
+    "sha256": "b5ebdbe22578645705c672bf12c69e13f9c52fbefadbb704f1b8e88839b40140"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_SE_25_PROFESSOR/arquivos/CBF8E1751329F1BE67B98234446565311B60E0F542A3649C82E388C1DC9230FB.pdf",
+    "sha256": "b875973b09aa9b165a38e372cd29e0d3502de2983385da34c27770d020dae9ff",
+    "formato": "grade"
+  },
+  "expectedNumbers": [21, 40],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<SEEDSE\\S+>$",
+    "^CEBRASPE – SEED/SE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS? OBJETIVAS?$",
+    "^EDUCAÇÃO BRASILEIRA:$",
+    "^FUNDAMENTOS, TEMAS PEDAGÓGICOS$",
+    "^E LEGISLAÇÃO EDUCACIONAL$",
+    "^LEITURA E INTERPRETAÇÃO DE DADOS$",
+    "^E INDICADORES EDUCACIONAIS$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 62,
+        "h": 748
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 62,
+        "h": 748
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "21": {
+      "reviewedSha256": "a57be0993ec16a23628c99e8396c080b77dfd314c562c26bc5e789e9e6367f39"
+    },
+    "22": {
+      "reviewedSha256": "f03c7856395a460ba290c8a05b53611fad9b7036fff4c1767dacb6beaf8f4626"
+    },
+    "23": {
+      "reviewedSha256": "b50c53d625f5c82eb36ab5f2189a663e10788445f77de64ebd07b63d70638869"
+    },
+    "24": {
+      "reviewedSha256": "163ed082a13376379faa18237642609df0540a54e1424f8988aaa89ab464ab09"
+    },
+    "25": {
+      "reviewedSha256": "a1ae3e49410ee85f15557b93f4095ca8c331123612023ae249b9f6f02df17c7a"
+    },
+    "26": {
+      "reviewedSha256": "5d49c698d4335aed90308374c8fdb7fa2557e153f4d8956b67004396892e6a4e"
+    },
+    "27": {
+      "reviewedSha256": "0c33ebf7b42d2d6402d0e74ba3fd1626cb6896b4303bc0b5a6252da1b9651dcc"
+    },
+    "28": {
+      "reviewedSha256": "50a1238e20c3d2d677f91a1ccdf27c67b1dc436cafdfeabde86ce2afc35d1a18"
+    },
+    "29": {
+      "reviewedSha256": "7f6696ab43e9aaa0a4d2539d59e2ce9494aee946422c5d9f61eecaf2ac78350a"
+    },
+    "30": {
+      "reviewedSha256": "497c048b385098ca1bb16f1a48ab8fdaeec2a4fe07005c3e3c56b3106c369a27"
+    },
+    "31": {
+      "reviewedSha256": "d6a1537223d42e4286b1f43f0a20928541c847a88320ec488751556cf7029525"
+    },
+    "32": {
+      "reviewedSha256": "9c81110aaeaf8581e965c041e32df1454c27fcbaa76579e56ab4733a1c00d108"
+    },
+    "33": {
+      "reviewedSha256": "ca3b1035ffb132d6e700db2c93184c888fdad29cd937e880da3da2ae42b93ab9"
+    },
+    "34": {
+      "imageOnly": {
+        "page": 3,
+        "x": 299,
+        "y": 576,
+        "w": 274,
+        "h": 228
+      },
+      "reviewedSha256": "a95ecd1be513787d5edda8200266dea9921799df0cd7440703a45b3e5f22b9d7"
+    },
+    "35": {
+      "reviewedSha256": "ce3fd3a3c4423411872a10e027d81041d89134c5dec8e35e894d8790f43f14b3"
+    },
+    "36": {
+      "reviewedSha256": "98412a73d05d40de519bc2d486e9648932f59c363dcde359e27f49ac85167d2e"
+    },
+    "37": {
+      "reviewedSha256": "c02b0be71c4009d73835c29e0cd663fb3bfc54283f43ef3d8aa0838e801201b2"
+    },
+    "38": {
+      "reviewedSha256": "5dc316e8a88f41c5fe3e9df196d5bcc956b19c721bff5781acd97e235f8b0a07"
+    },
+    "39": {
+      "reviewedSha256": "84fe63b6bbfc7077a192d9ce2201e8add6f58d29c6c92d797f537df1e37c4481"
+    },
+    "40": {
+      "reviewedSha256": "fe72244ab917592476cd310bc66ab3496e6b712d6a5e41e80fc935f57292172a"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "indicadores-educacionais"
+    }
+  ]
+}
