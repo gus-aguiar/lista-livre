@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-analista-direito",
+  "edicao": 2025,
+  "cargo": "Analista Judiciário – Especialidade: Direito (cargo 9)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 9: Analista Judiciário – Especialidade: Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/C15F414E0E91EF109220A73BDF53B232C4466F64770A91E715C56DCB94131F41.pdf",
+    "sha256": "3da71942967ef6c1c720ba43fe944b5d2fc6f3156dd7e42ad69d0c7999caac6f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/EF721EA56FA324A5AE5E9F7A8FD2FE4800E803E772BC6D03E0403D1B61632F72.pdf",
+    "sha256": "c961dac3d11d9bce62ec73128f6e58f1dbf68e243c45aff14d007f37bab9bd05"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [
+    "^Em ação indenizatória ajuizada por Maria, vítima do$",
+    "^João, de 19 anos de idade, e Pedro, de 17 anos de idade,$",
+    "^Durante uma operação policial, Roberto, funcionário$",
+    "^Lucas invadiu a residência de sua ex-namorada, Sandra,$"
+  ],
+  "questions": {},
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": []
+}

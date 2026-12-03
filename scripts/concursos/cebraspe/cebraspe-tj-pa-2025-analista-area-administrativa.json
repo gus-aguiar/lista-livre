@@ -1,0 +1,49 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-analista-area-administrativa",
+  "edicao": 2025,
+  "cargo": "Analista Judiciário – Área Administrativa (cargo 1)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Judiciário – Área Administrativa",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/F96B6B45965253393F2C47C57456063F699B3F2FC9EF9757369A4C559FB50181.pdf",
+    "sha256": "3b06eaead5251b1928faf2d11581519281338f984d61ea4dbf1553b95e03ea95"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/DA0132F9A0A017A2D229274D30E1E5A5492D180BB58CF77BEA1CFC3B66221257.pdf",
+    "sha256": "b0f8e2ac83e26f410772089ac4d5adf33d78cd5683819a50fb3952bd20288bfe"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "administracao-publica",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "larguraTotal": [4]
+}

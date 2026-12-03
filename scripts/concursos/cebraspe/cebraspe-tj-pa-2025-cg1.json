@@ -1,0 +1,79 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-cg1",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 1, 2, 6, 8, 9, 18 e 22 (Analista Judiciário e Oficial de Justiça Avaliador)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 1, 2, 6, 8, 9, 18 e 22)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/C9F8D295B931672227C93D2C75D28DC412FC4048D1F1B99E3DC9F0F51D58ACB0.pdf",
+    "sha256": "fc2c8df94748793409b8ff2c92d183abdaf89f6162f48af03bb835cbc7d69d9b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/A19ACA7DA2B5CB5A9EDDDC4A8963EC7018C10A7A27BB5B47F0F4824B1F502F6E.pdf",
+    "sha256": "4debadf777ac065b6a3c339ce2c46ddb3009ade4ec9a3d19bf8f3a34f9c86516"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [],
+  "questions": {},
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 18,
+      "ate": 24,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 25,
+      "ate": 34,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 35,
+      "ate": 44,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "informatica"
+    }
+  ]
+}

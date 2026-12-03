@@ -1,0 +1,198 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-cg3",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 5, 7, 10, 12, 13, 14, 15 e 16 (Analista Judiciário)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 5, 7, 10, 12, 13, 14, 15 e 16)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/7B302B06480147D547365E7799BDF697AD40B8B8882C85753D805FAFC4E6640D.pdf",
+    "sha256": "d8e5c201f10b6253c150fd728edae8f28eac621e14acab4766651a6ec3153d6f"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/873AE3ACF6AABCBAB3E5B75B08B43AB1B3B3E683DD1A28706C6EC83D72B2230A.pdf",
+    "sha256": "38bef1425ebc6fe1b8846dc5eb914dc0e5ead919e7597fc543a509f9c729db75"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^O número de processos baixados no TJPA durante as$",
+    "^Durante determinada Semana Estadual de Conciliação,$"
+  ],
+  "questions": {
+    "46": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 647,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 727,
+            "w": 272,
+            "h": 25
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-semana-15",
+        "reviewedSha256": "2df22891620f5e8f5a4dfa7db8765851b3dd7ece434ac5409c940ac96ea6f099"
+      }
+    },
+    "47": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 647,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 752,
+            "w": 272,
+            "h": 26
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-maximo",
+        "reviewedSha256": "3762cd9d254938f3ed44eabf1aa4d7899e999c445ae50cf8bc4db738d9cc378b"
+      }
+    },
+    "48": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 647,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 778,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-tres-semanas",
+        "reviewedSha256": "e4d8d17f5f9745f565fe92b7469f3f6271715a99da4616bb9ea73ebdb835b5eb"
+      }
+    },
+    "49": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 144
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 189,
+            "w": 272,
+            "h": 37
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-casamentos-redencao",
+        "reviewedSha256": "e1bca85ee9a49db9a5246712af898464f06af8a9933c20177a31863ef1495342"
+      }
+    },
+    "50": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 144
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 226,
+            "w": 272,
+            "h": 61
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-casamentos-parauapebas",
+        "reviewedSha256": "0e47bb7014c8f9be7294bb07fe9840229738db4acd786e69b4e23498040a7068"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 18,
+      "ate": 22,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 23,
+      "ate": 30,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 41,
+      "ate": 45,
+      "discipline": "informatica"
+    },
+    {
+      "de": 46,
+      "ate": 50,
+      "discipline": "matematica"
+    }
+  ]
+}

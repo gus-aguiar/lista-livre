@@ -1,0 +1,214 @@
+{
+  "idPrefix": "cebraspe-tj-pa-2025-cg2",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 3 e 4 (Analista Judiciário)",
+  "exame": {
+    "nome": "TJ-PA",
+    "source": "cebraspe-tj-pa",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Pará (TJPA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 3 e 4)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/02D7D3F415481FBDD3691235CA3FCCE9FD64CF975305872DCA5D156C0DC1E436.pdf",
+    "sha256": "eb675416bbf43c79fda8f17e54dbc944cd747d8a3f40e1279d02f84e697c8e8d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_PA_25_SERVIDOR/arquivos/626CD174A62325A94A5AEEC41B9019721F0B6816665C682BC5511B045BAB967A.pdf",
+    "sha256": "9fc222d1f5654d7a25afb0862a634b2b1f2cc35fb4e258ede75d68fec8a4489d"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TJ_PA_SERVIDOR – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS OBJETIVAS$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^O número de processos baixados no TJPA durante as$",
+    "^Durante determinada Semana Estadual de Conciliação,$"
+  ],
+  "questions": {
+    "45": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 124,
+            "w": 272,
+            "h": 25
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-semana-15",
+        "reviewedSha256": "2bfa47889af17c252f5eee4c4b83376774f8fabe58e0160259d29447d5a5c521"
+      }
+    },
+    "46": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 149,
+            "w": 272,
+            "h": 25
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-maximo",
+        "reviewedSha256": "e3463140b5bb8e91981b5f6a20a05b50a138ea69347779bff0057d2aeb6dbbbc"
+      }
+    },
+    "47": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 80
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 174,
+            "w": 272,
+            "h": 28
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-funcao-tres-semanas",
+        "reviewedSha256": "3f2ae6c2d93b3ac1b5d4b44ffaba8992500fa8db71f69f031088f86c542e97d6"
+      }
+    },
+    "48": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 205,
+            "w": 272,
+            "h": 143
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 348,
+            "w": 272,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "2e702aeb81698746f52ff74275a4e4951e749b16f3d0c8e41a650ca53145e6af"
+      }
+    },
+    "49": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 205,
+            "w": 272,
+            "h": 143
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 384,
+            "w": 272,
+            "h": 36
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-casamentos-redencao",
+        "reviewedSha256": "f9753c40ada1c3afff10ffe11c32c7d4b90b5d1b4d8c649179682a34e08a61fb"
+      }
+    },
+    "50": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 205,
+            "w": 272,
+            "h": 143
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 420,
+            "w": 272,
+            "h": 62
+          }
+        ],
+        "dedupe": "tj-pa-2025-cg-casamentos-parauapebas",
+        "reviewedSha256": "7c6a221d2d561a94c488bb098a8238770b9993126ff637cea0af4427868cf864"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 199
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 18,
+      "ate": 24,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 25,
+      "ate": 34,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 35,
+      "ate": 44,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 45,
+      "ate": 50,
+      "discipline": "matematica"
+    }
+  ]
+}
