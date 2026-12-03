@@ -1,0 +1,88 @@
+{
+  "idPrefix": "cebraspe-tcu-2025-aufc-ti-basicos",
+  "edicao": 2025,
+  "cargo": "Auditor Federal de Controle Externo – Auditoria de Tecnologia da Informação",
+  "exame": {
+    "nome": "TCU",
+    "source": "cebraspe-tcu",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas da União (TCU)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/E853346980B6093207C3ECF8630F11E71C8F39D74F9D7881E2AB5DE760FB5366.pdf",
+    "sha256": "e85c35039244f7f0b90c3fb5230d568d6a65ac04aaebc50540642c901aaff059"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf",
+    "sha256": "4f544f68f75a0867ce73407b743ce8fab537888405d5972ddb69f2ece9c897e4"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5, 6],
+  "items": {
+    "first": 1,
+    "last": 100
+  },
+  "dropLines": [
+    "CEBRASPE – TCU/AUFC – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Suposta esta primeira verdade, certa e infalível",
+    "^Electoral accountability is a distinctively",
+    "^Artificial intelligence \\(AI\\) has emerged as a",
+    "^Ao analisar um relatório de fiscalização sobre a"
+  ],
+  "pageTop": {
+    "1": 200
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 30,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 31,
+      "ate": 51,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 52,
+      "ate": 61,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 62,
+      "ate": 73,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 74,
+      "ate": 85,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 86,
+      "ate": 100,
+      "discipline": "auditoria"
+    }
+  ],
+  "questions": {}
+}

@@ -88,6 +88,7 @@ const sourceNames = {
   "cebraspe-pf": "PF (Cebraspe)",
   "cebraspe-petrobras": "Petrobras (Cebraspe)",
   "cebraspe-trt10": "TRT-10 (Cebraspe)",
+  "cebraspe-tcu": "TCU (Cebraspe)",
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
