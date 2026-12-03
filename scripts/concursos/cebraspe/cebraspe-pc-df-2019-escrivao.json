@@ -1,0 +1,238 @@
+{
+  "idPrefix": "cebraspe-pc-df-2019-escrivao",
+  "edicao": 2019,
+  "aplicacao": 2021,
+  "cargo": "Escrivão de Polícia",
+  "exame": {
+    "nome": "PC-DF",
+    "source": "cebraspe-pc-df",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Distrito Federal (PC-DF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Escrivão de Polícia",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF",
+    "sha256": "863e1b2b40537d27bbdf0e285b182ce0bb56a390ade029bd395e92ee098a3f16"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/GAB_DEFINITIVO_MATRIZ_519_PCDF_001_00.PDF",
+    "sha256": "520186a59b95558793e37628983f241ed81106229063c0c9983eb97eef426c0f"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [8, 9, 10, 11, 12, 13, 14, 15],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "cortarJustificativa": true,
+  "dropLines": [
+    "CEBRASPE – PCDF-ESC – Aplicação: 2021$",
+    "^Matriz_C[BE]$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^››$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^O mal infligido pela autoridade pública",
+    "^Jamil telefonou para Lurdes",
+    "^Odete filmou Januário",
+    "^Para ter acesso a um arquivo digital",
+    "^Dos 3\\.250 candidatos inscritos",
+    "^Em uma loteria estadual, a aposta",
+    "^Por meio da Política Nacional de Direitos Humanos do"
+  ],
+  "pageTop": {
+    "8": 69
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 61,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 62,
+      "ate": 73,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 74,
+      "ate": 85,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 86,
+      "ate": 92,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 93,
+      "ate": 108,
+      "discipline": "informatica"
+    },
+    {
+      "de": 109,
+      "ate": 120,
+      "discipline": "raciocinio-logico"
+    }
+  ],
+  "questions": {
+    "101": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 144.3
+          },
+          {
+            "page": 13,
+            "x": 24,
+            "y": 188.3,
+            "w": 272,
+            "h": 47.8
+          }
+        ],
+        "reviewedSha256": "ccb33a41b64dbd94a5db3b85805c5e109fcea0ea536fe0eb8281e47d7e5b0905"
+      }
+    },
+    "102": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 44,
+            "w": 272,
+            "h": 144.3
+          },
+          {
+            "page": 13,
+            "x": 24,
+            "y": 320.5,
+            "w": 272,
+            "h": 36
+          }
+        ],
+        "reviewedSha256": "076c12762d27fd6133b143e9446a7b9d0da60f0c90a850cc5cec34fd644b7745"
+      }
+    },
+    "110": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 299,
+            "y": 431.5,
+            "w": 272,
+            "h": 119
+          },
+          {
+            "page": 13,
+            "x": 299,
+            "y": 707.2,
+            "w": 272,
+            "h": 39.1
+          }
+        ],
+        "reviewedSha256": "886759bedfc57d891bdab22e97bf4716f338fd58ee52d656dd049ac0e1af993b"
+      }
+    },
+    "111": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 47.5,
+            "w": 272,
+            "h": 122.9
+          },
+          {
+            "page": 14,
+            "x": 24,
+            "y": 170.4,
+            "w": 272,
+            "h": 36.1
+          }
+        ],
+        "reviewedSha256": "2847dfefb00ae1fc7bfd6385100108b0c802ff0b874991146eac417d13a5c8dd"
+      }
+    },
+    "112": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 47.5,
+            "w": 272,
+            "h": 122.9
+          },
+          {
+            "page": 14,
+            "x": 24,
+            "y": 241.2,
+            "w": 272,
+            "h": 36.1
+          }
+        ],
+        "reviewedSha256": "fb711e33c0de9890dea47aad7950900b47ddffa96cf109bdbf55d59803cfbb14"
+      }
+    },
+    "116": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 623.4,
+            "w": 272,
+            "h": 26.6
+          },
+          {
+            "page": 14,
+            "x": 299,
+            "y": 48.5,
+            "w": 272,
+            "h": 60.5
+          }
+        ],
+        "reviewedSha256": "4b16adeadcdfe67111b257977aa7e4a90b16c1d11487c1c461f1208cdba077a5"
+      }
+    },
+    "119": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 47.5,
+            "w": 272,
+            "h": 27.8
+          },
+          {
+            "page": 15,
+            "x": 24,
+            "y": 223.8,
+            "w": 272,
+            "h": 211.2
+          }
+        ],
+        "reviewedSha256": "6a3d3d13bb662b24aa3389a2ef2c6276fe6c2f9563ce70a511a35cbb0de679fa"
+      }
+    }
+  }
+}
