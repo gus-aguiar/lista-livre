@@ -1,0 +1,263 @@
+{
+  "idPrefix": "cebraspe-seed-pr-2020-lingua-portuguesa",
+  "edicao": 2020,
+  "nivel": "superior",
+  "cargo": "Professor – Língua Portuguesa",
+  "exame": {
+    "nome": "SEED-PR",
+    "source": "cebraspe-seed-pr",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado da Educação e do Esporte do Paraná (SEED-PR)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Linguagens e suas Tecnologias – Componente Curricular: Língua Portuguesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_PR_20_PROFESSOR/arquivos/566_SEED_005_01.PDF",
+    "sha256": "0fda2f8bb4446789b32086d6eaa1925b32b9d585c9df0267463d3233a3ce746c"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEED_PR_20_PROFESSOR/arquivos/GAB_DEFINITIVO_566_SEED_005_01.PDF",
+    "sha256": "94f78819f3511b00c4dcd6015fb5d888dec969a8d60cae61bc406605c5eb624f",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 32],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^566\\S+$",
+    "^CEBRASPE – SEED/PARANÁ – Edital: 2020$",
+    "^ESPAÇO LIVRE$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^!FimDoTexto!$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 109,
+        "h": 701
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 109,
+        "h": 701
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [],
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 5
+    },
+    {
+      "de": 6,
+      "ate": 8
+    },
+    {
+      "de": 9,
+      "ate": 11
+    },
+    {
+      "de": 12,
+      "ate": 18
+    },
+    {
+      "de": 20,
+      "ate": 22
+    },
+    {
+      "de": 24,
+      "ate": 25
+    },
+    {
+      "de": 26,
+      "ate": 28
+    },
+    {
+      "de": 30,
+      "ate": 32
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "7dec45bc0ed529a1b4c64ef83321d86d75176ce50975f5d6930ef65fb8f0eaf3"
+    },
+    "2": {
+      "reviewedSha256": "33fdc975ba6194431a675c247a31a52fac09225b314f857922840814b21d1d7f"
+    },
+    "3": {
+      "reviewedSha256": "e0cfcc8358a52b0ce25896b06828c14758eee60688e66b5980f017d8394ad24f"
+    },
+    "4": {
+      "reviewedSha256": "4343a610033dc8e3a824d5bb85d095c2f35dd125f33edb1897afb5c4ffce5379"
+    },
+    "5": {
+      "reviewedSha256": "89792275918c607178035b45b73f8ecde9d776bdca71d148bf6e0c462bb05a8c"
+    },
+    "6": {
+      "reviewedSha256": "619eab50f669c2091bff46093c09d29cdfc323f46622a3b1bad248691c4dbada"
+    },
+    "7": {
+      "reviewedSha256": "f0c7559889fcc6223f7a61a1b9dedec2e5217124fe6fcaff024a9f8583fb6117"
+    },
+    "8": {
+      "reviewedSha256": "d02d0fd48291252b0a6cbe28f1011f284f88cee3a2d5b3554cad398a8e82dabf"
+    },
+    "9": {
+      "reviewedSha256": "0d677e602fb95262f3ad3e76bb5ffce01af48ceacbe3bc754524133ce7f3ba81"
+    },
+    "10": {
+      "reviewedSha256": "964a80b2783820f30206e76f3a0fc87ecef0ba1b7cf7c218c971f67ab9b99f1b"
+    },
+    "11": {
+      "reviewedSha256": "67c5ce19f72e6d4c1d6a4f68bb81d33f93d28dcaafe5cc6280eae4c86d243345"
+    },
+    "12": {
+      "verse": true,
+      "reviewedSha256": "33fc800ff67e2b58651ea0707943960b2fd3c10e34e4d838d28a79f2e67e61bf"
+    },
+    "13": {
+      "verse": true,
+      "reviewedSha256": "d007a5ce4a5ae64667a58618dc6017439d2de703574d50e4da3310bf7275a108"
+    },
+    "14": {
+      "verse": true,
+      "reviewedSha256": "bb68402f5bd8149c8f653cb7dd059eb44d4039972e24f384571132772c2284d8"
+    },
+    "15": {
+      "verse": true,
+      "reviewedSha256": "65c4a3ef09e09d88931776d76f6520b4eccf50d553dfe58cf712690ab1d86340"
+    },
+    "16": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 299,
+          "y": 43,
+          "w": 272,
+          "h": 318
+        },
+        {
+          "page": 4,
+          "x": 24,
+          "y": 45,
+          "w": 272,
+          "h": 297
+        }
+      ],
+      "reviewedSha256": "b2f8f70747836f98f2a3500d66a0290e66c7ec9dbe15914e0f9b8899e2617d67"
+    },
+    "17": {
+      "verse": true,
+      "reviewedSha256": "53fb9a9b5e1a51db165238171ecb1c35b75dbb0f7f92093d4638abed75acf097"
+    },
+    "18": {
+      "verse": true,
+      "reviewedSha256": "c5f9c76209f4298c8ef3682cdaf85b01e9fb02d128c5dd201b7e891f534ccfef"
+    },
+    "19": {
+      "reviewedSha256": "2d390ec95079f01cd1c4fbdf9761a2d52985799844d1929a88f481ce444b8277"
+    },
+    "20": {
+      "figureThirdParty": "Quino. Mafalda. (tirinha reproduzida no texto 5A2-II)",
+      "reviewedSha256": "1626a72fb1f6bb4d1f53c7b2837afe3449a662f1e0737a13dbb3405775037b9c"
+    },
+    "21": {
+      "figureThirdParty": "Quino. Mafalda. (tirinha reproduzida no texto 5A2-II)",
+      "reviewedSha256": "50a9975695f402063964c6ebc6c68d19b42b21222f8a1bd8de2a7b9e2c623d26"
+    },
+    "22": {
+      "figureThirdParty": "Quino. Mafalda. (tirinha reproduzida no texto 5A2-II)",
+      "reviewedSha256": "eff91a48f317fcecc6c6d3655b64e792425759d83e00d5172b5c69a896e8aaf1"
+    },
+    "23": {
+      "verse": true,
+      "reviewedSha256": "c1eb15f0a363502960951ff8750e25239081791909e0838266bbc6aba70622df"
+    },
+    "24": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 299,
+          "y": 44,
+          "w": 272,
+          "h": 371
+        },
+        {
+          "page": 5,
+          "x": 299,
+          "y": 415,
+          "w": 272,
+          "h": 182
+        }
+      ],
+      "reviewedSha256": "020f1857b8fadb03cabeea5f616b4093e78ee1be9278a03695075929033d9924"
+    },
+    "25": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 299,
+          "y": 44,
+          "w": 272,
+          "h": 371
+        },
+        {
+          "page": 5,
+          "x": 299,
+          "y": 597,
+          "w": 272,
+          "h": 213
+        }
+      ],
+      "reviewedSha256": "07beca074c991d07b7676d6b665af8751140537cb77aeaf4ae5b3e20a1a41666"
+    },
+    "26": {
+      "reviewedSha256": "050744b8f417d1bc9201f90333241989fc099918babc8f323ea0f54106f514a5"
+    },
+    "27": {
+      "reviewedSha256": "126258d8019420c5a0485286c0e5901828a56e3ff43393faccb5df4498456365"
+    },
+    "28": {
+      "reviewedSha256": "95792f7c6d17ce38f18093d9ad94737153a508451d9c2deae05c091111862646"
+    },
+    "29": {
+      "verse": true,
+      "reviewedSha256": "2c47c88faa7037878ade7ba4c84514f7477f111523daecbdd43bce5bc1a5b54a"
+    },
+    "30": {
+      "verse": true,
+      "reviewedSha256": "498049f7b83799dbca6d81787230f2eeda3fd8e58208b316db0cd11e427f41de"
+    },
+    "31": {
+      "verse": true,
+      "reviewedSha256": "515a3189e5e29057968ae895ecdf12d27050d741bf0eb2342571790e9b5c67b5"
+    },
+    "32": {
+      "verse": true,
+      "reviewedSha256": "93454085c189e48f20129eb54bfd3f9d827dc0a057ebf95d2d5ab997f2ef4a0e"
+    }
+  }
+}
