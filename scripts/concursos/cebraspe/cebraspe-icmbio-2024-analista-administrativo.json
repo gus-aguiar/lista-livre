@@ -1,0 +1,47 @@
+{
+  "idPrefix": "cebraspe-icmbio-2024-analista-administrativo",
+  "edicao": 2024,
+  "cargo": "Analista Administrativo (cargo 1)",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Administrativo",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/045_ICMBIO_001_01.pdf",
+    "sha256": "6ef29400f6a5bb7fe53f177519f3cb74a521d843d75c003e60e42b4fc25cf642"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/Gab_Definitivo_045_ICMBIO_001_01.PDF",
+    "sha256": "5da411ced58e9a27176c1a9b99d7331498a236db4d7b0f365d40a455656149ae"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – ICMBio – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "administracao",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [],
+  "questions": {}
+}

@@ -1,0 +1,83 @@
+{
+  "idPrefix": "cebraspe-icmbio-2024-analista-ambiental",
+  "edicao": 2024,
+  "cargo": "Analista Ambiental (cargo 2)",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Analista Ambiental",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/045_ICMBIO_002_01.pdf",
+    "sha256": "f16bebb4e149025ddd6d5e93ab5d9416e93551c50bc46db9a026d1992da68966"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_24/arquivos/Gab_Definitivo_045_ICMBIO_002_01.PDF",
+    "sha256": "45467f6f1eea9815670c5215213b360545dbada17ad6afd4ca99950b6f76d40e"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 41,
+    "last": 100
+  },
+  "dropLines": [
+    "CEBRASPE – ICMBio – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "meio-ambiente",
+  "contextStarts": ["^Certo proprietário de terras realizou"],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 41,
+      "ate": 46,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 47,
+      "ate": 50,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 61,
+      "ate": 70,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 71,
+      "ate": 76,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 77,
+      "ate": 80,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 81,
+      "ate": 100,
+      "discipline": "meio-ambiente"
+    }
+  ],
+  "questions": {}
+}

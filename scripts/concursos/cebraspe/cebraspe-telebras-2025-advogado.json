@@ -1,0 +1,53 @@
+{
+  "idPrefix": "cebraspe-telebras-2025-advogado",
+  "edicao": 2025,
+  "cargo": "Especialista em Gestão de Telecomunicações – Advogado (cargo 1)",
+  "exame": {
+    "nome": "Telebras",
+    "source": "cebraspe-telebras",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Telecomunicações Brasileiras S.A. (Telebras)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Advogado",
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/D948921D90B352CC587DB74AC63F4E7EC80C9D161A2B8499973315935808511B.pdf",
+    "sha256": "44cc7687d7c4ada360c940f56609e1ac103eb0c5000a4d8299a8aeb9c33c8475"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TELEBRAS_25/arquivos/233F57CF661B88042DFA94609B497B791A388783FA22CB20229569B56C33FD3F.pdf",
+    "sha256": "25a73562e91f7dbadf100410e771ee7422039fe26ed04718de1dce616a91968d"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TELEBRAS – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [
+    "^A empresa Veículos XYZ Ltda",
+    "^João moveu ação de reparação",
+    "^Uma sociedade empresária ajuizou ação",
+    "^Caio ajuizou reclamação trabalhista"
+  ],
+  "pageTop": {
+    "1": 63
+  },
+  "faixas": [],
+  "questions": {},
+  "larguraTotal": [4]
+}
