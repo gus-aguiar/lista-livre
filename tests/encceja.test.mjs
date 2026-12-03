@@ -599,6 +599,26 @@ test("recuo: tabulação antes da primeira linha não vira margem da linha", asy
   );
 });
 
+test("recuo: segunda linha de alternativa não abre parágrafo", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const word = (x, y, t, w = 20) =>
+    `<word xMin="${x}" yMin="${y}" xMax="${x + w}" yMax="${y + 8}">${t}</word>`;
+  // CNU 2024: citação recuada em 40, alternativa em 28 com o texto e as
+  // linhas seguintes em 45.
+  const xml = `<block><line>${word(40, 100, "Citação")}</line><line>${word(28, 112, "continua")}</line><line>${word(28, 124, "(A)")}${word(45, 124, "uma")}</line><line>${word(45, 136, "vez")}</line><line>${word(45, 148, "fim")}</line></block>`;
+  const out = bboxLines(xml, { x: 0, y: 0, w: 298, h: 800, recuo: 10 });
+  assert.deepEqual(
+    out.map((l) => [l.key, l.breakBefore]),
+    [
+      ["Citação", false],
+      ["continua", false],
+      ["(A) uma", false],
+      ["vez", false],
+      ["fim", false],
+    ],
+  );
+});
+
 test("parágrafo entre colunas: até dois trechos contíguos da página", async () => {
   const { containsRun, containsRuns } =
     await import("../scripts/import-encceja.mjs");

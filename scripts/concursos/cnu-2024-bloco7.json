@@ -1,0 +1,410 @@
+{
+  "idPrefix": "cnu-2024-bloco7",
+  "edicao": 2024,
+  "aplicacao": "18/08/2024",
+  "nivel": "superior",
+  "cargo": "Bloco 7 – Gestão Governamental e Administração Pública (Conhecimentos Específicos)",
+  "discipline": "administracao-publica",
+  "exame": {
+    "nome": "CNU 2024 (Concurso Público Nacional Unificado)",
+    "source": "cesgranrio-cnu",
+    "kind": "concurso",
+    "banca": "Cesgranrio",
+    "orgao": "Ministério da Gestão e da Inovação em Serviços Públicos (MGI)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova 15 – Bloco 7, tarde, Gabarito 1 (Conhecimentos Específicos, questões 1 a 50, Eixos 1 a 5)",
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/caderno-de-provas/tarde/prova-15-gabarito-1-gestao-governamental-e-administracao-publica-tarde.pdf",
+    "sha256": "3f1b74d5f5e31883b98f88f6d4eab9094f2b8fce4939e82b67c1b8aafb1c431a"
+  },
+  "gabarito": {
+    "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_gabaritosoficiais_todos-os-blocos-tarde.pdf",
+    "sha256": "14aca23753d1ba50626557d85f9be1a1c2fa059ac719c09f97963c0c30ec74de",
+    "formato": "transcrito",
+    "nota": "Gabaritos Oficiais finais, turno da tarde, Bloco 7 – Gestão Governamental e Administração Pública – Gabarito 1, transcrito e conferido (já com as questões 2 e 23 anuladas).",
+    "respostas": {
+      "1": "E",
+      "2": null,
+      "3": "C",
+      "4": "A",
+      "5": "B",
+      "6": "C",
+      "7": "D",
+      "8": "D",
+      "9": "A",
+      "10": "C",
+      "11": "C",
+      "12": "E",
+      "13": "C",
+      "14": "E",
+      "15": "C",
+      "16": "E",
+      "17": "E",
+      "18": "C",
+      "19": "D",
+      "20": "B",
+      "21": "E",
+      "22": "C",
+      "23": null,
+      "24": "A",
+      "25": "B",
+      "26": "A",
+      "27": "D",
+      "28": "B",
+      "29": "C",
+      "30": "A",
+      "31": "D",
+      "32": "A",
+      "33": "E",
+      "34": "E",
+      "35": "B",
+      "36": "B",
+      "37": "C",
+      "38": "D",
+      "39": "A",
+      "40": "D",
+      "41": "A",
+      "42": "D",
+      "43": "A",
+      "44": "B",
+      "45": "C",
+      "46": "B",
+      "47": "A",
+      "48": "A",
+      "49": "B",
+      "50": "C"
+    },
+    "recursos": {
+      "url": "https://www.gov.br/gestao/pt-br/concursonacional/gabaritos-finais/cpnu2024_respostas_recursos_todos-os-blocos.pdf",
+      "sha256": "7f8381721e3da44b04b035d4979edba8d459dcea96a55d2ff855d6d5bb043b1f",
+      "conclusao": "Turno da tarde, Bloco 7, Gabarito 1: questões 2 e 23 anuladas; sem alteração de gabarito."
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(\\d{1,2})$",
+  "sequencial": true,
+  "secao": "^EIXO [1-5]$",
+  "ignorar": [
+    "^CONCURSO PÚBLICO$",
+    "^NACIONAL UNIFICADO$",
+    "^BLOCO 7 - TARDE$",
+    "^PROVA 15 - GABARITO 1 - GESTÃO GOVERNAMENTAL$",
+    "^E ADMINISTRAÇÃO PÚBLICA$",
+    "^(?:O|H|N|U|SC|A|R|C|S|RA|SCU|NHO)$",
+    "^Continua$"
+  ],
+  "hifenizacao": "repete-hifen",
+  "numeracaoNaMargem": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 65,
+    "height": 715,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "paragrafoEntreColunas": true,
+  "layout": {
+    "2": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "3": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "4": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "5": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "6": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "7": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "8": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "9": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ],
+    "10": [
+      {
+        "x": 0,
+        "w": 298,
+        "recuo": 10
+      },
+      {
+        "x": 298,
+        "w": 297,
+        "recuo": 10
+      }
+    ]
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 50,
+      "discipline": "administracao-publica"
+    }
+  ],
+  "questions": {
+    "1": {
+      "reviewedSha256": "03de9fb2eac1ad943c427b226830610b1f8d584b0e8e4607c20bb95cfab5c26a"
+    },
+    "2": {
+      "reviewedSha256": "56baf02796978efacc5bbdefd9884b5c3725ccecd849509c4f72e651a4373261"
+    },
+    "3": {
+      "reviewedSha256": "cc44cb6f54cc4f3d8dcf32cdf7a28b3133c4002deb33546857618f996930d618"
+    },
+    "4": {
+      "reviewedSha256": "72ceb1f182cf54b6aaafa3de4c95e6581990ded3edf6b7b6b83e3e61f45c2523"
+    },
+    "5": {
+      "reviewedSha256": "41280126eab924965b92355de9fc907a0197ba78df0ffbb65e2f2e4f08ffec13"
+    },
+    "6": {
+      "reviewedSha256": "ea590afb5a58513306612209ad09725b6983892e022aed1000362c5edb75cde5"
+    },
+    "7": {
+      "reviewedSha256": "b4102ff3ab7e9942bc859d5ca588464d0fd9effd8a0f21d57c925ede19336ac3"
+    },
+    "8": {
+      "reviewedSha256": "5d51cf52f6c64ec03487fb34751a38077e860af0b81e866a090433b8bb3ec777"
+    },
+    "9": {
+      "reviewedSha256": "0a79427a4eb5278ecb11d5be9e2b8c3dd49ddea1dda9a360ff2365303eacb990"
+    },
+    "10": {
+      "reviewedSha256": "260e9208ae1c37abe745e01c08c9b7b4f8c1aa3741c46debcba39822ae8f97f9"
+    },
+    "11": {
+      "reviewedSha256": "4f3165fc4b09d0e23835f45bb3d60f5cf6e642804fffbf32bdb8473627d91e71"
+    },
+    "12": {
+      "reviewedSha256": "2caba76973dbce204a5cf16be79eadef9ca520a8297444e21a33830623c169e7"
+    },
+    "13": {
+      "reviewedSha256": "10bdd0e19c866e36a4d0b63a47d0e27ccce1561d2cc5e12045ab78de6b7eaa13"
+    },
+    "14": {
+      "reviewedSha256": "5072918aa3d159b6943386ef7c761ade3e96ead087fb5b8d9e36c8a51305b9c6"
+    },
+    "15": {
+      "reviewedSha256": "d5b78ae194ea0048d2e935970e31ceea287cbc51d20e660273dbc563a90d70fc"
+    },
+    "16": {
+      "reviewedSha256": "3714df4d757c207a3b548fac545b4420523823f1415f40a8df351994d095f4fe"
+    },
+    "17": {
+      "reviewedSha256": "816baadbd73e7848803bddfc1c794cc7115e281801baf47e3109a4f40627a228"
+    },
+    "18": {
+      "reviewedSha256": "5889bfbb1ab3279f7828acc8e01ea7b8da655f60622162adc4b6f1b24062fe8d"
+    },
+    "19": {
+      "reviewedSha256": "f4bbdfcd8a17ebfb881b5908760fc34d261c7966ce3cf3dc08f609f9a905d8b4"
+    },
+    "20": {
+      "reviewedSha256": "b0123c07ada70da9e5ed8751e7985a3f752a3d07805a2f6d7466890220f8da62"
+    },
+    "21": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 305,
+            "y": 308,
+            "w": 272,
+            "h": 246
+          }
+        ]
+      },
+      "reviewedSha256": "5fe461d7a4b8dabccf585a980995b93eab0cb7273a6c4845b5ef3fb015cf6845"
+    },
+    "22": {
+      "reviewedSha256": "3d32f7ef6cfacfdb49c18ca01ef4f7627cfa03e4fa142e71905c6d3d192f2b89"
+    },
+    "23": {
+      "reviewedSha256": "a956728fbe4fb06e18496809f86453a316fecc063454155bd5ece0a6b325ddde"
+    },
+    "24": {
+      "reviewedSha256": "95058c35f907ace799c59cea639525ce747268aa682b8ef98a2392f23cb4cbfe"
+    },
+    "25": {
+      "reviewedSha256": "eb7dfc8d6aee837c9bac23c981c04bb64655f77503d034861d463194c8ac7557"
+    },
+    "26": {
+      "reviewedSha256": "cf3fde72d23f0b3a869eda0a9be2c3e79e7674f2a80b98275e8b3d98f3547bce"
+    },
+    "27": {
+      "reviewedSha256": "c09ca5204aebe737e1b2f8562812f0b71756c7e95814373d3424e73953e0ede5"
+    },
+    "28": {
+      "reviewedSha256": "184dc8b93e5c9194d4ca0fd7c2b50c77c9c98fafbe47d6ccd3763140017bad47"
+    },
+    "29": {
+      "reviewedSha256": "5812c672c7e97b5845348872a24d8522d545086f1ff841300b5651e3954daf82"
+    },
+    "30": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 468
+          }
+        ]
+      },
+      "reviewedSha256": "0bfcfb9d790084ec95320b93498e1bf75b64fd3906cec0ae40f3529119dadb30"
+    },
+    "31": {
+      "reviewedSha256": "34b1b7adb41dcabbe14e7333c92404e2f73247d7e48dad13764590d80d67ac5e"
+    },
+    "32": {
+      "reviewedSha256": "688aedfc866e5b35642a86e36d38d23ddfe1ce62ab473356c9268052284ca6c2"
+    },
+    "33": {
+      "reviewedSha256": "7fd19b00c5de5fbf3cbdab73712032a63db131c31b4a30290f5fa1eb11d5b181"
+    },
+    "34": {
+      "reviewedSha256": "50a5820b963b803cd23f489b9d3fe8015f190f7f8ba1e7236ea0827be4e73031"
+    },
+    "35": {
+      "reviewedSha256": "1640ee1d21963b783c97ca3e537915377d01e8422af90ac3ffea5e1e34d7c719"
+    },
+    "36": {
+      "reviewedSha256": "699fb254a064fb55c1f402c7fe608660f98ee66268dd4f54049ea8e4be44662c"
+    },
+    "37": {
+      "reviewedSha256": "68e0ef11073f7a752ef7ade1f9f9579b887bd32bad19f9b9a50af92b429856d1"
+    },
+    "38": {
+      "reviewedSha256": "712a4cf3d1bbe37d319ee23c42de646c7ecffa5e8b68d3335bdd52cb21c180a3"
+    },
+    "39": {
+      "reviewedSha256": "c9e9915f9119269256d9a7a0c609d88ac86f76b16c229f0d79be368fd7a4864c"
+    },
+    "40": {
+      "reviewedSha256": "d70f7b4405333bb4b356962f795e60ddc1ab01d69b7075c5c72ae4830c5a7090"
+    },
+    "41": {
+      "reviewedSha256": "074ad4bf8aaebbe76ef5ac54dd26a2b9c42ee4a2cd356c9cd506fe59848d9f17"
+    },
+    "42": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 24,
+            "y": 70,
+            "w": 268,
+            "h": 461
+          }
+        ]
+      },
+      "reviewedSha256": "faaf8f6c0c7eb011604ca5622713bf5c922875a61481f860baa1caae206b7824"
+    },
+    "43": {
+      "reviewedSha256": "b604f60a2da2ad7b89a2085b1fa67c92d5b92627567d94f281fcad5b6e4e6e08"
+    },
+    "44": {
+      "reviewedSha256": "bf3d741797b30d955d8d1a759ed068b0dffb137215e6bbc1d6ff436655babe99"
+    },
+    "45": {
+      "reviewedSha256": "543b8dfb8f8aff7f61de2fe2f61f03b7b916d69aac8aae41a9cd4c9facb19ba1"
+    },
+    "46": {
+      "reviewedSha256": "7a6d1ca6a3636372078b20a4805db7c2223c4f8701c4c2cac9ed702de1775d4f"
+    },
+    "47": {
+      "reviewedSha256": "c23aaa482cfc3f9263023d41a09365fec57c20afedd45e17363b5344e891b644"
+    },
+    "48": {
+      "reviewedSha256": "7db9a8045f998999992029461724e63d6bdfd791f642f602dc3368f2c4a33b76"
+    },
+    "49": {
+      "reviewedSha256": "863591ef1a16a8491a00bfdcdd65525ae0e4b3a0a9c49871c01812a5b567c7e2"
+    },
+    "50": {
+      "reviewedSha256": "19ee9d77dd810ecc080df8e596ae411849041e2039baab186ee92c23a63441c7"
+    }
+  }
+}
