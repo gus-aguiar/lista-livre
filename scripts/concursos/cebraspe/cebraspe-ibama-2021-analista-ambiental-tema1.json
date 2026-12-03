@@ -1,0 +1,206 @@
+{
+  "idPrefix": "cebraspe-ibama-2021-analista-ambiental-tema1",
+  "edicao": 2021,
+  "cargo": "Analista Ambiental – Tema 1: Licenciamento Ambiental (cargo 2)",
+  "exame": {
+    "nome": "IBAMA",
+    "source": "cebraspe-ibama",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Analista Ambiental, Tema 1 (Licenciamento Ambiental)",
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/651_IBAMA_002_01.PDF",
+    "sha256": "3710299380ee5f452c2a2477f14b0c2a89b214a166ffac00fe2eb1128953e90a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/GAB_DEFINITIVO_651_IBAMA_002_01.PDF",
+    "sha256": "8749e27a6b15b0430d1278ab0e23d57b9ee43bf62bceb6b6fc016292233f55ec"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "^651002_01N704416",
+    "CEBRASPE \\| IBAMA – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-especificos",
+  "contextStarts": [
+    "^A próxima tabela mostra as características de cinco$",
+    "^A tabela a seguir mostra os valores de matéria seca$",
+    "^Os dados apresentados na seguinte tabela, em que DBO$"
+  ],
+  "questions": {
+    "98": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 300,
+            "y": 723,
+            "w": 272,
+            "h": 16
+          },
+          {
+            "page": 2,
+            "x": 300,
+            "y": 739,
+            "w": 272,
+            "h": 25
+          }
+        ],
+        "reviewedSha256": "35cd46797027f22e34d24bb513f3029ae223c3129d0b0780350dfccb8c5b7c4c"
+      }
+    },
+    "115": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 205
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 250,
+            "w": 272,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "e82c90d8165f8955d27a4b205729ee7abbb1b5ceb266ab095ec9012f2b033712"
+      }
+    },
+    "116": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 45,
+            "w": 272,
+            "h": 205
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 265,
+            "w": 272,
+            "h": 31
+          }
+        ],
+        "reviewedSha256": "56b160c94a72532afbacabe10f230b667528205ac00c39df20985e729b71a7f6"
+      }
+    },
+    "117": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 296,
+            "w": 272,
+            "h": 270
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 566,
+            "w": 272,
+            "h": 27
+          }
+        ],
+        "reviewedSha256": "6308f551634396d41cebb17cc1b3594c61e5254934c587c20769da34ad1f210f"
+      }
+    },
+    "118": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 296,
+            "w": 272,
+            "h": 270
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 593,
+            "w": 272,
+            "h": 44
+          }
+        ],
+        "reviewedSha256": "378ec0f7b88160454dcba4eab1d3fff13736ce4199d6d3fab5920ba797300b47"
+      }
+    },
+    "119": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 637,
+            "w": 272,
+            "h": 106
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 743,
+            "w": 272,
+            "h": 42
+          }
+        ],
+        "reviewedSha256": "da671ab3c7c7860c56510e7c7fd9ec5202530a4b498ad9fa0af9adcf26174258"
+      }
+    },
+    "120": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 300,
+            "y": 637,
+            "w": 272,
+            "h": 106
+          },
+          {
+            "page": 3,
+            "x": 300,
+            "y": 785,
+            "w": 272,
+            "h": 30
+          }
+        ],
+        "reviewedSha256": "83c372ad52f206ce88d9f32593967c211bbe4ca1ac9f0456abc9af9256650e2e"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 120,
+      "discipline": "meio-ambiente"
+    }
+  ]
+}

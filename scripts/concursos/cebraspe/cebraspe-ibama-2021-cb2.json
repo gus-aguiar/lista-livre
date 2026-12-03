@@ -1,0 +1,104 @@
+{
+  "idPrefix": "cebraspe-ibama-2021-cb2",
+  "edicao": 2021,
+  "cargo": "Conhecimentos Básicos – cargo de nível médio (Técnico Ambiental)",
+  "exame": {
+    "nome": "IBAMA",
+    "source": "cebraspe-ibama",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos (cargo de nível médio)",
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/651_IBAMA_CB2_01.PDF",
+    "sha256": "574e4bb78dbf2a19002985f42ed804298f5561c2e460be421d2e961a66e01e61"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/IBAMA_21/arquivos/GAB_DEFINITIVO_651_IBAMA_CB2_01.PDF",
+    "sha256": "bd3dd6164efa63e59299f62b7d21935a6c2e5e6e6e1edb96af81e0fb6f985573"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "^651CB2_01N516193",
+    "CEBRASPE \\| IBAMA – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^Determinado servidor público faltou ao serviço sem causa$",
+    "^Determinada empresa estrangeira com sede no Brasil$"
+  ],
+  "questions": {
+    "14": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 1,
+            "x": 300,
+            "y": 540,
+            "w": 272,
+            "h": 32
+          },
+          {
+            "page": 1,
+            "x": 300,
+            "y": 725,
+            "w": 272,
+            "h": 45
+          }
+        ],
+        "reviewedSha256": "314364e45d88a5a250dfccffd6a98389649719363b51b29b96d2cc965a9b34bf"
+      }
+    }
+  },
+  "pageTop": {
+    "1": 212
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 20,
+      "discipline": "informatica"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "legislacao-de-protecao-de-dados"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "matematica"
+    }
+  ]
+}
