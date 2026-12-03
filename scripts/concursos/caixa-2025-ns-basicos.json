@@ -211,11 +211,11 @@
             "x": 305,
             "y": 392,
             "w": 272,
-            "h": 215
+            "h": 239
           }
         ]
       },
-      "reviewedSha256": "fc0ec3700b0ba2c375413b41ad59543ed2228bbfd130f3dc92b3e898e2334810"
+      "reviewedSha256": "0664a345001e104ac7e87e080c56a80c704443801bb3ee433a64f7816b3cbe5d"
     },
     "7": {
       "imageOnly": {
@@ -337,11 +337,11 @@
             "x": 305,
             "y": 115,
             "w": 272,
-            "h": 296
+            "h": 284
           }
         ]
       },
-      "reviewedSha256": "9b407c70e29c38ea11dc30c071a2fcaf9ffc91c2477c93691952295f07f6a83a"
+      "reviewedSha256": "7620b3507482df1d85af67c19c49a79caabd68cc504f472a9382d96cd155180a"
     },
     "27": {
       "imageOnly": {
@@ -351,11 +351,11 @@
             "x": 305,
             "y": 414,
             "w": 272,
-            "h": 318
+            "h": 327
           }
         ]
       },
-      "reviewedSha256": "5cd0a59b83700c4aa81d5775dea038364781ea5faff17b012dc98ec535f37d47"
+      "reviewedSha256": "71bdbe7bf7ca95601e602c59e606c554fdfd868fd7fce9b88e56a99c7dacf02c"
     },
     "28": {
       "reviewedSha256": "fc9f1251a02a65a232ca548d62238adeba2d5ddb638ba9c107b396dab588aaaa"
