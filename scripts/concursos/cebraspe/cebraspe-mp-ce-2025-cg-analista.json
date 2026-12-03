@@ -1,0 +1,73 @@
+{
+  "idPrefix": "cebraspe-mp-ce-2025-cg-analista",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – Analista Ministerial (cargos 1 a 10)",
+  "exame": {
+    "nome": "MP-CE",
+    "source": "cebraspe-mp-ce",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério Público do Estado do Ceará (MPCE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para todos os cargos de Analista Ministerial",
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/055_MPCE_CG1_01.pdf",
+    "sha256": "35f472d8d45185f4974b79bf86866ef764629ef5c09caf870bae70c06077615d"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/Gab_Definitivo_055_MPCE_CG1_01.PDF",
+    "sha256": "f9a2e3ca887e7ca23efdee93ad7eb61db22c99f047baa817fda70bb460c0294e"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – MPCE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": ["^Uma pesquisa realizada com 180 profissionais que"],
+  "pageTop": {
+    "1": 175
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 17,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 18,
+      "ate": 27,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 28,
+      "ate": 35,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 36,
+      "ate": 41,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 42,
+      "ate": 50,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {}
+}

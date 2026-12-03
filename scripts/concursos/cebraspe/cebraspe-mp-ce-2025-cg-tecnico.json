@@ -1,0 +1,79 @@
+{
+  "idPrefix": "cebraspe-mp-ce-2025-cg-tecnico",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – Técnico Ministerial (cargo 11)",
+  "exame": {
+    "nome": "MP-CE",
+    "source": "cebraspe-mp-ce",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Ministério Público do Estado do Ceará (MPCE)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo de Técnico Ministerial",
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/055_MPCE_CG2_01.pdf",
+    "sha256": "8779e7a7b62406d2ea893918f63b43e8b88c60c6bd449289297c6cf3a8a7d040"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/MP_CE_25_SERVIDOR/arquivos/Gab_Definitivo_055_MPCE_CG2_01.PDF",
+    "sha256": "1969c2a9ea86d0e9e495a4410a67fdcdb1d2b4895c2003ba417a1e47da712584"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – MPCE – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": ["^Ao supervisionar um estudo de caso em certa repartição,"],
+  "pageTop": {
+    "1": 175
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 17,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 18,
+      "ate": 27,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 28,
+      "ate": 35,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 36,
+      "ate": 41,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 42,
+      "ate": 43,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 44,
+      "ate": 50,
+      "discipline": "administracao"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [3]
+}
