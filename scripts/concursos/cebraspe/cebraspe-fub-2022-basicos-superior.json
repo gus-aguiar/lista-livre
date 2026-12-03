@@ -1,0 +1,190 @@
+{
+  "idPrefix": "cebraspe-fub-2022-basicos-superior",
+  "edicao": 2022,
+  "cargo": "Cargos de nível superior",
+  "exame": {
+    "nome": "FUB",
+    "source": "cebraspe-fub",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Fundação Universidade de Brasília (FUB)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos para os cargos de nível superior",
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/678_FUB_CB1_01.PDF",
+    "sha256": "85e90f27a8fd4ede329211991854ed8492cc9afb6904252c9bc9715b30f0dda2"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/FUB_22/arquivos/GAB_DEFINITIVO_678_FUB_CB1_01.PDF",
+    "sha256": "14c2815c3ae709bcf0da0114ee075bd9240d2bd4c7280f8d9f71190150680dd2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – FUB – Edital: 2022$",
+    "^678\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": ["^Aprimorar a saúde mental e física"],
+  "pageTop": {
+    "1": 210
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 18,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 19,
+      "ate": 20,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 21,
+      "ate": 22,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 23,
+      "ate": 28,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 29,
+      "ate": 34,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 35,
+      "ate": 42,
+      "discipline": "informatica"
+    },
+    {
+      "de": 43,
+      "ate": 50,
+      "discipline": "conhecimentos-gerais"
+    }
+  ],
+  "questions": {
+    "38": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.1,
+            "w": 272,
+            "h": 126.4
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 171.5,
+            "w": 272,
+            "h": 30
+          }
+        ],
+        "reviewedSha256": "67dfbe4a5de984a1b0bdf619805ece33f8450a8a14cdb5012a7d96b7ba163fcd"
+      }
+    },
+    "39": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.1,
+            "w": 272,
+            "h": 126.4
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 201.5,
+            "w": 272,
+            "h": 43.1
+          }
+        ],
+        "reviewedSha256": "9ce5f287e3dadadcbf4f9a963bc3f766db0470195d45b3d73c90cdb22bc9230b"
+      }
+    },
+    "40": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.1,
+            "w": 272,
+            "h": 126.4
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 244.6,
+            "w": 272,
+            "h": 44.2
+          }
+        ],
+        "reviewedSha256": "b99b28677d3e8bb39c06bf5ebd714cab0ccc5dc813fd1d46f5b708a83ff611ca"
+      }
+    },
+    "41": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.1,
+            "w": 272,
+            "h": 126.4
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 288.7,
+            "w": 272,
+            "h": 43.6
+          }
+        ],
+        "reviewedSha256": "ba10cf66f60164986b341eefc69abdc401297d307975e21a602559932f28a0cb"
+      }
+    },
+    "42": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 45.1,
+            "w": 272,
+            "h": 126.4
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 332.3,
+            "w": 272,
+            "h": 49.9
+          }
+        ],
+        "reviewedSha256": "2e4f20cdac930f3c268484b93c5462ac31b2bd16f71698ced754def3b7151431"
+      }
+    }
+  }
+}
