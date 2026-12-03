@@ -1,0 +1,79 @@
+{
+  "idPrefix": "cebraspe-tj-es-2023-oficial-de-justica",
+  "edicao": 2023,
+  "cargo": "Analista Judiciário – Área Judiciária – Oficial de Justiça Avaliador (cargo 24)",
+  "exame": {
+    "nome": "TJ-ES",
+    "source": "cebraspe-tj-es",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Espírito Santo (TJ-ES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 24: Analista Judiciário – Área Judiciária – Oficial de Justiça Avaliador",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/803_TJ_ES_024_01.PDF",
+    "sha256": "cfd01d1f4d4b4a462ee857ec0d85582bec323e3eb6d1a8ca2aee3c9d53149f93"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/GAB_DEFINITIVO_803_TJ_ES_024_01.PDF",
+    "sha256": "bd0e9102952f6894de1df4631326d12731560a3173a03c57735575a8be1a8648"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ/ES – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": ["^Ava foi denunciada por ter oferecido"],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 61,
+      "ate": 70,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 71,
+      "ate": 85,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 86,
+      "ate": 100,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 101,
+      "ate": 110,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 111,
+      "ate": 120,
+      "discipline": "direito-processual-penal"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [3]
+}

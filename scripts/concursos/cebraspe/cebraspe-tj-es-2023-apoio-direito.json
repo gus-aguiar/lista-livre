@@ -1,0 +1,78 @@
+{
+  "idPrefix": "cebraspe-tj-es-2023-apoio-direito",
+  "edicao": 2023,
+  "cargo": "Analista Judiciário – Apoio Especializado – Direito (cargo 8)",
+  "exame": {
+    "nome": "TJ-ES",
+    "source": "cebraspe-tj-es",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Justiça do Estado do Espírito Santo (TJ-ES)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 8: Analista Judiciário – Apoio Especializado – Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/803_TJ_ES_008_01.PDF",
+    "sha256": "9b3c67732bd2c01fb07f55e9da5c60c463d1723b9d051239e5da04e1a85380dd"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TJ_ES_23/arquivos/GAB_DEFINITIVO_803_TJ_ES_008_01.PDF",
+    "sha256": "dfe3ed749d50b99d0de79d18e51b3a075de2357c7afd09ebe5aabe072b752be2"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TJ/ES – Edital: 2023$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 67
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 65,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 66,
+      "ate": 80,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 81,
+      "ate": 90,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 91,
+      "ate": 100,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 101,
+      "ate": 112,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 113,
+      "ate": 120,
+      "discipline": "direito-processual-penal"
+    }
+  ],
+  "questions": {}
+}

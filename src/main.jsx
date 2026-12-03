@@ -106,6 +106,7 @@ const sourceNames = {
   "cebraspe-sefaz-rj": "SEFAZ-RJ (Cebraspe)",
   "cebraspe-sefaz-se": "SEFAZ-SE (Cebraspe)",
   "cebraspe-tj-pa": "TJ-PA (Cebraspe)",
+  "cebraspe-tj-es": "TJ-ES (Cebraspe)",
   "cebraspe-trf6": "TRF-6 (Cebraspe)",
   "cebraspe-mp-ce": "MP-CE (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
