@@ -96,6 +96,7 @@ const sourceNames = {
   "cebraspe-see-pe": "SEE-PE (Cebraspe)",
   "cebraspe-sesau-al": "SESAU-AL (Cebraspe)",
   "cebraspe-seduc-pi": "SEDUC-PI (Cebraspe)",
+  "cebraspe-seres-pe": "SERES-PE (Cebraspe)",
   "cebraspe-fub": "FUB (Cebraspe)",
   "cebraspe-seed-se": "SEED-SE (Cebraspe)",
   "cebraspe-seed-pr": "SEED-PR (Cebraspe)",
@@ -104,9 +105,14 @@ const sourceNames = {
   "cebraspe-pge-es": "PGE-ES (Cebraspe)",
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
+<<<<<<< HEAD
   "cebraspe-depen": "DEPEN (Cebraspe)",
+=======
+  "cebraspe-pc-df": "PC-DF (Cebraspe)",
+>>>>>>> origin/main
   "cebraspe-dataprev": "Dataprev (Cebraspe)",
   "cebraspe-serpro": "Serpro (Cebraspe)",
+  "cebraspe-seris-al": "SERIS-AL (Cebraspe)",
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-icmbio": "ICMBio (Cebraspe)",
   "cebraspe-pc-mg": "PC-MG (Cebraspe)",

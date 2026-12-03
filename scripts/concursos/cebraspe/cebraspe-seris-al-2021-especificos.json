@@ -1,0 +1,83 @@
+{
+  "idPrefix": "cebraspe-seris-al-2021-especificos",
+  "edicao": 2021,
+  "cargo": "Agente Penitenciário",
+  "exame": {
+    "nome": "SERIS-AL",
+    "source": "cebraspe-seris-al",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Estado de Ressocialização e Inclusão Social de Alagoas (SERIS-AL)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/597_SERIS_001_01.PDF",
+    "sha256": "d38e98f607f149b2665dcc55ee3d2a269104197d8989aaca2ffb483d426c930b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/GAB_DEFINITIVO_597_SERIS_001_01.PDF",
+    "sha256": "dc77dde6bab477b8d0ce98f3ca302d631d51fee3e1cf93cfbd8bd3aa6e97d50b"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 61,
+    "last": 120
+  },
+  "dropLines": [
+    "^CEBRASPE \\| SERIS/AL – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito-administrativo",
+  "contextStarts": ["^Uma testemunha devidamente notificada"],
+  "pageTop": {
+    "1": 71
+  },
+  "faixas": [
+    {
+      "de": 61,
+      "ate": 67,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 68,
+      "ate": 74,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 75,
+      "ate": 81,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 82,
+      "ate": 91,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 92,
+      "ate": 106,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 107,
+      "ate": 113,
+      "discipline": "historia"
+    },
+    {
+      "de": 114,
+      "ate": 120,
+      "discipline": "geografia"
+    }
+  ],
+  "questions": {}
+}

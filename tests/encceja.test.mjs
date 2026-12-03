@@ -844,6 +844,40 @@ test("descartarBlocos: justificativas do gabarito preliminar saem, mesmo entre c
   );
 });
 
+test("descartarBlocos com ateCabecalho: o cabeçalho seguinte fecha o trecho", () => {
+  const descartarBlocos = [
+    {
+      inicio: /^JUSTIFICATIVAS$/,
+      ultimo: /^B - /,
+      fim: /^$/,
+      ateCabecalho: true,
+    },
+  ];
+  const pages = [
+    {
+      page: 1,
+      text: "Questão 1\nEnunciado um\nA a\nB b\nJUSTIFICATIVAS\nA - ERRADO. x\nB - CERTO. y\nfim de B\nQuestão 2\nEnunciado dois\nA c\nB d\nJUSTIFICATIVAS\nA - CERTO.\nB - ERRADO.\n\nQuestão 3\nEnunciado três",
+    },
+  ];
+  const raws = splitQuestions(pages, /^Questão (\d+)$/, { descartarBlocos });
+  assert.deepEqual(
+    raws.map((r) => r.number),
+    [1, 2, 3],
+  );
+  assert.deepEqual(raws[0].lines, ["Enunciado um", "A a", "B b"]);
+  assert.deepEqual(raws[1].lines, ["Enunciado dois", "A c", "B d"]);
+  // Sem a linha `ultimo`, o cabeçalho ainda interrompe a importação.
+  assert.throws(
+    () =>
+      splitQuestions(
+        [{ page: 2, text: "Questão 1\nJUSTIFICATIVAS\nA - x\nQuestão 2" }],
+        /^Questão (\d+)$/,
+        { descartarBlocos },
+      ),
+    /Questão 2/,
+  );
+});
+
 test("juntarComAnterior: tira a quebra de parágrafo antes da linha listada", () => {
   const raw = {
     number: 9,

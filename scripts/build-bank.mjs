@@ -49,6 +49,7 @@ export const RESTRICTED = new Set([
   "cebraspe-see-pe",
   "cebraspe-sesau-al",
   "cebraspe-seduc-pi",
+  "cebraspe-seres-pe",
   "cebraspe-seed-se",
   "cebraspe-seed-pr",
   "cebraspe-fub",
@@ -57,9 +58,14 @@ export const RESTRICTED = new Set([
   "cebraspe-pge-es",
   "cebraspe-pm-al",
   "cebraspe-pc-al",
+<<<<<<< HEAD
   "cebraspe-depen",
+=======
+  "cebraspe-pc-df",
+>>>>>>> origin/main
   "cebraspe-dataprev",
   "cebraspe-serpro",
+  "cebraspe-seris-al",
   "cebraspe-pm-df",
   "cebraspe-icmbio",
   "cebraspe-pc-mg",
