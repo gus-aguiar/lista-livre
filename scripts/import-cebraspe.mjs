@@ -64,11 +64,15 @@ const indentOf = (line) => line.match(/^ */)[0].length;
 // recuada como continuação de item (ex.: 1º parágrafo de situação hipotética).
 // `numeroSozinho` (opt-in): o número esperado sozinho na linha também abre o
 // item (caderno que põe o número acima de uma planilha ou figura).
+// `numeracaoDeLinha` (opt-in): texto com a numeração de linha na margem (PC-DF
+// 2019). O número de linha que coincide com o item esperado não abre item
+// enquanto o texto não chegou ao comando ("julgue"/"judge"); o contexto guarda
+// as linhas cruas (`raw`) para `stripLineNumbers`.
 export function splitItems(
   columns,
   { first, last },
   contextStarts = [],
-  { numeroSozinho = false } = {},
+  { numeroSozinho = false, numeracaoDeLinha = false } = {},
 ) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
@@ -88,8 +92,8 @@ export function splitItems(
       // "1 voto." no meio do texto de apoio não é item.
       const afterCommand =
         current?.kind !== "context" ||
-        !/^Texto \S/.test(current.lines[0]) ||
-        /julg/i.test(current.lines.join(" "));
+        (!numeracaoDeLinha && !/^Texto \S/.test(current.lines[0])) ||
+        /julg|judge/i.test(current.lines.join(" "));
       if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
         current = {
           kind: "item",
@@ -103,7 +107,7 @@ export function splitItems(
         continue;
       }
       if (contextStarts.some((re) => re.test(trimmed))) {
-        current = { kind: "context", lines: [trimmed], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page };
         out.push(current);
         continue;
       }
@@ -116,10 +120,12 @@ export function splitItems(
         // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
         if (indentOf(line) - margin >= 4) current.lines.push("");
         current.lines.push(trimmed);
+        current.raw.push(line);
       } else if (current?.kind === "context" && atMargin) {
         current.lines.push(trimmed);
+        current.raw.push(line);
       } else {
-        current = { kind: "context", lines: [trimmed], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page };
         out.push(current);
       }
     }
@@ -330,7 +336,7 @@ export function buildItems(
 // (entregaria a resposta). Às vezes vem sem o rótulo ("ERRADO. O Hyper-V...")
 // ou, no anulado, só "ITEM ANULADO.". Devolve os itens sem justificativa.
 const JUSTIFICATIVA =
-  /JUSTIFICATIVA(?=\s*(?:[-–]|$))|ITEM ANULADO\.|^(?:CERTO|ERRADO)\.(?=\s|$)/;
+  /JUSTIFICATIVA(?=\s*(?:[-–:]|$))|ITEM ANULADO\.|^(?:CERTO|ERRADO)\.(?=\s|$)/;
 export function cutJustificativa(blocks) {
   const sem = [];
   for (const b of blocks) {
@@ -344,6 +350,41 @@ export function cutJustificativa(blocks) {
     b.lines = [...b.lines.slice(0, i), ...(head ? [head] : [])];
   }
   return sem;
+}
+
+// numeracaoDeLinha: depois da fidelidade, o contexto com número de linha na
+// margem ("4    tanque", e a linha 1 como "\\t/1") é refeito sem os números,
+// que não entram na transcrição (como na UEM). Parágrafo novo: linha com recuo
+// além do recuo dominante do texto, ou volta à margem (comando).
+const LINE_NUMBER = /^(\s*)(?:\\t\/\d{1,3}|\d{1,3})(?=\s{2,}\S)/;
+export function stripLineNumbers(blocks) {
+  for (const b of blocks) {
+    if (b.kind !== "context" || !b.raw?.some((l) => LINE_NUMBER.test(l)))
+      continue;
+    const raw = b.raw.map((l) =>
+      l.replace(LINE_NUMBER, (m) => " ".repeat(m.length)),
+    );
+    const count = {};
+    for (const l of raw) count[indentOf(l)] = (count[indentOf(l)] || 0) + 1;
+    const body = Number(
+      Object.entries(count).sort((a, c) => c[1] - a[1] || a[0] - c[0])[0][0],
+    );
+    const lines = [];
+    let prev = body;
+    for (const l of raw) {
+      const ind = indentOf(l);
+      // Fonte (recuo bem maior) em várias linhas continua o mesmo parágrafo.
+      const fonte = ind >= body + 12 && Math.abs(ind - prev) <= 2;
+      const novo =
+        lines.length &&
+        !fonte &&
+        (ind >= body + 4 || (ind < body - 2 && prev >= body - 2));
+      if (novo) lines.push("");
+      lines.push(l.trim());
+      prev = ind;
+    }
+    b.lines = lines;
+  }
 }
 
 export function checkFidelity(columns, blocks, drop) {
@@ -408,13 +449,17 @@ function textBlocks(file, config) {
     columns,
     config.items,
     (config.contextStarts || []).map((r) => new RegExp(r)),
-    { numeroSozinho: config.numeroSozinho === true },
+    {
+      numeroSozinho: config.numeroSozinho === true,
+      numeracaoDeLinha: config.numeracaoDeLinha === true,
+    },
   );
   const fid = checkFidelity(columns, blocks, drop);
   if (!fid.ok)
     throw new Error(
       `Texto não é literal no token ${fid.at}: "${fid.got}" ≠ "${fid.expected}".`,
     );
+  if (config.numeracaoDeLinha) stripLineNumbers(blocks);
   if (config.cortarJustificativa) {
     const sem = cutJustificativa(blocks);
     if (sem.length) console.warn(`Itens sem justificativa: ${sem.join(", ")}`);

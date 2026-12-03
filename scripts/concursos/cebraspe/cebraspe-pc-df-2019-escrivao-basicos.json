@@ -1,0 +1,86 @@
+{
+  "idPrefix": "cebraspe-pc-df-2019-escrivao-basicos",
+  "edicao": 2019,
+  "aplicacao": 2021,
+  "cargo": "Escrivão de Polícia",
+  "exame": {
+    "nome": "PC-DF",
+    "source": "cebraspe-pc-df",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Distrito Federal (PC-DF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Básicos – Escrivão de Polícia",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/MATRIZ_519_PCDF_001_00_BONECA_COMJUSTIFICATIVA.PDF",
+    "sha256": "863e1b2b40537d27bbdf0e285b182ce0bb56a390ade029bd395e92ee098a3f16"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_DF_19_ESCRIVAO/arquivos/GAB_DEFINITIVO_MATRIZ_519_PCDF_CB1_00.PDF",
+    "sha256": "a9f0c88edf395c127617e3d27500c348bf4e1c422edd189b261f22a9c6b91b13"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [2, 3, 4, 5, 6, 7],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "cortarJustificativa": true,
+  "numeracaoDeLinha": true,
+  "dropLines": [
+    "CEBRASPE – PCDF-ESC – Aplicação: 2021$",
+    "^Matriz_C[BE]$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^››$"
+  ],
+  "discipline": "conhecimentos-basicos",
+  "contextStarts": [
+    "^O território do Distrito Federal é um mosaico",
+    "^Durante a fase de instrução processual"
+  ],
+  "pageTop": {
+    "2": 215
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 22,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 23,
+      "ate": 32,
+      "discipline": "lingua-inglesa"
+    },
+    {
+      "de": 33,
+      "ate": 38,
+      "discipline": "realidade-do-df"
+    },
+    {
+      "de": 39,
+      "ate": 44,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 45,
+      "ate": 47,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 48,
+      "ate": 50,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {}
+}
