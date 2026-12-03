@@ -93,6 +93,7 @@ const sourceNames = {
   "cebraspe-pm-al": "PM-AL (Cebraspe)",
   "cebraspe-pc-al": "PC-AL (Cebraspe)",
   "cebraspe-dataprev": "Dataprev (Cebraspe)",
+  "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
@@ -154,6 +155,9 @@ const names = {
   "direito-internacional": "Direito internacional",
   "direito-processual-penal": "Direito processual penal",
   criminologia: "Criminologia",
+  "direito-penal-militar": "Direito penal militar",
+  "direito-processual-penal-militar": "Direito processual penal militar",
+  "realidade-do-df": "Realidade do DF",
   "direito-financeiro": "Direito financeiro",
   "direito-tributario": "Direito tributário",
   "legislacao-de-protecao-de-dados":

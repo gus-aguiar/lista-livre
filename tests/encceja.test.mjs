@@ -722,3 +722,108 @@ test("recuoAbsoluto: parágrafo de uma linha seguido de outro recuado", async ()
     [false, true, false],
   );
 });
+
+test("descartarBlocos: justificativas do gabarito preliminar saem, mesmo entre colunas", () => {
+  const descartarBlocos = [
+    { inicio: /^\|\|JUSTIFICATIVAS\|\|$/, ultimo: /^\|\|B\|\|/, fim: /\*\/$/ },
+  ];
+  const pages = [
+    {
+      page: 1,
+      text: "QUESTÃO 1\nEnunciado um\nA a\nB b\n||JUSTIFICATIVAS||\n||A|| - Correta. Fim.*/\n||B|| - Incorreta, por",
+    },
+    {
+      page: 1,
+      text: "motivo qualquer. */\nQUESTÃO 2\nEnunciado dois\nA c\nB d",
+    },
+  ];
+  const raws = splitQuestions(pages, /^QUESTÃO (\d+)$/, { descartarBlocos });
+  assert.deepEqual(raws[0].lines, ["Enunciado um", "A a", "B b"]);
+  assert.deepEqual(raws[1].lines, ["Enunciado dois", "A c", "B d"]);
+  assert.throws(
+    () =>
+      splitQuestions(
+        [
+          {
+            page: 2,
+            text: "QUESTÃO 1\n||JUSTIFICATIVAS||\n||A|| x\nQUESTÃO 2",
+          },
+        ],
+        /^QUESTÃO (\d+)$/,
+        { descartarBlocos },
+      ),
+    /QUESTÃO 2/,
+  );
+});
+
+test("juntarComAnterior: tira a quebra de parágrafo antes da linha listada", () => {
+  const raw = {
+    number: 9,
+    page: 1,
+    lines: [
+      "Texto de apoio.",
+      "",
+      "No trecho “x”",
+      "",
+      "(segundo parágrafo), conclui-se que",
+      "o pronome se refere a",
+      "A um.",
+      "B dois.",
+      "C três.",
+      "D quatro.",
+    ],
+  };
+  const build = (juntarComAnterior) =>
+    buildQuestion(raw, {
+      config: { ...config, questions: { 9: { juntarComAnterior } } },
+      answers: { 9: "A" },
+      retrievedAt: "t",
+    });
+  const q = build([lineHash("(segundo parágrafo), conclui-se que")]);
+  assert.equal(q.context, "Texto de apoio.");
+  assert.equal(
+    q.alternativesIntroduction,
+    "No trecho “x” (segundo parágrafo), conclui-se que o pronome se refere a",
+  );
+  assert.throws(
+    () => build([lineHash("linha que não existe")]),
+    /juntarComAnterior/,
+  );
+});
+
+test("itensRomanos: I, II e III sem ponto viram linhas próprias; o I solto se junta ao texto", () => {
+  const raw = {
+    number: 9,
+    page: 1,
+    lines: [
+      "Julgue os itens a seguir.",
+      "",
+      "I",
+      "",
+      "O primeiro item",
+      "continua aqui.",
+      "II O segundo item.",
+      "III O terceiro item.",
+      "",
+      "Assinale a opção correta.",
+      "A um.",
+      "B dois.",
+      "C três.",
+      "D quatro.",
+    ],
+  };
+  const build = (itensRomanos) =>
+    buildQuestion(raw, {
+      config: { ...config, itensRomanos, questions: {} },
+      answers: { 9: "A" },
+      retrievedAt: "t",
+    });
+  assert.equal(
+    build(true).context,
+    "Julgue os itens a seguir.\n\nI O primeiro item continua aqui.  \nII O segundo item.  \nIII O terceiro item.",
+  );
+  assert.equal(
+    build(false).context,
+    "Julgue os itens a seguir.\n\nI\n\nO primeiro item continua aqui. II O segundo item. III O terceiro item.",
+  );
+});

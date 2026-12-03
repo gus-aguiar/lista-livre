@@ -1,0 +1,273 @@
+{
+  "idPrefix": "cebraspe-pm-df-2025-p1",
+  "edicao": 2026,
+  "aplicacao": "14/06/2026",
+  "nivel": "superior",
+  "cargo": "Oficial Policial Militar – 2º Tenente (Curso de Formação de Oficiais)",
+  "exame": {
+    "nome": "PM-DF",
+    "source": "cebraspe-pm-df",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Militar do Distrito Federal (PMDF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Prova objetiva P1 – Conhecimentos Gerais",
+    "url": "https://cdn.cebraspe.org.br/concursos/PM_DF_25_CFO/arquivos/337DECAC06D244D3DFDF2269644D44FDB33CCFFA7FABB0CB9EC8A5E044FB48A1.pdf",
+    "sha256": "f6f00d916f0bab23599efddc8c6d07cadbef2f6715b3377211b6bbc3b4c4cdac"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PM_DF_25_CFO/arquivos/A96422546BECE1549DF7D22DB41B62D73693B46A4796413A1F9CAA4DE6F8DE83.pdf",
+    "sha256": "98476ae45d9282311db6839ab8595f385f84c9cba9fef7d8fc3e47a65f5424d7",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 40],
+  "header": "^QUESTÃO (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<PMDF\\S+>$",
+    "^CEBRASPE – PM/DF – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "descartarBlocos": [
+    {
+      "inicio": "^\\|\\|(?:JUSTIFICATIVAS|A)\\|\\|",
+      "ultimo": "^\\|\\|E\\|\\|",
+      "fim": "\\*/$"
+    }
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 131,
+        "h": 679
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 131,
+        "h": 679
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas",
+    "15": "duas-colunas",
+    "16": "duas-colunas",
+    "17": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "4219a336acec5ceb4b7673bc355d0e2afc45c419f274368de4c282e485ed89c1"
+    },
+    "2": {
+      "reviewedSha256": "9db19d2b80e94dc6107f574050a981db4580c0d8cf6346262a5e3d26bd2f45bc"
+    },
+    "3": {
+      "reviewedSha256": "eaa06d332907da5da1b7a1a4bbd20e73d7e68fea8dbfe0149edd22f1f7528a29"
+    },
+    "4": {
+      "reviewedSha256": "d8dc545b42fbeae38ade650827e61196b58ed912d434edc37846aea23550f05c"
+    },
+    "5": {
+      "reviewedSha256": "98398dfb0917f195136f7edf6a7810e4a1f7f167c524807800f3b835bd8c4ca5"
+    },
+    "6": {
+      "reviewedSha256": "ab0b81147c7d5c3b43a01f2f5ea5d759a796406d13ae54e0d6d28a6b2d3ab4c7"
+    },
+    "7": {
+      "reviewedSha256": "80153745646d0c98294aa3e0c0e2199141e6e2986f8dd43d1f24019fdf6a3d0e"
+    },
+    "8": {
+      "reviewedSha256": "3805ce70543ea3feaaacc7ee540d7a07ccb96a7432ce700433cd08b698ea50a5"
+    },
+    "9": {
+      "juntarComAnterior": [
+        "56e025504b93f0a4",
+        "adfb0231cd5f600c",
+        "e13b30b0af03bbf2"
+      ],
+      "reviewedSha256": "aff84e0cf98e1e295c11a222aaab07b1f3d52ac92aec81d2fc9075342de72f75"
+    },
+    "10": {
+      "reviewedSha256": "18c126c863b05a7e80ede09a721ee58f95405947f2dcd37719306b098eb8d847"
+    },
+    "11": {
+      "reviewedSha256": "5c73cd56481a58cb64b7f26c3f8708ae45ce731a011223f658e31776799ae417"
+    },
+    "12": {
+      "reviewedSha256": "0e88c6ef76d55f870bea19da697fb535fc95d9f4dcb0766a5c2936047d7a8348"
+    },
+    "13": {
+      "reviewedSha256": "998e302772c65a2426e4b2519877d0a5d8f476b9a4ee9810dc5ca2570a558b2f"
+    },
+    "14": {
+      "reviewedSha256": "f9ee2e748e225114a5894b6898238fe18a37a389f51310d21182448697269eb2"
+    },
+    "15": {
+      "reviewedSha256": "fe28af890e63b524b2ceb947b4916164281f54f98a86ed275926415cf750a435"
+    },
+    "16": {
+      "reviewedSha256": "7d43e04b892517a62c1366713ab77533864ef925cbb01d4922db73fb61666e09"
+    },
+    "17": {
+      "reviewedSha256": "04faa034526a4d4d37e6fa78249dc7ffe4e663a3fc176896aca94fc6392284bb"
+    },
+    "18": {
+      "reviewedSha256": "e9fb5e6b2e4b06c22f82d48c18c8cca49d1f1d59ff3fe25c36491419fd071fdb"
+    },
+    "19": {
+      "reviewedSha256": "fc731ecff6ae11da87c0c7776210ef825d55d61c4b17db0d8d173967196903e1"
+    },
+    "20": {
+      "reviewedSha256": "9db14abcd3968144a4bc896c652306809bbe6db4dfdf5693d8cd757bf7c7a120"
+    },
+    "21": {
+      "reviewedSha256": "0404b72b7d23b6c19bbc038668ca7c16cb54ef9ebd3adcf27f616fdda21603f5"
+    },
+    "22": {
+      "reviewedSha256": "d248332efb4f908d70b4c604da318446fa7952a29e361d58bb0963e44e9fc08e"
+    },
+    "23": {
+      "reviewedSha256": "cf5c98c29df80de60d164101c22a62903556831a6551248b38e3d564764b251e"
+    },
+    "24": {
+      "reviewedSha256": "e80dc766cffce31cdf49942ce5a60870f1195c9bad3b20ce71afae0f3f595350"
+    },
+    "25": {
+      "reviewedSha256": "241dabbb85597c00ad46175983eab958a35c3b61c3304e0d374ff07152d8c95a"
+    },
+    "26": {
+      "reviewedSha256": "12b94754601482e57a6c8fb2774c9f4bf35ab9eea0e5b2d504ca705d8ed06177"
+    },
+    "27": {
+      "reviewedSha256": "a5ac33aa7410b73a04f0465391cd9c332b61580fdc446750f0a0de0f72d38e2f"
+    },
+    "28": {
+      "reviewedSha256": "b263834e93e8fe19fff14610a82037a89e4e54e5277695719e326fbd3ff744a0"
+    },
+    "29": {
+      "reviewedSha256": "7c29cecd158d1a154a6b93c788f3a81bdee8698a3d7937c2c88b079c4ce92f5f"
+    },
+    "30": {
+      "reviewedSha256": "6a29d50d1c38c5a6afed389db51080a9eceeacab8580c58608c9f544546503de"
+    },
+    "31": {
+      "reviewedSha256": "546bfbdca8e0bda13ec4d411e70a8e133bdf5b786105a6ae093c900f553099df"
+    },
+    "32": {
+      "reviewedSha256": "e8786471365dae83876483afcd298d60b31b9c461391361f84ac193384d3579a"
+    },
+    "33": {
+      "reviewedSha256": "dc7a6049a642de748d2e17410340d732fd2d3b795f6459db2076eb2705d8745f"
+    },
+    "34": {
+      "reviewedSha256": "d3b37412a0a4f479e3d356cbae7bcc0d18180efe3137783eb33949ad76aa74e9"
+    },
+    "35": {
+      "reviewedSha256": "8a7d84e303de0411f157f65ab08aaed22025f540047817edd938441412a239f8"
+    },
+    "36": {
+      "reviewedSha256": "f04d901a0e254f0e5edd0b2fb97ce5070572e320b5319ce458593054479358dd"
+    },
+    "37": {
+      "reviewedSha256": "d3504221df1673b9fc1568d67ae8d0f0ba628eeae2e480ccb9c2c1ef8a8dd4e2"
+    },
+    "38": {
+      "imageOnly": {
+        "page": 16,
+        "x": 24,
+        "y": 94,
+        "w": 272,
+        "h": 290
+      },
+      "reviewedSha256": "66dde495fd4f7b9ca11678e70ddd883db85699e7f90bd324327d0ed0ed51cae6"
+    },
+    "39": {
+      "imageOnly": {
+        "page": 16,
+        "x": 299,
+        "y": 168,
+        "w": 272,
+        "h": 208
+      },
+      "reviewedSha256": "c51cd15a3dbe86f68039bd15be3bd83a73dda8172a0c6a01ff9a027d54c85c94"
+    },
+    "40": {
+      "reviewedSha256": "20e6fb5b3d274a06d052276b22e2426fb09379fdf16c95a65ad002cc1d00d33d"
+    }
+  },
+  "blocoInicio": ["^Texto? CG1A\\d+$"],
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 8
+    },
+    {
+      "de": 9,
+      "ate": 12
+    }
+  ],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 8,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 9,
+      "ate": 12,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 13,
+      "ate": 18,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 19,
+      "ate": 24,
+      "discipline": "realidade-do-df"
+    },
+    {
+      "de": 25,
+      "ate": 30,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 31,
+      "ate": 36,
+      "discipline": "criminologia"
+    },
+    {
+      "de": 37,
+      "ate": 40,
+      "discipline": "matematica"
+    }
+  ]
+}
