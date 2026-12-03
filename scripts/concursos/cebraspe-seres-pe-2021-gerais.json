@@ -1,0 +1,183 @@
+{
+  "idPrefix": "cebraspe-seres-pe-2021-gerais",
+  "edicao": 2021,
+  "aplicacao": "10/04/2022",
+  "nivel": "superior",
+  "cargo": "Policial Penal do Estado",
+  "exame": {
+    "nome": "SERES-PE",
+    "source": "cebraspe-seres-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria Executiva de Ressocialização de Pernambuco (SERES-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Conhecimentos Gerais (caderno com justificativas do gabarito)",
+    "url": "https://cdn.cebraspe.org.br/concursos/SERES_PE_21/arquivos/671_SERESPE_NS_COM_JUSTIFICATIVA.PDF",
+    "sha256": "37024d244c7fe725bc9c283288a1d6bc4c6d1ffab1a18c139f3b028e29b98669"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SERES_PE_21/arquivos/GAB_DEFINITIVO_671_SERESPE_CG1_01.PDF",
+    "sha256": "5257ba0781b4091a6d9172957763141d65cff21cc19d866a2b5ee7131872d081",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – SERES/PE – Edital: 2021$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "descartarBlocos": [
+    {
+      "inicio": "^JUSTIFICATIVAS$",
+      "ultimo": "^E [-–] ",
+      "fim": "^$",
+      "ateCabecalho": true
+    }
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "2": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 153,
+        "h": 657
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 153,
+        "h": 657
+      }
+    ],
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "b97629b9e8f9993ac364820d93e70ce648efcaf285384f1886abef668bda29b9"
+    },
+    "2": {
+      "reviewedSha256": "949310c48868dc4dbfca7974fcaf79b59d5505e2304028a5a79f6567b33587c3"
+    },
+    "3": {
+      "reviewedSha256": "95b58fcde802f09194ad3d636cf9741a7c59de52fbe7228b5f720e6cb59063f4"
+    },
+    "4": {
+      "reviewedSha256": "47898360d611e2539d8c84fa81d071ff8bfff40bdb0d99606a9d55c9d1b8f04e"
+    },
+    "5": {
+      "reviewedSha256": "f581ed83e737bbde0e92aecb1c48295a3a13f3a84f321b9db3ce8725ea3cd5ef"
+    },
+    "6": {
+      "reviewedSha256": "aa2de61a52a069769f8d818474ef75b62bb9e4b916bd73ec8ddb288a26cfd781"
+    },
+    "7": {
+      "reviewedSha256": "fc36e5bb1a98b3ccddd5b78b5d442f233fac2af795dba2133ff1ede6210dfb57"
+    },
+    "8": {
+      "reviewedSha256": "549a52fc2a9845630a06d7a288887cac6298be4a00eea7746b00a6519d27a5c1"
+    },
+    "9": {
+      "reviewedSha256": "49d9c16cf0b793a0a7f214ab3ae8c4814dfada104ca673c052c580af2545a6a3"
+    },
+    "10": {
+      "reviewedSha256": "15f75a1f9b30e0d56412a4f8c140decab2a472124c067286719625a747993c8e"
+    },
+    "11": {
+      "reviewedSha256": "4c93c42ac90db7083b93c3ea579f9acf6b80013932f79adf11071330638fb4f8"
+    },
+    "12": {
+      "reviewedSha256": "ca25c3fcd661ca34341cd2fa3b33e3163ce2c42bae9767baa5a13069c1502093"
+    },
+    "13": {
+      "reviewedSha256": "e63388f9e9abc9610f4691af0bcb0f1d4eb7162e3880dc91798bd3eef54437bd"
+    },
+    "14": {
+      "reviewedSha256": "63abfaf7e2530acf054afc30ae50662a77e663b662dad409ecbb4f64a55fa61f"
+    },
+    "15": {
+      "reviewedSha256": "749e439f3d14417b847ac57ccd08296321146ca9c864c2353b65a49ba876f423"
+    },
+    "16": {
+      "reviewedSha256": "d5888a291045322c67bbfd4930208fa948aa7da05f8b9955e1b4e8230c00a48f"
+    },
+    "17": {
+      "reviewedSha256": "0db0059688d24d44f25bf95b51c62e5d3375b01e53f037832ad2272127d170c6"
+    },
+    "18": {
+      "imageOnly": {
+        "page": 7,
+        "x": 299,
+        "y": 65,
+        "w": 274,
+        "h": 184
+      },
+      "reviewedSha256": "423bc0bea7b42ce6e3393912eea6740bd3b88e6e88cb1f3b070d15036157cc97"
+    },
+    "19": {
+      "imageOnly": {
+        "x": 299,
+        "y": 436,
+        "w": 274,
+        "h": 370,
+        "page": 7
+      },
+      "reviewedSha256": "ee1cb3a6bad7e06a80bbd66dcce22aa1f18d4f11e376178cf675cb8baab3e7a3"
+    },
+    "20": {
+      "reviewedSha256": "44ad0922c5e63d31993c2e58860e8b2c2e8a4cee3707de107d91225ab6717d7a"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 8
+    }
+  ],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 8,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 9,
+      "ate": 11,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 12,
+      "ate": 14,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 15,
+      "ate": 17,
+      "discipline": "informatica"
+    },
+    {
+      "de": 18,
+      "ate": 20,
+      "discipline": "raciocinio-logico"
+    }
+  ]
+}

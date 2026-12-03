@@ -11,6 +11,7 @@ import {
   lineHash,
   parseGabaritoColunas,
   letterOf,
+  squashSpaces,
 } from "../scripts/import-encceja.mjs";
 
 // Synthetic text shaped like a pdftotext column; no INEP content.
@@ -160,6 +161,14 @@ test("fidelity accepts only the same tokens in the same order", () => {
 test("containsRun ignores spacing but not characters", () => {
   assert.ok(containsRun("x asformasde dominação y", "as formas de dominação"));
   assert.ok(!containsRun("as formas de denominação", "as formas de dominação"));
+});
+
+test("squashSpaces junta espaços da linha justificada e mantém o verso", () => {
+  assert.equal(
+    squashSpaces("podem ser totalmente  substituídos  por"),
+    "podem ser totalmente substituídos por",
+  );
+  assert.equal(squashSpaces("Nem medo,  \nnem fogo"), "Nem medo,  \nnem fogo");
 });
 
 test("buildQuestion is literal, attributed and licensed", () => {
@@ -832,6 +841,40 @@ test("descartarBlocos: justificativas do gabarito preliminar saem, mesmo entre c
         { descartarBlocos },
       ),
     /QUESTÃO 2/,
+  );
+});
+
+test("descartarBlocos com ateCabecalho: o cabeçalho seguinte fecha o trecho", () => {
+  const descartarBlocos = [
+    {
+      inicio: /^JUSTIFICATIVAS$/,
+      ultimo: /^B - /,
+      fim: /^$/,
+      ateCabecalho: true,
+    },
+  ];
+  const pages = [
+    {
+      page: 1,
+      text: "Questão 1\nEnunciado um\nA a\nB b\nJUSTIFICATIVAS\nA - ERRADO. x\nB - CERTO. y\nfim de B\nQuestão 2\nEnunciado dois\nA c\nB d\nJUSTIFICATIVAS\nA - CERTO.\nB - ERRADO.\n\nQuestão 3\nEnunciado três",
+    },
+  ];
+  const raws = splitQuestions(pages, /^Questão (\d+)$/, { descartarBlocos });
+  assert.deepEqual(
+    raws.map((r) => r.number),
+    [1, 2, 3],
+  );
+  assert.deepEqual(raws[0].lines, ["Enunciado um", "A a", "B b"]);
+  assert.deepEqual(raws[1].lines, ["Enunciado dois", "A c", "B d"]);
+  // Sem a linha `ultimo`, o cabeçalho ainda interrompe a importação.
+  assert.throws(
+    () =>
+      splitQuestions(
+        [{ page: 2, text: "Questão 1\nJUSTIFICATIVAS\nA - x\nQuestão 2" }],
+        /^Questão (\d+)$/,
+        { descartarBlocos },
+      ),
+    /Questão 2/,
   );
 });
 

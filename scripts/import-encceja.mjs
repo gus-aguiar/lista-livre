@@ -69,7 +69,9 @@ export const tokens = (text) =>
 //   (justificativas do gabarito preliminar com o caderno): da linha `inicio`
 //   até a primeira linha `fim` depois da linha `ultimo` (a da última letra),
 //   mesmo que passe para outra coluna ou página. Cabeçalho de questão dentro
-//   do trecho interrompe a importação.
+//   do trecho interrompe a importação, salvo com `ateCabecalho` (caderno com
+//   justificativas da SERES-PE): depois da linha `ultimo`, o cabeçalho da
+//   questão seguinte também fecha o trecho e abre a questão.
 export function splitQuestions(pages, header = HEADER, options = {}) {
   const {
     secao,
@@ -109,6 +111,13 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
         const bloco = descartarBlocos.find((b) => b.inicio.test(trimmed));
         if (bloco) descartando = { bloco, ultimo: false, page };
       }
+      if (
+        descartando &&
+        descartando.ultimo &&
+        descartando.bloco.ateCabecalho &&
+        header.test(trimmed)
+      )
+        descartando = null;
       if (descartando) {
         if (header.test(trimmed))
           throw new Error(
@@ -607,15 +616,21 @@ export function rightsFor(ex, config, number, paragraphs) {
   };
 }
 
+// Linha justificada pode vir com espaços repetidos entre as palavras (Cebraspe
+// SEED-PR): viram um. Não toca a quebra de verso ("  \n") nem tokens.
+export const squashSpaces = (text) =>
+  String(text ?? "").replace(/(\S) {2,}(?=\S)/g, "$1 ");
+
 // Texto de saída para a tela (Markdown). Não entra no hash de revisão, que é
 // calculado antes sobre a transcrição literal.
 // - Marcador de rodapé no começo da linha ("* Letra de canção...") não vira
 //   item de lista: o asterisco, o hífen ou o "1." são escapados.
 // - Endereço quebrado no fim da linha ("...x0x7oh" / "45i?si=EOQ...") volta a
 //   ser um só: a continuação traz caractere típico de URL (?, =, &, %).
+// - Espaços repetidos viram um (squashSpaces).
 export function forDisplay(text) {
   return (
-    String(text ?? "")
+    squashSpaces(text)
       .replace(/^([ \t]*)([*+-])(?=\s)/gm, "$1\\$2")
       .replace(/^([ \t]*\d+)\.(?=\s)/gm, "$1\\.")
       // "TCP/" no fim da linha + "IP" na seguinte: a barra não leva espaço.
@@ -747,6 +762,7 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
     alternativesIntroduction: forDisplay(intro.text),
     alternatives: alternatives.map((a) => ({
       ...a,
+      text: squashSpaces(a.text),
       file: null,
       // "a)" no caderno, "A" no gabarito.
       letter: letterOf(a.letter),
@@ -1370,6 +1386,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           inicio: new RegExp(b.inicio),
           ultimo: new RegExp(b.ultimo),
           fim: new RegExp(b.fim),
+          ateCabecalho: Boolean(b.ateCabecalho),
         })),
         variantesEmOrdem: config.variantesEmOrdem && {
           ...config.variantesEmOrdem,
