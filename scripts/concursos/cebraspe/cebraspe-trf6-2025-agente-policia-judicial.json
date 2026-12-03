@@ -1,0 +1,89 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-agente-policia-judicial",
+  "edicao": 2025,
+  "cargo": "Técnico Judiciário – Agente da Polícia Judicial (cargo 25)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 25: Técnico Judiciário – Agente da Polícia Judicial",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_025_01.PDF",
+    "sha256": "be22f286e443e1624285f343b15d7b20dc40ce68d304a3373190d000594b89dc"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_025_01.PDF",
+    "sha256": "fff8035b291c97a74c51b8bc8c9ce25bc74ff6e104f867e6a64d5df0d0f6b390"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": ["^No decorrer de uma audiência em determinada vara de"],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 80,
+      "discipline": "seguranca-institucional"
+    },
+    {
+      "de": 81,
+      "ate": 92,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 93,
+      "ate": 100,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 101,
+      "ate": 106,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 107,
+      "ate": 110,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 111,
+      "ate": 112,
+      "discipline": "legislacao-institucional"
+    },
+    {
+      "de": 113,
+      "ate": 116,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 117,
+      "ate": 120,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {},
+  "larguraTotal": [4]
+}

@@ -96,6 +96,7 @@ const sourceNames = {
   "cebraspe-pm-df": "PM-DF (Cebraspe)",
   "cebraspe-ibama": "IBAMA (Cebraspe)",
   "cebraspe-tj-pa": "TJ-PA (Cebraspe)",
+  "cebraspe-trf6": "TRF-6 (Cebraspe)",
   "cesgranrio-bb": "Banco do Brasil (Cesgranrio)",
   "cesgranrio-caixa": "Caixa (Cesgranrio)",
   "upe-ssa": "UPE (SSA)",
@@ -169,6 +170,9 @@ const names = {
   "administracao-publica": "Administração pública",
   "meio-ambiente": "Meio ambiente",
   "saude-publica": "Saúde pública",
+  "administracao-financeira-e-orcamentaria":
+    "Administração financeira e orçamentária",
+  "seguranca-institucional": "Segurança institucional",
   "lingua-estrangeira": "Língua estrangeira",
   arte: "Arte",
   "educacao-fisica": "Educação física",

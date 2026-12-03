@@ -1,0 +1,80 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-cg3",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 8 a 11 e 23 (Analista Judiciário, engenharias e Área Judiciária)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 8 a 11 e 23)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_CG3_01.PDF",
+    "sha256": "7c240a8d1e2d25c06fc724c477302642a9d065d5c836263faceac48604e5763b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_CG3_01.PDF",
+    "sha256": "3a61454a1faac91ed965b63d60980339ed4231a7ab935e750ebd04c380ccbd36"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Uma curiosa característica da historiografia geral, política"
+  ],
+  "pageTop": {
+    "1": 220
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 15,
+      "ate": 18,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 19,
+      "ate": 22,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 23,
+      "ate": 30,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {}
+}

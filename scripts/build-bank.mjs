@@ -46,6 +46,7 @@ export const RESTRICTED = new Set([
   "cebraspe-pm-df",
   "cebraspe-ibama",
   "cebraspe-tj-pa",
+  "cebraspe-trf6",
 ]);
 
 export const ENEM_RIGHTS = {

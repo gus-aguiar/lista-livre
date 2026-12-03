@@ -1,0 +1,78 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-analista-administrativa",
+  "edicao": 2025,
+  "cargo": "Analista Judiciário – Área Administrativa (cargo 1)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 1: Analista Judiciário – Área Administrativa",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_001_01.PDF",
+    "sha256": "8538c5936ce86cec325c4f9f251edaf65ee827c17b7c14e8fe88e37c2fff4ff8"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_001_01.PDF",
+    "sha256": "d68e2ad50926fd7982c1e77b1bbd6f8b151bf4b518c584041523088a865492a1"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 58,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 59,
+      "ate": 62,
+      "discipline": "legislacao-de-protecao-de-dados"
+    },
+    {
+      "de": 63,
+      "ate": 74,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 75,
+      "ate": 78,
+      "discipline": "administracao-publica"
+    },
+    {
+      "de": 79,
+      "ate": 98,
+      "discipline": "administracao"
+    },
+    {
+      "de": 99,
+      "ate": 120,
+      "discipline": "administracao-financeira-e-orcamentaria"
+    }
+  ],
+  "questions": {}
+}

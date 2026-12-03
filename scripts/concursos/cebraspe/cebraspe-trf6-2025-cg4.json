@@ -1,0 +1,76 @@
+{
+  "idPrefix": "cebraspe-trf6-2025-cg4",
+  "edicao": 2025,
+  "cargo": "Conhecimentos Gerais – cargos 14 a 18 (Analista Judiciário, Medicina)",
+  "exame": {
+    "nome": "TRF-6",
+    "source": "cebraspe-trf6",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal Regional Federal da 6.ª Região (TRF6)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Gerais (cargos 14 a 18)",
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/034_TRF6_CG4_01.PDF",
+    "sha256": "ad994aba166d5472dbb6fb2cd3f1d732fc4a0351734391f990807ad7e7c3d379"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TRF6_24/arquivos/GAB_DEFINITIVO_034_TRF6_CG4_01.PDF",
+    "sha256": "77e887fd31ae0e7df8f8874a5024c4d73e4c85406a67e8da2ed21595fa3ea486"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3],
+  "items": {
+    "first": 1,
+    "last": 50
+  },
+  "dropLines": [
+    "CEBRASPE – TRF DA 6.ª REGIÃO – Edital: 2024$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "conhecimentos-gerais",
+  "contextStarts": [
+    "^Em uma reunião na qual se discutia a distribuição de",
+    "^Durante uma análise de desempenho, um diretor de"
+  ],
+  "pageTop": {
+    "1": 220
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 12,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 13,
+      "ate": 22,
+      "discipline": "etica-no-servico-publico"
+    },
+    {
+      "de": 23,
+      "ate": 30,
+      "discipline": "raciocinio-logico"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "discipline": "legislacao-institucional"
+    }
+  ],
+  "questions": {}
+}
