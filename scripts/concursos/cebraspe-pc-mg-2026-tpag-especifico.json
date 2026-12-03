@@ -1,0 +1,171 @@
+{
+  "idPrefix": "cebraspe-pc-mg-2026-tpag-especifico",
+  "edicao": 2026,
+  "aplicacao": "29/03/2026",
+  "nivel": "medio",
+  "cargo": "Técnico-Assistente da Polícia Civil e de Atividades Governamentais (TPAG) – Auxiliar de Perícia",
+  "exame": {
+    "nome": "PC-MG",
+    "source": "cebraspe-pc-mg",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Minas Gerais (PCMG)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Prova objetiva – Eixo Específico",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/8D683FFE837383D55B0EF95FC92CE94231092310AF95E8B27A51C0D48A365F56.pdf",
+    "sha256": "114d5b94dbc7bf7e5a43627e1e61e5f92c431716dcfc822bd43bbc9e59984716"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/D127CA9DB485BDFFD7CD053335ACE89962D7A841B50452E032D876BF5D65A350.pdf",
+    "sha256": "edfd5f570aa2d9cc325f1f029f36c55d8a25083397ff84a1735ea3dd3a55979a",
+    "formato": "grade"
+  },
+  "expectedNumbers": [31, 60],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<PCMG\\S+>$",
+    "^CEBRASPE – PCMG – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVA OBJETIVA$"
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 62,
+        "h": 748
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 62,
+        "h": 748
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "blocoInicio": ["^Texto CG1A\\d+$"],
+  "itensRomanos": true,
+  "questions": {
+    "31": {
+      "reviewedSha256": "74ec96d5e3de4094fb75f9402621a48f0355369d6a6b56f251dacda032d35423"
+    },
+    "32": {
+      "reviewedSha256": "fee57d74855ee61dddad2b6c33524293351984d2581af9eabcccca8b1622b572"
+    },
+    "33": {
+      "reviewedSha256": "92ec3469d993a954933f80cdc596210d34f8a87a7df692e78fd070b908b4010b"
+    },
+    "34": {
+      "reviewedSha256": "cc8202b2a1403ae0135034fe73d7ae617291126f0abc9ecfe61e7c3534f0bc99"
+    },
+    "35": {
+      "reviewedSha256": "ac0c27ca687efc5550b6a3fdd1af6f0f8924e4960253d8e3fa20d6494686711d"
+    },
+    "36": {
+      "reviewedSha256": "b060c0de2a469bceee5794388e486d70e61955853bd66d2a94f8428f2607a9ba"
+    },
+    "37": {
+      "reviewedSha256": "6e50fe7d82869b7ed1c88ba875a84eb2da1fbb5f2e15c0b892b36f953c2c7296"
+    },
+    "38": {
+      "reviewedSha256": "e8b334646b7ad661c4d2b178768520f11f8fc00196d74215ffb5c8980869a9ff"
+    },
+    "39": {
+      "reviewedSha256": "7f98fe6d3e411319437466aae368369e96ee517501601e5398f8530e6e784eb7"
+    },
+    "40": {
+      "reviewedSha256": "571be18ccc9e4134b6c3f4fdd9764bd23047b0a66c90f19b63b9d451a167e294"
+    },
+    "41": {
+      "reviewedSha256": "8664a70c947745fef4f8e271909d79dd796bc516a6eec8f49d116b8391be4107"
+    },
+    "42": {
+      "reviewedSha256": "b56b7d82803f1b524f449dcedbff680a896bcc0b9a446c156a7c31ace72f0e02"
+    },
+    "43": {
+      "reviewedSha256": "3ef5202bdcd65dc887aa2474d188bab456767d1b378c7a2f6be87ceb0fd36ec4"
+    },
+    "44": {
+      "reviewedSha256": "7585da2888f0b53ea83da4693b1b0dd5fb22659c47d1bc602f22930bbdccac68"
+    },
+    "45": {
+      "reviewedSha256": "e9a01e8306eae7327993076b95a655168de1697f20c5254907458b58b592fff3"
+    },
+    "46": {
+      "reviewedSha256": "7c9baf7c9498c342c7752d3cd7d7ed158ad6fdf22d98506c87bfca572a90f8f7"
+    },
+    "47": {
+      "reviewedSha256": "5f913cba9c5fc53f40b60f7792ec962216cc78c0e57333fcc80a3cfdd98f7d14"
+    },
+    "48": {
+      "reviewedSha256": "72b65138038aef1850730622aac352cd0214cd81afe710d99a6b5bfc79c96cc0"
+    },
+    "49": {
+      "reviewedSha256": "0eb2abbb0290d31a2c9d23303ebd52ed09bc9b319855dcd19f6f5367c538295f"
+    },
+    "50": {
+      "reviewedSha256": "b2aa8efbabd8e319f89097f9eb48e3eaf067d1c5ea0863baae4fddd308646486"
+    },
+    "51": {
+      "reviewedSha256": "f4d6fa4437ee4e6c9ef62b884b7b1eb3aa1edb1f8e814911f4d8d8ac4b45007b"
+    },
+    "52": {
+      "reviewedSha256": "44b1e2493b24cd22ec488c3c55fd08898da689f2fdf9eb1c5e8dadc3a6d7ee04"
+    },
+    "53": {
+      "reviewedSha256": "0da640cc7d314eecc9421851f5fcc65d3ae29b65821b4e1f5f85ddfc5425f772"
+    },
+    "54": {
+      "reviewedSha256": "614873723812486f0e362d2f6a2e0445f1fff4a378f808d6947aacccd5021664"
+    },
+    "55": {
+      "reviewedSha256": "b5a9609afc6dca5e1957e91bd2085c74a1cec7791f4d4e278c4236abd3a30d77"
+    },
+    "56": {
+      "reviewedSha256": "40affa4cf7126674863c9defab78ceb1c05e617ea7bd1c0da7cd188f061481a0"
+    },
+    "57": {
+      "reviewedSha256": "d44e2458e92b949da41906e70737bab2edf0dbc2022644eeb34a63f152e718a2"
+    },
+    "58": {
+      "reviewedSha256": "8c7bce1053691e0fe193670bb6e393f223397acb3636b13a4a0ee8e9438bdfd8"
+    },
+    "59": {
+      "reviewedSha256": "c042f5093a961b6528214cb1a7ebf7ca882b5107f39c80830c781aa73af477f6"
+    },
+    "60": {
+      "reviewedSha256": "6dc88c35e0c74fae6e666c42653172b2166f583d9da42f7557a218a53d193cc2"
+    }
+  },
+  "faixas": [
+    {
+      "de": 31,
+      "ate": 50,
+      "discipline": "medicina-legal"
+    },
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "biosseguranca"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "idPrefix": "cebraspe-pc-mg-2026-tpag-geral",
+  "edicao": 2026,
+  "aplicacao": "29/03/2026",
+  "nivel": "medio",
+  "cargo": "Técnico-Assistente da Polícia Civil e de Atividades Governamentais (TPAG) – Auxiliar de Perícia",
+  "exame": {
+    "nome": "PC-MG",
+    "source": "cebraspe-pc-mg",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Minas Gerais (PCMG)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Prova objetiva – Eixo Geral",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/31AD6B36C6C09518DD76EEECD97707FCCC25AF3CBF9C9643A3A5B739E548A0A6.pdf",
+    "sha256": "4499023d02891c85363a2ccce602887a9d54f007464d684a4fda092d9397d27b"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/C61D250D6FA81D954109D271929695930BDC2CF6E777C9B9BF32B966811EB72E.pdf",
+    "sha256": "f79b75c73d2a5814eaa6702d57b215d83fea9c1e6fcb20602cfadeb27d7c2561",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 15],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<PCMG\\S+>$",
+    "^CEBRASPE – PCMG – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVA OBJETIVA$"
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 165,
+        "h": 645
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 165,
+        "h": 645
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "blocoInicio": ["^Texto CG1A\\d+$"],
+  "itensRomanos": true,
+  "questions": {
+    "1": {
+      "reviewedSha256": "a002e1919c1acb98fb9929ee55ea851dd3e72f77a27c5c4c11c4c159a407e401"
+    },
+    "2": {
+      "reviewedSha256": "93b22e6345842b74032bc6134340541e9a5580623b61e10c719569ab5281560c"
+    },
+    "3": {
+      "reviewedSha256": "0d37be18887d1930a945615ae2046f85aea8e7bba9050a5f6c200a191af1a538"
+    },
+    "4": {
+      "reviewedSha256": "8b112f8a3f6623444f96ed18090d4a8a6f7aed58ea65a52441eb2328c0299750"
+    },
+    "5": {
+      "reviewedSha256": "65d6f5ad4830289ae8924877d81cca1e815f72e83b1792856dc57d82b5c50d84"
+    },
+    "6": {
+      "reviewedSha256": "7a6ea8cd4469652844dfe2ea3a89a43809f3365454c3cb2a017606705d5563cf"
+    },
+    "7": {
+      "reviewedSha256": "671d3b56e5423b63d8fe8ca3d4f097aeaa47ec9a19b6f5c2f4a56ee63225e481"
+    },
+    "8": {
+      "imageOnly": {
+        "page": 2,
+        "x": 24,
+        "y": 288,
+        "w": 272,
+        "h": 302
+      },
+      "reviewedSha256": "5d4e8e2573d6285ce6988fdf56b8df1c00b89d532f60257c53b158a1fcadca03"
+    },
+    "9": {
+      "reviewedSha256": "3697540f41844883e32b40c0ede9d8e2e3a53e9edc953e88d598ad25f379d410"
+    },
+    "10": {
+      "reviewedSha256": "4d6070dc1da5a60113c46bf24c8c146606e0d21d35f18f057069f7fe069b0c42"
+    },
+    "11": {
+      "reviewedSha256": "32ebcd9cb61ca63cc8cb493f0b7cbf398bfb477540195da766d116a229e5ae4f"
+    },
+    "12": {
+      "reviewedSha256": "315b9b7fafd2a08b2be1d1ce34c4000728fc5052d4d86351877dafa2e8cbc323"
+    },
+    "13": {
+      "reviewedSha256": "e0ee0dcb66853967baa4635b77040786d83120aa1473fb24736baf07de834c93"
+    },
+    "14": {
+      "reviewedSha256": "8d9d5f2770eb86718ccbc32860a25c89c55dc516e3d1589f14f3bf56ea7b4ad6"
+    },
+    "15": {
+      "imageOnly": {
+        "page": 3,
+        "x": 24,
+        "y": 311,
+        "w": 548,
+        "h": 186
+      },
+      "reviewedSha256": "fea6c50492774420e7fa710a343e918953f6b45f6294dc83597a4834bd41a9d4"
+    }
+  },
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 6
+    }
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 6,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 7,
+      "ate": 11,
+      "discipline": "informatica"
+    },
+    {
+      "de": 12,
+      "ate": 15,
+      "discipline": "raciocinio-logico"
+    }
+  ]
+}

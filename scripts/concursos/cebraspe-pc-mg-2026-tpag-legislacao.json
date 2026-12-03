@@ -1,0 +1,124 @@
+{
+  "idPrefix": "cebraspe-pc-mg-2026-tpag-legislacao",
+  "edicao": 2026,
+  "aplicacao": "29/03/2026",
+  "nivel": "medio",
+  "cargo": "Técnico-Assistente da Polícia Civil e de Atividades Governamentais (TPAG) – Auxiliar de Perícia",
+  "exame": {
+    "nome": "PC-MG",
+    "source": "cebraspe-pc-mg",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Minas Gerais (PCMG)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Prova objetiva – Eixo Legislação",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/50D3F9E7506CE63891F71B5BDBA44934CC632924A7F8C9EA8376ADDAF0BC88BC.pdf",
+    "sha256": "cf768260f267e9550ccdb7a59241e29b0bf14542480d32ae6021c2939b480d8a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_MG_25_TPAG/arquivos/982FAA75AC3D0AF6CA2FB43803C8C0233309F3F2F1802CF44235B0EF6F914B27.pdf",
+    "sha256": "ad51738a383b463c77d937e613b651ea4cefd9c088eaee6af079dfd4370a74e5",
+    "formato": "grade"
+  },
+  "expectedNumbers": [16, 30],
+  "header": "^Questão (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<PCMG\\S+>$",
+    "^CEBRASPE – PCMG – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVA OBJETIVA$"
+  ],
+  "letters": ["A", "B", "C", "D"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 62,
+        "h": 748
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 62,
+        "h": 748
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "blocoInicio": ["^Texto CG1A\\d+$"],
+  "itensRomanos": true,
+  "questions": {
+    "16": {
+      "reviewedSha256": "e56a254698d4c756f2f49672351632089913b1aeebcb323ba40c8cf3536fed4e"
+    },
+    "17": {
+      "reviewedSha256": "f38fe55380b39622c54bf89c19d14147d950d3c6ff22b73f5f7d47766027fa5b"
+    },
+    "18": {
+      "reviewedSha256": "ec6a3c5688c2d3d497f34c9cad7b7489812f86a18d314a376db998ea522dffc4"
+    },
+    "19": {
+      "reviewedSha256": "796dbaeed49dbfc0da4ad256793d0ebcfe14f1c25a077b91d1d91e6427c92aec"
+    },
+    "20": {
+      "reviewedSha256": "b2b29dd5fe6cfb1011926f81a3016701b520dc52b7e4d30b3a51f434d872abf7"
+    },
+    "21": {
+      "reviewedSha256": "9353cc8d1adcc64e62c775c1e39019240bb8dacbe0d3cb4d5577a8cb2dd841d2"
+    },
+    "22": {
+      "reviewedSha256": "46e1b3ac7defdfaa929e24fa6542936aa569b3b249eec7808988bf2337245dff"
+    },
+    "23": {
+      "reviewedSha256": "e12c4e5b75f6884b52ac72dcda860a3b0d6706846c1e6139e1d44255fdedc2a8"
+    },
+    "24": {
+      "reviewedSha256": "e1f06281b22f84f829299616c08e059f2a2feadd31b1362f75dfa4fe4e9e5618"
+    },
+    "25": {
+      "reviewedSha256": "1b9225c461defd250cbe4966ac26c8f8827e6c95e5cd408ed60699d1e42bbe76"
+    },
+    "26": {
+      "reviewedSha256": "6085bf61416d945e921b035606553fc6837f9203473dfece342f8f588e7ea115"
+    },
+    "27": {
+      "reviewedSha256": "ece0b6ffd19b55c9d30c8f92695395320444f702bcdfa6766f99c8c19fc53a7a"
+    },
+    "28": {
+      "reviewedSha256": "18b0585aa2309240daf850cbaaf4f19771c8742822ce7ea671f80b6799a319f0"
+    },
+    "29": {
+      "reviewedSha256": "cfc0df01b527cfef61af3f6a332ada311e57a02988f79f7b3bcabae24aa1a261"
+    },
+    "30": {
+      "reviewedSha256": "762f625343fb9485a50cd741b8e38e45d91ef75399a5b9118d3cce1b6a3cbba9"
+    }
+  },
+  "faixas": [
+    {
+      "de": 16,
+      "ate": 22,
+      "discipline": "direitos-humanos"
+    },
+    {
+      "de": 23,
+      "ate": 30,
+      "discipline": "legislacao-institucional"
+    }
+  ]
+}
