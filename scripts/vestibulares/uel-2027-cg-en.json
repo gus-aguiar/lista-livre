@@ -68,78 +68,332 @@
   },
   "questions": {
     "3": {
-      "figure": true,
-      "reviewedSha256": "e461f68ade5da333f160a69643146d5ac0d364d0fee9491d15686dfc9fce8f3b"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 268.6,
+            "w": 290,
+            "h": 545.4
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-3"
+      },
+      "reviewedSha256": "3f02ebfbe5c08516367a04c0bb7356299f260a88f43e1cbdfab9d62dca431829"
     },
     "9": {
-      "figure": true,
-      "reviewedSha256": "40ce464b90cec8f7e7bd9f9448249742a3f84a6818fc59913128b3d54918832f"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 299,
+            "y": 173.0,
+            "w": 290,
+            "h": 641.0
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-9"
+      },
+      "reviewedSha256": "3d71bb933e2ecb1bf2b96d9f4c64741233fd77b717b357dd6e3cf571517f7b50"
     },
     "13": {
-      "figure": true,
-      "reviewedSha256": "46f510d6c1dbeaa85f41b7b8250a78a3108e4a1854916b85cf3ead82d519e562"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 9,
+            "x": 24,
+            "y": 154.3,
+            "w": 269,
+            "h": 568.2
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-13"
+      },
+      "reviewedSha256": "e7df51b9f8b6fdb14d05256b7e19a931be454837914c4d771ed62e5996d6ee08"
     },
     "15": {
-      "figure": true,
-      "reviewedSha256": "fddaab499d603168ad70b9925dbfcbe72d68c495b38b6552e4a4982866c6d044"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 24,
+            "y": 72.2,
+            "w": 269,
+            "h": 551.2
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-15"
+      },
+      "reviewedSha256": "a4c0567eb02298feb5dd4c7cd36c96c6f3f265eca9bdb8373695e7ea37925c8e"
     },
     "17": {
-      "figure": true,
-      "reviewedSha256": "1128a5139837568d598f186fef612e4e867f59419b7d0912b1970e63d21ff69a"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 299,
+            "y": 233.4,
+            "w": 290,
+            "h": 580.6
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-17"
+      },
+      "reviewedSha256": "c08398f4863ee2fb3d4098bea4e97cc70c37ad8fc32beb566bdd30c994c4d004"
     },
     "20": {
-      "figure": true,
-      "reviewedSha256": "0beb5861da302546a74d33919a0baf6dd030d28dffd0775e3b0bdc9cdaff4895"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 299,
+            "y": 268.6,
+            "w": 290,
+            "h": 545.4
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-20"
+      },
+      "reviewedSha256": "35510f57e37397566352e45e640ec8902a9e28153d4235fd6aed9a2649a51acc"
     },
     "24": {
-      "figure": true,
-      "reviewedSha256": "b593776b1dcd9374b5a70f30e5e5c4a67a186c3af9da34ba379d13de40f5e82a"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 459.8
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-24"
+      },
+      "reviewedSha256": "481580a60de45b5190aa2772ddfb94b9c334a06707bd17b809760e206b4861ae"
     },
     "26": {
-      "figure": true,
-      "reviewedSha256": "5064bb05050e4ba675319e0ffa12dd940831618cb08a3c71256402c5c5dfbe09"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 13,
+            "x": 299,
+            "y": 236.7,
+            "w": 290,
+            "h": 577.3
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-26"
+      },
+      "reviewedSha256": "186c4b54b01ec1930db1e1e611be066fbcdde4d26d966af04f28afbe44100812"
     },
     "30": {
-      "figure": true,
-      "reviewedSha256": "4de298fd54ae376757a6ea5adc9b880b56cf60edf68d397ab4054b62c3a18439"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 15,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 479.8
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-30"
+      },
+      "reviewedSha256": "3f3792beabcf4bdf08ea63b610c6bba6e919adaa514b56e723d3f3384fbe4ba1"
     },
     "36": {
-      "figure": true,
-      "reviewedSha256": "1768cc3e949de3c44f9f61e0e144b4e360fb8f2ed642573528b08e1975cc2979"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 480.6
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-36"
+      },
+      "reviewedSha256": "f3727ac927e1b1e6f8141dff365cb21addd4e625d3ab734c7684b62272024e45"
     },
     "37": {
-      "figure": true,
-      "reviewedSha256": "cb629c0ce6620854efdfc77e865393effd95f92bf8f9f9b02c6925c18a6384a9"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 17,
+            "x": 24,
+            "y": 552.9,
+            "w": 269,
+            "h": 261.1
+          },
+          {
+            "page": 17,
+            "x": 299,
+            "y": 66,
+            "w": 290,
+            "h": 751
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-37"
+      },
+      "reviewedSha256": "c9c70fa497aa9a4af9307b70bebab6c06642ac955e9b3c27e0934c13eacf726a"
     },
     "38": {
-      "figure": true,
-      "reviewedSha256": "20169fa4e74f65509eb32c233ec8b06b76cb8a4f65c052d6987675aa0c09a5c7"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 18,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 598.2
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-38"
+      },
+      "reviewedSha256": "fb4a4651025c54684df266fb4e042ce28bf9400db67a0d7049fb92e7ebb0ff44"
     },
     "41": {
-      "figure": true,
-      "reviewedSha256": "649963514905af843a6ff6249025b0cb165ca0ae8432a5b4117b752d2b5b0da8"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 19,
+            "x": 24,
+            "y": 498.8,
+            "w": 269,
+            "h": 315.2
+          },
+          {
+            "page": 19,
+            "x": 299,
+            "y": 66,
+            "w": 290,
+            "h": 67.1
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-41"
+      },
+      "reviewedSha256": "fef9e1332815618fd1a00031194b75d81d9ab34471bbc7f6a48b3fd26522f3d9"
     },
     "42": {
-      "figure": true,
-      "reviewedSha256": "80303e83d317dea5ce56bdfc7b768de96a28d3fc0eaa5c741e9f1e34c694e722"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 19,
+            "x": 299,
+            "y": 133.1,
+            "w": 290,
+            "h": 464.4
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-42"
+      },
+      "reviewedSha256": "1b20d98b5e2e7368dbc3dadd6d72535445cd24c18f8eab8eb8850707f5f47740"
     },
     "1": {
-      "skip": "expoente e raiz perdidos na extração (cm3, √3) e figura do prisma"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 24,
+            "y": 72.2,
+            "w": 269,
+            "h": 472.5
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-1"
+      },
+      "reviewedSha256": "fe375b10329229e96cc82a3f68e2dad8d5876014878d75fcb4c95676f27abf3f"
     },
     "5": {
-      "skip": "notação científica: a extração achata o expoente (10−11)"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 24,
+            "y": 746.4,
+            "w": 269,
+            "h": 67.6
+          },
+          {
+            "page": 6,
+            "x": 299,
+            "y": 66,
+            "w": 290,
+            "h": 313.0
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-5"
+      },
+      "reviewedSha256": "97a7a3e5bbcfc8b7dbf8baaeca1555e45543d72c4d3e271562a0d1c5b60ce267"
     },
     "22": {
-      "skip": "notação de nuclídeo (massa e número atômico sobrepostos) que a extração não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 24,
+            "y": 631.8,
+            "w": 269,
+            "h": 182.2
+          },
+          {
+            "page": 12,
+            "x": 299,
+            "y": 66,
+            "w": 290,
+            "h": 230.5
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-22"
+      },
+      "reviewedSha256": "21dafbb5767b18390758ee951e464cab660f08804bf8776bc7a05236aad1594c"
     },
     "27": {
-      "skip": "quadro de dados: a extração perde a estrutura da tabela"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 741.6
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-27"
+      },
+      "reviewedSha256": "f6699703b3f55310d0c31f43fd13e7130c3ea5bbba2eb2569980f2d186b84fab"
     },
     "45": {
-      "skip": "fórmulas matemáticas que a extração não preserva"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 20,
+            "x": 299,
+            "y": 72.2,
+            "w": 290,
+            "h": 396.3
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-45"
+      },
+      "reviewedSha256": "7436949b930c008933f906693d4a94fc92babfbed16aae79531983ccdb94813d"
     },
     "40": {
-      "skip": "radicais (√) deslocados pela extração"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 19,
+            "x": 24,
+            "y": 72.4,
+            "w": 269,
+            "h": 426.4
+          }
+        ],
+        "dedupe": "uel-2027-cg-comum-40"
+      },
+      "reviewedSha256": "6b93b539e23de9a28e0af5dade6d949817363ed5dfe5a834e780941de3c4b073"
     },
     "2": {
       "reviewedSha256": "e6051de3eb18e14367c670aa17173e8b0bb624cd25eefd10c374df7d9b4988cd"
