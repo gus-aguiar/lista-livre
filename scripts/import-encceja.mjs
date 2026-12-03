@@ -1064,9 +1064,12 @@ export function bboxLines(xml, box) {
   const out = lines.map((l, i) => {
     // box.recuoAbsoluto: recuo medido da margem da coluna (diálogos e
     // parágrafos de uma linha seguidos, como em conto com travessões).
+    // A segunda linha de uma alternativa "(A) …" fica recuada sob o texto
+    // (recuo pendente, CNU 2024): continua a alternativa, não abre parágrafo.
     const indented =
       recuo &&
       i > 0 &&
+      !/^\([A-E]\)$/.test(lines[i - 1].words[0]) &&
       (box.recuoAbsoluto
         ? l.left - minLeft > recuo
         : l.left - lines[i - 1].left > recuo);
