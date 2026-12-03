@@ -292,15 +292,24 @@ export const LIST_ITEM =
 // depois do algarismo, também é item de lista. Só com a opção, porque "I" no
 // começo de linha pode ser o pronome inglês.
 const ROMAN_ITEM = /^[IVX]{1,4}\s/;
+// Travessão no começo da linha só é item de lista quando a linha anterior
+// fecha a frase (: ; . ! ?) ou já é item; no meio da frase é aparte ("– disse
+// ele –") e continua o parágrafo.
+const DASH_ITEM = /^–\s/;
+export function isListItem(line, previous = "", itensRomanos = false) {
+  if (itensRomanos && ROMAN_ITEM.test(line)) return true;
+  if (!LIST_ITEM.test(line)) return false;
+  if (!DASH_ITEM.test(line)) return true;
+  const prev = String(previous).trimEnd();
+  return /[:;.!?]$/.test(prev) || LIST_ITEM.test(prev.trimStart());
+}
 export const joinProse = (lines, itensRomanos = false) =>
   lines.reduce(
     (text, line, i) =>
       i === 0
         ? line
         : text +
-          (LIST_ITEM.test(line) || (itensRomanos && ROMAN_ITEM.test(line))
-            ? "  \n"
-            : " ") +
+          (isListItem(line, lines[i - 1], itensRomanos) ? "  \n" : " ") +
           line,
     "",
   );
@@ -587,13 +596,17 @@ export function rightsFor(ex, config, number, paragraphs) {
 // - Endereço quebrado no fim da linha ("...x0x7oh" / "45i?si=EOQ...") volta a
 //   ser um só: a continuação traz caractere típico de URL (?, =, &, %).
 export function forDisplay(text) {
-  return String(text ?? "")
-    .replace(/^([ \t]*)([*+-])(?=\s)/gm, "$1\\$2")
-    .replace(/^([ \t]*\d+)\.(?=\s)/gm, "$1\\.")
-    .replace(
-      /((?:https?:\/\/|www\.)[^\s<>()]*[\w/])\s+([\w.\-~]*[?=&%][^\s<>()]*)/g,
-      "$1$2",
-    );
+  return (
+    String(text ?? "")
+      .replace(/^([ \t]*)([*+-])(?=\s)/gm, "$1\\$2")
+      .replace(/^([ \t]*\d+)\.(?=\s)/gm, "$1\\.")
+      // "TCP/" no fim da linha + "IP" na seguinte: a barra não leva espaço.
+      .replace(/([A-Za-z0-9])\/ (?=[A-Za-z0-9])/g, "$1/")
+      .replace(
+        /((?:https?:\/\/|www\.)[^\s<>()]*[\w/])\s+([\w.\-~]*[?=&%][^\s<>()]*)/g,
+        "$1$2",
+      )
+  );
 }
 
 export const fromDisplay = (text) =>

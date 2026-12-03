@@ -827,3 +827,20 @@ test("itensRomanos: I, II e III sem ponto viram linhas próprias; o I solto se j
     "Julgue os itens a seguir.\n\nI\n\nO primeiro item continua aqui. II O segundo item. III O terceiro item.",
   );
 });
+
+test("travessão: aparte no meio da frase não vira item; lista depois de ':' vira", async () => {
+  const { joinProse, forDisplay } =
+    await import("../scripts/import-encceja.mjs");
+  assert.equal(
+    joinProse(["O homem, sem pressa", "– disse o narrador –, seguiu."]),
+    "O homem, sem pressa – disse o narrador –, seguiu.",
+  );
+  assert.equal(
+    joinProse(["Itens:", "– primeiro;", "– segundo."]),
+    "Itens:  \n– primeiro;  \n– segundo.",
+  );
+  assert.equal(
+    forDisplay("protocolo TCP/ IP e e/ ou"),
+    "protocolo TCP/IP e e/ou",
+  );
+});
