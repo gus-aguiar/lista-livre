@@ -1,0 +1,201 @@
+{
+  "idPrefix": "cebraspe-tce-mg-2025-cg",
+  "edicao": 2025,
+  "nivel": "superior",
+  "cargo": "Nível superior (todos os cargos)",
+  "exame": {
+    "nome": "TCE-MG",
+    "source": "cebraspe-tce-mg",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Tribunal de Contas do Estado de Minas Gerais (TCE-MG)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para todos os cargos",
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_MG_25/arquivos/320D70B97CC0EDBE166890B55FCDA7A4D04AC4E219402DE1DDEE1BDC051EC6F5.pdf",
+    "sha256": "0263a24204cfe51acae7be27aded1e6c16370f08ddb2f28bacc6e78b2f4ff0eb"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/TCE_MG_25/arquivos/F6CF40CFC4CE65D590EE9EC52331D1C4C35D052F368F3B2E8C8631E4DDA7330E.pdf",
+    "sha256": "f0902ca89c87bc1498fe6c3ef0e33a18fe3eb03d787db342c45c6a1e7c383fcf",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 30],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,2})$",
+  "sequencial": true,
+  "ignorar": [
+    "^<(?:TCEMG|SEFAPR)\\S+>$",
+    "^CEBRASPE – TCE/MG – Edital: 2025$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^PROVAS? OBJETIVAS?$",
+    "^LÍNGUA PORTUGUESA$",
+    "^DIREITO ADMINISTRATIVO$",
+    "^DIREITO CONSTITUCIONAL$",
+    "^CONTROLE EXTERNO$",
+    "^NOÇÕES DE DIREITOS HUMANOS$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 176,
+        "h": 634
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 176,
+        "h": 634
+      }
+    ],
+    "2": "duas-colunas",
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "largura-total"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "questions": {
+    "1": {
+      "reviewedSha256": "d5fa944a3ffbf472463c79e87c157a8d9159a8c5529a461ce8f88c32a8737b7b"
+    },
+    "2": {
+      "reviewedSha256": "17da4d527c24b8634b450fd36baa13a8096901870083fc70cde57a1ea89785d9"
+    },
+    "3": {
+      "reviewedSha256": "4f95a852ae16b5d5057f3c06ac01f56a1d83e1d302d7d2376070ff544d02b2dc"
+    },
+    "4": {
+      "reviewedSha256": "610236597c5fd7baa26bd48ec69ea3a450b82b324ec186c92ca5bd07fb9dd3f3"
+    },
+    "5": {
+      "reviewedSha256": "451a1cbadbf501e7573d4272a9b389b12de5023c9145e9621bcd90ecc8480c32"
+    },
+    "6": {
+      "reviewedSha256": "e66a42885249619d5e2f37e5e588a303343674e51dbb52abd6156cccec808829"
+    },
+    "7": {
+      "reviewedSha256": "89df0757239893c36ef07434a860dad7e6936e4752810cd0f2021580918ee226"
+    },
+    "8": {
+      "reviewedSha256": "7af0e370c26f164013143842314b8b3b6800ceb8275e8c89a5f1a1a131996ce8"
+    },
+    "9": {
+      "reviewedSha256": "802279494911d6b19b343d9661d0c4a8abbfcc56eab1c426950a93c90f2f4f54"
+    },
+    "10": {
+      "reviewedSha256": "7d7601dec90bb7491fb0601b882adb0f838c2e949009588a4dae91c07665e46c"
+    },
+    "11": {
+      "reviewedSha256": "fe7c7a059fcf93dc02a597bd037a21851a90fe10880873294b80779d79df5d10"
+    },
+    "12": {
+      "reviewedSha256": "fb9cc4eacb3db71a9fb7ea2e5f710b81edc7f49b2bc53c860c054849445ace9b"
+    },
+    "13": {
+      "reviewedSha256": "44cfc3fd475ddae06e9a2736731caa2ba6b384c6d42c74d168d19448d3784b87"
+    },
+    "14": {
+      "reviewedSha256": "bfaa8686ca6d30ee4a90267d6c76214a8594153bf3715e2b786ebcdc8d17649e"
+    },
+    "15": {
+      "reviewedSha256": "6fd005a47248afa23413d0270a49cc433c9f8ac07d865817cfdf0b4bcb7b70c3"
+    },
+    "16": {
+      "reviewedSha256": "a496c86dbcf73399dd14d7c8eaee9ce1397908384653d229dd55df68d61db587"
+    },
+    "17": {
+      "reviewedSha256": "2d8414f43dd9fe20a770c9a29ae046b61042ee9316cd9341bf636cdc96b4a41d"
+    },
+    "18": {
+      "reviewedSha256": "b916d6691fe50af414c92d90f6d686f2e9499ef006051860bf3bfdd73ce86feb"
+    },
+    "19": {
+      "reviewedSha256": "e90300c6b67f2a5a5328c8be4353ea38bf1683bf854893213dbc0ba6e12bab53"
+    },
+    "20": {
+      "reviewedSha256": "a2dd049772eaa4c523acbac839e8711dbb000288024df3147334f141ab27a6b6"
+    },
+    "21": {
+      "reviewedSha256": "359b4d19f845a05e9e698f5872828d885f0599cbb9e27a3e8f6078f6c430a138"
+    },
+    "22": {
+      "reviewedSha256": "d906ce69c7bb30cade8aa5e4c8e4e0768f2b70942a1ef69988d4309513ef05c1"
+    },
+    "23": {
+      "reviewedSha256": "cae7e1edaa95d0a9656b107e307377a444b2710f9cf231085cd79079b1d6bce1"
+    },
+    "24": {
+      "reviewedSha256": "7ba62373e6489431feacbe932e26aeea3e629e1994200290e77d54cab5709f1b"
+    },
+    "25": {
+      "reviewedSha256": "d216c150cd965e2b74cd26b6b06b718d1a3d37a470fc4edf5214bacb1ca2529e"
+    },
+    "26": {
+      "reviewedSha256": "02857b18a06e8b747b7d210a846a4d2f355529a7c811e21eb20f346c2426f259"
+    },
+    "27": {
+      "reviewedSha256": "b1ebe0ae965b95cd8633012cf28e9ce2b6345c0305c229f60ff977129ec3ec8e"
+    },
+    "28": {
+      "reviewedSha256": "c13f34b6b7eacd7cb8c57200ad228bcb790b97de95e851e27966efa8cc7fc349"
+    },
+    "29": {
+      "reviewedSha256": "2ab14d3e6cc704e7da725ecabfbfb5e0a3ff0679742db0462fd135afebc3e361"
+    },
+    "30": {
+      "reviewedSha256": "ce8a539b7ba53fed5829fc13db0aaa5f39dcc64f6409bc716f6e084a34a01037"
+    }
+  },
+  "blocoInicio": ["^Texto \\S+$"],
+  "itensRomanos": true,
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 11,
+      "ate": 16,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 17,
+      "ate": 20,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 21,
+      "ate": 26,
+      "discipline": "controle-externo"
+    },
+    {
+      "de": 27,
+      "ate": 30,
+      "discipline": "direitos-humanos"
+    }
+  ],
+  "faixasTextoBase": [
+    {
+      "de": 1,
+      "ate": 5
+    },
+    {
+      "de": 6,
+      "ate": 10
+    }
+  ]
+}
