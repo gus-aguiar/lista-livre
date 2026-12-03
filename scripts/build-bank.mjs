@@ -54,6 +54,7 @@ export const RESTRICTED = new Set([
   "cebraspe-pc-al",
   "cebraspe-dataprev",
   "cebraspe-pm-df",
+  "cebraspe-icmbio",
   "cebraspe-pc-mg",
   "cebraspe-ibama",
   "cebraspe-sefaz-rj",
