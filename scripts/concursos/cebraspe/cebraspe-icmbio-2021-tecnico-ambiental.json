@@ -1,0 +1,74 @@
+{
+  "idPrefix": "cebraspe-icmbio-2021-tecnico-ambiental",
+  "edicao": 2021,
+  "cargo": "Técnico Ambiental",
+  "exame": {
+    "nome": "ICMBio",
+    "source": "cebraspe-icmbio",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)",
+    "nivel": "medio",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 2: Técnico Ambiental",
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/654_ICMBIO_002_01.PDF",
+    "sha256": "61c731d8eea768482643fc47ba7288e55ab2711ca2beccf5cefb7dc8a485798a"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/ICMBIO_21/arquivos/GAB_DEFINITIVO_654_ICMBIO_002_01.PDF",
+    "sha256": "5ae5286fc43019e7d8fce7982a37329fe8f9ecf95d071cf4a63129010c338f6d"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE \\| ICMBio – Edital: 2021$",
+    "^654\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "meio-ambiente",
+  "contextStarts": ["^Em 2019, o Conselho de Gestão do Patrimônio"],
+  "pageTop": {
+    "1": 69
+  },
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 67,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 68,
+      "ate": 78,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 79,
+      "ate": 94,
+      "discipline": "meio-ambiente"
+    },
+    {
+      "de": 95,
+      "ate": 102,
+      "discipline": "direito-ambiental"
+    },
+    {
+      "de": 103,
+      "ate": 120,
+      "discipline": "meio-ambiente"
+    }
+  ],
+  "questions": {}
+}
