@@ -1,0 +1,91 @@
+{
+  "idPrefix": "cebraspe-see-pe-2022-analista-direito",
+  "edicao": 2022,
+  "aplicacao": "2022-10-09",
+  "cargo": "Analista em Gestão Educacional – Direito",
+  "exame": {
+    "nome": "SEE-PE",
+    "source": "cebraspe-see-pe",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Secretaria de Educação e Esportes de Pernambuco (SEE-PE)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Conhecimentos Específicos – Cargo 4: Analista em Gestão Educacional – Direito",
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/736_SEEPEANALISTAASSISTENTE_004_01.PDF",
+    "sha256": "95a21df1c2c81fa1ee126e0b1d1b540e9a1896fd3ec535d20ab8e0b98700d724"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/SEE_PE_22/arquivos/GAB_DEFINITIVO_736_SEEPEANALISTAASSISTENTE_004_01.PDF",
+    "sha256": "88b00bdc847431731b1b6956598b1ee6090f34c74ced78ac8e8f19a0676ef841"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4],
+  "items": {
+    "first": 51,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – SEE/PE – Edital: 2022$",
+    "^736\\S+$",
+    "^Espaço livre$",
+    "^-- .* --$"
+  ],
+  "discipline": "direito",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 66
+  },
+  "larguraTotal": [4],
+  "faixas": [
+    {
+      "de": 51,
+      "ate": 60,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 61,
+      "ate": 70,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 71,
+      "ate": 78,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 79,
+      "ate": 86,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 87,
+      "ate": 94,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 95,
+      "ate": 103,
+      "discipline": "direito-do-trabalho"
+    },
+    {
+      "de": 104,
+      "ate": 110,
+      "discipline": "legislacao-e-pedagogia"
+    },
+    {
+      "de": 111,
+      "ate": 120,
+      "discipline": "direito-financeiro"
+    }
+  ],
+  "questions": {}
+}

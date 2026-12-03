@@ -1,0 +1,129 @@
+{
+  "idPrefix": "cebraspe-pc-ro-2022-gerais-delegado",
+  "edicao": 2022,
+  "nivel": "superior",
+  "cargo": "Delegado de Polícia (cargo 3)",
+  "exame": {
+    "nome": "PC-RO",
+    "source": "cebraspe-pc-ro",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Civil do Estado de Rondônia (PC-RO)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "discipline": "conhecimentos-gerais",
+  "caderno": {
+    "nome": "Conhecimentos Gerais para o cargo 3: Delegado de Polícia",
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/732_PCRO_CG2_01.PDF",
+    "sha256": "981349bada6149e2601a6056da247e177274964fa42a207803ce1156b72ef290"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_732_PCRO_CG2_01.PDF",
+    "sha256": "c0853bfa80c3012b6379f5f4a4ecef11a57844b6e09f6c0a1c687f1f58b4b009",
+    "formato": "grade"
+  },
+  "expectedNumbers": [1, 10],
+  "header": "^(?:Questão|QUESTÃO) (\\d{1,3})$",
+  "sequencial": true,
+  "ignorar": [
+    "^CEBRASPE – PC/RO – Edital: 2022$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^CONHECIMENTOS GERAIS$",
+    "^CONHECIMENTOS ESPECÍFICOS$",
+    "^PROVAS OBJETIVAS$",
+    "^HISTÓRIA E GEOGRAFIA DE RONDÔNIA$",
+    "^LÍNGUA PORTUGUESA$",
+    "^RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE RACIOCÍNIO LÓGICO$",
+    "^NOÇÕES DE INFORMÁTICA$",
+    "^NOÇÕES DE DIREITO PENAL$",
+    "^E PROCESSUAL PENAL$",
+    "^NOÇÕES DE ADMINISTRAÇÃO$",
+    "^NOÇÕES DE CONTABILIDADE$",
+    "^NOÇÕES DE DIREITO ADMINISTRATIVO$",
+    "^NOÇÕES DE DIREITO CONSTITUCIONAL$",
+    "^NOÇÕES DE ESTATÍSTICA$",
+    "^NOÇÕES DE MEDICINA LEGAL$",
+    "^NOÇÕES DE BIOLOGIA$",
+    "^NOÇÕES DE FÍSICA$",
+    "^NOÇÕES DE QUÍMICA$",
+    "^CRIMINOLOGIA$",
+    "^DIREITO ADMINISTRATIVO$",
+    "^DIREITO AMBIENTAL$",
+    "^DIREITO CIVIL$",
+    "^DIREITO CONSTITUCIONAL$",
+    "^DIREITO FINANCEIRO E TRIBUTÁRIO$",
+    "^DIREITO PENAL$",
+    "^DIREITO PROCESSUAL PENAL$",
+    "^LEGISLAÇÃO PENAL$",
+    "^E PROCESSUAL PENAL EXTRAVAGANTE$",
+    "^NOÇÕES ?DE ?DIREITO ?PENAL ?E ?PROCESSUAL ?PENAL$"
+  ],
+  "letters": ["A", "B", "C", "D", "E"],
+  "crop": {
+    "top": 40,
+    "height": 770,
+    "width": 595,
+    "columnSplit": 297
+  },
+  "layout": {
+    "1": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 142,
+        "h": 668
+      },
+      {
+        "x": 297,
+        "w": 298,
+        "y": 142,
+        "h": 668
+      }
+    ],
+    "2": "duas-colunas"
+  },
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "itensRomanos": true,
+  "questions": {
+    "1": {
+      "reviewedSha256": "28c1984a88197f8a4512cf67e3f44c5cec77b0547e963f4ca948886c40bfd69e"
+    },
+    "2": {
+      "reviewedSha256": "238ad8826764a801a45c09d3771bc52d7544140ad800949a777ebf953d96fd53"
+    },
+    "3": {
+      "reviewedSha256": "e129c436eba6287e900c6962604c9e8d5adfd1e686de28ddc11bd4da7dae6350"
+    },
+    "4": {
+      "reviewedSha256": "652ac2eedd208ba6be384bcbde4dbcf6c0d0f61456519f7905ce68df319a2848"
+    },
+    "5": {
+      "reviewedSha256": "ef42b7b2a1d0a3434bc04f4fd473200ed097c298b3dd1b38eb4614dcaaf11086"
+    },
+    "6": {
+      "reviewedSha256": "dfe051cf2d87095fe9104d9a54cb944c39a8da3c8d4270ef08aee9b9dec3b94f"
+    },
+    "7": {
+      "reviewedSha256": "e5476b276474d24d88540dbd08dc82458e3e058bf842e806b3710703bd70a065"
+    },
+    "8": {
+      "reviewedSha256": "344fd706c396a5dcb0fc681ada4b8da0ab52f7aa55d0bdac453df5f1dbab8645"
+    },
+    "9": {
+      "reviewedSha256": "a86e813757adc422a72e0f6c709d26dcb2d264ad4640314d625d6997137b1c57"
+    },
+    "10": {
+      "reviewedSha256": "bd3594d21d0d53bb10c66c75660737c8cc004a98656e139cf494e983f0e2cdfc"
+    }
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "realidade-de-rondonia"
+    }
+  ]
+}
