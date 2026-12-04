@@ -26,12 +26,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY server ./server
-# Question bank produced locally by `npm run import` + `npm run bank`
-# (gitignored, not fetched at build time): ENEM plus licensed sources from
-# data/sources/. On start the store re-indexes it into /data when it changes.
-COPY data/bank.json data/manifest.json ./seed/
-COPY data/media ./seed/media
-RUN mkdir -p /data && chown node:node /data
+# The question bank (data/bank.json + manifest.json + media/, ~370 MB) is NOT
+# in the image: it is bind-mounted read-only at /app/seed (see compose.yaml and
+# deploy/deploy.sh seed). Publishing a batch = rsync + restart, no rebuild.
+# On start the store re-indexes it into /data when it changes.
+RUN mkdir -p /data /app/seed && chown node:node /data
 USER node
 VOLUME ["/data"]
 EXPOSE 3000

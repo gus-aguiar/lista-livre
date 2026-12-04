@@ -5,3 +5,5 @@ services:
   lista-livre:
     ports:
       - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/app/seed:ro
