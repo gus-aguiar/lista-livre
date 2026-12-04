@@ -3,7 +3,7 @@
 services:
   lista-livre:
     build: .
-    image: lista-livre:latest
+    image: lista-livre:${TAG:-latest}
     container_name: lista-livre
     restart: unless-stopped
     env_file: .env
@@ -13,6 +13,9 @@ services:
       DATA_DIR: /data
     volumes:
       - lista-livre-data:/data
+      # Question bank (bank.json, manifest.json, media/) synced by
+      # `deploy/deploy.sh seed`; kept out of the image.
+      - ./seed:/app/seed:ro
     networks:
       - edge
     mem_limit: 256m

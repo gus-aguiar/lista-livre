@@ -13,3 +13,6 @@ data/*.sqlite*
 data/*.tmp
 compose*.yaml
 Dockerfile
+data
+seed
+.wt

@@ -51,7 +51,7 @@ After importing, restart the server to reindex. Preserve the question years refe
 
 The repository ships a container setup for a VPS behind a shared reverse proxy (e.g. Caddy routing `lista.<domain>` to `lista-livre:3000`). The proxy itself is not included.
 
-1. Import the questions locally once (`npm run import`). `data/questions.json` is gitignored but is copied into the image as a seed; on first start it is indexed into the `/data` volume. The build never downloads questions.
+1. Build the bank locally (`npm run import` + `npm run bank`). `data/{bank,manifest}.json` and `data/media/` are gitignored and are **not** in the image: they live in `./seed` next to `compose.yaml`, bind-mounted read-only at `/app/seed`, and are indexed into the `/data` volume when they change. `deploy/deploy.sh seed` rsyncs them to the VPS (delta only, previous seed kept in a dated `seed.prev-*` dir, `seed-rollback` restores it) and restarts the container; `deploy/deploy.sh code` ships a new image. Publishing a batch needs no rebuild.
 2. `cp .env.example .env` and set `DEMO_SECRET` (`openssl rand -hex 32`).
 3. `docker network create edge` (once, if the proxy network does not exist yet), then `docker compose up -d --build`.
 4. Point the proxy at `lista-livre:3000` on the `edge` network, e.g. `lista.example.com { reverse_proxy lista-livre:3000 }`.
