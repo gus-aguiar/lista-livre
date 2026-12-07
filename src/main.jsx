@@ -281,26 +281,47 @@ const kind = (q) => (q.format === "certo-errado" ? "Item" : "Questão");
 
 // Menu de filtro por faceta (banca, órgão, cargo, assunto). Some quando não
 // há opção; mantém a opção escolhida mesmo se a contagem zerar.
+// Rótulo visível de cada filtro na folha do celular: diz, em palavra de
+// leigo, o que é banca, órgão e cargo.
+const CAPTIONS = {
+  level: ["Nível de ensino"],
+  discipline: ["Área ou disciplina"],
+  year: ["Ano da prova"],
+  source: ["Prova", "ENEM, vestibular ou concurso"],
+  banca: ["Banca", "quem elaborou a prova do concurso"],
+  orgao: ["Órgão", "para onde era o concurso"],
+  cargo: ["Cargo", "vaga disputada no concurso"],
+  assunto: ["Assunto"],
+};
+const Caption = ({ id }) => (
+  <span className="filter-label" aria-hidden="true">
+    {CAPTIONS[id][0]}
+    {CAPTIONS[id][1] && <small> · {CAPTIONS[id][1]}</small>}
+  </span>
+);
 function Facet({ id, label, all, value, options = [], format, onChange }) {
   if (!options.length && !value) return null;
   return (
-    <select
-      id={"filter-" + id}
-      name={id}
-      aria-label={label}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-    >
-      <option value="">{all}</option>
-      {value && !options.some((o) => o.id === value) && (
-        <option value={value}>{format ? format(value) : value}</option>
-      )}
-      {options.map((o) => (
-        <option key={o.id} value={o.id}>
-          {format ? format(o.id) : o.id} ({o.total})
-        </option>
-      ))}
-    </select>
+    <>
+      <Caption id={id} />
+      <select
+        id={"filter-" + id}
+        name={id}
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">{all}</option>
+        {value && !options.some((o) => o.id === value) && (
+          <option value={value}>{format ? format(value) : value}</option>
+        )}
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {format ? format(o.id) : o.id} ({o.total})
+          </option>
+        ))}
+      </select>
+    </>
   );
 }
 
@@ -310,17 +331,20 @@ const fold = (text) =>
   String(text).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 function PickerButton({ id, label, all, value, text, onOpen }) {
   return (
-    <button
-      type="button"
-      id={"filter-" + id}
-      className={"picker-button " + (value ? "active" : "")}
-      aria-label={label}
-      aria-haspopup="dialog"
-      onClick={onOpen}
-    >
-      <span>{value ? text(value) : all}</span>
-      <ChevronDown size={15} />
-    </button>
+    <>
+      <Caption id={id} />
+      <button
+        type="button"
+        id={"filter-" + id}
+        className={"picker-button " + (value ? "active" : "")}
+        aria-label={label}
+        aria-haspopup="dialog"
+        onClick={onOpen}
+      >
+        <span>{value ? text(value) : all}</span>
+        <ChevronDown size={15} />
+      </button>
+    </>
   );
 }
 function PickerSheet({ label, all, value, options, text, onPick, onClose }) {
@@ -699,7 +723,14 @@ function App() {
     [keyOpen, setKeyOpen] = useState(false),
     [saved, setSaved] = useState([]),
     [preview, setPreview] = useState(false),
-    [answers, setAnswers] = useState(false),
+    // A escolha do gabarito sobrevive a recarregar a página.
+    [answers, setAnswers] = useState(() => {
+      try {
+        return localStorage.getItem("lista-livre-answers") === "1";
+      } catch {
+        return false;
+      }
+    }),
     [busy, setBusy] = useState(false),
     [over, setOver] = useState(false),
     // Celular: a lista vira uma folha inferior, aberta pela barra fixa.
@@ -911,6 +942,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem("lista-livre-draft", JSON.stringify(list));
   }, [list]);
+  useEffect(() => {
+    try {
+      localStorage.setItem("lista-livre-answers", answers ? "1" : "0");
+    } catch {}
+  }, [answers]);
   useEffect(() => {
     let active = true;
     Promise.allSettled(
@@ -1303,6 +1339,7 @@ function App() {
               </button>
             </div>
             <SlidersHorizontal size={17} />
+            <Caption id="level" />
             <select
               id="filter-level"
               name="level"
@@ -1327,6 +1364,7 @@ function App() {
                 ))}
             </select>
             {pickerButton("discipline")}
+            <Caption id="year" />
             <select
               id="filter-year"
               name="year"
@@ -1345,6 +1383,7 @@ function App() {
                 <option key={y}>{y}</option>
               ))}
             </select>
+            <Caption id="source" />
             <select
               id="filter-source"
               name="source"
