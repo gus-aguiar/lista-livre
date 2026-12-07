@@ -180,7 +180,14 @@
       "reviewedSha256": "7d23540be1ed81e70f428697005d0c642f0d8e6369e1e5d56058deb1c02fdad0"
     },
     "33": {
-      "reviewedSha256": "000be330479de7818d130411866a8dc4e23ebcb76bd8e0366bad7c6eaed29713"
+      "imageOnly": {
+        "page": 6,
+        "x": 24,
+        "y": 68,
+        "w": 271,
+        "h": 290
+      },
+      "reviewedSha256": "9c2b493ebccab307d2e29d5adfab866b91b825f5fae26b5c00179bb95a5b6b4b"
     },
     "34": {
       "imageOnly": {

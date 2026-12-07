@@ -32,7 +32,7 @@
     "^Parte [123]:$",
     "^Prova de Língua (?:Inglesa|Espanhola)$",
     "^Prova de L[ìí]ngua Portuguesa e Literaturas em$",
-    "^Língua Portuguesa$",
+    "^L[ií]ngua Portuguesa$",
     "^BOA PROVA!$"
   ],
   "letters": ["a)", "b)", "c)", "d)", "e)"],
@@ -59,7 +59,25 @@
     "18": "duas-colunas",
     "19": "duas-colunas",
     "20": "duas-colunas",
-    "21": "duas-colunas",
+    "21": [
+      {
+        "x": 0,
+        "w": 297,
+        "y": 66,
+        "h": 545,
+        "vaoParagrafo": 5
+      },
+      {
+        "x": 0,
+        "w": 297,
+        "y": 611,
+        "h": 200
+      },
+      {
+        "x": 297,
+        "w": 298
+      }
+    ],
     "22": "duas-colunas",
     "23": "duas-colunas",
     "24": "duas-colunas",
@@ -513,13 +531,13 @@
       "reviewedSha256": "72796ffa5216ad0ba039a8f3fdfd26ddd7b3b8d72cd15841b80d7805cf94428e"
     },
     "46": {
-      "reviewedSha256": "fa6f6707867961db9e2b0a9b7cdeecf412428d68081bf0f80823ce0871742eb5"
+      "reviewedSha256": "b7a12b751a43bd3137bc2bdede94900fe477b13e8e67f3ff2d2ce49309b46343"
     },
     "47": {
-      "reviewedSha256": "46ee7f3f8b4b88c31ab150e3076a91fd8ab01837827fefe28919d7e2d115a74d"
+      "reviewedSha256": "792fee6bef699db0c5d0f29041370e7f8b5990c0a0430d72e3d0a21571b37822"
     },
     "48": {
-      "reviewedSha256": "2cce58a22e0553a7f7cf684eb4c0f5769ee2e560c8c58f02fd39c10a00ddb1ae"
+      "reviewedSha256": "6a64518d501fc95b7c8a0d4d27c8e06d533800d3dc3be071386cfaeffc7be484"
     },
     "49": {
       "reviewedSha256": "c9a3df42107ad076f92107c63de75b45644ae4f34e0b6dcbccca7e6f46320526"
@@ -554,11 +572,16 @@
   },
   "faixasTextoBase": [
     {
+      "de": 46,
+      "ate": 48
+    },
+    {
       "de": 56,
       "ate": 57
     }
   ],
   "hifenizacao": "repete-hifen-url",
+  "hifenReal": ["pós-mutirão"],
   "faixas": [
     {
       "de": 1,
