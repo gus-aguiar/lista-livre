@@ -451,6 +451,8 @@ function toUrl(state) {
   const search = params.toString();
   return location.pathname + (search ? "?" + search : "");
 }
+const UPDATING =
+  "O site está sendo atualizado. Volta sozinho em alguns segundos. Sua lista está guardada.";
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // Lista mandada por link: ?lista=<códigos separados por ponto>&titulo=<título>.
 // O link carrega a lista inteira, então não depende de salvar nem de conta.
@@ -536,6 +538,12 @@ async function api(path, options) {
     if (wait) await new Promise((done) => setTimeout(done, wait));
   }
   if (!r) throw Error("Sem conexão. Verifique a internet e tente de novo.");
+  // Servidor reiniciando (atualização do site): quem chama pode esperar.
+  if ([502, 503, 504].includes(r.status))
+    throw Object.assign(
+      Error("O site está demorando para voltar. Tente de novo em instantes."),
+      { updating: true },
+    );
   if (!r.ok) {
     let message;
     try {
@@ -775,6 +783,8 @@ function App() {
     [attempt, setAttempt] = useState(0),
     // Lista antes da última remoção, para o "Desfazer" do aviso.
     [undo, setUndo] = useState(null),
+    // Site em atualização: a busca espera e repete sozinha, sem mostrar erro.
+    [updating, setUpdating] = useState(false),
     // Figura ampliada em tela cheia.
     [zoomed, setZoomed] = useState(null),
     // Seletor com busca aberto: "discipline", "orgao" ou "cargo".
@@ -881,6 +891,7 @@ function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   const resultsRef = useRef(null);
+  const updateWaits = useRef(0);
   const toResults = () =>
     resultsRef.current?.scrollIntoView({ block: "start" });
   const activeFilters = [
@@ -927,10 +938,24 @@ function App() {
       `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto, figura })}`,
     )
       .then(setStats)
-      .catch((e) => setError(e.message));
-  }, [level, discipline, year, source, banca, orgao, cargo, assunto, figura]);
+      // Site em atualização: a busca cuida do aviso e repete (attempt).
+      .catch((e) => e.updating || setError(e.message));
+  }, [
+    level,
+    discipline,
+    year,
+    source,
+    banca,
+    orgao,
+    cargo,
+    assunto,
+    figura,
+    attempt,
+  ]);
   useEffect(() => {
     let active = true;
+    let retry;
+    let waiting = false;
     setLoading(true);
     const t = setTimeout(
       () =>
@@ -945,6 +970,8 @@ function App() {
                 setPage(Math.max(1, data.pages));
               setError("");
               setSearchFailed(false);
+              setUpdating(false);
+              updateWaits.current = 0;
               setSelected((old) => ({
                 ...old,
                 ...Object.fromEntries(data.items.map((q) => [q.id, q])),
@@ -953,16 +980,28 @@ function App() {
           })
           .catch((e) => {
             if (!active) return;
+            // Atualização do site: repete sozinho por cerca de 1 minuto
+            // (cada volta são ~3 s de tentativas da leitura mais 3 s de espera).
+            if (e.updating && updateWaits.current < 10) {
+              updateWaits.current++;
+              waiting = true;
+              setUpdating(true);
+              retry = setTimeout(() => setAttempt((n) => n + 1), 3000);
+              return;
+            }
+            updateWaits.current = 0;
+            setUpdating(false);
             setError(e.message);
             setSearchFailed(true);
             setResult({ items: [], total: 0, pages: 1 });
           })
-          .finally(() => active && setLoading(false)),
+          .finally(() => active && !waiting && setLoading(false)),
       220,
     );
     return () => {
       active = false;
       clearTimeout(t);
+      clearTimeout(retry);
     };
   }, [
     query,
@@ -1406,11 +1445,13 @@ function App() {
               {activeFilters > 0 && <b>{activeFilters}</b>}
             </button>
             <span aria-hidden="true">
-              {loading
-                ? "Buscando…"
-                : searchFailed
-                  ? "Busca não concluída"
-                  : `${result.total.toLocaleString("pt-BR")} questões`}
+              {updating
+                ? "Atualizando…"
+                : loading
+                  ? "Buscando…"
+                  : searchFailed
+                    ? "Busca não concluída"
+                    : `${result.total.toLocaleString("pt-BR")} questões`}
             </span>
           </div>
           {filtersOpen && (
@@ -1558,6 +1599,7 @@ function App() {
                 </button>
               </div>
             )}
+            {updating && <p className="updating sheet-updating">{UPDATING}</p>}
             <div className="filters-foot">
               <button
                 className="save-button"
@@ -1573,11 +1615,13 @@ function App() {
                   toResults();
                 }}
               >
-                {loading
-                  ? "Buscando…"
-                  : searchFailed
-                    ? "Fechar"
-                    : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
+                {updating
+                  ? "Atualizando…"
+                  : loading
+                    ? "Buscando…"
+                    : searchFailed
+                      ? "Fechar"
+                      : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
               </button>
             </div>
           </div>
@@ -1599,11 +1643,13 @@ function App() {
           </div>
           <div className="results-heading" ref={resultsRef}>
             <h2>
-              {loading
-                ? "Buscando questões…"
-                : searchFailed
-                  ? "Não foi possível buscar"
-                  : `${result.total.toLocaleString("pt-BR")} questões encontradas`}
+              {updating
+                ? "Atualizando o site…"
+                : loading
+                  ? "Buscando questões…"
+                  : searchFailed
+                    ? "Não foi possível buscar"
+                    : `${result.total.toLocaleString("pt-BR")} questões encontradas`}
             </h2>
             <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
           </div>
@@ -1611,6 +1657,11 @@ function App() {
             Assuntos e hashtags sugeridos automaticamente; revise a pertinência
             pedagógica.
           </p>
+          {updating && (
+            <p className="updating" role="status">
+              {UPDATING}
+            </p>
+          )}
           {error && (
             <div role="alert" className="error">
               <span>{error}</span>
