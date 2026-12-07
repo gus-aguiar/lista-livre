@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useContext,
+  createContext,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   BookOpen,
@@ -306,25 +312,78 @@ async function api(path, options) {
   }
   return r.json();
 }
-function Rich({ text }) {
-  return <Markdown remarkPlugins={[remarkGfm]}>{text || ""}</Markdown>;
+// Figura da questão aberta: avisa quando não carrega e amplia ao toque.
+const ZoomContext = createContext(null);
+function Figure({ src, alt }) {
+  const zoom = useContext(ZoomContext);
+  // A ENEM API troca figura perdida por um SVG de erro: é figura indisponível.
+  const [failed, setFailed] = useState(/\/broken-image\./.test(src));
+  const [attempt, setAttempt] = useState(0);
+  if (failed)
+    return (
+      <span className="figure-missing" role="img" aria-label={alt}>
+        Figura indisponível.
+        <button
+          onClick={() => {
+            setFailed(false);
+            setAttempt((n) => n + 1);
+          }}
+        >
+          Tentar de novo
+        </button>
+      </span>
+    );
+  const img = (
+    <img key={attempt} src={src} alt={alt} onError={() => setFailed(true)} />
+  );
+  return zoom ? (
+    <button
+      className="figure-zoom"
+      aria-label={`Ampliar: ${alt}`}
+      onClick={() => zoom({ src, alt })}
+    >
+      {img}
+    </button>
+  ) : (
+    img
+  );
+}
+function Rich({ text, figure }) {
+  return (
+    <Markdown
+      remarkPlugins={[remarkGfm]}
+      components={
+        figure && {
+          img: ({ src, alt }) => <Figure src={src} alt={alt || figure} />,
+        }
+      }
+    >
+      {text || ""}
+    </Markdown>
+  );
 }
 function QuestionBody({ q, answers = false, printing = false }) {
   const referenced = q.context || "";
+  // Na folha impressa as imagens ficam como estão: printList confere se carregaram.
+  const figure = printing ? undefined : `Figura da questão ${q.index}`;
   return (
     <div className="question-body">
-      <Rich text={q.context} />
+      <Rich text={q.context} figure={figure} />
       {(q.files || [])
         .filter((f) => !referenced.includes(f))
-        .map((f, i) => (
-          <img
-            key={i}
-            src={f}
-            alt={`Figura da questão ${q.index}`}
-            loading={printing ? "eager" : "lazy"}
-          />
-        ))}
-      <Rich text={q.alternativesIntroduction} />
+        .map((f, i) =>
+          printing ? (
+            <img
+              key={i}
+              src={f}
+              alt={`Figura da questão ${q.index}`}
+              loading="eager"
+            />
+          ) : (
+            <Figure key={i} src={f} alt={figure} />
+          ),
+        )}
+      <Rich text={q.alternativesIntroduction} figure={figure} />
       <div className="alternatives">
         {(q.alternatives || []).map((a) => (
           <div
@@ -335,10 +394,19 @@ function QuestionBody({ q, answers = false, printing = false }) {
           >
             <b>{a.letter}</b>
             <div>
-              <Rich text={a.text} />
-              {a.file && (
-                <img src={a.file} alt={`Figura da alternativa ${a.letter}`} />
-              )}
+              <Rich
+                text={a.text}
+                figure={figure && `Figura da alternativa ${a.letter}`}
+              />
+              {a.file &&
+                (printing ? (
+                  <img src={a.file} alt={`Figura da alternativa ${a.letter}`} />
+                ) : (
+                  <Figure
+                    src={a.file}
+                    alt={`Figura da alternativa ${a.letter}`}
+                  />
+                ))}
             </div>
           </div>
         ))}
@@ -456,7 +524,43 @@ function App() {
     [searchFailed, setSearchFailed] = useState(false),
     [attempt, setAttempt] = useState(0),
     // Lista antes da última remoção, para o "Desfazer" do aviso.
-    [undo, setUndo] = useState(null);
+    [undo, setUndo] = useState(null),
+    // Figura ampliada em tela cheia.
+    [zoomed, setZoomed] = useState(null);
+  // "Voltar" do aparelho fecha a camada de cima (figura, prévia, questão,
+  // filtros, lista) em vez de sair do site: uma entrada no histórico por camada.
+  const layers = [
+    [listOpen, () => setListOpen(false)],
+    [filtersOpen, () => setFiltersOpen(false)],
+    [!!modal, () => setModal(null)],
+    [preview, () => setPreview(false)],
+    [!!zoomed, () => setZoomed(null)],
+  ].filter(([open]) => open);
+  const layersRef = useRef(layers);
+  layersRef.current = layers;
+  const pushed = useRef(0);
+  const skipPop = useRef(0);
+  useEffect(() => {
+    const depth = layers.length;
+    while (pushed.current < depth)
+      history.pushState({ layer: ++pushed.current }, "");
+    if (pushed.current > depth) {
+      const extra = pushed.current - depth;
+      pushed.current = depth;
+      skipPop.current++;
+      history.go(-extra);
+    }
+  }, [layers.length]);
+  useEffect(() => {
+    const onPop = () => {
+      if (skipPop.current) return void skipPop.current--;
+      if (!pushed.current) return;
+      pushed.current--;
+      layersRef.current.at(-1)?.[1]();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const resultsRef = useRef(null);
   const toResults = () =>
     resultsRef.current?.scrollIntoView({ block: "start" });
@@ -483,11 +587,11 @@ function App() {
   }
   useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
-    if (!preview) return;
+    if (!preview && !modal) return;
     const html = document.documentElement;
     html.classList.add("preview-open");
     return () => html.classList.remove("preview-open");
-  }, [preview]);
+  }, [preview, !!modal]);
   useEffect(() => {
     if (!listOpen && !filtersOpen) return;
     const html = document.documentElement;
@@ -589,6 +693,7 @@ function App() {
   useEffect(() => {
     const fn = (e) => {
       if (e.key === "Escape") {
+        setZoomed(null);
         setModal(null);
         setPreview(false);
         setListOpen(false);
@@ -1458,7 +1563,9 @@ function App() {
                 <h2>
                   {exam(modal)} · {kind(modal)} {modal.index}
                 </h2>
-                <QuestionBody q={modal} answers={keyOpen} />
+                <ZoomContext.Provider value={setZoomed}>
+                  <QuestionBody q={modal} answers={keyOpen} />
+                </ZoomContext.Provider>
                 <details
                   key={modal.id}
                   onToggle={(e) => setKeyOpen(e.currentTarget.open)}
@@ -1601,6 +1708,23 @@ function App() {
               </>
             )}
           </section>
+        </div>
+      )}
+      {zoomed && (
+        <div
+          className="zoom"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Figura ampliada"
+        >
+          <button
+            className="close-zoom"
+            aria-label="Fechar figura"
+            onClick={() => setZoomed(null)}
+          >
+            <X size={22} />
+          </button>
+          <img src={zoomed.src} alt={zoomed.alt} />
         </div>
       )}
       {preview && (
