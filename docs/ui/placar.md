@@ -143,3 +143,42 @@ As três piores que sobram:
 3. T1: chegar a uma segunda prova custa 3 toques antes de começar.
 
 Não verificado (rodada única): montar com 5, 15 ou 20 questões, outros níveis, assunto sem questões, montar com lista em andamento, "Desfazer", "Não apagar".
+
+## Ciclo 5
+
+Medido em 2026-12-07, no fim do ciclo: [proposta do designer](qa/proposta-ciclo-5.md), [relatório do QA](qa/ciclo-5.md). O ciclo mexeu só na T1. T2 a T6 foram jogadas uma vez; a T1 foi jogada duas vezes, porque na primeira a automação do QA errou um seletor no meio da segunda prova (a primeira prova dessa tentativa já tinha dado os mesmos 8 toques).
+
+| Tarefa                                | Concluiu (antes → depois) | Toques (antes → depois) | Segundos (antes → depois) |
+| ------------------------------------- | ------------------------- | ----------------------- | ------------------------- |
+| T1 Prova de 10 questões com cabeçalho | sim → sim                 | 10 → **8**              | 10 → 9                    |
+| T1 Segunda prova na mesma aba         | sim → sim                 | 11 → **6**              | 12 → 8                    |
+| T2 Simulado do ENEM de uma área       | sim → sim                 | 11 → 11                 | 12 → 12                   |
+| T3 Lista com gabarito no final        | sim → sim                 | 12 → 12                 | 13 → 13                   |
+| T4 Reabrir lista e trocar 2 questões  | sim → sim                 | 19 → 19                 | 23 → 23                   |
+| T5 Mandar a lista para um colega      | sim → sim                 | 8 → 8                   | 8 → 8                     |
+| T6 Achar por figura e por ano         | sim → sim                 | 9 → 9                   | 10 → 10                   |
+
+A regra de pausa do hub (menos de 2 toques na T1) não foi acionada: 2 toques a menos na primeira prova e 5 na segunda.
+
+O que entrou no ciclo (#166, #167):
+
+| Fricção                                                  | Mudança                                                                                            | Resultado                                                                                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Conferir a prova exigia ir e voltar entre folha e prévia | A prova montada abre na folha com as questões inteiras e "Trocar por outra" em cada uma            | Dá para conferir sem abrir a prévia; a folha fica com cerca de 13 telas, mas "Visualizar e imprimir" segue fixo         |
+| Sugestões fora do tom                                    | Primeiro as que trazem a palavra do assunto no enunciado; cada questão diz por que entrou          | Em "porcentagem", as 3 fora do tom do ciclo 4 saíram; 8 de 10 trazem a palavra e 2 vêm marcadas (o QA manteria as duas) |
+| Cabeçalho custava 5 toques                               | Professor(a), Escola e Turma dentro da janela "Montar prova para mim"; turmas recentes como botões | 3 toques na primeira prova (são três campos) e 1 na segunda                                                             |
+| Segunda prova custava 3 toques antes de começar          | "Montar outra prova" na barra da prévia; a prova anterior é guardada em "Listas"                   | Segunda prova de 11 para 6 toques                                                                                       |
+
+Efeitos colaterais vistos pelo QA: a prova deixou de ser "uma por ano" (a janela ainda dizia "anos diferentes"; frase corrigida depois, no #170); as provas guardadas sozinhas se acumulam em "Listas" (3 toques para apagar cada).
+
+Depois da rodada, o validador final reprovou um ponto, corrigido no #169 e não medido pelo QA: o aviso "Prova montada…" cobria a barra da prévia e escondia "Montar outra prova".
+
+As três piores que sobram:
+
+1. T1: três campos de cabeçalho na primeira prova (3 dos 8 toques); é digitação da primeira vez e some na segunda.
+2. T1 (nova): o botão da turma lembrada parece um campo já preenchido, logo acima de "Outra turma".
+3. T6: o filtro de figura não chega na disciplina (3 toques a mais pelo filtro de área), igual desde o ciclo 3.
+
+Leitura do QA sobre o placar: T2 a T6 não mudam há três ciclos; o que sobra na T1 é digitação, e as demais fricções são de dúvida ou rolagem, não de toque.
+
+Acumulado desde a linha de base: T1 de 25 para 8 toques (e a segunda prova em 6), T2 de 23 para 11, T4 de 20 para 19, T5 e T6 de parciais para concluídas.
