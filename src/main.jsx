@@ -443,7 +443,9 @@ function App() {
     [preview, setPreview] = useState(false),
     [answers, setAnswers] = useState(false),
     [busy, setBusy] = useState(false),
-    [over, setOver] = useState(false);
+    [over, setOver] = useState(false),
+    // Celular: a lista vira uma folha inferior, aberta pela barra fixa.
+    [listOpen, setListOpen] = useState(false);
   useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
     if (!preview) return;
@@ -451,6 +453,12 @@ function App() {
     html.classList.add("preview-open");
     return () => html.classList.remove("preview-open");
   }, [preview]);
+  useEffect(() => {
+    if (!listOpen) return;
+    const html = document.documentElement;
+    html.classList.add("sheet-open");
+    return () => html.classList.remove("sheet-open");
+  }, [listOpen]);
   useEffect(() => {
     api(
       `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto })}`,
@@ -535,6 +543,7 @@ function App() {
       if (e.key === "Escape") {
         setModal(null);
         setPreview(false);
+        setListOpen(false);
       }
     };
     window.addEventListener("keydown", fn);
@@ -1010,7 +1019,13 @@ function App() {
                           ? "Remover questão " + q.index
                           : "Adicionar questão " + q.index
                       }
-                      onClick={() => (added ? remove(q.id) : add(q.id))}
+                      onClick={() => {
+                        if (added) return remove(q.id);
+                        add(q.id);
+                        setNotice(
+                          `Adicionada · ${list.questionIds.length + 1} na lista`,
+                        );
+                      }}
                     >
                       {added ? <Check size={16} /> : <Plus size={16} />}{" "}
                       {added ? "Adicionada" : "Adicionar"}
@@ -1074,7 +1089,10 @@ function App() {
             <a href="/direitos">Fontes, direitos e remoção</a>
           </p>
         </section>
-        <aside className="builder">
+        {listOpen && (
+          <div className="sheet-backdrop" onClick={() => setListOpen(false)} />
+        )}
+        <aside className={"builder " + (listOpen ? "open" : "")}>
           <div className="builder-heading">
             <span className="paper-icon">
               <FileText size={21} />
@@ -1084,6 +1102,13 @@ function App() {
               <p>Um espaço para juntar boas ideias.</p>
             </div>
             <span className="counter">{list.questionIds.length}</span>
+            <button
+              className="close-sheet"
+              aria-label="Fechar lista"
+              onClick={() => setListOpen(false)}
+            >
+              <X size={20} />
+            </button>
           </div>
           <label className="field-label">
             TÍTULO DA LISTA
@@ -1120,8 +1145,7 @@ function App() {
                 </div>
                 <h3>Comece com uma boa questão</h3>
                 <p>
-                  Toque em <strong>Adicionar</strong> numa questão
-                  <br />
+                  Toque em <strong>Adicionar</strong> numa questão <br />
                   ou arraste-a para cá.
                 </p>
                 <div className="dashed-line" />
@@ -1245,6 +1269,17 @@ function App() {
           </div>
         </aside>
       </main>
+      <button className="list-bar" onClick={() => setListOpen(true)}>
+        <span className="counter">{list.questionIds.length}</span>
+        <span className="list-bar-text">
+          {list.questionIds.length === 1
+            ? "questão na lista"
+            : "questões na lista"}
+        </span>
+        <b>
+          Ver lista <ChevronRight size={16} />
+        </b>
+      </button>
       {notice && (
         <div className="toast" role="status">
           <Check size={17} />
