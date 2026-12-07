@@ -47,6 +47,27 @@
   },
   "faixas": [],
   "questions": {
+    "126": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 49.5,
+            "w": 271,
+            "h": 30.5
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 141.5,
+            "w": 271,
+            "h": 236.3
+          }
+        ],
+        "reviewedSha256": "5df86d55fadde582f1b4ad0339f2a2da1f4ad5af98eafa5de76e7be37f2869a5"
+      }
+    },
     "130": {
       "imageOnly": {
         "recortes": [
