@@ -46,36 +46,237 @@
   ],
   "discipline": "conhecimentos-gerais",
   "contextStarts": ["^Com uma população de 216 milhões de pessoas, o$"],
+  "abreParagrafo": [
+    "^Procuro ",
+    "^o eco perdido da minha infância\\.$",
+    "^E no riso franco das criancinhas$",
+    "^eu vislumbro o meu riso antigo\\.$",
+    "^o canto alegre das cirandas$",
+    "^e as minhas correrias do tempo recuado\\.$",
+    "^Dentro daquela avenida asfaltada,$",
+    "^onde rolam automóveis de luxo,$",
+    "^eu busco a minha ruazinha feia e pobre\\.$",
+    "^tão lindas, de tranças sedosas",
+    "^traços de minha inocência",
+    "^na face ingênua das crianças,$",
+    "^a minha pureza perdida\\.$",
+    "^que os anos guardaram no seu abismo\\.$"
+  ],
   "questions": {
     "40": {
-      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 48,
+            "w": 270,
+            "h": 38.5
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 169.2,
+            "w": 270,
+            "h": 101.8
+          }
+        ],
+        "reviewedSha256": "a2471e7af1597639377a69ed13565c3e7dc82ea99c1ff2248a49834ab8c1ef6d"
+      }
     },
     "42": {
-      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 48,
+            "w": 270,
+            "h": 38.5
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 364.9,
+            "w": 270,
+            "h": 119.6
+          }
+        ],
+        "reviewedSha256": "f06520963c6b868a0187e701d1852f24da7f538d4ac54c6165c235dfbfba231d"
+      }
     },
     "44": {
-      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 486.5,
+            "w": 270,
+            "h": 26.9
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 535.5,
+            "w": 270,
+            "h": 46.7
+          }
+        ],
+        "reviewedSha256": "cc73e411d32b1a9abccf33d2986aaf3e3261b843759f22c9fec59ae2d88d98f5"
+      }
     },
     "47": {
-      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 663.5,
+            "w": 270,
+            "h": 14.1
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 677.6,
+            "w": 270,
+            "h": 26.1
+          }
+        ],
+        "reviewedSha256": "d748589833284c030752fb472f30b83db3e22a0beb7ade45336382f53eb2a3f5"
+      }
     },
     "50": {
-      "skip": "fórmula (raiz, expoente, função trigonométrica) que a extração do PDF desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 4,
+            "x": 24,
+            "y": 663.5,
+            "w": 270,
+            "h": 14.1
+          },
+          {
+            "page": 4,
+            "x": 24,
+            "y": 786.8,
+            "w": 270,
+            "h": 27.7
+          }
+        ],
+        "reviewedSha256": "2e03a09439895956545bb6624f9f433c435aa56fca4d75c119ef48ec88a6c7bf"
+      }
     },
     "76": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 49,
+            "w": 272,
+            "h": 239
+          },
+          {
+            "page": 5,
+            "x": 299,
+            "y": 288,
+            "w": 272,
+            "h": 57
+          }
+        ],
+        "margemConferida": true,
+        "reviewedSha256": "3ddebb243e29afb97ffb01aa1a0259cb3fac3c1a88363bea4573ad5622732ff2"
+      }
     },
     "77": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 49,
+            "w": 272,
+            "h": 239
+          },
+          {
+            "page": 5,
+            "x": 299,
+            "y": 345,
+            "w": 272,
+            "h": 57.5
+          }
+        ],
+        "margemConferida": true,
+        "reviewedSha256": "b1a39aa55373db91b0599d68f0e1f56893a518bcb813b1a10ae92597425d0a93"
+      }
     },
     "78": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 49,
+            "w": 272,
+            "h": 239
+          },
+          {
+            "page": 5,
+            "x": 299,
+            "y": 402.5,
+            "w": 272,
+            "h": 43.5
+          }
+        ],
+        "margemConferida": true,
+        "reviewedSha256": "7bf175a67bb44418c9bef91a988e891f35fbcfb44e438ee8b6c6d972694cf5c9"
+      }
     },
     "79": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 49,
+            "w": 272,
+            "h": 239
+          },
+          {
+            "page": 5,
+            "x": 299,
+            "y": 446,
+            "w": 272,
+            "h": 57
+          }
+        ],
+        "margemConferida": true,
+        "reviewedSha256": "411339e30a43cec85e6a535aba4f2c4dae48c5a173b5ab1c774fc79263b81079"
+      }
     },
     "80": {
-      "figure": true
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 5,
+            "x": 299,
+            "y": 49,
+            "w": 272,
+            "h": 239
+          },
+          {
+            "page": 5,
+            "x": 299,
+            "y": 503,
+            "w": 272,
+            "h": 58
+          }
+        ],
+        "margemConferida": true,
+        "reviewedSha256": "cfd96f4831d88556241522f7080e2183029cb7ee4ce663d90a01ef9bf5a81e9a"
+      }
     }
   },
   "pageTop": {
