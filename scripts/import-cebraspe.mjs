@@ -312,11 +312,16 @@ export function buildItems(
     // o sinal de menos em código de uso privado (U+F0B7, U+F020, U+F02D), que
     // a tela mostra como quadrado. Conferidos contra o caderno (TCE-RN e
     // TCE-RS 2025).
+    // Aspas simples: alguns cadernos de 2025 guardam ‘ e ’ como U+201E e
+    // U+201F na camada de texto ("electorates‟ interests", "„them‟").
+    // Conferidos contra o caderno (TCU 2025 AUFC e Telebras 2025).
     const symbol = (t) =>
       t
         .replace(/\uF0B7/g, "•")
         .replace(/\uF020/g, " ")
-        .replace(/\uF02D/g, "−");
+        .replace(/\uF02D/g, "−")
+        .replace(/\u201E/g, "‘")
+        .replace(/\u201F/g, "’");
     const glyphs = (t) =>
       symbol(
         config.linhaR ? t.replace(/(?<![\p{L}\d])R\.(?= ?\d)/gu, "ℓ.") : t,

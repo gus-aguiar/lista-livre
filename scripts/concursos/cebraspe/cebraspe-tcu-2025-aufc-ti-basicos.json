@@ -84,5 +84,8 @@
       "discipline": "auditoria"
     }
   ],
-  "questions": {}
+  "questions": {},
+  "abreParagrafo": [
+    "^A partir da situação hipotética apresentada, julgue os itens a$"
+  ]
 }
