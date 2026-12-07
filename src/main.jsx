@@ -467,6 +467,9 @@ function savedWhen(iso) {
   if (days === 1) return `salva ontem às ${time}`;
   return `salva em ${date.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}`;
 }
+// "1 questão", "21.661 questões".
+const found = (n) =>
+  `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // Lista mandada por link: ?lista=<códigos separados por ponto>&titulo=<título>.
 // O link carrega a lista inteira, então não depende de salvar nem de conta.
@@ -1492,7 +1495,7 @@ function App() {
                   ? "Buscando…"
                   : searchFailed
                     ? "Busca não concluída"
-                    : `${result.total.toLocaleString("pt-BR")} questões`}
+                    : found(result.total)}
             </span>
           </div>
           {filtersOpen && (
@@ -1671,7 +1674,7 @@ function App() {
                     ? "Buscando…"
                     : searchFailed
                       ? "Fechar"
-                      : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
+                      : `Ver ${found(result.total)}`}
               </button>
             </div>
           </div>
@@ -1699,7 +1702,7 @@ function App() {
                   ? "Buscando questões…"
                   : searchFailed
                     ? "Não foi possível buscar"
-                    : `${result.total.toLocaleString("pt-BR")} questões encontradas`}
+                    : `${found(result.total)} ${result.total === 1 ? "encontrada" : "encontradas"}`}
             </h2>
             <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
           </div>
@@ -2068,7 +2071,9 @@ function App() {
           </div>
           <div className="builder-cta">
             <div className="summary">
-              <span>{list.questionIds.length} questões</span>
+              <span>
+                {plural(list.questionIds.length, "questão", "questões")}
+              </span>
               <span>
                 {((n) =>
                   n === 1
