@@ -141,7 +141,7 @@
       "reviewedSha256": "97c919b212d83ea1b7f64dc6881bec3724bca33d84c10eaddaeb8e9e8b596631"
     },
     "15": {
-      "reviewedSha256": "a5ae0a960c4498ab6030a8e73e461637dbca33da2336165472cb0166fedb66e8"
+      "reviewedSha256": "513f6bd26252503b3bdbbf0c2c5f02ab30889aa1818e8c284b23d7b1e29054c7"
     },
     "16": {
       "reviewedSha256": "fa55c56fcc84e353a57c6f87ec3384c3ecc73efe86e9dc610b458986128e0968"
@@ -256,7 +256,7 @@
   "faixasTextoBase": [
     {
       "de": 1,
-      "ate": 14
+      "ate": 15
     },
     {
       "de": 17,

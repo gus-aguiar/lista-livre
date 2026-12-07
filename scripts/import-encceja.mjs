@@ -1072,7 +1072,10 @@ export function bboxLines(xml, box) {
     0,
     median((inner.length >= 3 ? inner : usable).map((x) => x.g)),
   );
-  const limit = Math.max(PARAGRAPH_GAP, 1.6 * typical + 1);
+  // box.vaoParagrafo (pontos): limiar fixo para a faixa, quando o vão entre
+  // parágrafos fica logo abaixo do limiar calculado (trecho de romance da UEL
+  // 2027: entrelinha de 3,2 e parágrafos a 6,05, limiar de 6,15).
+  const limit = box?.vaoParagrafo ?? Math.max(PARAGRAPH_GAP, 1.6 * typical + 1);
   // O vão de um bloco é medido até o fundo mais baixo já visto, para palavra
   // solta de linha justificada (bloco próprio, vão negativo) não contar.
   // box.recuo (pontos): texto cujo parágrafo só é marcado pelo recuo da

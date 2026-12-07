@@ -84,22 +84,22 @@
       "reviewedSha256": "6c954e6ebaa5e05432e80b1668a516f3cba731f21124e859db5f3ee43bc6eccb"
     },
     "22": {
-      "reviewedSha256": "c55b1d51f468c5b360a0aaf0558dda28553c22683510f3e0e3a1be6f5a7823f1"
+      "reviewedSha256": "277d18abd26afc8e9a8331cb4c7be43a13ad9b75c9d0641570ef3086709353a2"
     },
     "23": {
-      "reviewedSha256": "cad04569ad2c9e869c4f11b487ac3980141a9d6cca48a95d27b0e48c693a3b92"
+      "reviewedSha256": "edb51f3b548cf1012f943ad07a3e24bd3510305336af7d4ceac90151a206dde7"
     },
     "24": {
-      "reviewedSha256": "56a976d3773b346b200e3cf7a3b13addef188a4c6d7cc7f19e253736f0c3d4c8"
+      "reviewedSha256": "b2da9b10e892d1e7de7e322645798f0e3229aff24276da5c7f84916cda293eeb"
     },
     "25": {
-      "reviewedSha256": "d7904fff0a83cddcd65b28e884e84f268f5a326e6342a5480650e9e8fbc030f5"
+      "reviewedSha256": "5442e8c445e560bce9ab902f83527d042de2ac48099275e91935ac5c44037294"
     },
     "26": {
-      "reviewedSha256": "d8f213e38e11a567a1756d211d9d20c08eaa0ec522c4e5b0643519b2359f75e2"
+      "reviewedSha256": "8293aa681c86f093340bd629672677df6de3c7b3412abcab32884b5545a81e72"
     },
     "27": {
-      "reviewedSha256": "ead891c28dc7c4f2df5e85805f4cdbb49a1260cfc547a2e1591c00ac694f0a5c"
+      "reviewedSha256": "f8add35eb5c65d7c302e75204d14e502bb816ef5d54d1756475c22846936e484"
     },
     "28": {
       "verse": true,
@@ -228,6 +228,7 @@
   ],
   "trechosNaPagina": 3,
   "blocoInicio": [
+    "^Texto 12A1-II$",
     "^Mátria$",
     "^O Parque Nacional Serra da Capivara foi criado em 1979,$",
     "^A vírgula, não separa o sujeito do verbo\\. A vírgula não$",

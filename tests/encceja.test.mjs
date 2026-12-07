@@ -608,6 +608,28 @@ test("recuo marca parágrafo e a coluna sem recuo continua a anterior", async ()
   assert.equal(b[1].breakBefore, true);
 });
 
+test("vaoParagrafo fixa o limiar de parágrafo da faixa", async () => {
+  const { bboxLines } = await import("../scripts/import-encceja.mjs");
+  const line = (y, t) =>
+    `<line><word xMin="50" yMin="${y}" xMax="250" yMax="${y + 8.8}">${t}</word></line>`;
+  // Entrelinha de 3,2 dentro do bloco e 6,05 entre blocos (UEL 2027, p. 21):
+  // o limiar calculado (1,6 × 3,2 + 1 = 6,12) deixaria os dois juntos.
+  const xml =
+    `<block>${[0, 12, 24, 36].map((y) => line(100 + y, "a")).join("")}</block>` +
+    `<block>${[0, 12].map((y) => line(150.85 + y, "b")).join("")}</block>`;
+  const box = { x: 0, y: 0, w: 300, h: 800 };
+  const breaks = (b) => bboxLines(xml, b).map((l) => l.breakBefore);
+  assert.deepEqual(breaks(box), [false, false, false, false, false, false]);
+  assert.deepEqual(breaks({ ...box, vaoParagrafo: 5 }), [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+  ]);
+});
+
 test("hífen entre algarismos no fim da linha é do texto", async () => {
   const { joinHyphenated } = await import("../scripts/import-encceja.mjs");
   assert.equal(
