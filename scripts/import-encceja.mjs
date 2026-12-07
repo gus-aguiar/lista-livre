@@ -827,13 +827,32 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
 // "-remove-hyphens soft": só remove o hífen discricionário (quebra silábica
 // do diagramador). O padrão do poppler ("all") apagava também o hífen real de
 // palavra composta ou URL no fim da linha ("pronto-socorro" → "prontosocorro").
-// Caractere de controle (U+0007 depois do marcador de lista no ENCCEJA 2022)
-// não é texto da prova: sai. Ficam \t, \n, \f e \r, que o pdftotext usa.
+// Caracteres que a camada de texto guarda trocados; cada troca foi conferida
+// contra o caderno:
+// - controle (U+0007 depois do marcador de lista, ENCCEJA 2022): sai; ficam
+//   \t, \n, \f e \r, que o pdftotext usa;
+// - hífen condicional (U+00AD, Transpetro 2023): sai;
+// - aspas simples guardadas como U+201E e U+201F (SEDUC-PI 2025);
+// - hífen e hífen inseparável (U+2010, U+2011) no lugar do hífen comum
+//   (SEFAZ-RJ 2025, TCE-MG 2025);
+// - "e" e "ou" lógicos guardados como letras modificadoras U+02C4 e U+02C5
+//   (Banrisul 2025);
+// - ligaduras tipográficas (U+FB00 a U+FB04: "conﬁança", CNU 2024);
+// - acento em caractere combinante separado da letra (CNU 2024, Transpetro
+//   2023): NFC junta.
+export const caracteresTrocados = (text) =>
+  text
+    .replace(/[\u0000-\u0008\u000B\u000E-\u001F\u00AD]/g, "")
+    .replace(/\u201E/g, "‘")
+    .replace(/\u201F/g, "’")
+    .replace(/[\u2010\u2011]/g, "-")
+    .replace(/\u02C4/g, "∧")
+    .replace(/\u02C5/g, "∨")
+    .replace(/[\uFB00-\uFB04]/g, (c) => c.normalize("NFKC"))
+    .normalize("NFC");
+
 function pdftotext(file, args) {
-  return pdftotextBruto(file, args).replace(
-    /[\u0000-\u0008\u000B\u000E-\u001F]/g,
-    "",
-  );
+  return caracteresTrocados(pdftotextBruto(file, args));
 }
 
 function pdftotextBruto(file, args) {

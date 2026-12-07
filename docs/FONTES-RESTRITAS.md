@@ -264,3 +264,39 @@ SESAU-AL Nutricionista 3 e um em cada: PC-CE Delegado, PC-RO Gerais Agente,
 PM-TO QPPM, SEED-PR Geografia, SESAU-AL Enfermeiro, TCE-RN CG ACE Direito, TJ-ES
 Básicos) e todos os achados das bases de terceiros (ENEM, Unicamp, Fuvest, UEL,
 UDESC, POSCOMP, UPE, OAB), que não saem do caderno oficial por este pipeline.
+
+## Varredura de caracteres trocados
+
+`node scripts/varredura-caracteres.mjs` lista, por lote do acervo montado, todo
+caractere fora do conjunto esperado em prova em português. Só relata; quem
+decide se é troca é a leitura do caderno.
+
+Rodada de 07/12/2026 nos lotes de `import-encceja.mjs`: 19 itens em 10 lotes,
+todos corrigidos no importador (`caracteresTrocados`), sem mudar gabarito nem
+status:
+
+| Lote                                                        | Itens              | Troca                                      |
+| ----------------------------------------------------------- | ------------------ | ------------------------------------------ |
+| `cebraspe-seduc-pi-2025-portugues`                          | 16, 21, 38, 41, 42 | U+201E e U+201F por aspas simples (18)     |
+| `cebraspe-seduc-pi-2025-cg`                                 | 4, 5, 6            | U+201E e U+201F por aspas simples (6)      |
+| `cebraspe-banrisul-2025-basicos`                            | 17, 22             | U+02C4 e U+02C5 por ∧ e ∨                  |
+| `cebraspe-sefaz-rj-2025-analista-administrativo-financeira` | 30                 | U+2010 por hífen                           |
+| `cebraspe-sefaz-rj-2025-auditor-p2`                         | 84                 | U+2010 por hífen                           |
+| `cebraspe-tce-mg-2025-analista-ciencias-contabeis`          | 33                 | U+2011 por hífen                           |
+| `cnu-2024-bloco1`                                           | 27, 30             | acento combinante solto (NFC)              |
+| `cnu-2024-bloco3`                                           | 2                  | acento combinante solto (NFC)              |
+| `cnu-2024-bloco7`                                           | 6                  | ligadura "ﬁ" por "fi"                      |
+| `transpetro-2023-superior-administracao`                    | 34, 38             | acento combinante solto; hífen condicional |
+
+Aspas (SEDUC-PI Português 16 e 38, CG 4) e conectivos lógicos (Banrisul 17)
+foram conferidos na página do caderno; hífen, ligadura e acento combinante são
+a mesma letra em outra codificação e foram conferidos só pelo diff de palavras.
+
+Achados em lotes de certo/errado (`import-cebraspe.mjs`), só relatados: ∧ e ∨
+como U+02C4/U+02C5 (CBM-AL Soldado, Dataprev 2023 CG2, MCom 2022, TCE-RN CG
+Técnico, TCE-RS CG ACE, TJ-ES Básicos, Telebras), travessões U+2012, U+2015 e
+U+2E3A (SERPRO 2021 Básicos, SESAU-AL Fisioterapeuta, TCE-RN, PC-DF Escrivão,
+CBM-AL Aspirante) e acento combinante e U+2053 no CBM-AL Soldado 15–30 e 84–87.
+
+A regra não vê troca por caractere comum (aspas duplas no lugar de simples,
+letra no lugar de símbolo), item em recorte e item fora do acervo.
