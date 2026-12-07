@@ -50,6 +50,12 @@
     "^Em janeiro de 2021, Lucas, com 20 anos de idade e nítida$",
     "^A autoridade policial instaurou inquérito policial em$"
   ],
+  "abreParagrafo": [
+    "^Brasil\\. Ministério da Justiça e Segurança Pública\\.",
+    "^A partir dessa situação hipotética, julgue os itens subsequentes\\.$",
+    "^Considerando essa situação hipotética, julgue os itens a seguir\\.$",
+    "^Considerando essa situação hipotética julgue os itens seguintes\\.$"
+  ],
   "questions": {},
   "pageTop": {
     "2": 180
