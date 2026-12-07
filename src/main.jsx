@@ -48,8 +48,10 @@ import "./style.css";
 const isAnnulled = (q) =>
   q.answer?.annulled ||
   (q.qualityWarnings || []).some((w) => /anulada/i.test(w));
-function Badges({ q }) {
+function Badges({ q, figure }) {
   const tags = [];
+  // No cartão do banco: dá para ver que a questão tem figura sem abrir.
+  if (figure && q.hasFigure) tags.push(["figura", "Com figura"]);
   if (q.rights?.restricted) tags.push(["restrita", "Sem licença aberta"]);
   if (isAnnulled(q)) tags.push(["anulada", "Anulada"]);
   else if (!q.rights?.restricted && q.qualityWarnings?.length)
@@ -432,6 +434,7 @@ const URL_KEYS = [
   "orgao",
   "cargo",
   "assunto",
+  "figura",
 ];
 function readUrl() {
   const params = new URLSearchParams(location.search);
@@ -704,6 +707,8 @@ function App() {
     [orgao, setOrgao] = useState(initial.orgao),
     [cargo, setCargo] = useState(initial.cargo),
     [assunto, setAssunto] = useState(initial.assunto),
+    // "1" = só questões com figura.
+    [figura, setFigura] = useState(initial.figura),
     [page, setPage] = useState(initial.page),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -780,6 +785,7 @@ function App() {
     orgao,
     cargo,
     assunto,
+    figura,
     page,
   });
   const wantedRef = useRef(wanted);
@@ -838,6 +844,7 @@ function App() {
       setOrgao(state.orgao);
       setCargo(state.cargo);
       setAssunto(state.assunto);
+      setFigura(state.figura);
       setPage(state.page);
       lastWrite.current = { url: here(), typing: false };
     };
@@ -856,6 +863,7 @@ function App() {
     orgao,
     cargo,
     assunto,
+    figura,
   ].filter(Boolean).length;
   function clearFilters() {
     setDiscipline("");
@@ -866,6 +874,7 @@ function App() {
     setOrgao("");
     setCargo("");
     setAssunto("");
+    setFigura("");
     setPage(1);
   }
   useEffect(() => setKeyOpen(false), [modal]);
@@ -886,18 +895,18 @@ function App() {
   }, [listOpen, filtersOpen]);
   useEffect(() => {
     api(
-      `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto })}`,
+      `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto, figura })}`,
     )
       .then(setStats)
       .catch((e) => setError(e.message));
-  }, [level, discipline, year, source, banca, orgao, cargo, assunto]);
+  }, [level, discipline, year, source, banca, orgao, cargo, assunto, figura]);
   useEffect(() => {
     let active = true;
     setLoading(true);
     const t = setTimeout(
       () =>
         api(
-          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, page, limit: 12 })}`,
+          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, figura, page, limit: 12 })}`,
         )
           .then((data) => {
             if (active) {
@@ -936,6 +945,7 @@ function App() {
     orgao,
     cargo,
     assunto,
+    figura,
     page,
     attempt,
   ]);
@@ -1383,6 +1393,18 @@ function App() {
                 <option key={y}>{y}</option>
               ))}
             </select>
+            <label className="filter-check">
+              <input
+                type="checkbox"
+                name="figura"
+                checked={figura === "1"}
+                onChange={(e) => {
+                  setFigura(e.target.checked ? "1" : "");
+                  setPage(1);
+                }}
+              />
+              Só questões com figura
+            </label>
             <Caption id="source" />
             <select
               id="filter-source"
@@ -1540,7 +1562,7 @@ function App() {
                     <span className={"area " + q.discipline}>
                       {areaName(q.discipline)}
                     </span>
-                    <Badges q={q} />
+                    <Badges q={q} figure />
                     <GripVertical size={19} className="grip" />
                   </div>
                   <div className="exam-meta">
