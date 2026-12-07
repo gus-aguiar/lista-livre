@@ -19,7 +19,7 @@ deploy/deploy.sh code
 3. Na VPS, o script guarda uma cópia do volume de dados em `/var/backups/deploy/lista-livre/`, sobe com `docker compose up -d --no-build --wait` e, se o container não ficar saudável, volta sozinho para a imagem anterior.
 4. O `deploy.sh` faz o smoke público (`/api/health` com `"status":"ok"` e `/` com 200). Se falhar, pede o rollback.
 
-O container reinicia durante a troca: por alguns segundos a API responde 502. O app repete as leituras sozinho, mas evite subir código no meio de uma demonstração.
+O container reinicia durante a troca. Desde 2026-12-07 a borda Caddy segura o pedido por até 15 segundos enquanto ele volta (`lb_try_duration`, configurado pelo vitrine-kit em todos os sites), então o visitante espera em vez de ver 502; o vitrine-kit mediu 569 pedidos sem 502 durante um seed do lista-livre. Se o reinício passar de 15 segundos, o app mostra "Atualizando…" e repete a busca sozinho por cerca de um minuto.
 
 ## Acervo (lote de dados)
 
