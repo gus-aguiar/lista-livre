@@ -143,6 +143,14 @@ try {
     false,
     "Sem overflow mobile",
   );
+  // Celular: busca na primeira tela, lista numa folha aberta pela barra fixa.
+  const searchBox = await page.getByLabel("Buscar questões").boundingBox();
+  assert.ok(searchBox.y + searchBox.height < 844, "Busca na primeira tela");
+  await page.locator(".builder").waitFor({ state: "hidden" });
+  await page.locator(".list-bar").click();
+  await page.getByRole("button", { name: "Visualizar e imprimir" }).waitFor();
+  await page.getByRole("button", { name: "Fechar lista" }).click();
+  await page.locator(".builder").waitFor({ state: "hidden" });
   await page.getByLabel("Buscar questões").fill("zxqnenhumaquestao999");
   await page.getByText("Nenhuma questão por aqui").waitFor();
   if (bank) {
@@ -199,6 +207,7 @@ try {
     await page.getByRole("button", { name: "Voltar ao editor" }).click();
   }
   // H3: exportar a lista em arquivo e importar de volta.
+  await page.setViewportSize({ width: 1440, height: 1000 });
   const beforeImport = await page.locator(".selected-question").count();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -211,7 +220,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
