@@ -51,6 +51,16 @@
     "^Embora as manchetes dos jornais",
     "^Segundo o IMAZON"
   ],
+  "continuaParagrafo": ["^damaged forest is now worsening climate change$"],
+  "abreParagrafo": [
+    "^I fazer massagem cardíaca$",
+    "^II desengasgar$",
+    "^III estancar sangramentos$",
+    "^IV amenizar queimaduras$",
+    "^V desafogar$",
+    "^VI cuidar de fraturas$",
+    "^Considerando essa situação hipotética, julgue os próximos itens\\.$"
+  ],
   "pageTop": {
     "2": 212
   },
