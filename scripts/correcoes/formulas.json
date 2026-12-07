@@ -1,0 +1,458 @@
+{
+  "nota": "Correções de fórmula em questões de bases de terceiros (ENEM API, BLUEX), aplicadas por scripts/build-bank.mjs. `questoes`: trocas conferidas contra a página do caderno oficial; `campo` é context, alternativesIntroduction ou a letra da alternativa; em alternativa, `de` é o texto inteiro; em context e alternativesIntroduction, `de` tem de aparecer uma única vez. Se alguma troca não casar (a fonte mudou), a questão segue como veio. Nenhuma troca mexe em gabarito. `escondidas`: questões que recebem `incomplete` (fora do acervo servido) até alguém conferir o caderno.",
+  "cadernos": {
+    "enem-2009-d2": {
+      "nome": "ENEM 2009, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno7_azul.pdf",
+      "sha256": "1006d00bbd419de56cfdea13adc1a696ed227b05e8a654ac8951244ea13494de"
+    },
+    "enem-2011-d1": {
+      "nome": "ENEM 2011, 1º dia, Caderno 1 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia1_caderno1_azul.pdf",
+      "sha256": "0abce128c2a854d6ec649467abe076b81a3b56bb5828f27c024e0cbbfb4d8165"
+    },
+    "enem-2012-d1": {
+      "nome": "ENEM 2012, 1º dia, Caderno Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/caderno_enem2012_sab_azul.pdf",
+      "sha256": "4ec3b666f399b3b20ed05d25b764f5dd97f11559fe62a92b324707b8ea415f7b"
+    },
+    "enem-2012-d2": {
+      "nome": "ENEM 2012, 2º dia, Caderno Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/caderno_enem2012_dom_azul.pdf",
+      "sha256": "3c7822668a69ec3d5adb3067a5ca4ef92a246df4a0efde43f0ce1db17113c400"
+    },
+    "enem-2013-d1": {
+      "nome": "ENEM 2013, 1º dia, Caderno Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/caderno_enem2013_sab_azul.pdf",
+      "sha256": "085dde9fa2190c3175be0a18688410db29fbb6b56a0dc22c91580a58f06cf77f"
+    },
+    "enem-2013-d2": {
+      "nome": "ENEM 2013, 2º dia, Caderno Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/caderno_enem2013_dom_azul.pdf",
+      "sha256": "113f23141c72e31216d2bedeacdfcd95cf9f848cc260472a1ddf9b94baf2302a"
+    },
+    "enem-2015-d1": {
+      "nome": "ENEM 2015, 1º dia, Caderno 1 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/CAD_ENEM%202015_DIA%201_01_AZUL.pdf",
+      "sha256": "f22fda050f425eda16c39b69032ce494a70cb4deb7d35382125391457ac7e870"
+    },
+    "enem-2015-d2": {
+      "nome": "ENEM 2015, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2015/CAD_ENEM%202015_DIA%202_07_AZUL.pdf",
+      "sha256": "9dce047bc669cf443a631921e8133333514cbd3350cfc7497192b485b04056ee"
+    },
+    "enem-2017-d2": {
+      "nome": "ENEM 2017, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/cad_7_prova_azul_12112017.pdf",
+      "sha256": "357771b0bebf4012ffee91976f6dd2003bd7e5b1b8e9ac9386c1f67fdf42c393"
+    },
+    "enem-2020-d2": {
+      "nome": "ENEM 2020, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD7.pdf",
+      "sha256": "f9970a82e0ee67a31ec16e2f14c99e620738b88dfe7c68484128964a5d5d69bc"
+    }
+  },
+  "questoes": {
+    "enem-2009-152-pt": {
+      "caderno": "enem-2009-d2",
+      "pagina": 24,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "1,5 x 102 vezes a capacidade do reservatório novo.",
+          "para": "1,5 x 10² vezes a capacidade do reservatório novo."
+        },
+        {
+          "campo": "B",
+          "de": "1,5 x 103 vezes a capacidade do reservatório novo.",
+          "para": "1,5 x 10³ vezes a capacidade do reservatório novo."
+        },
+        {
+          "campo": "C",
+          "de": "1,5 x 106 vezes a capacidade do reservatório novo.",
+          "para": "1,5 x 10⁶ vezes a capacidade do reservatório novo."
+        },
+        {
+          "campo": "D",
+          "de": "1,5 x 108 vezes a capacidade do reservatório novo.",
+          "para": "1,5 x 10⁸ vezes a capacidade do reservatório novo."
+        },
+        {
+          "campo": "E",
+          "de": "1,5 x 109 vezes a capacidade do reservatório novo.",
+          "para": "1,5 x 10⁹ vezes a capacidade do reservatório novo."
+        }
+      ]
+    },
+    "enem-2011-81-pt": {
+      "caderno": "enem-2011-d1",
+      "pagina": 27,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "2,0×100  mol.",
+          "para": "2,0×10⁰ mol."
+        },
+        {
+          "campo": "B",
+          "de": "2,0×10-3 mol.",
+          "para": "2,0×10⁻³ mol."
+        },
+        {
+          "campo": "C",
+          "de": "8,0×10-1 mol.",
+          "para": "8,0×10⁻¹ mol."
+        },
+        {
+          "campo": "D",
+          "de": "8,0×10-4 mol.",
+          "para": "8,0×10⁻⁴ mol."
+        },
+        {
+          "campo": "E",
+          "de": "5,0×10-3 mol.",
+          "para": "5,0×10⁻³ mol."
+        }
+      ]
+    },
+    "enem-2012-90-pt": {
+      "caderno": "enem-2012-d1",
+      "pagina": 31,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "1,3 × 10–4.",
+          "para": "1,3 × 10⁻⁴."
+        },
+        {
+          "campo": "B",
+          "de": "9,5 × 10–3.",
+          "para": "9,5 × 10⁻³."
+        },
+        {
+          "campo": "C",
+          "de": "4 × 10–2.",
+          "para": "4 × 10⁻²."
+        }
+      ]
+    },
+    "enem-2012-172-pt": {
+      "caderno": "enem-2012-d2",
+      "pagina": 30,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "3,25 × 102 km.",
+          "para": "3,25 × 10² km."
+        },
+        {
+          "campo": "B",
+          "de": "3,25 × 103 km.",
+          "para": "3,25 × 10³ km."
+        },
+        {
+          "campo": "C",
+          "de": "3,25 × 104 km.",
+          "para": "3,25 × 10⁴ km."
+        },
+        {
+          "campo": "D",
+          "de": "3,25 × 105 km.",
+          "para": "3,25 × 10⁵ km."
+        },
+        {
+          "campo": "E",
+          "de": "3,25 × 106 km.",
+          "para": "3,25 × 10⁶ km."
+        }
+      ]
+    },
+    "enem-2013-47-pt": {
+      "caderno": "enem-2013-d1",
+      "pagina": 15,
+      "trocas": [
+        {
+          "campo": "alternativesIntroduction",
+          "de": "6 × 1023 mol–1",
+          "para": "6 × 10²³ mol⁻¹"
+        },
+        {
+          "campo": "A",
+          "de": "7,5 × 1021",
+          "para": "7,5 × 10²¹"
+        },
+        {
+          "campo": "B",
+          "de": "1,5 × 1022",
+          "para": "1,5 × 10²²"
+        },
+        {
+          "campo": "C",
+          "de": "7,5 × 1023",
+          "para": "7,5 × 10²³"
+        },
+        {
+          "campo": "D",
+          "de": "1,5 × 1025",
+          "para": "1,5 × 10²⁵"
+        },
+        {
+          "campo": "E",
+          "de": "4,8 × 1025",
+          "para": "4,8 × 10²⁵"
+        }
+      ]
+    },
+    "enem-2013-85-pt": {
+      "caderno": "enem-2013-d1",
+      "pagina": 29,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "5 × 10–1 T.",
+          "para": "5 × 10⁻¹ T."
+        },
+        {
+          "campo": "B",
+          "de": "5 × 10–2 T.",
+          "para": "5 × 10⁻² T."
+        },
+        {
+          "campo": "C",
+          "de": "5 × 101  T.",
+          "para": "5 × 10¹ T."
+        },
+        {
+          "campo": "D",
+          "de": "2 × 10–2 T.",
+          "para": "2 × 10⁻² T."
+        },
+        {
+          "campo": "E",
+          "de": "2 × 100  T.",
+          "para": "2 × 10⁰ T."
+        }
+      ]
+    },
+    "enem-2013-151-pt": {
+      "caderno": "enem-2013-d2",
+      "pagina": 23,
+      "trocas": [
+        {
+          "campo": "context",
+          "de": "x2 + y2 = 9",
+          "para": "x² + y² = 9"
+        },
+        {
+          "campo": "context",
+          "de": "y = − x2 − 1",
+          "para": "y = − x² − 1"
+        }
+      ]
+    },
+    "enem-2015-50-pt": {
+      "caderno": "enem-2015-d1",
+      "pagina": 18,
+      "trocas": [
+        {
+          "campo": "context",
+          "de": "3,0×108 m/s e 1 nm = 1,0×10\\-9 m.",
+          "para": "3,0×10⁸ m/s e 1 nm = 1,0×10⁻⁹ m."
+        }
+      ]
+    },
+    "enem-2015-64-pt": {
+      "caderno": "enem-2015-d1",
+      "pagina": 22,
+      "trocas": [
+        {
+          "campo": "D",
+          "de": "1,3 x 104 J.",
+          "para": "1,3 x 10⁴ J."
+        },
+        {
+          "campo": "E",
+          "de": "3,2 x 104 J.",
+          "para": "3,2 x 10⁴ J."
+        }
+      ]
+    },
+    "enem-2015-71-pt": {
+      "caderno": "enem-2015-d1",
+      "pagina": 25,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "4,5x10-26",
+          "para": "4,5x10⁻²⁶"
+        },
+        {
+          "campo": "C",
+          "de": "0,8x10-9",
+          "para": "0,8x10⁻⁹"
+        },
+        {
+          "campo": "D",
+          "de": "0,2x105",
+          "para": "0,2x10⁵"
+        },
+        {
+          "campo": "E",
+          "de": "2,2x1026",
+          "para": "2,2x10²⁶"
+        },
+        {
+          "campo": "B",
+          "de": "5x105",
+          "para": "5,0x10⁻⁵"
+        }
+      ]
+    },
+    "enem-2015-157-pt": {
+      "caderno": "enem-2015-d2",
+      "pagina": 25,
+      "trocas": [
+        {
+          "campo": "B",
+          "de": "4,129 x 106",
+          "para": "4,129 x 10⁶"
+        },
+        {
+          "campo": "C",
+          "de": "4,129 x 109",
+          "para": "4,129 x 10⁹"
+        },
+        {
+          "campo": "D",
+          "de": "4,129 x 1012",
+          "para": "4,129 x 10¹²"
+        },
+        {
+          "campo": "E",
+          "de": "4,129 x 1015",
+          "para": "4,129 x 10¹⁵"
+        }
+      ]
+    },
+    "enem-2017-93-pt": {
+      "caderno": "enem-2017-d2",
+      "pagina": 2,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "0,5 x 100",
+          "para": "0,5 x 10⁰"
+        },
+        {
+          "campo": "B",
+          "de": "2,0 x 100",
+          "para": "2,0 x 10⁰"
+        },
+        {
+          "campo": "C",
+          "de": "2,5 x 105",
+          "para": "2,5 x 10⁵"
+        },
+        {
+          "campo": "D",
+          "de": "5,0 x 105",
+          "para": "5,0 x 10⁵"
+        },
+        {
+          "campo": "E",
+          "de": "2,0 x 106",
+          "para": "2,0 x 10⁶"
+        }
+      ]
+    },
+    "enem-2020-96-pt": {
+      "caderno": "enem-2020-d2",
+      "pagina": 4,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "2,50 x 10–3 mol L–1",
+          "para": "2,50 x 10⁻³ mol L⁻¹"
+        },
+        {
+          "campo": "B",
+          "de": "6,25 x 10–2 mol L–1",
+          "para": "6,25 x 10⁻² mol L⁻¹"
+        },
+        {
+          "campo": "C",
+          "de": "1,25 x 10–1 mol L–1",
+          "para": "1,25 x 10⁻¹ mol L⁻¹"
+        },
+        {
+          "campo": "D",
+          "de": "2,50 x 10–1 mol L–1",
+          "para": "2,50 x 10⁻¹ mol L⁻¹"
+        },
+        {
+          "campo": "E",
+          "de": "4,27 x 10–1 mol L–1",
+          "para": "4,27 x 10⁻¹ mol L⁻¹"
+        }
+      ]
+    },
+    "enem-2020-146-pt": {
+      "caderno": "enem-2020-d2",
+      "pagina": 19,
+      "trocas": [
+        {
+          "campo": "context",
+          "de": "\u00052_h_ + _b_ — 63,5\u0005 ≤ 1,5",
+          "para": "|2_h_ + _b_ − 63,5| ≤ 1,5"
+        },
+        {
+          "campo": "E",
+          "de": "B ≤ 33",
+          "para": "b ≤ 33"
+        }
+      ]
+    },
+    "enem-2020-154-pt": {
+      "caderno": "enem-2020-d2",
+      "pagina": 21,
+      "trocas": [
+        {
+          "campo": "A",
+          "de": "1,0 x 10-1",
+          "para": "1,0 x 10⁻¹"
+        },
+        {
+          "campo": "B",
+          "de": "1,0 x 10-3",
+          "para": "1,0 x 10⁻³"
+        },
+        {
+          "campo": "C",
+          "de": "1,0 x 10-4",
+          "para": "1,0 x 10⁻⁴"
+        },
+        {
+          "campo": "D",
+          "de": "1,0 x 10-6",
+          "para": "1,0 x 10⁻⁶"
+        },
+        {
+          "campo": "E",
+          "de": "1,0 x 10-7",
+          "para": "1,0 x 10⁻⁷"
+        }
+      ]
+    }
+  },
+  "escondidas": {
+    "unicamp-2021-37-day1": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"3,8 x 108 J\"; alternativas coladas no texto)",
+    "unicamp-2023-31": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"2,0 x 104 J\")",
+    "unicamp-2023-32": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"1,6 × 103 m3\")",
+    "unicamp-2023-33": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"8,8 x 10-7\"; setas de vetor fora do lugar)",
+    "unicamp-2023-68": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"xn+1 = f (xn )\")",
+    "unicamp-2025-56": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (resto de índice solto no fim do enunciado)",
+    "fuvest-2018-3": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"3,8 x 1015 W\")",
+    "fuvest-2018-9": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (\"2,0 x 104 V\")",
+    "fuvest-2024-58": "fórmula que a transcrição de terceiros achatou e que não foi conferida no caderno oficial (cargas e estados de oxidação: \"Pt0\", \"Au 3+\")"
+  }
+}

@@ -315,6 +315,74 @@ export function incompleteReason(q) {
   return null;
 }
 
+// Fórmula que a transcrição de terceiros achatou ("1,5 x 102" por 1,5 × 10²),
+// corrigida pelo caderno oficial em scripts/correcoes/formulas.json. Só aplica
+// se todas as trocas da questão casarem com o texto atual; senão ela segue
+// como veio. Não mexe em gabarito.
+export function fixFormulas(item, fixes) {
+  const fix = fixes?.[item.id];
+  if (!fix?.trocas?.length) return item;
+  const next = {
+    ...item,
+    alternatives: (item.alternatives || []).map((a) => ({ ...a })),
+  };
+  for (const { campo, de, para } of fix.trocas) {
+    if (campo === "context" || campo === "alternativesIntroduction") {
+      const text = String(next[campo] || "");
+      if (text.split(de).length !== 2) return item;
+      next[campo] = text.replace(de, () => para);
+    } else {
+      const alt = next.alternatives.find((a) => a.letter === campo);
+      if (!alt || alt.text !== de) return item;
+      alt.text = para;
+    }
+  }
+  return next;
+}
+
+// Símbolo guardado em código de uso privado, com troca inequívoca: a fonte
+// Symbol põe o caractere em U+F000 + código (espaço, menos, igual, ≤, ∞, ≥,
+// marcador) e U+F7BF é o "¿" de versalete da Adobe. "\uFFFD?" depois de uma
+// aspa de abrir sem par é a aspa de fechar mal decodificada (OAB XXIV).
+const SYMBOL = {
+  "\uF020": " ",
+  "\uF02D": "−",
+  "\uF03D": "=",
+  "\uF0A3": "≤",
+  "\uF0A5": "∞",
+  "\uF0B3": "≥",
+  "\uF0B7": "•",
+  "\uF7BF": "¿",
+};
+export function symbolText(text) {
+  if (typeof text !== "string" || !/[\uF000-\uF8FF\uFFFD]/.test(text))
+    return text;
+  return text
+    .replace(
+      /[\uF020\uF02D\uF03D\uF0A3\uF0A5\uF0B3\uF0B7\uF7BF]/g,
+      (c) => SYMBOL[c],
+    )
+    .replace(/\uFFFD\?/g, (m, at, all) => {
+      const before = all.slice(0, at);
+      const open = (before.match(/“/g) || []).length;
+      const close = (before.match(/”/g) || []).length;
+      return open > close ? "”" : m;
+    });
+}
+export function fixSymbols(item) {
+  const next = {
+    ...item,
+    context: symbolText(item.context),
+    alternativesIntroduction: symbolText(item.alternativesIntroduction),
+    alternatives: (item.alternatives || []).map((a) => ({
+      ...a,
+      text: symbolText(a.text),
+    })),
+  };
+  return JSON.stringify(next) === JSON.stringify(item) ? item : next;
+}
+
+let correcoes = { questoes: {}, escondidas: {} };
 let hasEnemImage = () => false;
 let enemFigures = {};
 export function buildBank(enem, sources) {
@@ -331,9 +399,11 @@ export function buildBank(enem, sources) {
       tags: [...new Set([...(q.tags || []), ...keywordTags(q)])],
     })),
   ];
+  for (let i = 0; i < items.length; i++)
+    items[i] = fixSymbols(fixFormulas(items[i], correcoes.questoes));
   for (const q of items) {
     q.level = levelOf(q);
-    const reason = incompleteReason(q);
+    const reason = incompleteReason(q) || correcoes.escondidas?.[q.id];
     if (reason) q.incomplete = reason;
   }
   const ids = new Set();
@@ -359,6 +429,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const enemDir = path.join(data, "media/enem");
   hasEnemImage = (name) => existsSync(path.join(enemDir, name));
   enemFigures = (await loadFigures()).questoes;
+  correcoes = JSON.parse(
+    await readFile(path.join(root, "scripts/correcoes/formulas.json"), "utf8"),
+  );
   const bank = buildBank(enem, sources);
   const target = path.join(data, "bank.json");
   await writeFile(`${target}.tmp`, JSON.stringify(bank));
