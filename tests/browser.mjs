@@ -6,11 +6,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createApp } from "../server/app.mjs";
 // Acervo completo (npm run bank) quando existir; senão, só o snapshot do ENEM.
-const bank = existsSync(resolve("data/bank.json"));
-const dataPath = resolve(bank ? "data/bank.json" : "data/questions.json");
-if (!existsSync(dataPath)) {
-  throw new Error("Importe as questões primeiro: npm run import -- 2023");
-}
+const bank = !process.env.BROWSER_DATA && existsSync(resolve("data/bank.json"));
+// Sem acervo local (CI), usa a amostra versionada: 112 questões do ENEM
+// sem figura (INEP, CC BY-ND 3.0, texto sem alterações).
+const dataPath =
+  process.env.BROWSER_DATA ||
+  ["data/bank.json", "data/questions.json", "tests/fixtures/questions.json"]
+    .map((p) => resolve(p))
+    .find(existsSync);
 const dir = mkdtempSync(join(tmpdir(), "lista-livre-browser-"));
 const app = createApp({
   dbPath: join(dir, "test.sqlite"),

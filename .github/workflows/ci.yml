@@ -18,3 +18,8 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+      # Smoke de navegador (desktop e celular) com a amostra versionada em
+      # tests/fixtures; usa o Chrome já instalado no runner.
+      - run: node tests/browser.mjs
+        env:
+          BROWSER_DATA: tests/fixtures/questions.json
