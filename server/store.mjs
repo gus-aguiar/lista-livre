@@ -40,6 +40,9 @@ export function filterWhere(params = {}, skip) {
     w.push(`${expr} = ?`);
     a.push(key === "year" ? Number(value) : String(value));
   }
+  // figura=1: só questões com figura (campo hasFigure, calculado na carga).
+  if (String(params.figura) === "1" && skip !== "figura")
+    w.push("json_extract(payload, '$.hasFigure') = 1");
   if (params.assunto && skip !== "assunto") {
     w.push(
       "EXISTS (SELECT 1 FROM json_each(questions.payload, '$.tags') WHERE value = ?)",
@@ -47,6 +50,25 @@ export function filterWhere(params = {}, skip) {
     a.push(String(params.assunto));
   }
   return [w.length ? `AND ${w.join(" AND ")}` : "", a];
+}
+
+// Questão com figura: arquivo anexo, imagem no texto ou numa alternativa, ou
+// item que é só imagem. A imagem de erro da ENEM API não conta.
+const IMAGE = /!\[[^\]]*\]\((?!https:\/\/enem\.dev\/broken-image)/;
+export function hasFigure(item) {
+  const alternatives = item.alternatives || [];
+  return Boolean(
+    (item.files || []).length ||
+    item.imageOnly ||
+    alternatives.some((a) => a.file) ||
+    IMAGE.test(
+      [
+        item.context,
+        item.alternativesIntroduction,
+        ...alternatives.map((a) => a.text),
+      ].join(" "),
+    ),
+  );
 }
 
 export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
@@ -62,7 +84,8 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
   if (existsSync(dataPath)) {
     const stat = statSync(dataPath);
-    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}`;
+    // O sufixo é a versão do que a carga calcula: mudou a carga, recarrega.
+    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v2`;
     if (
       db.prepare("SELECT value FROM metadata WHERE key=?").get("source")
         ?.value !== signature
@@ -81,7 +104,11 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           if (item.rights?.restricted && !enabled.has(item.source)) continue;
           // Sem o texto-base não dá para responder: fica fora até ser recuperada.
           if (item.incomplete) continue;
-          const question = { ...item, id: String(item.id) };
+          const question = {
+            ...item,
+            id: String(item.id),
+            hasFigure: hasFigure(item),
+          };
           insert.run(
             question.id,
             Number(question.year) || null,

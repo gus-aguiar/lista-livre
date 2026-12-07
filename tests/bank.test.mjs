@@ -409,3 +409,44 @@ test("questão sem o texto-base é marcada como incompleta e não é indexada", 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("filtro figura=1 traz só questões com figura; imagem de erro da fonte não conta", () => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-figura-"));
+  try {
+    const q = (id, extra) => ({
+      id,
+      year: 2023,
+      index: 1,
+      discipline: "matematica",
+      context: "Texto.",
+      alternatives: [],
+      ...extra,
+    });
+    const dataPath = join(dir, "bank.json");
+    writeFileSync(
+      dataPath,
+      JSON.stringify([
+        q("sem"),
+        q("anexo", { files: ["/media/a.png"] }),
+        q("no-texto", { context: "Veja ![](/media/b.png)" }),
+        q("alternativa", {
+          alternatives: [{ letter: "A", file: "/media/c.png" }],
+        }),
+        q("quebrada", { context: "![](https://enem.dev/broken-image.svg)" }),
+      ]),
+    );
+    const store = createStore({ dbPath: join(dir, "t.sqlite"), dataPath });
+    assert.deepEqual(
+      store
+        .questions({ figura: "1" })
+        .items.map((x) => x.id)
+        .sort(),
+      ["alternativa", "anexo", "no-texto"],
+    );
+    assert.equal(store.questions({}).total, 5);
+    assert.equal(store.question("sem").hasFigure, false);
+    store.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

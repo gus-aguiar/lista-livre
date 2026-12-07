@@ -1220,6 +1220,24 @@ body {
 .preview-actions {
   display: contents;
 }
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #382b4a;
+  cursor: pointer;
+}
+.filter-check input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.badge.figura {
+  background: #eaf0fd;
+  color: #3f5f96;
+}
 .filter-label {
   display: none;
 }
@@ -2655,5 +2673,20 @@ body {
   }
   [data-theme="dark"] .filter-label small {
     color: #baa9cd;
+  }
+}
+
+@media (max-width: 820px) {
+  .filter-check {
+    min-height: 48px;
+    gap: 12px;
+    font-size: 16px;
+  }
+  .filter-check input {
+    width: 22px;
+    height: 22px;
+  }
+  [data-theme="dark"] .filter-check {
+    color: #ede6f6;
   }
 }
