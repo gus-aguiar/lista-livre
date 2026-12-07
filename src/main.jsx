@@ -291,7 +291,12 @@ const empty = () => ({
   questionIds: [],
 });
 async function api(path, options) {
-  const r = await fetch("/api" + path, options);
+  let r;
+  try {
+    r = await fetch("/api" + path, options);
+  } catch {
+    throw Error("Sem conexão. Verifique a internet e tente de novo.");
+  }
   if (!r.ok) {
     let message;
     try {
@@ -445,7 +450,35 @@ function App() {
     [busy, setBusy] = useState(false),
     [over, setOver] = useState(false),
     // Celular: a lista vira uma folha inferior, aberta pela barra fixa.
-    [listOpen, setListOpen] = useState(false);
+    [listOpen, setListOpen] = useState(false),
+    [filtersOpen, setFiltersOpen] = useState(false),
+    // Busca que falhou: some com os resultados antigos e oferece nova tentativa.
+    [searchFailed, setSearchFailed] = useState(false),
+    [attempt, setAttempt] = useState(0);
+  const resultsRef = useRef(null);
+  const toResults = () =>
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  const activeFilters = [
+    level,
+    discipline,
+    year,
+    source,
+    banca,
+    orgao,
+    cargo,
+    assunto,
+  ].filter(Boolean).length;
+  function clearFilters() {
+    setDiscipline("");
+    setYear("");
+    setSource("");
+    setLevel("");
+    setBanca("");
+    setOrgao("");
+    setCargo("");
+    setAssunto("");
+    setPage(1);
+  }
   useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
     if (!preview) return;
@@ -454,11 +487,11 @@ function App() {
     return () => html.classList.remove("preview-open");
   }, [preview]);
   useEffect(() => {
-    if (!listOpen) return;
+    if (!listOpen && !filtersOpen) return;
     const html = document.documentElement;
     html.classList.add("sheet-open");
     return () => html.classList.remove("sheet-open");
-  }, [listOpen]);
+  }, [listOpen, filtersOpen]);
   useEffect(() => {
     api(
       `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto })}`,
@@ -478,13 +511,19 @@ function App() {
             if (active) {
               setResult(data);
               setError("");
+              setSearchFailed(false);
               setSelected((old) => ({
                 ...old,
                 ...Object.fromEntries(data.items.map((q) => [q.id, q])),
               }));
             }
           })
-          .catch((e) => active && setError(e.message))
+          .catch((e) => {
+            if (!active) return;
+            setError(e.message);
+            setSearchFailed(true);
+            setResult({ items: [], total: 0, pages: 1 });
+          })
           .finally(() => active && setLoading(false)),
       220,
     );
@@ -503,6 +542,7 @@ function App() {
     cargo,
     assunto,
     page,
+    attempt,
   ]);
   useEffect(() => {
     localStorage.setItem("lista-livre-draft", JSON.stringify(list));
@@ -544,6 +584,7 @@ function App() {
         setModal(null);
         setPreview(false);
         setListOpen(false);
+        setFiltersOpen(false);
       }
     };
     window.addEventListener("keydown", fn);
@@ -764,19 +805,28 @@ function App() {
         <section className="bank">
           <div className="eyebrow">MENOS FORMATAÇÃO. MAIS ENSINO.</div>
           <h1>
-            Boas questões.
-            <br />
+            Boas questões. <br />
             <span>Infinitas conexões.</span>
           </h1>
           <p className="intro">
             Encontre questões de diferentes áreas e monte uma lista do seu
             jeito.
           </p>
-          <div className="search-wrap">
+          <form
+            className="search-wrap"
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              document.activeElement?.blur();
+              toResults();
+            }}
+          >
             <Search size={21} />
             <input
               id="search"
               name="q"
+              enterKeyHint="search"
+              autoComplete="off"
               aria-label="Buscar questões"
               value={query}
               onChange={(e) => {
@@ -786,8 +836,41 @@ function App() {
               placeholder="Busque por assunto, #hashtag ou texto da questão"
             />
             <kbd>BUSCAR</kbd>
+          </form>
+          <div className="filter-bar">
+            <button
+              className="filter-toggle"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen(true)}
+            >
+              <SlidersHorizontal size={17} /> Filtros
+              {activeFilters > 0 && <b>{activeFilters}</b>}
+            </button>
+            <span aria-hidden="true">
+              {loading
+                ? "Buscando…"
+                : searchFailed
+                  ? "Busca não concluída"
+                  : `${result.total.toLocaleString("pt-BR")} questões`}
+            </span>
           </div>
-          <div className="filters">
+          {filtersOpen && (
+            <div
+              className="sheet-backdrop"
+              onClick={() => setFiltersOpen(false)}
+            />
+          )}
+          <div className={"filters " + (filtersOpen ? "open" : "")}>
+            <div className="filters-head">
+              <h2>Filtros</h2>
+              <button
+                className="close-sheet"
+                aria-label="Fechar filtros"
+                onClick={() => setFiltersOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
             <SlidersHorizontal size={17} />
             <select
               id="filter-level"
@@ -929,6 +1012,34 @@ function App() {
                 setPage(1);
               }}
             />
+            {activeFilters > 0 && (
+              <button
+                className="text-button clear-filters"
+                onClick={clearFilters}
+              >
+                <X size={14} /> Limpar filtros
+              </button>
+            )}
+            <div className="filters-foot">
+              <button
+                className="save-button"
+                disabled={!activeFilters}
+                onClick={clearFilters}
+              >
+                Limpar
+              </button>
+              <button
+                className="primary"
+                onClick={() => {
+                  setFiltersOpen(false);
+                  toResults();
+                }}
+              >
+                {loading
+                  ? "Buscando…"
+                  : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
+              </button>
+            </div>
           </div>
           <div className="suggestions">
             <span>Explore conexões</span>
@@ -946,11 +1057,13 @@ function App() {
               ),
             )}
           </div>
-          <div className="results-heading">
+          <div className="results-heading" ref={resultsRef}>
             <h2>
               {loading
                 ? "Buscando questões…"
-                : `${result.total.toLocaleString("pt-BR")} questões encontradas`}
+                : searchFailed
+                  ? "Não foi possível buscar"
+                  : `${result.total.toLocaleString("pt-BR")} questões encontradas`}
             </h2>
             <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
           </div>
@@ -960,7 +1073,18 @@ function App() {
           </p>
           {error && (
             <div role="alert" className="error">
-              {error}
+              <span>{error}</span>
+              {searchFailed && (
+                <button
+                  className="retry"
+                  onClick={() => {
+                    setError("");
+                    setAttempt((n) => n + 1);
+                  }}
+                >
+                  Tentar de novo
+                </button>
+              )}
               <button onClick={() => setError("")} aria-label="Fechar aviso">
                 <X size={15} />
               </button>
@@ -1035,7 +1159,7 @@ function App() {
               );
             })}
           </div>
-          {!loading && !result.items.length && (
+          {!loading && !searchFailed && !result.items.length && (
             <div className="empty-results">
               <Search size={30} />
               <h3>Nenhuma questão por aqui</h3>
@@ -1043,15 +1167,7 @@ function App() {
               <button
                 onClick={() => {
                   setQuery("");
-                  setDiscipline("");
-                  setYear("");
-                  setSource("");
-                  setLevel("");
-                  setBanca("");
-                  setOrgao("");
-                  setCargo("");
-                  setAssunto("");
-                  setPage(1);
+                  clearFilters();
                 }}
               >
                 Limpar filtros
@@ -1063,7 +1179,10 @@ function App() {
               <button
                 aria-label="Página anterior"
                 disabled={page <= 1 || loading}
-                onClick={() => setPage(page - 1)}
+                onClick={() => {
+                  setPage(page - 1);
+                  toResults();
+                }}
               >
                 <ChevronLeft size={18} />
               </button>
@@ -1073,7 +1192,10 @@ function App() {
               <button
                 aria-label="Próxima página"
                 disabled={page >= result.pages || loading}
-                onClick={() => setPage(page + 1)}
+                onClick={() => {
+                  setPage(page + 1);
+                  toResults();
+                }}
               >
                 <ChevronRight size={18} />
               </button>

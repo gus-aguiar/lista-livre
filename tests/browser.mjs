@@ -151,6 +151,24 @@ try {
   await page.getByRole("button", { name: "Visualizar e imprimir" }).waitFor();
   await page.getByRole("button", { name: "Fechar lista" }).click();
   await page.locator(".builder").waitFor({ state: "hidden" });
+  // Celular: filtros numa folha, com a contagem ao lado do botão.
+  await page.locator("#filter-level").waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: "Filtros" }).click();
+  await page.locator("#filter-level").waitFor();
+  assert.match(
+    await page.locator(".filters-foot .primary").innerText(),
+    /^Ver /,
+  );
+  await page.getByRole("button", { name: "Fechar filtros" }).click();
+  await page.locator("#filter-level").waitFor({ state: "hidden" });
+  // Falha de rede: aviso em português, sem resultados antigos, com nova tentativa.
+  await page.route("**/api/questions?**", (r) => r.abort());
+  await page.getByLabel("Buscar questões").fill("energia");
+  await page.getByText("Sem conexão.").waitFor();
+  assert.equal(await page.locator(".question-card").count(), 0);
+  await page.unroute("**/api/questions?**");
+  await page.getByRole("button", { name: "Tentar de novo" }).click();
+  await page.locator(".question-card").first().waitFor();
   await page.getByLabel("Buscar questões").fill("zxqnenhumaquestao999");
   await page.getByText("Nenhuma questão por aqui").waitFor();
   if (bank) {
@@ -220,7 +238,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
