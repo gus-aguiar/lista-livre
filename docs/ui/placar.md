@@ -68,3 +68,36 @@ As três piores que sobram e abrem o ciclo 3:
 3. T1: não há filtro de série, só de nível.
 
 Não verificado nos dois ciclos: a folha de compartilhar de um aparelho real, uma queda real do servidor, a data de uma lista salva em outro dia.
+
+## Ciclo 3
+
+Medido em 2026-12-07, numa rodada única no fim do ciclo: [proposta do designer](qa/proposta-ciclo-3.md), [relatório do QA](qa/ciclo-3.md). "Antes" é a medição "depois" do ciclo 2; mesmo roteiro de automação e mesmas esperas.
+
+| Tarefa                                | Concluiu (antes → depois) | Toques (antes → depois) | Segundos (antes → depois) |
+| ------------------------------------- | ------------------------- | ----------------------- | ------------------------- |
+| T1 Prova de 10 questões com cabeçalho | sim → sim                 | 24 → 23                 | 23 → 22                   |
+| T2 Simulado do ENEM de uma área       | sim → sim                 | 11 → 11                 | 13 → 12                   |
+| T3 Lista com gabarito no final        | sim → sim                 | 12 → 12                 | 14 → 13                   |
+| T4 Reabrir lista e trocar 2 questões  | sim → sim                 | 19 → 19                 | 23 → 23                   |
+| T5 Mandar a lista para um colega      | sim → sim                 | 8 → 8                   | 9 → 8                     |
+| T6 Achar por figura e por ano         | sim → sim                 | 9 → 9                   | 11 → 10                   |
+
+As diferenças de 1 segundo em T2, T3, T5 e T6 são oscilação de rede, segundo o QA.
+
+O que entrou no ciclo (#160):
+
+| Fricção                                              | Mudança                                                                       | Resultado                                                                                                 |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| T1: sem filtro de série (o acervo não tem esse dado) | Legenda "as provas não dizem a série" e nível em três botões                  | 1 toque a menos na T1; a tela responde à dúvida                                                           |
+| Outras áreas longe depois da ordenação do ciclo 2    | "Ver só as de:" com botões das outras áreas; "Ver todas as áreas" para voltar | Chegar a outra área caiu de 4 toques para 1; não muda toque de tarefa-âncora                              |
+| T1: 5 toques de cabeçalho em toda lista              | Professor(a) e Escola lembrados no aparelho; selo "falta a turma"             | Na segunda lista o cabeçalho custa 3 toques em vez de 5; a T1 medida começa em aba limpa e continua com 5 |
+
+O QA não encontrou fricção nova criada pelas mudanças deste ciclo.
+
+As três piores que sobram e abrem o ciclo 4:
+
+1. T1: a prova de 10 ainda pede 10 toques de "Adicionar" (10 dos 23); o botão em massa só oferece a página inteira.
+2. T4: não dá para apagar uma lista salva; "Minhas listas" só tem "Abrir".
+3. T6: o filtro de figura não chega na disciplina sem somar o filtro de área (3 toques a mais para Matemática).
+
+Não verificado (rodada única): casos de borda, compartilhar real do aparelho, queda real do servidor, cabeçalho lembrado depois de fechar o navegador.
