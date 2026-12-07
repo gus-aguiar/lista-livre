@@ -15,6 +15,7 @@ import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { fetchOficial } from "./fetch-oficial.mjs";
+import { margemNoRecorte } from "./varredura-cebraspe.mjs";
 import {
   tokens,
   joinHyphenated,
@@ -56,6 +57,11 @@ function columnText(file, page, { x, y, w, h }) {
 }
 
 const indentOf = (line) => line.match(/^ */)[0].length;
+// Linha inteira de crédito de figura, como o Cebraspe escreve sob a imagem.
+const CREDITO_DE_FIGURA = /^Internet:\s*<[^>]+>(?:\s*\([^)]*\))?\.?$/;
+// Marcador de diagramação do Cebraspe, invisível na página (texto branco no
+// fim do texto de apoio): não é prova e não entra no texto nem na fidelidade.
+export const MARCADOR_OCULTO = /[ \t]*!?FimDoTexto!?/g;
 
 // Separa as linhas de uma coluna em blocos de contexto e itens. Um item começa
 // com o PRÓXIMO número esperado; suas linhas seguintes são recuadas. Linha
@@ -68,27 +74,41 @@ const indentOf = (line) => line.match(/^ */)[0].length;
 // 2019). O número de linha que coincide com o item esperado não abre item
 // enquanto o texto não chegou ao comando ("julgue"/"judge"); o contexto guarda
 // as linhas cruas (`raw`) para `stripLineNumbers`.
-// `fonteEmBloco` (opt-in): a referência do texto de apoio (linhas alinhadas à
-// direita, recuo >= 12) em várias linhas fica num parágrafo só, e a linha na
-// margem que vem depois dela (o comando) abre parágrafo (PF 2018).
+// `fonteEmBloco` (padrão; `false` desliga): a referência do texto de apoio
+// (linhas alinhadas à direita, recuo >= 12) em várias linhas fica num parágrafo
+// só, e a linha na margem que vem depois dela (o comando) abre parágrafo. Sem
+// isso a referência saía partida e com o comando colado (PF 2018 e os demais).
+// Crédito de figura ("Internet: <...>", alinhado à direita) logo depois de um
+// item não é do item: abre o contexto do grupo seguinte, onde está a figura.
 export function splitItems(
   columns,
   { first, last },
   contextStarts = [],
-  {
-    numeroSozinho = false,
-    numeracaoDeLinha = false,
-    fonteEmBloco = false,
-  } = {},
+  { numeroSozinho = false, numeracaoDeLinha = false, fonteEmBloco = true } = {},
 ) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
   let current = null;
   let itemIndent = null;
+  // Largura do corpo do caderno (em caracteres do -layout, sem contar o
+  // espaçamento da linha justificada): a referência vem em corpo menor e
+  // alinhada à direita, então a linha dela passa da largura das de texto.
+  const largura = (l) => indentOf(l) + l.trim().replace(/\s+/g, " ").length;
+  const p90 = (ns) =>
+    ns.length ? ns.sort((a, b) => a - b)[Math.floor((ns.length - 1) * 0.9)] : 0;
+  const corpoDe = (text) => {
+    const ls = text.split("\n").filter((l) => l.trim());
+    const m = Math.min(...ls.map(indentOf));
+    return ls.filter((l) => indentOf(l) - m <= 1).map((l) => largura(l) - m);
+  };
+  // Coluna só de versos (linhas curtas) usa a largura do caderno; página em
+  // largura total usa a dela.
+  const larguraDoCaderno = p90(columns.flatMap(({ text }) => corpoDe(text)));
   for (const { page, text } of columns) {
     const lines = text.split("\n").filter((l) => l.trim());
     if (!lines.length) continue;
     const margin = Math.min(...lines.map(indentOf));
+    const larguraDoCorpo = Math.max(larguraDoCaderno, p90(corpoDe(text)));
     for (const raw of lines) {
       const line = raw.trimEnd();
       const trimmed = line.trim();
@@ -139,25 +159,51 @@ export function splitItems(
       const atMargin = rel <= 1;
       const continuesItem =
         current?.kind === "item" && indentOf(line) > (itemIndent ?? margin) + 1;
-      if (current?.kind === "item" && continuesItem) {
-        current.lines.push(trimmed);
-      } else if (current?.kind === "context" && !atMargin) {
-        // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
-        const fonte =
-          fonteEmBloco && rel >= 12 && Math.abs(rel - current.rel) <= 2;
-        if (rel >= 4 && !fonte) current.lines.push("");
-        current.lines.push(trimmed);
-        current.raw.push(line);
-        current.rel = rel;
-      } else if (current?.kind === "context" && atMargin) {
-        if (fonteEmBloco && current.rel >= 12) current.lines.push("");
-        current.lines.push(trimmed);
-        current.raw.push(line);
-        current.rel = rel;
-      } else {
-        current = { kind: "context", lines: [trimmed], raw: [line], page, rel };
+      // Linha de referência: passa da largura do corpo (mesmo começando na
+      // margem, quando ocupa a coluna toda) ou tem recuo >= 12.
+      const larga = largura(line) - margin > larguraDoCorpo + 15;
+      const fonte =
+        fonteEmBloco && (larga || rel >= 12) && /[\p{L}\d]/u.test(trimmed);
+      const novoContexto = () => {
+        current = {
+          kind: "context",
+          lines: [trimmed],
+          raw: [line],
+          page,
+          rel,
+          fonte,
+        };
         out.push(current);
-      }
+      };
+      if (
+        current?.kind === "item" &&
+        rel >= 12 &&
+        CREDITO_DE_FIGURA.test(trimmed)
+      ) {
+        novoContexto();
+      } else if (current?.kind === "item" && continuesItem) {
+        current.lines.push(trimmed);
+      } else if (current?.kind === "context") {
+        // Recuo de primeira linha = parágrafo novo (linha vazia marca a
+        // quebra). A referência é um parágrafo só: as linhas dela se juntam,
+        // e a linha de texto que vem depois (o comando) abre outro.
+        // Linha curta alinhada é linha de tabela ("1  1" / "2  3"), não de
+        // referência: cada uma segue no seu parágrafo.
+        const alinhada =
+          rel >= 12 &&
+          Math.abs(rel - current.rel) <= 2 &&
+          trimmed.replace(/\s+/g, " ").length >= 20;
+        const continuaFonte =
+          fonteEmBloco && ((larga && current.fonte) || alinhada);
+        const abre = atMargin
+          ? fonteEmBloco && (larga ? !current.fonte : current.fonte)
+          : rel >= 4 && !continuaFonte;
+        if (abre) current.lines.push("");
+        current.lines.push(trimmed);
+        current.raw.push(line);
+        current.rel = rel;
+        current.fonte = fonte;
+      } else novoContexto();
     }
   }
   return out;
@@ -233,10 +279,11 @@ export function buildItems(
   for (const b of blocks) {
     if (b.kind === "context") {
       if (!contextOpen) context = [];
-      // blocoEmParagrafo (opt-in): bloco de contexto que continua o anterior
-      // (aberto por contextStarts, ex.: o comando depois da referência do
-      // texto) começa em parágrafo novo (PF 2018).
-      else if (config.blocoEmParagrafo && context.length) context.push("");
+      // blocoEmParagrafo (padrão; `false` desliga): bloco de contexto que
+      // continua o anterior (aberto por contextStarts, ex.: o comando depois
+      // da referência do texto) começa em parágrafo novo.
+      else if (config.blocoEmParagrafo !== false && context.length)
+        context.push("");
       context.push(...b.lines);
       contextOpen = true;
       continue;
@@ -272,6 +319,20 @@ export function buildItems(
           page: b.page,
         },
       );
+    // Recorte não pode trazer cabeçalho, rodapé ou tarja de bloco da página
+    // (PF 2018: barra do rodapé e tarja "Bloco III" dentro da caixa). Faixa
+    // que é da prova (linha de cabeçalho de tabela sombreada, legenda de
+    // figura) passa com imageOnly.margemConferida: true, depois de olhada.
+    if (crops && !review.imageOnly.margemConferida) {
+      const margens = (config.dropLines || []).map((s) => new RegExp(s));
+      const margem = crops.figures.flatMap((box) =>
+        margemNoRecorte(file, box, margens, config.page?.h),
+      );
+      if (margem.length)
+        throw new Error(
+          `Item ${n}: recorte traz margem da página (${JSON.stringify(margem)}). Ajuste a caixa ou, se for conteúdo da prova, marque imageOnly.margemConferida.`,
+        );
+    }
     const reviewedImage = review.imageOnly?.reviewedSha256;
     if (crops && reviewedImage && reviewedImage !== crops.sha256)
       throw new Error(
@@ -474,7 +535,7 @@ function textBlocks(file, config) {
           y,
           w,
           h: ph - y - bottom,
-        }),
+        }).replace(MARCADOR_OCULTO, ""),
       });
   }
   const drop = (config.dropLines || []).map((s) => new RegExp(s));
@@ -490,7 +551,7 @@ function textBlocks(file, config) {
     {
       numeroSozinho: config.numeroSozinho === true,
       numeracaoDeLinha: config.numeracaoDeLinha === true,
-      fonteEmBloco: config.fonteEmBloco === true,
+      fonteEmBloco: config.fonteEmBloco !== false,
     },
   );
   const fid = checkFidelity(columns, blocks, drop);

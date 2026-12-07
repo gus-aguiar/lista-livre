@@ -129,3 +129,28 @@ curl -s https://lista.72-60-148-65.sslip.io/api/stats   # sources deve listar as
 ```
 
 Para desligar, apague a linha (ou tire o id da fonte) e rode `docker compose up -d --wait`.
+
+## Varredura dos lotes Cebraspe
+
+`node scripts/varredura-cebraspe.mjs` percorre a saída (`data/sources`) de todos
+os lotes Cebraspe e lista, por lote, os itens com os defeitos achados na
+conferência do PF 2018:
+
+- `recorte`: a caixa traz faixa cheia (barra do rodapé, tarja de bloco) ou
+  linha de cabeçalho/rodapé na zona de margem da página (60 pt do topo e do pé);
+- `referencia`: referência do texto de apoio partida em dois parágrafos, ou com
+  o comando colado nela;
+- `credito`: crédito de figura ou de texto dentro do item;
+- `marcador`: marcador invisível de diagramação (`FimDoTexto`) no texto.
+
+O importador certo/errado aplica a mesma checagem de recorte e interrompe a
+importação; faixa que é da prova (cabeçalho de tabela sombreado, legenda de
+figura) passa com `imageOnly.margemConferida: true`, depois de olhada.
+
+A varredura **não vê**: erro de transcrição que mantém os tokens da página
+(itálico, negrito, sobrescrito e subscrito perdidos; fórmula que a camada de
+texto traz quebrada e não virou recorte; quebra de parágrafo fora da
+referência), figura que falta, gabarito, disciplina, recorte incompleto ou com
+conteúdo de outro item, faixa de margem longe do topo e do pé, fio fino (< 2 pt)
+do cabeçalho, e referência sem "Internet: <...>" nem "(com adaptações)". Para
+isso vale a conferência por amostra contra o caderno oficial.

@@ -1253,13 +1253,16 @@ export function extractPages(file, config) {
         // layoutTexto (Udesc): o modo padrão espalha a caixinha "A. (   )" em
         // linhas soltas; o -layout mantém a linha, e só os espaços repetidos
         // viram um (nenhum token muda).
+        // Marcador de diagramação do Cebraspe ("FimDoTexto", texto branco no
+        // fim do texto-base, invisível na página): não é prova.
         text: withParagraphBreaks(
-          config.layoutTexto
+          (config.layoutTexto
             ? pdftotext(file, ["-layout", ...args])
                 .split("\n")
                 .map((l) => l.trim().replace(/\s+/g, " "))
                 .join("\n")
-            : pdftotext(file, args),
+            : pdftotext(file, args)
+          ).replace(/[ \t]*!?FimDoTexto!?/g, ""),
           lines,
         ),
         // Faixa pode desligar a continuação ({ continua: false }) quando abre
