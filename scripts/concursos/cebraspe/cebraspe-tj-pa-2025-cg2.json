@@ -50,9 +50,9 @@
           {
             "page": 3,
             "x": 300,
-            "y": 45,
+            "y": 51,
             "w": 272,
-            "h": 80
+            "h": 74
           },
           {
             "page": 3,
@@ -63,7 +63,7 @@
           }
         ],
         "dedupe": "tj-pa-2025-cg-funcao-semana-15",
-        "reviewedSha256": "2bfa47889af17c252f5eee4c4b83376774f8fabe58e0160259d29447d5a5c521"
+        "reviewedSha256": "6dfbe1435918cea88d7403481ea11f678f6ebc6e6b695f6b56a5fbe84f81b79e"
       }
     },
     "46": {
@@ -72,9 +72,9 @@
           {
             "page": 3,
             "x": 300,
-            "y": 45,
+            "y": 51,
             "w": 272,
-            "h": 80
+            "h": 74
           },
           {
             "page": 3,
@@ -85,7 +85,7 @@
           }
         ],
         "dedupe": "tj-pa-2025-cg-funcao-maximo",
-        "reviewedSha256": "e3463140b5bb8e91981b5f6a20a05b50a138ea69347779bff0057d2aeb6dbbbc"
+        "reviewedSha256": "eb75e64d40be8c08e8c75e30a115ead4ade8d8fbab80787b2096a8f2b07d2133"
       }
     },
     "47": {
@@ -94,9 +94,9 @@
           {
             "page": 3,
             "x": 300,
-            "y": 45,
+            "y": 51,
             "w": 272,
-            "h": 80
+            "h": 74
           },
           {
             "page": 3,
@@ -107,7 +107,7 @@
           }
         ],
         "dedupe": "tj-pa-2025-cg-funcao-tres-semanas",
-        "reviewedSha256": "3f2ae6c2d93b3ac1b5d4b44ffaba8992500fa8db71f69f031088f86c542e97d6"
+        "reviewedSha256": "458fddf2c200f7248dddce241e8fde92b8b06d01b81a4caf729a5e14a7c5aed4"
       }
     },
     "48": {

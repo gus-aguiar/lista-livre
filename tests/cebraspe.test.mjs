@@ -309,7 +309,9 @@ test("fonteEmBloco: referência em várias linhas fica num parágrafo e o comand
     "Considerando o texto precedente, julgue os itens a seguir.",
     "1 Item um.",
   ].join("\n");
-  const sem = splitItems([{ page: 1, text }], { first: 1, last: 1 });
+  const sem = splitItems([{ page: 1, text }], { first: 1, last: 1 }, [], {
+    fonteEmBloco: false,
+  });
   assert.deepEqual(sem[0].lines.slice(2), [
     "Fulano de Tal. Título da obra citada em",
     "",
@@ -361,9 +363,9 @@ test("blocoEmParagrafo: bloco de contexto que continua o anterior abre parágraf
       retrievedAt: "2026-12-07",
       hashes: { caderno: "a", gabarito: "b" },
     })[0].context;
-  assert.equal(run({}), "Texto de apoio. Julgue o item.");
   assert.equal(
-    run({ blocoEmParagrafo: true }),
-    "Texto de apoio.\n\nJulgue o item.",
+    run({ blocoEmParagrafo: false }),
+    "Texto de apoio. Julgue o item.",
   );
+  assert.equal(run({}), "Texto de apoio.\n\nJulgue o item.");
 });

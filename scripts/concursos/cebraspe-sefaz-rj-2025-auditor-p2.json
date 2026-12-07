@@ -77,49 +77,49 @@
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "questions": {
     "1": {
-      "reviewedSha256": "ec15baeb1d988f6b30a05ce990f6411e239fac35271a757891e0443e12731018"
+      "reviewedSha256": "555293fbb0a6e62cbb114db7deef605f57794749a587566c97c60b580d732fd5"
     },
     "2": {
-      "reviewedSha256": "3eae23cdc06de8e9ddb32ae5b8371a8411703ac18cfaaf4c990d7f940c63970a"
+      "reviewedSha256": "54a26d19f03c7b090b4eca374ba8526b7ce43895c12e46f399f40c34f1d7f31b"
     },
     "3": {
-      "reviewedSha256": "6068ec79982979993ae3d7966d7eee0664461b9445e4f5fe9d4d0b823bce19c1"
+      "reviewedSha256": "4a4626e165e27cc4e6019929255afaba1b60e45933803424038eaa41d543056d"
     },
     "4": {
-      "reviewedSha256": "eec20819b3bafa22897b4531758b568c0410798354277d7ecd2761a98ad00045"
+      "reviewedSha256": "d194f4721b892280345a1801118ec002502caf0132e6af8986d7a7aebc7ebd51"
     },
     "5": {
-      "reviewedSha256": "2023f0e713a467822f014720aa86e8cf9470085d72a6f92ef6f2d1d92834816f"
+      "reviewedSha256": "0057678ac8adc76a8b50a74b1eedd292788cb3cb49cdbb719cea3e5f95612920"
     },
     "6": {
-      "reviewedSha256": "0a57722dc7875620c6b31677dd5489dcc259b8f98c1094f6f5950a27e178a105"
+      "reviewedSha256": "3be4b7bb944cfb753193b0d8eadf5328e4f1997555f3c68e9e1d30031f7f2672"
     },
     "7": {
-      "reviewedSha256": "53ba74bc51110b681a3aee72a16beccdcccd5e163402994f4bd7a1d5e27574fd"
+      "reviewedSha256": "ab42e5f9161f051017b85cf904971452b9160aade8cc876bfcccc6b238eef9f6"
     },
     "8": {
-      "reviewedSha256": "351d8f423bc451b69e2523845b903d517ee4faf196af5ada099b1c6b5b2a29ee"
+      "reviewedSha256": "88732be11e5855f3f102b47f4bc001e6533031f6c1e736d1ac1929649cff2063"
     },
     "9": {
-      "reviewedSha256": "71e1692b41231ee90fba7a3c2d65b12ac94f70bf03f17cf87306aedc4d960a5b"
+      "reviewedSha256": "da424d3dd017f1d36689d35c69fce1319d729f2403ae8f91567ef650e5af8432"
     },
     "10": {
-      "reviewedSha256": "ef85d49c3d640e19a1fa5833bcea765cc229a0179d0b8b24bf9fc07b551442ac"
+      "reviewedSha256": "779d196ba038ea5cc4a40fc6912cdacf7cb2bf7a52c19e7119820e0ddb432434"
     },
     "11": {
-      "reviewedSha256": "25c880468a64c19c3fa2f8cfca4d2c9ac9190f5b7ac33e93ab2398672f122dea"
+      "reviewedSha256": "1c0565e8557d3ed4fb8d4398b4a67852a1b711247ddb524a3d45f10840ed3253"
     },
     "12": {
-      "reviewedSha256": "1f25555eb1c27a27fe11c49abe6f110f4fa4814e2dc4f8c2228fbc07d5370fff"
+      "reviewedSha256": "048d60cf00b64cba9780fe6f02fcf35af00a22c00c93198807b1697956f08cf4"
     },
     "13": {
-      "reviewedSha256": "505f83ad65648b84eb2d07c7633a51563a549c59b60a6f9a992b27252b9beb9b"
+      "reviewedSha256": "c51478c19645da417cf717a7bff62959c83a2b44de096ed835531e8c74a2fee0"
     },
     "14": {
-      "reviewedSha256": "8c51cf91834570bc171e50bd149b912977fc6496f2b9c12a343ad11303d03e5d"
+      "reviewedSha256": "6de372dd8b0d315539add5b68a8888e0b5b30e1a5e15c215fa134ca5fc05f372"
     },
     "15": {
-      "reviewedSha256": "e9dae493d5d2152d3f940d334266c25990ab48a89223fbd2a080a999515adad2"
+      "reviewedSha256": "f9f09854bcd0917486e82e71d014803863a142c4ef879b8033304904877062b5"
     },
     "16": {
       "reviewedSha256": "9ed3e425fb03057ad7fb9dc8ab003b4a146957c3fd9cca21de0ac74ed34a7732"

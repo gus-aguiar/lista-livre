@@ -116,9 +116,9 @@
           {
             "page": 3,
             "x": 300,
-            "y": 45,
+            "y": 51,
             "w": 272,
-            "h": 144
+            "h": 138
           },
           {
             "page": 3,
@@ -129,7 +129,7 @@
           }
         ],
         "dedupe": "tj-pa-2025-cg-casamentos-redencao",
-        "reviewedSha256": "e1bca85ee9a49db9a5246712af898464f06af8a9933c20177a31863ef1495342"
+        "reviewedSha256": "4812d6a029a83110e3ba773b8cb0a86da4225a807c8e48080148a84dd12e80e2"
       }
     },
     "50": {
@@ -138,9 +138,9 @@
           {
             "page": 3,
             "x": 300,
-            "y": 45,
+            "y": 51,
             "w": 272,
-            "h": 144
+            "h": 138
           },
           {
             "page": 3,
@@ -151,7 +151,7 @@
           }
         ],
         "dedupe": "tj-pa-2025-cg-casamentos-parauapebas",
-        "reviewedSha256": "0e47bb7014c8f9be7294bb07fe9840229738db4acd786e69b4e23498040a7068"
+        "reviewedSha256": "7df35137e2eabec39f20d6b9fa3b0695a38f1e20c7670cc528b8ac817b5370e4"
       }
     }
   },
