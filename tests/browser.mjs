@@ -159,6 +159,12 @@ try {
   assert.equal(await page.locator(".selected-question").count(), inList);
   await page.getByRole("button", { name: "Fechar lista" }).click();
   await page.locator(".builder").waitFor({ state: "hidden" });
+  // "Voltar" do aparelho fecha a questão em vez de sair do site.
+  await page.locator(".question-excerpt").first().click();
+  await page.getByRole("dialog", { name: "Detalhes da questão" }).waitFor();
+  await page.goBack();
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+  assert.equal(await page.getByLabel("Buscar questões").count(), 1);
   // Celular: filtros numa folha, com a contagem ao lado do botão.
   await page.locator("#filter-level").waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "Filtros" }).click();
@@ -246,7 +252,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
