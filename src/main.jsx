@@ -2697,6 +2697,9 @@ function App() {
                   </p>
                 )}
                 {build.classes.length > 0 && (
+                  <p className="form-label">Turma</p>
+                )}
+                {build.classes.length > 0 && (
                   <div className="choice-row" role="group" aria-label="Turma">
                     {build.classes.map((c) => (
                       <button
