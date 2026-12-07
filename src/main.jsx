@@ -1629,7 +1629,8 @@ function App() {
                 className="primary"
                 onClick={() => {
                   setFiltersOpen(false);
-                  toResults();
+                  // Só rola depois que a folha fechou e a página destravou.
+                  setTimeout(toResults, 80);
                 }}
               >
                 {updating
@@ -1674,6 +1675,45 @@ function App() {
             Assuntos e hashtags sugeridos automaticamente; revise a pertinência
             pedagógica.
           </p>
+          {(query.trim() || activeFilters > 0) &&
+            !loading &&
+            result.items.length > 0 &&
+            (() => {
+              // O mesmo "Adicionar" de cada cartão, para a página inteira.
+              const page = result.items.length;
+              const missing = result.items
+                .map((q) => q.id)
+                .filter((id) => !list.questionIds.includes(id));
+              const n = missing.length;
+              return (
+                <button
+                  className="save-button add-page"
+                  disabled={!n}
+                  onClick={() => {
+                    const room = 500 - list.questionIds.length;
+                    if (room <= 0)
+                      return setNotice(
+                        "A lista chegou ao limite de 500 questões.",
+                      );
+                    const added = missing.slice(0, room);
+                    setUndo(list.questionIds);
+                    change("questionIds", [...list.questionIds, ...added]);
+                    setNotice(
+                      `${added.length === 1 ? "1 adicionada" : added.length + " adicionadas"} · ${list.questionIds.length + added.length} na lista`,
+                    );
+                  }}
+                >
+                  {n ? <Plus size={16} /> : <Check size={16} />}
+                  {!n
+                    ? `As ${page} desta página já estão na lista`
+                    : n === page
+                      ? `Adicionar as ${page} desta página`
+                      : n === 1
+                        ? "Adicionar a outra questão desta página"
+                        : `Adicionar as outras ${n} desta página`}
+                </button>
+              );
+            })()}
           {updating && (
             <p className="updating" role="status">
               {UPDATING}
