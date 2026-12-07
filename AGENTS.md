@@ -10,6 +10,7 @@ O ganho das rodadas de teste não está valendo os tokens. Até o Gustavo ou o h
 - **Não escreva testes novos** nesta fase.
 - **Antes do merge, só o que o deploy exige de qualquer jeito:** `npm run build`. O CI roda formatação e build.
 - Exceção: pedido explícito do Gustavo ou do hub.
+- **Exceção já concedida pelo hub (2026-12-07): o QA do ciclo de usabilidade.** Uma rejogada das seis tarefas-âncora por ciclo, só no fim (o "depois" de um ciclo é o "antes" do próximo), sem rodadas extras e sem suíte. O placar em `docs/ui/placar.md` continua. Os prints das mudanças de interface passam pelo validador final, via hub.
 
 O que protege a produção enquanto isso:
 
