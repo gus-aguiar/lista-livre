@@ -1,0 +1,51 @@
+{
+  "idPrefix": "cebraspe-prf-2021-policial-ingles",
+  "edicao": 2021,
+  "cargo": "Policial Rodoviário Federal (inglês)",
+  "exame": {
+    "nome": "PRF",
+    "source": "cebraspe-prf",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Rodoviária Federal (PRF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova objetiva, itens 1 a 8, Língua Inglesa",
+    "url": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/578_PRF_ING_01.PDF"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/GAB_DEFINITIVO_578_PRF_ING_01.PDF"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1],
+  "items": {
+    "first": 1,
+    "last": 8
+  },
+  "dropLines": [
+    "^\\S*578\\S*_\\d+N\\d+",
+    "^CEBRASPE – PRF",
+    "^Espaço livre$",
+    "^-- ",
+    " --$",
+    "^BLOCO [IVX]+$"
+  ],
+  "discipline": "lingua-inglesa",
+  "contextStarts": [],
+  "pageTop": {
+    "1": 190
+  },
+  "abreParagrafo": [
+    "^About ideas stated in the text above",
+    "^De acuerdo con las ideas y estructuras del texto"
+  ],
+  "questions": {}
+}
