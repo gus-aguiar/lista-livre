@@ -2,6 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
+import { rules as tagRules } from "./tags.mjs";
 
 export const normalize = (value) =>
   String(value ?? "")
@@ -32,6 +33,7 @@ const ASSUNTO_EXCLUDE = (tag) =>
 // Ordem das provas no resultado: ENEM, vestibulares, ENCCEJA, demais.
 const GROUP =
   "CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END";
+const GROUP_OF = { "enem-dev": 0, fuvest: 1, unicamp: 1, "inep-encceja": 2 };
 // WHERE dos filtros recebidos; `skip` deixa um filtro de fora (para contar as
 // opções do próprio menu).
 export function filterWhere(params = {}, skip) {
@@ -322,9 +324,43 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         )
         .all(...args, ...(lead ? [lead] : []))
         .map((r) => JSON.parse(r.payload));
-      // Uma por texto-base, depois uma de cada prova e ano por rodada.
+      // Por que cada questão entrou: traz a palavra do assunto no enunciado
+      // (direct) ou só casou com a hashtag, que é regra de palavra-chave; nesse
+      // caso diz qual palavra da regra apareceu. É o que o dado sustenta.
+      const subject = terms.join(" ");
+      const rule = tagRules[terms.join("-")];
+      const why = (item) => {
+        const text = normalize(
+          [
+            item.context,
+            item.alternativesIntroduction,
+            ...(item.alternatives || []).map((a) => a.text),
+          ].join(" "),
+        );
+        if (terms.every((t) => new RegExp(`(^|[^a-z0-9])${t}`).test(text)))
+          return { word: subject, direct: true };
+        // Mostra a palavra como está escrita na questão ("triângulo"), não o
+        // radical sem acento da regra.
+        const stem = rule ? text.match(rule)?.[0] : "";
+        const original = stem
+          ? [
+              item.context,
+              item.alternativesIntroduction,
+              ...(item.alternatives || []).map((a) => a.text),
+            ]
+              .join(" ")
+              .split(/[^\p{L}\p{N}]+/u)
+              .find((w) => normalize(w).includes(stem.split(" ")[0]))
+          : "";
+        return { word: (original || stem || "").toLowerCase(), direct: false };
+      };
+      // Uma por texto-base. Dentro de cada grupo de prova, primeiro as que
+      // trazem a palavra, depois as outras; em cada turma, uma de cada prova e
+      // ano por rodada.
       const seen = new Set();
-      const buckets = new Map();
+      const classes = new Map();
+      const reasons = {};
+      let total = 0;
       for (const item of rows) {
         const base = normalize(item.context).replace(/\s+/g, " ").trim();
         if (base.length > 80) {
@@ -332,24 +368,37 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           if (seen.has(key)) continue;
           seen.add(key);
         }
+        total++;
+        const reason = why(item);
+        reasons[item.id] = reason;
+        const group = GROUP_OF[item.source] ?? 3;
+        const klass = `${group}|${reason.direct ? 0 : 1}`;
+        if (!classes.has(klass)) classes.set(klass, new Map());
+        const buckets = classes.get(klass);
         const bucket = `${item.source}|${item.year}`;
         if (!buckets.has(bucket)) buckets.set(bucket, []);
         buckets.get(bucket).push(item);
       }
       const ordered = [];
-      for (let round = 0; ordered.length < size + 30; round++) {
-        let any = false;
-        for (const list of buckets.values())
-          if (list[round]) {
-            ordered.push(list[round]);
-            any = true;
-          }
-        if (!any) break;
+      for (const klass of [...classes.keys()].sort()) {
+        const buckets = [...classes.get(klass).values()];
+        for (let round = 0; ; round++) {
+          let any = false;
+          for (const list of buckets)
+            if (list[round]) {
+              ordered.push(list[round]);
+              any = true;
+            }
+          if (!any) break;
+        }
       }
+      const picked = ordered.slice(0, size + 30);
       return {
-        items: ordered.slice(0, size),
-        spare: ordered.slice(size, size + 30).map((x) => x.id),
-        total: [...buckets.values()].reduce((sum, l) => sum + l.length, 0),
+        items: picked.slice(0, size),
+        spare: picked.slice(size).map((x) => x.id),
+        why: Object.fromEntries(picked.map((x) => [x.id, reasons[x.id]])),
+        subject,
+        total,
         ...(lead ? { lead } : {}),
       };
     },
