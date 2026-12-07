@@ -308,8 +308,19 @@ export function buildItems(
     const answer = answers[n];
     // linhaR: a fonte do caderno guarda o "ℓ" cursivo de "(ℓ.7)" como "R" na
     // camada de texto (PF 2018). Só troca "R." seguido de número de linha.
+    // Fonte Symbol: a camada de texto guarda o marcador de lista, o espaço e
+    // o sinal de menos em código de uso privado (U+F0B7, U+F020, U+F02D), que
+    // a tela mostra como quadrado. Conferidos contra o caderno (TCE-RN e
+    // TCE-RS 2025).
+    const symbol = (t) =>
+      t
+        .replace(/\uF0B7/g, "•")
+        .replace(/\uF020/g, " ")
+        .replace(/\uF02D/g, "−");
     const glyphs = (t) =>
-      config.linhaR ? t.replace(/(?<![\p{L}\d])R\.(?= ?\d)/gu, "ℓ.") : t;
+      symbol(
+        config.linhaR ? t.replace(/(?<![\p{L}\d])R\.(?= ?\d)/gu, "ℓ.") : t,
+      );
     const flat = (lines) =>
       glyphs(joinHyphenated(lines.join("\n")))
         .split(/\n\s*\n/)

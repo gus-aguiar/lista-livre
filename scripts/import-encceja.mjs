@@ -827,7 +827,16 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
 // "-remove-hyphens soft": só remove o hífen discricionário (quebra silábica
 // do diagramador). O padrão do poppler ("all") apagava também o hífen real de
 // palavra composta ou URL no fim da linha ("pronto-socorro" → "prontosocorro").
+// Caractere de controle (U+0007 depois do marcador de lista no ENCCEJA 2022)
+// não é texto da prova: sai. Ficam \t, \n, \f e \r, que o pdftotext usa.
 function pdftotext(file, args) {
+  return pdftotextBruto(file, args).replace(
+    /[\u0000-\u0008\u000B\u000E-\u001F]/g,
+    "",
+  );
+}
+
+function pdftotextBruto(file, args) {
   return execFileSync(
     "pdftotext",
     [
