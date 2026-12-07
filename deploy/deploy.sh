@@ -34,6 +34,12 @@ case "${1:-}" in
   code)
     # Build exactly what is committed: other work in progress in this checkout
     # (uncommitted or untracked files) never reaches the image.
+    # Only what is merged goes to production: HEAD must be on origin/main.
+    git fetch -q origin main
+    git merge-base --is-ancestor HEAD origin/main || {
+      echo "HEAD não está no origin/main: faça o merge antes do deploy" >&2
+      exit 1
+    }
     sha=$(git rev-parse --short HEAD)
     src=$(mktemp -d)
     trap 'rm -rf "$src"' EXIT

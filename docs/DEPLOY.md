@@ -14,7 +14,7 @@ O lista-livre roda numa VPS, atrás do Caddy compartilhado, num container só. C
 deploy/deploy.sh code
 ```
 
-1. Monta a imagem `lista-livre:<sha>` a partir do **commit** em `HEAD` (via `git archive`): arquivo não commitado ou não rastreado no checkout não entra. Faça o deploy a partir do `main` atualizado.
+1. Monta a imagem `lista-livre:<sha>` a partir do **commit** em `HEAD` (via `git archive`): arquivo não commitado ou não rastreado no checkout não entra. O script recusa o deploy se o commit não estiver no `origin/main`: mescle antes.
 2. Envia só essa tag para a VPS (`docker save | gzip | ssh vps-ops sudo lista-livre-deploy <sha>`). O script da VPS recusa tar com qualquer outro nome de imagem.
 3. Na VPS, o script guarda uma cópia do volume de dados em `/var/backups/deploy/lista-livre/`, sobe com `docker compose up -d --no-build --wait` e, se o container não ficar saudável, volta sozinho para a imagem anterior.
 4. O `deploy.sh` faz o smoke público (`/api/health` com `"status":"ok"` e `/` com 200). Se falhar, pede o rollback.
