@@ -330,10 +330,24 @@
       "reviewedSha256": "7a0473b2ba59fd50417f55760d50f47c7ee12c893d368d4546377c111d669cb3"
     },
     "73": {
-      "reviewedSha256": "dfdae7723b5b69475319b7c1e2bf35f3f2ec7c03f7a663c599dc5529380ed54a"
+      "reviewedSha256": "99a961a50800673f31546160e43ca80636409c74c69bd695feac4b53d698c3d9",
+      "imageOnly": {
+        "page": 7,
+        "x": 299,
+        "y": 303,
+        "w": 274,
+        "h": 150
+      }
     },
     "74": {
-      "reviewedSha256": "651e26881374014f5c19fc0f4130bcb2266f7e75db56947f0977348f8eeac517"
+      "reviewedSha256": "904c0d755fa9db8ce7680c1c8bdc07617c7394c2fcd46d467ef47f87169cd375",
+      "imageOnly": {
+        "page": 7,
+        "x": 299,
+        "y": 475,
+        "w": 274,
+        "h": 139
+      }
     },
     "75": {
       "reviewedSha256": "c696fc49bc154d5ed0c441d47f5613e8136ef8d57a1bab779372860305cda9cc"

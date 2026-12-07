@@ -86,22 +86,130 @@
       "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
     },
     "35": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 411,
+            "w": 274,
+            "h": 83
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 495,
+            "w": 274,
+            "h": 26
+          }
+        ],
+        "reviewedSha256": "f03a62dec3c9de8d9b5a6aabcc0131041a858ec7c593c589a5a16fd1c5b7f51a"
+      }
     },
     "36": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 411,
+            "w": 274,
+            "h": 83
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 521,
+            "w": 274,
+            "h": 26
+          }
+        ],
+        "reviewedSha256": "4d534d805fc886d2c7b063bb3262e83499ce11bc935fc1143a425fb6e446cb07"
+      }
     },
     "37": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 411,
+            "w": 274,
+            "h": 83
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 546,
+            "w": 274,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "414a2515e4056552ed5f25cfdf6e218406e6ffb188634c6dec1fe6c520fb978e"
+      }
     },
     "38": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 565,
+            "w": 274,
+            "h": 135
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 702,
+            "w": 274,
+            "h": 46
+          }
+        ],
+        "reviewedSha256": "44211c1b687e695206cce4bf2ab5cf2f6a54588a24c032a8260a8201b72c16a7"
+      }
     },
     "39": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 565,
+            "w": 274,
+            "h": 135
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 748,
+            "w": 274,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "8f5a0f545204c034cca50157e3fd2b54cee2a4b73332efea020fb364a03e7c80"
+      }
     },
     "40": {
-      "skip": "fórmula matemática (potência, matriz, função, símbolo) que a extração do PDF perde ou desmonta"
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 22,
+            "y": 565,
+            "w": 274,
+            "h": 135
+          },
+          {
+            "page": 3,
+            "x": 22,
+            "y": 763,
+            "w": 274,
+            "h": 38
+          }
+        ],
+        "reviewedSha256": "021ab4719610ada0ada72dfcef94ccdafad3d3c093d58071f4b05c44df66e03f"
+      }
     }
   },
   "faixas": [

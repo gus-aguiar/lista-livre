@@ -202,3 +202,65 @@ referência), figura que falta, gabarito, disciplina, recorte incompleto ou com
 conteúdo de outro item, faixa de margem longe do topo e do pé, fio fino (< 2 pt)
 do cabeçalho, e referência sem "Internet: <...>" nem "(com adaptações)". Para
 isso vale a conferência por amostra contra o caderno oficial.
+
+## Varredura de fórmulas quebradas (acervo publicado)
+
+`node scripts/varredura-formulas.mjs` lê o acervo montado (`data/bank.json`) e
+aponta, por lote, fórmula que a camada de texto trouxe quebrada e que não virou
+recorte. Só relata. Sinais graves: `operador` (operadores soltos, sem operando:
+"h = − + , em que é a"), `nome` (símbolo sumido: "aproximado de ,", "triângulo
+retângulo , de"), `controle` (caractere de controle ou de uso privado),
+`potencia` ("4,2 × 10−15", "3,0 × 108 m/s", "150e–x") e `indice`
+("an = 2 × an – 2"). Sinais leves: `unidade` ("km2", "cm3") e `substituto`
+(U+FFFD).
+
+Rodada de 07/12/2026 sobre 21.781 itens: 50 itens graves e 63 leves em 44
+lotes.
+
+| Origem                      | Graves | Leves | O que foi feito                                            |
+| --------------------------- | -----: | ----: | ---------------------------------------------------------- |
+| Cebraspe (caderno oficial)  |     15 |    26 | 14 graves corrigidos; 1 falso positivo; leves só relatados |
+| ENCCEJA (caderno oficial)   |      1 |     0 | corrigido                                                  |
+| ENEM (base de terceiros)    |     16 |    12 | só relatado                                                |
+| Unicamp, Fuvest, UEL, UDESC |     15 |    15 | só relatado                                                |
+| POSCOMP, UPE, OAB           |      3 |     8 | só relatado                                                |
+
+Corrigidos, cada um conferido na página do caderno:
+
+- **TCE-RN 2025 ACE Contabilidade 51–53 e 56–60; TCE-RS 2025 CG ACE 27–28;
+  TCE-RS 2025 Ciências Contábeis 72**: a fonte Symbol guarda marcador de lista,
+  espaço e sinal de menos em código de uso privado (U+F0B7, U+F020, U+F02D), que
+  a tela mostra como quadrado. `import-cebraspe.mjs` passa a trocar por "•",
+  espaço e "−" ("(−) Deduções da receita orçamentária"). No TCE-RS 27–28 a
+  premissa "P →∧Q" está assim no caderno.
+- **PC-RO 2022 Datiloscopista 73 e 74; SESAU-AL 2021 Técnico de Laboratório
+  57**: potência de dez com o expoente achatado ("4π × 10−7", "3,0 × 1023 Hz",
+  "4,0×10–2 mol/L"). Viraram recorte.
+- **ENCCEJA 2022 EF Matemática 40**: U+0007 depois de cada marcador de lista.
+  `import-encceja.mjs` descarta caracteres de controle da camada de texto.
+- **Petrobras 2023 CB 35–40**: estavam fora (`skip`), sem fórmula quebrada no
+  ar. Voltaram como recorte (texto-base + item); gabarito definitivo C, E, E, C,
+  C, E, igual ao PDF oficial. Os itens 21–32 do mesmo lote continuam fora.
+
+Falso positivo: PC-AL 2021 Agente 47 (lista de símbolos proibidos em nome de
+arquivo: `? " / \ < > * | :`), julgado pelo texto, sem reler o caderno.
+
+**O que a regra não vê:**
+
+- item em recorte (não tem texto) e item fora do acervo (`skip`, figura de
+  terceiros);
+- índice e expoente achatados sem "× 10" nem unidade ao lado: "x2 + y2 = 9",
+  "CaCl2", "H2O", "108 m/s" sozinho, "f(x) = x3"; em química isso é a regra, não
+  a exceção, e não dá para separar de número legítimo por expressão regular;
+- fração empilhada que saiu como dois números soltos, matriz, raiz, somatório,
+  letra grega trocada por letra latina;
+- símbolo sumido que não deixou pontuação solta nem um dos substantivos da
+  lista (`nome` não pegou nada no acervo publicado, o que não prova ausência);
+- fórmula dentro de bloco de código (ignorado de propósito).
+
+**Não relido contra a prova:** os 26 itens leves do Cebraspe ("km2", "cm3",
+"kg/m2": CBM-AL Soldado 6, SESAU-AL Técnico de Laboratório 6, TCE-RS CG OCE 4,
+SESAU-AL Nutricionista 3 e um em cada: PC-CE Delegado, PC-RO Gerais Agente,
+PM-TO QPPM, SEED-PR Geografia, SESAU-AL Enfermeiro, TCE-RN CG ACE Direito, TJ-ES
+Básicos) e todos os achados das bases de terceiros (ENEM, Unicamp, Fuvest, UEL,
+UDESC, POSCOMP, UPE, OAB), que não saem do caderno oficial por este pipeline.
