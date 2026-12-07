@@ -312,12 +312,14 @@ async function api(path, options) {
   }
   return r.json();
 }
+// A ENEM API troca figura perdida por um SVG de erro ("Sorry! This image is
+// broken."): não é a figura da questão e nunca vai para o cartão nem para a folha.
+const isBrokenFigure = (src) => /\/broken-image\./.test(src || "");
 // Figura da questão aberta: avisa quando não carrega e amplia ao toque.
 const ZoomContext = createContext(null);
 function Figure({ src, alt }) {
   const zoom = useContext(ZoomContext);
-  // A ENEM API troca figura perdida por um SVG de erro: é figura indisponível.
-  const [failed, setFailed] = useState(/\/broken-image\./.test(src));
+  const [failed, setFailed] = useState(isBrokenFigure(src));
   const [attempt, setAttempt] = useState(0);
   if (failed)
     return (
@@ -352,11 +354,14 @@ function Rich({ text, figure }) {
   return (
     <Markdown
       remarkPlugins={[remarkGfm]}
-      components={
-        figure && {
-          img: ({ src, alt }) => <Figure src={src} alt={alt || figure} />,
-        }
-      }
+      components={{
+        img: ({ src, alt }) =>
+          figure ? (
+            <Figure src={src} alt={alt || figure} />
+          ) : isBrokenFigure(src) ? null : (
+            <img src={src} alt={alt} />
+          ),
+      }}
     >
       {text || ""}
     </Markdown>
@@ -1782,6 +1787,13 @@ function App() {
                   </span>
                 </h3>
                 <QuestionBody q={q} printing />
+                {isBrokenFigure(JSON.stringify(q)) && (
+                  <p className="warning screen-only">
+                    <strong>Atenção:</strong> a figura desta questão está
+                    indisponível na fonte e não sai na folha. Confira o caderno
+                    original antes de usar.
+                  </p>
+                )}
                 {q.rights?.attribution && (
                   <p className="attribution">{q.rights.attribution}</p>
                 )}
