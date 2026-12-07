@@ -20,6 +20,7 @@ import {
   FolderOpen,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ArrowUp,
   ArrowDown,
   Check,
@@ -287,6 +288,98 @@ function Facet({ id, label, all, value, options = [], format, onChange }) {
   );
 }
 
+// Listas longas (área, órgão, cargo): em vez do <select> nativo, um botão que
+// abre uma folha com campo de busca.
+const fold = (text) =>
+  String(text).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function PickerButton({ id, label, all, value, text, onOpen }) {
+  return (
+    <button
+      type="button"
+      id={"filter-" + id}
+      className={"picker-button " + (value ? "active" : "")}
+      aria-label={label}
+      aria-haspopup="dialog"
+      onClick={onOpen}
+    >
+      <span>{value ? text(value) : all}</span>
+      <ChevronDown size={15} />
+    </button>
+  );
+}
+function PickerSheet({ label, all, value, options, text, onPick, onClose }) {
+  const [term, setTerm] = useState("");
+  const wanted = fold(term.trim());
+  const shown = options.filter((o) => fold(text(o.id)).includes(wanted));
+  const option = (id, name, total, group) => (
+    <React.Fragment key={id || "all"}>
+      {group && <li className="picker-group">{group}</li>}
+      <li>
+        <button
+          role="option"
+          aria-selected={id === value}
+          onClick={() => onPick(id)}
+        >
+          <span>{name}</span>
+          {total != null && <small>{total.toLocaleString("pt-BR")}</small>}
+          {id === value && <Check size={17} />}
+        </button>
+      </li>
+    </React.Fragment>
+  );
+  return (
+    <div className="picker-backdrop" onClick={onClose}>
+      <section
+        className="picker"
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <header>
+          <h2>{label.replace("Filtrar por ", "Escolher ")}</h2>
+          <button
+            className="close-picker"
+            aria-label="Fechar seletor"
+            onClick={onClose}
+          >
+            <X size={20} />
+          </button>
+        </header>
+        <div className="picker-search">
+          <Search size={18} />
+          <input
+            name="picker-search"
+            aria-label={`Buscar em ${all.toLowerCase()}`}
+            placeholder={`Buscar entre ${options.length} opções`}
+            enterKeyHint="search"
+            autoComplete="off"
+            autoFocus={!window.matchMedia("(pointer: coarse)").matches}
+            value={term}
+            onChange={(e) => setTerm(e.target.value)}
+          />
+        </div>
+        <ul role="listbox" aria-label={label}>
+          {!wanted && option("", all)}
+          {shown.map((o, i) =>
+            option(
+              o.id,
+              text(o.id),
+              o.total,
+              !wanted && o.group !== shown[i - 1]?.group && o.group,
+            ),
+          )}
+          {!shown.length && (
+            <li className="picker-empty">
+              Nada encontrado para “{term.trim()}”.
+            </li>
+          )}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 const empty = () => ({
   title: "Minha lista de exercícios",
   teacher: "",
@@ -531,12 +624,15 @@ function App() {
     // Lista antes da última remoção, para o "Desfazer" do aviso.
     [undo, setUndo] = useState(null),
     // Figura ampliada em tela cheia.
-    [zoomed, setZoomed] = useState(null);
+    [zoomed, setZoomed] = useState(null),
+    // Seletor com busca aberto: "discipline", "orgao" ou "cargo".
+    [picker, setPicker] = useState(null);
   // "Voltar" do aparelho fecha a camada de cima (figura, prévia, questão,
   // filtros, lista) em vez de sair do site: uma entrada no histórico por camada.
   const layers = [
     [listOpen, () => setListOpen(false)],
     [filtersOpen, () => setFiltersOpen(false)],
+    [!!picker, () => setPicker(null)],
     [!!modal, () => setModal(null)],
     [preview, () => setPreview(false)],
     [!!zoomed, () => setZoomed(null)],
@@ -592,11 +688,11 @@ function App() {
   }
   useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
-    if (!preview && !modal) return;
+    if (!preview && !modal && !picker) return;
     const html = document.documentElement;
     html.classList.add("preview-open");
     return () => html.classList.remove("preview-open");
-  }, [preview, !!modal]);
+  }, [preview, !!modal, !!picker]);
   useEffect(() => {
     if (!listOpen && !filtersOpen) return;
     const html = document.documentElement;
@@ -698,6 +794,8 @@ function App() {
   useEffect(() => {
     const fn = (e) => {
       if (e.key === "Escape") {
+        // Com o seletor aberto, Esc fecha só ele e mantém a folha de filtros.
+        if (picker) return setPicker(null);
         setZoomed(null);
         setModal(null);
         setPreview(false);
@@ -707,7 +805,7 @@ function App() {
     };
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
-  }, []);
+  }, [picker]);
   const change = (key, value) => setList((old) => ({ ...old, [key]: value }));
   function add(id, before) {
     if (id === before) return;
@@ -877,6 +975,54 @@ function App() {
     }
   }
   const picked = list.questionIds.map((id) => selected[id]).filter(Boolean);
+  // Filtro ativo que zerou com os outros continua na lista de opções.
+  const keep = (options, value) =>
+    value && !options.some((o) => o.id === value)
+      ? [{ id: value }, ...options]
+      : options;
+  const pickers = {
+    discipline: {
+      label: "Filtrar por área",
+      all: "Todas as áreas",
+      value: discipline,
+      text: (id) => names[id] || id,
+      options: keep(
+        [...stats.disciplines]
+          .sort((a, b) => BASIC.has(b) - BASIC.has(a))
+          .map((id) => ({
+            id,
+            group: BASIC.has(id)
+              ? "Educação básica"
+              : "Ensino superior e profissional",
+          })),
+        discipline,
+      ),
+      set: setDiscipline,
+    },
+    orgao: {
+      label: "Filtrar por órgão",
+      all: "Todos os órgãos",
+      value: orgao,
+      text: (id) => id,
+      options: keep(stats.orgaos || [], orgao),
+      set: (v) => {
+        setOrgao(v);
+        setCargo("");
+      },
+    },
+    cargo: {
+      label: "Filtrar por cargo",
+      all: "Todos os cargos",
+      value: cargo,
+      text: (id) => id,
+      options: keep(stats.cargos || [], cargo),
+      set: setCargo,
+    },
+  };
+  const pickerButton = (id) =>
+    (pickers[id].options.length > 0 || pickers[id].value) && (
+      <PickerButton id={id} {...pickers[id]} onOpen={() => setPicker(id)} />
+    );
   return (
     <>
       <header className="topbar">
@@ -1015,36 +1161,7 @@ function App() {
                   </option>
                 ))}
             </select>
-            <select
-              id="filter-discipline"
-              name="discipline"
-              aria-label="Filtrar por área"
-              value={discipline}
-              onChange={(e) => {
-                setDiscipline(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="">Todas as áreas</option>
-              {/* Filtro ativo que zerou com os outros continua visível. */}
-              {discipline && !stats.disciplines.includes(discipline) && (
-                <option value={discipline}>
-                  {names[discipline] || discipline}
-                </option>
-              )}
-              {[
-                ["Educação básica", (d) => BASIC.has(d)],
-                ["Ensino superior e profissional", (d) => !BASIC.has(d)],
-              ].map(([label, test]) => (
-                <optgroup key={label} label={label}>
-                  {stats.disciplines.filter(test).map((d) => (
-                    <option key={d} value={d}>
-                      {names[d] || d}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+            {pickerButton("discipline")}
             <select
               id="filter-year"
               name="year"
@@ -1097,29 +1214,8 @@ function App() {
                 setPage(1);
               }}
             />
-            <Facet
-              id="orgao"
-              label="Filtrar por órgão"
-              all="Todos os órgãos"
-              value={orgao}
-              options={stats.orgaos}
-              onChange={(v) => {
-                setOrgao(v);
-                setCargo("");
-                setPage(1);
-              }}
-            />
-            <Facet
-              id="cargo"
-              label="Filtrar por cargo"
-              all="Todos os cargos"
-              value={cargo}
-              options={stats.cargos}
-              onChange={(v) => {
-                setCargo(v);
-                setPage(1);
-              }}
-            />
+            {pickerButton("orgao")}
+            {pickerButton("cargo")}
             <Facet
               id="assunto"
               label="Filtrar por assunto"
@@ -1714,6 +1810,17 @@ function App() {
             )}
           </section>
         </div>
+      )}
+      {picker && (
+        <PickerSheet
+          {...pickers[picker]}
+          onClose={() => setPicker(null)}
+          onPick={(v) => {
+            pickers[picker].set(v);
+            setPage(1);
+            setPicker(null);
+          }}
+        />
       )}
       {zoomed && (
         <div
