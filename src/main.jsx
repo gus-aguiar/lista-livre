@@ -274,14 +274,27 @@ const areaName = (id) =>
     .replace(/-/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
 // Trecho curto do enunciado, sem marcação, para reconhecer a questão na lista.
-const snippet = (q) =>
-  String(q.context || q.alternativesIntroduction || "")
+const plainText = (markdown) =>
+  String(markdown || "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_#>`|]/g, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 90);
+    .trim();
+// Enunciado que começa por figura: usa o texto que vier depois; se a questão
+// for só figura, diz isso em vez de deixar a linha vazia.
+const snippet = (q) => {
+  const text = (
+    plainText(q.context) || plainText(q.alternativesIntroduction)
+  ).slice(0, 90);
+  const figure =
+    q.hasFigure || (q.files || []).length > 0 || /!\[/.test(q.context || "");
+  return text
+    ? (figure ? "Com figura · " : "") + text
+    : figure
+      ? "Questão com figura"
+      : "";
+};
 // Certo/errado (Cebraspe) numera itens, não questões.
 const kind = (q) => (q.format === "certo-errado" ? "Item" : "Questão");
 
@@ -956,6 +969,13 @@ function App() {
     setPage(1);
   }
   useEffect(() => setKeyOpen(false), [modal]);
+  // Janela aberta: o aviso anterior some, para não cobrir o que ela pergunta.
+  useEffect(() => {
+    if (modal) {
+      setNotice("");
+      setUndo(null);
+    }
+  }, [modal]);
   useEffect(() => {
     // Já deixa o gerador de .docx baixado: uma atualização do site durante a
     // conferência da folha não quebra o botão.
@@ -2291,7 +2311,8 @@ function App() {
           Ver lista <ChevronRight size={16} />
         </b>
       </button>
-      {notice && (
+      {/* Com uma janela aberta o aviso não aparece: nunca cobre a pergunta dela. */}
+      {notice && !modal && (
         <div className={"toast " + (listOpen ? "top" : "")} role="status">
           <Check size={17} />
           <span>{notice}</span>
