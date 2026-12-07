@@ -1,0 +1,27 @@
+{
+  "nota": "Texto-base que a ENEM API não devolve (a questão chega só com a pergunta final), transcrito do caderno oficial do INEP sem mudar palavras e conferido contra a página. `pagina` é a página do PDF. `{{figura N}}` no texto é o recorte N de `figuras` (coordenadas em pontos do PDF, origem no canto superior esquerdo), gravado em data/media/enem/<id>-<N>.png.",
+  "cadernos": {
+    "d2-azul": {
+      "nome": "ENEM 2013, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2013/caderno_enem2013_dom_azul.pdf",
+      "sha256": "113f23141c72e31216d2bedeacdfcd95cf9f848cc260472a1ddf9b94baf2302a"
+    }
+  },
+  "questoes": {
+    "enem-2013-138-pt": {
+      "caderno": "d2-azul",
+      "pagina": 19,
+      "context": "Um banco solicitou aos seus clientes a criação de uma senha pessoal de seis dígitos, formada somente por algarismos de 0 a 9, para acesso à conta corrente pela internet.\n\nEntretanto, um especialista em sistemas de segurança eletrônica recomendou à direção do banco recadastrar seus usuários, solicitando, para cada um deles, a criação de uma nova senha com seis dígitos, permitindo agora o uso das 26 letras do alfabeto, além dos algarismos de 0 a 9. Nesse novo sistema, cada letra maiúscula era considerada distinta de sua versão minúscula. Além disso, era proibido o uso de outros tipos de caracteres.\n\nUma forma de avaliar uma alteração no sistema de senhas é a verificação do coeficiente de melhora, que é a razão do novo número de possibilidades de senhas em relação ao antigo."
+    },
+    "enem-2013-139-pt": {
+      "caderno": "d2-azul",
+      "pagina": 19,
+      "context": "Uma torneira não foi fechada corretamente e ficou pingando, da meia-noite às seis horas da manhã, com a frequência de uma gota a cada três segundos. Sabe-se que cada gota d’agua tem volume de 0,2 mL."
+    },
+    "enem-2013-171-pt": {
+      "caderno": "d2-azul",
+      "pagina": 29,
+      "context": "Na aferição de um novo semáforo, os tempos são ajustados de modo que, em cada ciclo completo (verde-amarelo-vermelho), a luz amarela permaneça acesa por 5 segundos, e o tempo em que a luz verde permaneça acesa seja igual a 2/3 do tempo em que a luz vermelha fique acesa. A luz verde fica acesa, em cada ciclo, durante *X* segundos e cada ciclo dura *Y* segundos."
+    }
+  }
+}

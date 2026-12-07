@@ -118,7 +118,7 @@ export function localizeImages(item, has) {
 const BROKEN = /!\[[^\]]*\]\(https:\/\/enem\.dev\/broken-image\.svg\)/g;
 export function fixFigures(item, fixes, has) {
   const fix = fixes?.[item.id];
-  if (!fix) return item;
+  if (!fix?.figuras || fix.context) return item;
   const found = String(item.context || "").match(BROKEN)?.length ?? 0;
   const ready = fix.figuras.every(
     (f, k) => f.texto || has(figureName(item.id, k + 1)),
@@ -138,6 +138,30 @@ export function fixFigures(item, fixes, has) {
     rights: {
       ...item.rights,
       attribution: `${item.rights.attribution} Figura do caderno oficial (${fix.caderno.nome}).`,
+    },
+  };
+}
+
+// Texto-base que a ENEM API não devolve (a questão chega só com a pergunta
+// final), transcrito do caderno oficial em scripts/enem/textos-*.json sem mudar
+// palavras. `{{figura N}}` no texto vira o recorte N do caderno. Só preenche
+// se a questão ainda estiver sem contexto e os recortes existirem; senão ela
+// segue como veio (e fica `incomplete`, fora da busca).
+export function fillContext(item, fixes, has) {
+  const fix = fixes?.[item.id];
+  if (!fix?.context || String(item.context || "").trim()) return item;
+  const figures = fix.figuras || [];
+  if (!figures.every((f, k) => has(figureName(item.id, k + 1)))) return item;
+  const context = fix.context.replace(
+    /\{\{figura (\d+)\}\}/g,
+    (m, n) => `![](/media/enem/${figureName(item.id, Number(n))})`,
+  );
+  return {
+    ...item,
+    context,
+    rights: {
+      ...item.rights,
+      attribution: `${item.rights.attribution} Texto-base do caderno oficial (${fix.caderno.nome}, p. ${fix.pagina}).`,
     },
   };
 }
@@ -260,6 +284,7 @@ export function buildBank(enem, sources) {
     ...enem
       .map(tagEnem)
       .map((q) => fixFigures(q, enemFigures, hasEnemImage))
+      .map((q) => fillContext(q, enemFigures, hasEnemImage))
       .map((q) => localizeImages(q, hasEnemImage)),
     // Mesmas hashtags por palavra-chave do ENEM em todas as fontes.
     ...dedupeByText(sources.flatMap(pickSource)).map((q) => ({

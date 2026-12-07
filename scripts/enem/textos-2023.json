@@ -1,0 +1,22 @@
+{
+  "nota": "Texto-base que a ENEM API não devolve (a questão chega só com a pergunta final), transcrito do caderno oficial do INEP sem mudar palavras e conferido contra a página. `pagina` é a página do PDF. `{{figura N}}` no texto é o recorte N de `figuras` (coordenadas em pontos do PDF, origem no canto superior esquerdo), gravado em data/media/enem/<id>-<N>.png.",
+  "cadernos": {
+    "d2-azul": {
+      "nome": "ENEM 2023, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD7.pdf",
+      "sha256": "49e7ad9d0ab25710f6e5c4c3296fc40b63d86a3a87d5f25d83e8ecc81b98415b"
+    }
+  },
+  "questoes": {
+    "enem-2023-141-pt": {
+      "caderno": "d2-azul",
+      "pagina": 18,
+      "context": "No alojamento de uma universidade, há alguns quartos com o padrão superior ao dos demais. Um desses quartos ficou disponível, e muitos estudantes se candidataram para morar no local. Para escolher quem ficará com o quarto, um sorteio será realizado. Para esse sorteio, cartões individuais com os nomes de todos os estudantes inscritos serão depositados em uma urna, sendo que, para cada estudante de primeiro ano, será depositado um único cartão com seu nome; para cada estudante de segundo ano, dois cartões com seu nome; e, para cada estudante de terceiro ano, três cartões com seu nome. Foram inscritos 200 estudantes de primeiro ano, 150 de segundo ano e 100 de terceiro ano. Todos os cartões têm a mesma probabilidade de serem sorteados."
+    },
+    "enem-2023-142-pt": {
+      "caderno": "d2-azul",
+      "pagina": 18,
+      "context": "A água utilizada pelos 75 moradores de um vilarejo provém de um reservatório de formato cilíndrico circular reto cujo raio da base mede 5 metros, sempre abastecido no primeiro dia de cada mês por caminhões-pipa. Cada morador desse vilarejo consome, em média, 200 litros de água por dia.\n\nNo mês de junho de um determinado ano, o vilarejo festejou o dia do seu padroeiro e houve um gasto extra de água nos primeiros 20 dias. Passado esse período, as pessoas verificaram a quantidade de água presente no reservatório e constataram que o nível da coluna de água estava em 1,5 metro. Decidiram, então, fazer um racionamento de água durante os 10 dias seguintes. Considere 3 como aproximação para π."
+    }
+  }
+}

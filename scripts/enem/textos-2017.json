@@ -1,0 +1,27 @@
+{
+  "nota": "Texto-base que a ENEM API não devolve (a questão chega só com a pergunta final), transcrito do caderno oficial do INEP sem mudar palavras e conferido contra a página. `pagina` é a página do PDF. `{{figura N}}` no texto é o recorte N de `figuras` (coordenadas em pontos do PDF, origem no canto superior esquerdo), gravado em data/media/enem/<id>-<N>.png.",
+  "cadernos": {
+    "d2-azul": {
+      "nome": "ENEM 2017, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2017/cad_7_prova_azul_12112017.pdf",
+      "sha256": "357771b0bebf4012ffee91976f6dd2003bd7e5b1b8e9ac9386c1f67fdf42c393"
+    }
+  },
+  "questoes": {
+    "enem-2017-175-pt": {
+      "caderno": "d2-azul",
+      "pagina": 30,
+      "context": "Numa avenida existem 10 semáforos. Por causa de uma pane no sistema, os semáforos ficaram sem controle durante uma hora, e fixaram suas luzes unicamente em verde ou vermelho. Os semáforos funcionam de forma independente; a probabilidade de acusar a cor verde é de 2/3 e a de acusar a cor vermelha é de 1/3. Uma pessoa percorreu a pé toda essa avenida durante o período da pane, observando a cor da luz de cada um desses semáforos."
+    },
+    "enem-2017-179-pt": {
+      "caderno": "d2-azul",
+      "pagina": 31,
+      "context": "Um morador de uma região metropolitana tem 50% de probabilidade de atrasar-se para o trabalho quando chove na região; caso não chova, sua probabilidade de atraso é de 25%. Para um determinado dia, o serviço de meteorologia estima em 30% a probabilidade da ocorrência de chuva nessa região."
+    },
+    "enem-2017-180-pt": {
+      "caderno": "d2-azul",
+      "pagina": 31,
+      "context": "Às 17 h 15 min começa uma forte chuva, que cai com intensidade constante. Uma piscina em forma de um paralelepípedo retângulo, que se encontrava inicialmente vazia, começa a acumular a água da chuva e, às 18 horas, o nível da água em seu interior alcança 20 cm de altura. Nesse instante, é aberto o registro que libera o escoamento da água por um ralo localizado no fundo dessa piscina, cuja vazão é constante. Às 18 h 40 min a chuva cessa e, nesse exato instante, o nível da água na piscina baixou para 15 cm."
+    }
+  }
+}

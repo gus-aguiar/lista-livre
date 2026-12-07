@@ -1,0 +1,32 @@
+{
+  "nota": "Texto-base que a ENEM API não devolve (a questão chega só com a pergunta final), transcrito do caderno oficial do INEP sem mudar palavras e conferido contra a página. `pagina` é a página do PDF. `{{figura N}}` no texto é o recorte N de `figuras` (coordenadas em pontos do PDF, origem no canto superior esquerdo), gravado em data/media/enem/<id>-<N>.png.",
+  "cadernos": {
+    "d1-azul": {
+      "nome": "ENEM 2012, 1º dia, Caderno 1 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/caderno_enem2012_sab_azul.pdf",
+      "sha256": "4ec3b666f399b3b20ed05d25b764f5dd97f11559fe62a92b324707b8ea415f7b"
+    },
+    "d2-azul": {
+      "nome": "ENEM 2012, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2012/caderno_enem2012_dom_azul.pdf",
+      "sha256": "3c7822668a69ec3d5adb3067a5ca4ef92a246df4a0efde43f0ce1db17113c400"
+    }
+  },
+  "questoes": {
+    "enem-2012-60-pt": {
+      "caderno": "d1-azul",
+      "pagina": 21,
+      "context": "Para melhorar a mobilidade urbana na rede metroviária é necessário minimizar o tempo entre estações. Para isso a administração do metrô de uma grande cidade adotou o seguinte procedimento entre duas estações: a locomotiva parte do repouso com aceleração constante por um terço do tempo de percurso, mantém a velocidade constante por outro terço e reduz sua velocidade com desaceleração constante no trecho final, até parar."
+    },
+    "enem-2012-138-pt": {
+      "caderno": "d2-azul",
+      "pagina": 20,
+      "context": "José, Carlos e Paulo devem transportar em suas bicicletas uma certa quantidade de laranjas. Decidiram dividir o trajeto a ser percorrido em duas partes, sendo que ao final da primeira parte eles redistribuiriam a quantidade de laranjas que cada um carregava dependendo do cansaço de cada um. Na primeira parte do trajeto José, Carlos e Paulo dividiram as laranjas na proporção 6 : 5 : 4, respectivamente. Na segunda parte do trajeto José, Carlos e Paulo dividiram as laranjas na proporção 4 : 4 : 2, respectivamente."
+    },
+    "enem-2012-156-pt": {
+      "caderno": "d2-azul",
+      "pagina": 25,
+      "context": "Certo vendedor tem seu salário mensal calculado da seguinte maneira: ele ganha um valor fixo de R$ 750,00, mais uma comissão de R$ 3,00 para cada produto vendido. Caso ele venda mais de 100 produtos, sua comissão passa a ser de R$ 9,00 para cada produto vendido, a partir do 101º produto vendido."
+    }
+  }
+}
