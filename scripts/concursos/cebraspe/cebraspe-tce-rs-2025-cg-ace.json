@@ -93,6 +93,78 @@
       "discipline": "direito-administrativo"
     }
   ],
-  "questions": {},
+  "abreParagrafo": [
+    "^[PQRHSABC]: “",
+    "^Considere também as seguintes premissas relacionadas ao$",
+    "^[•\\uF0B7]",
+    "^Com base nessas considerações, julgue os itens subsequentes\\.$",
+    "^A partir da situação hipotética apresentada, julgue os itens a$",
+    "^A partir dessa situação hipotética, julgue os itens que se seguem,$"
+  ],
+  "questions": {
+    "21": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 467,
+            "w": 270,
+            "h": 280.5
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 747.5,
+            "w": 270,
+            "h": 15
+          }
+        ],
+        "reviewedSha256": "e0af7c7cbb0afa669ccf12d294d17ee5467dca05c7dcb496c8a91ef6f469f5d1"
+      }
+    },
+    "22": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 467,
+            "w": 270,
+            "h": 280.5
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 762.2,
+            "w": 270,
+            "h": 14.8
+          }
+        ],
+        "reviewedSha256": "d9e5d56120f283dc48a42792295108a8bf20fa6774b7a83d1d21b93dff23c654"
+      }
+    },
+    "23": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 24,
+            "y": 467,
+            "w": 270,
+            "h": 280.5
+          },
+          {
+            "page": 2,
+            "x": 24,
+            "y": 776.8,
+            "w": 270,
+            "h": 27.5
+          }
+        ],
+        "reviewedSha256": "929067335638b56929e532e269021c63c5070e99f7d81d73089dab70de58b7b2"
+      }
+    }
+  },
   "larguraTotal": [5]
 }
