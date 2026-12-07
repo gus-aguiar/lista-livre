@@ -70,6 +70,7 @@
     "16": "duas-colunas",
     "17": "duas-colunas"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "questions": {
     "1": {
@@ -102,15 +103,6 @@
       "reviewedSha256": "692dcb83094867f68407bab8c61314d8ce1eb140a03f1c7724dad36c77952548"
     },
     "10": {
-      "juntarComAnterior": [
-        "7944740523a84ac6",
-        "e0badf1f41fa16e5",
-        "101399fedbc27aa0",
-        "1e9c107a36c37af2",
-        "3658c834b24e31a0",
-        "959a45d44e6fcf58",
-        "dda5fbe93ca7fe73"
-      ],
       "reviewedSha256": "58f8077da173c5fff16114c1b88635c6e6d5b9eb195257134e64961c082cf44e"
     },
     "11": {
@@ -259,20 +251,13 @@
       "reviewedSha256": "7ea7effd8e4c9187c807327f458460bddef0e62b8d7f8d3e2bc4b6a05110fc44"
     },
     "55": {
-      "juntarComAnterior": ["07c3ab8d8744e952"],
       "reviewedSha256": "ac23c400a8c7ef03c96c8f4451798489d4fe5891bb8aa80d742e7c728c279c30"
     },
     "56": {
-      "juntarComAnterior": [
-        "e683679358a5aea3",
-        "91abbcf3fd2764e8",
-        "9390298f3fb0c5b1",
-        "d36e4f09896c858a",
-        "21fc69c7ba25c65c"
-      ],
       "reviewedSha256": "08cd742abfc1306bca9f72fc7291bc74d9bb58f5ced76a737bdb65c1875b4cf9"
     },
     "57": {
+      "juntarComAnterior": ["3ae7c71421ee4f58"],
       "reviewedSha256": "a0ef5c9453d07ad842e1bd685131f31c6f6f3eb2865cab06d7c391a68897ff7b"
     },
     "58": {
@@ -290,17 +275,7 @@
       "reviewedSha256": "c1aac43e7e373f5eee4bb26d0a93cadde4c728e20f2628f02bed1bf259486fae"
     },
     "62": {
-      "juntarComAnterior": [
-        "e002c9e6bc53ba95",
-        "09983f270136030b",
-        "3f79bb7b435b0532",
-        "ca978112ca1bbdca",
-        "768921786a637798",
-        "c1299854f2b20963",
-        "87ac2d25996e5e8a",
-        "9cbd50828265df38",
-        "f2a0fff0e57fe8a8"
-      ],
+      "juntarComAnterior": ["e002c9e6bc53ba95"],
       "reviewedSha256": "7316a16a6f5aeff2a5cd6511393aec6e5b1e777d8f06b583b7f36010209a5da6"
     },
     "63": {
@@ -367,20 +342,10 @@
       "reviewedSha256": "3abd79e41678bd22022faa522916e8d7b1d34d331b5f16aa1f6d58d1471ddfff"
     },
     "84": {
-      "juntarComAnterior": ["141e3ddb1392259f"],
       "reviewedSha256": "9d9583b3744ef6e166df50cd61a0177bd71d7c362f8a2124281f5ac85b64161c"
     },
     "85": {
-      "juntarComAnterior": [
-        "2605e32da5a5f586",
-        "226c5d67be9dd797",
-        "2fcbc3fde9afd4ad",
-        "5239d9e7ada97912",
-        "8ce645256a00984c",
-        "3f79bb7b435b0532",
-        "4d8aff4553bbe189",
-        "5a9329af629d96b8"
-      ],
+      "juntarComAnterior": ["5a9329af629d96b8"],
       "reviewedSha256": "502be4627c16580ecb1f529a3ec57dd8541edb5e7a91e0a6397ea3cea608e42f"
     },
     "86": {
@@ -427,6 +392,7 @@
       "reviewedSha256": "02e86827e62e03274bc8c7a145a3e06715295a3c5e746703461edbe43202d7ea"
     },
     "97": {
+      "juntarComAnterior": ["c7890ec32dc5a9f5"],
       "reviewedSha256": "cfc6d750ab027a646a75c8c5af72edf548d0976ceaa119e53b197651e4ca460a"
     },
     "98": {

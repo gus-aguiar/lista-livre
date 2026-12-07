@@ -36,7 +36,8 @@
     "^FUNDAMENTOS, TEMAS PEDAGÓGICOS$",
     "^E LEGISLAÇÃO EDUCACIONAL$",
     "^LEITURA E INTERPRETAÇÃO DE DADOS$",
-    "^E INDICADORES EDUCACIONAIS$"
+    "^E INDICADORES EDUCACIONAIS$",
+    "^SABERES DIGITAIS DOCENTES$"
   ],
   "letters": ["A", "B", "C", "D", "E"],
   "crop": {
@@ -117,7 +118,7 @@
       "reviewedSha256": "a95ecd1be513787d5edda8200266dea9921799df0cd7440703a45b3e5f22b9d7"
     },
     "35": {
-      "reviewedSha256": "ce3fd3a3c4423411872a10e027d81041d89134c5dec8e35e894d8790f43f14b3"
+      "reviewedSha256": "888d6fe52d405c3d31e42f6f48c1f3f5298a6a81d05c0e56732789b40fa733b9"
     },
     "36": {
       "reviewedSha256": "98412a73d05d40de519bc2d486e9648932f59c363dcde359e27f49ac85167d2e"

@@ -194,6 +194,7 @@
       "reviewedSha256": "7356a84bb985ae4242b6e8ff8effd515f44f8a10f621b3e03978c4d80cc1724f"
     },
     "24": {
+      "figureThirdParty": "Mapa de terceiros (brasil-turismo.com), necessário ao item.",
       "reviewedSha256": "3c0fe2bda01af20c6c042602f51c15cfe867a2913002d6bc7b3acd2804748047"
     },
     "25": {
@@ -212,6 +213,7 @@
       "reviewedSha256": "f93e953e9a2c5bc24e2e056fc2061c7fba0d0239a1d7a48eac5ffb9c0f3a4a22"
     },
     "30": {
+      "juntarComAnterior": ["f72bbbb2a5e8c20b"],
       "reviewedSha256": "1d5e0d36b2ba6c8b31af747befe7247ee172e5db91d47627b0acdbbbdb617bc1"
     }
   },
