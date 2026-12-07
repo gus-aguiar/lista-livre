@@ -998,13 +998,14 @@ function App() {
     setPage(1);
   }
   useEffect(() => setKeyOpen(false), [modal]);
-  // Janela aberta: o aviso anterior some, para não cobrir o que ela pergunta.
+  // Janela ou prévia aberta: o aviso anterior some, para não cobrir o que a
+  // janela pergunta nem a barra da prévia.
   useEffect(() => {
-    if (modal) {
+    if (modal || preview) {
       setNotice("");
       setUndo(null);
     }
-  }, [modal]);
+  }, [modal, preview]);
   useEffect(() => {
     // Já deixa o gerador de .docx baixado: uma atualização do site durante a
     // conferência da folha não quebra o botão.
@@ -2409,7 +2410,10 @@ function App() {
       </button>
       {/* Com uma janela aberta o aviso não aparece: nunca cobre a pergunta dela. */}
       {notice && !modal && (
-        <div className={"toast " + (listOpen ? "top" : "")} role="status">
+        <div
+          className={"toast " + (listOpen && !preview ? "top" : "")}
+          role="status"
+        >
           <Check size={17} />
           <span>{notice}</span>
           {undo && (

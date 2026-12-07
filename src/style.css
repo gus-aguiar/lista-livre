@@ -1302,6 +1302,9 @@ body {
 .choice-row + p:not(.form-label) {
   margin-top: 14px;
 }
+.modal .form-label + p:not(.form-label) {
+  margin-top: 16px;
+}
 .saved-row.confirm small {
   font-size: 16px;
   line-height: 1.4;
