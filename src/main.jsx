@@ -454,7 +454,9 @@ function App() {
     [filtersOpen, setFiltersOpen] = useState(false),
     // Busca que falhou: some com os resultados antigos e oferece nova tentativa.
     [searchFailed, setSearchFailed] = useState(false),
-    [attempt, setAttempt] = useState(0);
+    [attempt, setAttempt] = useState(0),
+    // Lista antes da última remoção, para o "Desfazer" do aviso.
+    [undo, setUndo] = useState(null);
   const resultsRef = useRef(null);
   const toResults = () =>
     resultsRef.current?.scrollIntoView({ block: "start" });
@@ -574,10 +576,16 @@ function App() {
   }, [list.questionIds, selected]);
   useEffect(() => {
     if (notice) {
-      const t = setTimeout(() => setNotice(""), 3500);
+      const t = setTimeout(
+        () => {
+          setNotice("");
+          setUndo(null);
+        },
+        undo ? 6000 : 3500,
+      );
       return () => clearTimeout(t);
     }
-  }, [notice]);
+  }, [notice, undo]);
   useEffect(() => {
     const fn = (e) => {
       if (e.key === "Escape") {
@@ -602,6 +610,8 @@ function App() {
     });
   }
   function remove(id) {
+    setUndo(list.questionIds);
+    setNotice("Questão removida da lista.");
     change(
       "questionIds",
       list.questionIds.filter((x) => x !== id),
@@ -1146,6 +1156,7 @@ function App() {
                       onClick={() => {
                         if (added) return remove(q.id);
                         add(q.id);
+                        setUndo(null);
                         setNotice(
                           `Adicionada · ${list.questionIds.length + 1} na lista`,
                         );
@@ -1405,7 +1416,18 @@ function App() {
       {notice && (
         <div className="toast" role="status">
           <Check size={17} />
-          {notice}
+          <span>{notice}</span>
+          {undo && (
+            <button
+              onClick={() => {
+                change("questionIds", undo);
+                setUndo(null);
+                setNotice("");
+              }}
+            >
+              Desfazer
+            </button>
+          )}
         </div>
       )}
       {modal && (
@@ -1597,14 +1619,16 @@ function App() {
               />{" "}
               Incluir gabarito separado
             </label>
-            <button disabled={busy} onClick={exportDocx}>
-              <FileText size={17} />
-              Baixar .docx
-            </button>
-            <button className="primary" disabled={busy} onClick={printList}>
-              <Printer size={17} />
-              Imprimir / salvar PDF
-            </button>
+            <div className="preview-actions">
+              <button disabled={busy} onClick={exportDocx}>
+                <FileText size={17} />
+                Baixar .docx
+              </button>
+              <button className="primary" disabled={busy} onClick={printList}>
+                <Printer size={17} />
+                Imprimir / salvar PDF
+              </button>
+            </div>
           </div>
           <article className="print-sheet">
             <header>
