@@ -16,3 +16,10 @@ test("docx: markdown vira blocos sem mudar palavras", () => {
   ]);
   assert.equal(plain("verso um  \nverso dois"), "verso um\nverso dois");
 });
+
+test("docx: imagem de erro da ENEM API fica de fora", () => {
+  assert.deepEqual(
+    blocks("Antes.\n\n![](https://enem.dev/broken-image.svg)\n\nDepois."),
+    [{ text: "Antes." }, { text: "Depois." }],
+  );
+});

@@ -19,7 +19,8 @@ export function blocks(markdown) {
     const lines = part.split("\n");
     for (const seg of part.split(/(!\[[^\]]*\]\([^)]*\))/)) {
       const img = seg.match(/^!\[[^\]]*\]\(([^)]*)\)$/);
-      if (img) out.push({ image: img[1] });
+      // Imagem de erro da ENEM API não é figura da questão: fica de fora.
+      if (img) /\/broken-image\./.test(img[1]) || out.push({ image: img[1] });
       else if (seg.trim()) {
         const isTable = lines.every((l) => /^\s*\|/.test(l));
         const text = isTable

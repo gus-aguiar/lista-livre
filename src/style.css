@@ -2020,6 +2020,9 @@ body {
   .print-sheet .warning {
     font-size: 9pt;
   }
+  .screen-only {
+    display: none !important;
+  }
   a {
     color: inherit;
   }
