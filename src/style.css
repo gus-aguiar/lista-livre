@@ -1220,6 +1220,18 @@ body {
 .preview-actions {
   display: contents;
 }
+.updating {
+  margin: 0 0 15px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #35548c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sheet-updating {
+  display: none;
+}
 .filter-check {
   display: inline-flex;
   align-items: center;
@@ -2688,5 +2700,15 @@ body {
   }
   [data-theme="dark"] .filter-check {
     color: #ede6f6;
+  }
+}
+
+@media (max-width: 820px) {
+  .updating {
+    font-size: 14px;
+  }
+  .sheet-updating {
+    display: block;
+    margin: 0;
   }
 }
