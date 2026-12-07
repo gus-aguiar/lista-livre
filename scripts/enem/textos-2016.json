@@ -1,0 +1,143 @@
+{
+  "nota": "Texto-base que a ENEM API não devolve (a questão chega só com a pergunta final), transcrito do caderno oficial do INEP sem mudar palavras e conferido contra a página. `pagina` é a página do PDF. `{{figura N}}` no texto é o recorte N de `figuras` (coordenadas em pontos do PDF, origem no canto superior esquerdo), gravado em data/media/enem/<id>-<N>.png.",
+  "cadernos": {
+    "d1-azul": {
+      "nome": "ENEM 2016, 1º dia, Caderno 1 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_1_01_AZUL.pdf",
+      "sha256": "557d1a5d7fe569a483c6a6a78df4d27c720c244848940878a8871b5333e61e69"
+    },
+    "d2-azul": {
+      "nome": "ENEM 2016, 2º dia, Caderno 7 Azul",
+      "url": "https://download.inep.gov.br/educacao_basica/enem/provas/2016/CAD_ENEM_2016_DIA_2_07_AZUL.pdf",
+      "sha256": "4323baa29921a653c036d8a58f626eeb7c98a76e41433eff18203d90d3ba56aa"
+    }
+  },
+  "questoes": {
+    "enem-2016-50-pt": {
+      "caderno": "d1-azul",
+      "pagina": 17,
+      "context": "O benzeno, um importante solvente para a indústria química, é obtido industrialmente pela destilação do petróleo. Contudo, também pode ser sintetizado pela trimerização do acetileno catalisada por ferro metálico sob altas temperaturas, conforme a equação química:\n\n3 C₂H₂ (g) → C₆H₆ (l)\n\nA energia envolvida nesse processo pode ser calculada indiretamente pela variação de entalpia das reações de combustão das substâncias participantes, nas mesmas condições experimentais:\n\n{{figura 1}}",
+      "figuras": [
+        {
+          "recorte": {
+            "page": 17,
+            "x": 195,
+            "y": 612,
+            "w": 385,
+            "h": 74
+          }
+        }
+      ]
+    },
+    "enem-2016-54-pt": {
+      "caderno": "d1-azul",
+      "pagina": 19,
+      "context": "Durante a primeira fase do projeto de uma usina de geração de energia elétrica, os engenheiros da equipe de avaliação de impactos ambientais procuram saber se esse projeto está de acordo com as normas ambientais. A nova planta estará localizada à beira de um rio, cuja temperatura média da água é de 25 °C, e usará a sua água somente para refrigeração. O projeto pretende que a usina opere com 1,0 MW de potência elétrica e, em razão de restrições técnicas, o dobro dessa potência será dissipada por seu sistema de arrefecimento, na forma de calor. Para atender a resolução número 430, de 13 de maio de 2011, do Conselho Nacional do Meio Ambiente, com uma ampla margem de segurança, os engenheiros determinaram que a água só poderá ser devolvida ao rio com um aumento de temperatura de, no máximo, 3 °C em relação à temperatura da água do rio captada pelo sistema de arrefecimento. Considere o calor específico da água igual a 4 kJ/(kg °C)."
+    },
+    "enem-2016-57-pt": {
+      "caderno": "d1-azul",
+      "pagina": 20,
+      "context": "O morcego emite pulsos de curta duração de ondas ultrassônicas, os quais voltam na forma de ecos após atingirem objetos no ambiente, trazendo informações a respeito das suas dimensões, suas localizações e dos seus possíveis movimentos. Isso se dá em razão da sensibilidade do morcego em detectar o tempo gasto para os ecos voltarem, bem como das pequenas variações nas frequências e nas intensidades dos pulsos ultrassônicos. Essas características lhe permitem caçar pequenas presas mesmo quando estão em movimento em relação a si. Considere uma situação unidimensional em que uma mariposa se afasta, em movimento retilíneo e uniforme, de um morcego em repouso."
+    },
+    "enem-2016-60-pt": {
+      "caderno": "d1-azul",
+      "pagina": 21,
+      "context": "O carvão ativado é um material que possui elevado teor de carbono, sendo muito utilizado para a remoção de compostos orgânicos voláteis do meio, como o benzeno. Para a remoção desses compostos, utiliza-se a adsorção. Esse fenômeno ocorre por meio de interações do tipo intermoleculares entre a superfície do carvão (adsorvente) e o benzeno (adsorvato, substância adsorvida)."
+    },
+    "enem-2016-62-pt": {
+      "caderno": "d1-azul",
+      "pagina": 22,
+      "context": "Ao percorrer o trajeto de uma cadeia alimentar, o carbono, elemento essencial e majoritário da matéria orgânica que compõe os indivíduos, ora se encontra em sua forma inorgânica, ora se encontra em sua forma orgânica. Em uma cadeia alimentar composta por fitoplâncton, zooplâncton, moluscos, crustáceos e peixes ocorre a transição desse elemento da forma inorgânica para a orgânica."
+    },
+    "enem-2016-63-pt": {
+      "caderno": "d1-azul",
+      "pagina": 22,
+      "context": "Dois veículos que trafegam com velocidade constante em uma estrada, na mesma direção e sentido, devem manter entre si uma distância mínima. Isso porque o movimento de um veículo, até que ele pare totalmente, ocorre em duas etapas, a partir do momento em que o motorista detecta um problema que exige uma freada brusca. A primeira etapa é associada à distância que o veículo percorre entre o intervalo de tempo da detecção do problema e o acionamento dos freios. Já a segunda se relaciona com a distância que o automóvel percorre enquanto os freios agem com desaceleração constante."
+    },
+    "enem-2016-84-pt": {
+      "caderno": "d1-azul",
+      "pagina": 29,
+      "context": "Num experimento, um professor deixa duas bandejas de mesma massa, uma de plástico e outra de alumínio, sobre a mesa do laboratório. Após algumas horas, ele pede aos alunos que avaliem a temperatura das duas bandejas, usando para isso o tato. Seus alunos afirmam, categoricamente, que a bandeja de alumínio encontra-se numa temperatura mais baixa. Intrigado, ele propõe uma segunda atividade, em que coloca um cubo de gelo sobre cada uma das bandejas, que estão em equilíbrio térmico com o ambiente, e os questiona em qual delas a taxa de derretimento do gelo será maior."
+    },
+    "enem-2016-87-pt": {
+      "caderno": "d1-azul",
+      "pagina": 31,
+      "context": "Portadores de diabetes *insipidus* reclamam da confusão feita pelos profissionais da saúde quanto aos dois tipos de diabetes: *mellitus* e *insipidus*. Enquanto o primeiro tipo está associado aos níveis ou à ação da insulina, o segundo não está ligado à deficiência desse hormônio. O diabetes *insipidus* é caracterizado por um distúrbio na produção ou no funcionamento do hormônio antidiurético (na sigla em inglês, ADH), secretado pela neuro-hipófise para controlar a reabsorção de água pelos túbulos renais."
+    },
+    "enem-2016-88-pt": {
+      "caderno": "d1-azul",
+      "pagina": 31,
+      "context": "A magnetohipertermia é um procedimento terapêutico que se baseia na elevação da temperatura das células de uma região específica do corpo que estejam afetadas por um tumor. Nesse tipo de tratamento, nanopartículas magnéticas são fagocitadas pelas células tumorais, e um campo magnético alternado externo é utilizado para promover a agitação das nanopartículas e consequente aquecimento da célula."
+    },
+    "enem-2016-90-pt": {
+      "caderno": "d1-azul",
+      "pagina": 31,
+      "context": "Apesar da grande diversidade biológica, a hipótese de que a vida na Terra tenha tido uma única origem comum é aceita pela comunidade científica. Uma evidência que apoia essa hipótese é a observação de processos biológicos comuns a todos os seres vivos atualmente existentes."
+    },
+    "enem-2016-137-pt": {
+      "caderno": "d2-azul",
+      "pagina": 17,
+      "context": "Em uma empresa de móveis, um cliente encomenda um guarda-roupa nas dimensões 220 cm de altura, 120 cm de largura e 50 cm de profundidade. Alguns dias depois, o projetista, com o desenho elaborado na escala 1 : 8, entra em contato com o cliente para fazer sua apresentação. No momento da impressão, o profissional percebe que o desenho não caberia na folha de papel que costumava usar. Para resolver o problema, configurou a impressora para que a figura fosse reduzida em 20%."
+    },
+    "enem-2016-146-pt": {
+      "caderno": "d2-azul",
+      "pagina": 20,
+      "context": "Uma pessoa comercializa picolés. No segundo dia de certo evento ela comprou 4 caixas de picolés, pagando R$ 16,00 a caixa com 20 picolés para revendê-los no evento. No dia anterior, ela havia comprado a mesma quantidade de picolés, pagando a mesma quantia, e obtendo um lucro de R$ 40,00 (obtido exclusivamente pela diferença entre o valor de venda e o de compra dos picolés) com a venda de todos os picolés que possuía.\n\nPesquisando o perfil do público que estará presente no evento, a pessoa avalia que será possível obter um lucro 20% maior do que o obtido com a venda no primeiro dia do evento."
+    },
+    "enem-2016-147-pt": {
+      "caderno": "d2-azul",
+      "pagina": 20,
+      "context": "O tênis é um esporte em que a estratégia de jogo a ser adotada depende, entre outros fatores, de o adversário ser canhoto ou destro.\n\nUm clube tem um grupo de 10 tenistas, sendo que 4 são canhotos e 6 são destros. O técnico do clube deseja realizar uma partida de exibição entre dois desses jogadores, porém, não poderão ser ambos canhotos."
+    },
+    "enem-2016-150-pt": {
+      "caderno": "d2-azul",
+      "pagina": 21,
+      "context": "Para a construção de isolamento acústico numa parede cuja área mede 9 m², sabe-se que, se a fonte sonora estiver a 3 m do plano da parede, o custo é de R$ 500,00. Nesse tipo de isolamento, a espessura do material que reveste a parede é inversamente proporcional ao quadrado da distância até a fonte sonora, e o custo é diretamente proporcional ao volume do material do revestimento."
+    },
+    "enem-2016-156-pt": {
+      "caderno": "d2-azul",
+      "pagina": 23,
+      "context": "Para garantir a segurança de um grande evento público que terá início às 4 h da tarde, um organizador precisa monitorar a quantidade de pessoas presentes em cada instante. Para cada 2 000 pessoas se faz necessária a presença de um policial. Além disso, estima-se uma densidade de quatro pessoas por metro quadrado de área de terreno ocupado. Às 10 h da manhã, o organizador verifica que a área de terreno já ocupada equivale a um quadrado com lados medindo 500 m. Porém, nas horas seguintes, espera-se que o público aumente a uma taxa de 120 000 pessoas por hora até o início do evento, quando não será mais permitida a entrada de público."
+    },
+    "enem-2016-159-pt": {
+      "caderno": "d2-azul",
+      "pagina": 24,
+      "context": "Um posto de saúde registrou a quantidade de vacinas aplicadas contra febre amarela nos últimos cinco meses:\n\n- 1º mês: 21;\n- 2º mês: 22;\n- 3º mês: 25;\n- 4º mês: 31;\n- 5º mês: 21.\n\nNo início do primeiro mês, esse posto de saúde tinha 228 vacinas contra febre amarela em estoque. A política de reposição do estoque prevê a aquisição de novas vacinas, no início do sexto mês, de tal forma que a quantidade inicial em estoque para os próximos meses seja igual a 12 vezes a média das quantidades mensais dessas vacinas aplicadas nos últimos cinco meses."
+    },
+    "enem-2016-160-pt": {
+      "caderno": "d2-azul",
+      "pagina": 24,
+      "context": "Uma liga metálica sai do forno a uma temperatura de 3 000 °C e diminui 1% de sua temperatura a cada 30 min."
+    },
+    "enem-2016-163-pt": {
+      "caderno": "d2-azul",
+      "pagina": 26,
+      "context": "Densidade absoluta (d) é a razão entre a massa de um corpo e o volume por ele ocupado. Um professor propôs à sua turma que os alunos analisassem a densidade de três corpos: dA, dB, dC. Os alunos verificaram que o corpo A possuía 1,5 vez a massa do corpo B e esse, por sua vez, tinha 3/4 da massa do corpo C. Observaram, ainda, que o volume do corpo A era o mesmo do corpo B e 20% maior do que o volume do corpo C."
+    },
+    "enem-2016-165-pt": {
+      "caderno": "d2-azul",
+      "pagina": 26,
+      "context": "Sob a orientação de um mestre de obras, João e Pedro trabalharam na reforma de um edifício. João efetuou reparos na parte hidráulica nos andares 1, 3, 5, 7, e assim sucessivamente, de dois em dois andares. Pedro trabalhou na parte elétrica nos andares 1, 4, 7, 10, e assim sucessivamente, de três em três andares. Coincidentemente, terminaram seus trabalhos no último andar. Na conclusão da reforma, o mestre de obras informou, em seu relatório, o número de andares do edifício. Sabe-se que, ao longo da execução da obra, em exatamente 20 andares, foram realizados reparos nas partes hidráulica e elétrica por João e Pedro."
+    },
+    "enem-2016-167-pt": {
+      "caderno": "d2-azul",
+      "pagina": 27,
+      "context": "Um túnel deve ser lacrado com uma tampa de concreto. A seção transversal do túnel e a tampa de concreto têm contornos de um arco de parábola e mesmas dimensões. Para determinar o custo da obra, um engenheiro deve calcular a área sob o arco parabólico em questão. Usando o eixo horizontal no nível do chão e o eixo de simetria da parábola como eixo vertical, obteve a seguinte equação para a parábola:\n\n*y* = 9 − *x*², sendo *x* e *y* medidos em metros.\n\nSabe-se que a área sob uma parábola como esta é igual a 2/3 da área do retângulo cujas dimensões são, respectivamente, iguais à base e à altura da entrada do túnel."
+    },
+    "enem-2016-174-pt": {
+      "caderno": "d2-azul",
+      "pagina": 30,
+      "context": "Um paciente necessita de reidratação endovenosa feita por meio de cinco frascos de soro durante 24 h. Cada frasco tem um volume de 800 mL de soro. Nas primeiras quatro horas, deverá receber 40% do total a ser aplicado. Cada mililitro de soro corresponde a 12 gotas."
+    },
+    "enem-2016-175-pt": {
+      "caderno": "d2-azul",
+      "pagina": 30,
+      "context": "É comum os artistas plásticos se apropriarem de entes matemáticos para produzirem, por exemplo, formas e imagens por meio de manipulações. Um artista plástico, em uma de suas obras, pretende retratar os diversos polígonos obtidos pelas intersecções de um plano com uma pirâmide regular de base quadrada."
+    },
+    "enem-2016-179-pt": {
+      "caderno": "d2-azul",
+      "pagina": 31,
+      "context": "Diante da hipótese do comprometimento da qualidade da água retirada do volume morto de alguns sistemas hídricos, os técnicos de um laboratório decidiram testar cinco tipos de filtros de água.\n\nDentre esses, os quatro com melhor desempenho serão escolhidos para futura comercialização.\n\nNos testes, foram medidas as massas de agentes contaminantes, em miligrama, que não são capturados por cada filtro em diferentes períodos, em dia, como segue:\n\n- Filtro 1 (F1): 18 mg em 6 dias;\n- Filtro 2 (F2): 15 mg em 3 dias;\n- Filtro 3 (F3): 18 mg em 4 dias;\n- Filtro 4 (F4): 6 mg em 3 dias;\n- Filtro 5 (F5): 3 mg em 2 dias.\n\nAo final, descarta-se o filtro com a maior razão entre a medida da massa de contaminantes não capturados e o número de dias, o que corresponde ao de pior desempenho.\n\nDisponível em: www.redebrasilatual.com.br. Acesso em: 12 jul. 2015 (adaptado)."
+    }
+  }
+}
