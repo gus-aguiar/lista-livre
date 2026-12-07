@@ -34,3 +34,37 @@ As três piores que sobram e abrem o ciclo 2:
 1. T2: o simulado se monta uma questão por vez (12 dos 22 toques).
 2. T1 e T3: a busca por assunto traz questões de outras áreas (5 de 24 em "probabilidade", 4 de 12 em `#porcentagem`).
 3. T4: "Abrir" uma lista salva não mostra a lista (1 toque a mais em "Ver lista") e a lista salva não tem data.
+
+## Ciclo 2
+
+Medido em 2026-12-07: [proposta do designer](qa/proposta-ciclo-2.md), [relatório do QA](qa/ciclo-2.md). "Antes" é a medição "depois" do ciclo 1. Desta vez o QA usou o mesmo roteiro de automação e as mesmas esperas nas duas medições, então os segundos entram; continuam sendo relógio de automação, não tempo de uma pessoa.
+
+| Tarefa                                | Concluiu (antes → depois) | Toques (antes → depois) | Segundos (antes → depois) |
+| ------------------------------------- | ------------------------- | ----------------------- | ------------------------- |
+| T1 Prova de 10 questões com cabeçalho | sim → sim                 | 25 → 24                 | 27 → 23                   |
+| T2 Simulado do ENEM de uma área       | sim → sim                 | 22 → **11**             | 20 → 13                   |
+| T3 Lista com gabarito no final        | sim → sim                 | 12 → 12                 | 13 → 14                   |
+| T4 Reabrir lista e trocar 2 questões  | sim → sim                 | 20 → 19                 | 24 → 23                   |
+| T5 Mandar a lista para um colega      | sim → sim                 | 8 → 8                   | 8 → 9                     |
+| T6 Achar por figura e por ano         | sim → sim                 | 9 → 9                   | 10 → 11                   |
+
+Na T1 a lista de questões do roteiro mudou (a regra do roteiro é a mesma; a ordem da busca é que mudou), e isso está anotado no roteiro. O segundo a mais em T3, T5 e T6 é oscilação de rede, segundo o QA.
+
+O que entrou no ciclo:
+
+| Fricção                                               | Mudança                                                                       | Resultado                                                                                        |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| T2: simulado montado uma questão por vez              | Botão "Adicionar as 12 desta página", com "Desfazer" (#154)                   | 11 toques a menos na T2                                                                          |
+| T1 e T3: busca por assunto trazia outras áreas        | A área dominante vem primeiro, sem esconder as outras (#155)                  | "probabilidade": 24 de 24 primeiros cartões de Matemática (antes, 5 fora); 1 toque a menos na T1 |
+| T4: "Abrir" não mostrava a lista; lista sem data      | "Abrir" mostra a folha da lista; a lista salva mostra quando foi salva (#153) | 1 toque a menos na T4                                                                            |
+| T5: "Enviar para um colega" fora da tela (do ciclo 1) | "Salvar lista" e "Enviar para um colega" no rodapé fixo; aviso no topo (#153) | Com 12 questões o botão fica a 783 px (antes, 1.778); toques iguais, some a rolagem              |
+
+Fricção nova criada pelo próprio ciclo: com a área dominante na frente, as outras áreas ficam longe e sem atalho. Em `#energia`, a primeira questão fora de Ciências da natureza só aparece na página 10 de 49; a linha de aviso não é tocável. Não custou toque em tarefa-âncora nesta rodada.
+
+As três piores que sobram e abrem o ciclo 3:
+
+1. T1: a prova de 10 ainda pede 10 toques de "Adicionar" e 5 de cabeçalho; o botão em massa só oferece a página inteira (12).
+2. Outras áreas longe e sem atalho depois da ordenação (a fricção nova acima).
+3. T1: não há filtro de série, só de nível.
+
+Não verificado nos dois ciclos: a folha de compartilhar de um aparelho real, uma queda real do servidor, a data de uma lista salva em outro dia.
