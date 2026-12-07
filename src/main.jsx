@@ -453,6 +453,20 @@ function toUrl(state) {
 }
 const UPDATING =
   "O site está sendo atualizado. Volta sozinho em alguns segundos. Sua lista está guardada.";
+// "salva hoje às 14:32", "salva ontem às 18:40", "salva em 4 de dezembro".
+function savedWhen(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((day(new Date()) - day(date)) / 86400000);
+  const time = date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  if (days === 0) return `salva hoje às ${time}`;
+  if (days === 1) return `salva ontem às ${time}`;
+  return `salva em ${date.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}`;
+}
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // Lista mandada por link: ?lista=<códigos separados por ponto>&titulo=<título>.
 // O link carrega a lista inteira, então não depende de salvar nem de conta.
@@ -1230,11 +1244,14 @@ function App() {
       setError(e.message);
     }
   }
+  // No celular a lista é uma folha: abre-a para a pessoa ver o que carregou.
+  const showList = () =>
+    window.matchMedia("(max-width: 820px)").matches && setListOpen(true);
   function openReceived() {
     const { questionIds, title } = received;
     setReceived(null);
     setModal(null);
-    setListOpen(true);
+    showList();
     openImported(
       { questionIds, ...(title ? { title } : {}) },
       "Lista recebida",
@@ -1964,24 +1981,26 @@ function App() {
               <Printer size={17} /> Visualizar e imprimir{" "}
               <ArrowRight size={16} />
             </button>
+            <div className="builder-actions">
+              <button
+                className="save-button"
+                disabled={busy || !list.title.trim()}
+                onClick={save}
+              >
+                <Save size={16} />
+                {busy ? "Salvando…" : "Salvar lista"}
+              </button>
+              <button
+                className="save-button"
+                disabled={!list.questionIds.length}
+                onClick={sendToColleague}
+              >
+                <Send size={16} />
+                Enviar para um colega
+              </button>
+            </div>
           </div>
           <div className="builder-bottom">
-            <button
-              className="save-button"
-              disabled={busy || !list.title.trim()}
-              onClick={save}
-            >
-              <Save size={16} />
-              {busy ? "Salvando…" : "Salvar lista"}
-            </button>
-            <button
-              className="save-button"
-              disabled={!list.questionIds.length}
-              onClick={sendToColleague}
-            >
-              <Send size={16} />
-              Enviar para um colega
-            </button>
             <div className="file-actions">
               <button
                 className="text-button"
@@ -2028,7 +2047,7 @@ function App() {
         </b>
       </button>
       {notice && (
-        <div className="toast" role="status">
+        <div className={"toast " + (listOpen ? "top" : "")} role="status">
           <Check size={17} />
           <span>{notice}</span>
           {undo && (
@@ -2168,14 +2187,20 @@ function App() {
                   <div className="saved-row" key={item.id}>
                     <div>
                       <b>{item.title}</b>
-                      <small>{item.questionIds.length} questões</small>
+                      <small>
+                        {plural(item.questionIds.length, "questão", "questões")}
+                        {item.updatedAt && " · " + savedWhen(item.updatedAt)}
+                      </small>
                     </div>
                     <button
                       onClick={() => {
                         documentVersion.current++;
                         setList(item);
                         setModal(null);
-                        setNotice("Lista carregada.");
+                        showList();
+                        setNotice(
+                          `Lista aberta: ${item.title} · ${plural(item.questionIds.length, "questão", "questões")}`,
+                        );
                       }}
                     >
                       Abrir <ArrowRight size={15} />
