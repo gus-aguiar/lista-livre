@@ -122,6 +122,13 @@ try {
     await page.locator(".selected-title").allTextContents(),
     before.toReversed(),
   );
+  // Adicionar a página inteira (só com busca ou filtro) e desfazer.
+  const beforePage = await page.locator(".selected-question").count();
+  await page.locator(".add-page").click();
+  assert.ok((await page.locator(".selected-question").count()) > beforePage);
+  assert.equal(await page.locator(".add-page").isDisabled(), true);
+  await page.getByRole("button", { name: "Desfazer" }).click();
+  assert.equal(await page.locator(".selected-question").count(), beforePage);
   // Enviar para um colega: o link abre a mesma lista em outro navegador.
   await page.getByRole("button", { name: "Enviar para um colega" }).click();
   const link = await page.locator(".share-link").inputValue();
@@ -301,7 +308,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), busca na URL, ir para a página e enviar para um colega, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), busca na URL, ir para a página, adicionar a página inteira e enviar para um colega, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();

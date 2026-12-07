@@ -1220,6 +1220,12 @@ body {
 .preview-actions {
   display: contents;
 }
+.add-page {
+  margin: 0 0 15px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
 .builder-actions {
   display: contents;
 }
