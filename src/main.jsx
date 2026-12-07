@@ -30,6 +30,7 @@ import {
   ExternalLink,
   Download,
   Upload,
+  Send,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -450,6 +451,32 @@ function toUrl(state) {
   const search = params.toString();
   return location.pathname + (search ? "?" + search : "");
 }
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// Lista mandada por link: ?lista=<códigos separados por ponto>&titulo=<título>.
+// O link carrega a lista inteira, então não depende de salvar nem de conta.
+function sharedLink(list) {
+  const params = new URLSearchParams({
+    lista: list.questionIds.join("."),
+    titulo: list.title || "",
+  });
+  return `${location.origin}/?${params}`;
+}
+// Lê a lista do endereço e já a tira de lá: recarregar não troca a lista de novo.
+function takeSharedList() {
+  const params = new URLSearchParams(location.search);
+  const ids = (params.get("lista") || "").split(".").filter(Boolean);
+  if (!ids.length) return null;
+  const title = (params.get("titulo") || "").trim();
+  params.delete("lista");
+  params.delete("titulo");
+  const rest = params.toString();
+  history.replaceState(
+    history.state,
+    "",
+    location.pathname + (rest ? "?" + rest : ""),
+  );
+  return { questionIds: [...new Set(ids)].slice(0, 200), title };
+}
 // "Página N de M" com campo para ir direto a uma página.
 function PageJump({ page, pages, disabled, onGo }) {
   const [text, setText] = useState(String(page));
@@ -663,6 +690,8 @@ function printFooter(qs) {
 }
 function App() {
   const documentVersion = useRef(0);
+  // Antes de ler busca e filtros: a lista recebida sai do endereço.
+  const [received, setReceived] = useState(takeSharedList);
   const initial = useRef(readUrl()).current;
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light",
@@ -1122,7 +1151,15 @@ function App() {
   }
   async function importList(file) {
     try {
-      const imported = fromFile(await file.text());
+      await openImported(fromFile(await file.text()));
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  // Abre uma lista vinda de arquivo ou de link, só com as questões que existem
+  // neste acervo. `label` muda o aviso ("Lista importada" / "Lista recebida").
+  async function openImported(imported, label = "Lista importada") {
+    try {
       const results = await Promise.allSettled(
         imported.questionIds.map((id) =>
           api("/questions/" + encodeURIComponent(id)),
@@ -1145,12 +1182,57 @@ function App() {
       const missing = imported.questionIds.length - ids.size;
       setNotice(
         missing
-          ? `Lista importada. ${missing} questão(ões) não estão neste acervo e ficaram de fora.`
-          : "Lista importada. Salve para guardá-la no servidor.",
+          ? `${label}. ${missing} questão(ões) não estão neste acervo e ficaram de fora.`
+          : label === "Lista importada"
+            ? "Lista importada. Salve para guardá-la no servidor."
+            : `${label}: ${imported.title || "sem título"} · ${plural(ids.size, "questão", "questões")}`,
       );
     } catch (e) {
       setError(e.message);
     }
+  }
+  function openReceived() {
+    const { questionIds, title } = received;
+    setReceived(null);
+    setModal(null);
+    setListOpen(true);
+    openImported(
+      { questionIds, ...(title ? { title } : {}) },
+      "Lista recebida",
+    );
+  }
+  // Link recebido: abre direto se não há lista em andamento; senão pergunta.
+  useEffect(() => {
+    if (!received) return;
+    if (list.questionIds.length) setModal("received");
+    else openReceived();
+  }, []);
+  async function sendToColleague() {
+    const url = sharedLink(list);
+    const n = list.questionIds.length;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          text: `Lista de exercícios "${list.title}" (${n} ${n === 1 ? "questão" : "questões"}), feita no Lista Livre. Toque no link para abrir:`,
+          url,
+        });
+      } catch (e) {
+        // Fechar a folha de compartilhar não é erro.
+        if (e.name !== "AbortError") setModal("share");
+      }
+    } else setModal("share");
+  }
+  async function copyLink() {
+    const url = sharedLink(list);
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const field = document.querySelector(".share-link");
+      field?.select();
+      document.execCommand("copy");
+    }
+    setModal(null);
+    setNotice("Link copiado. Cole na conversa com seu colega.");
   }
   async function openLists() {
     try {
@@ -1841,6 +1923,14 @@ function App() {
               <Save size={16} />
               {busy ? "Salvando…" : "Salvar lista"}
             </button>
+            <button
+              className="save-button"
+              disabled={!list.questionIds.length}
+              onClick={sendToColleague}
+            >
+              <Send size={16} />
+              Enviar para um colega
+            </button>
             <div className="file-actions">
               <button
                 className="text-button"
@@ -2041,6 +2131,50 @@ function App() {
                     </button>
                   </div>
                 ))}
+              </>
+            ) : modal === "share" ? (
+              <>
+                <h2>Enviar para um colega</h2>
+                <p>
+                  Copie o link e mande por WhatsApp ou e-mail. Quem abrir vê
+                  esta lista e pode imprimir ou trocar questões.
+                </p>
+                <label className="form-label">
+                  Link da lista
+                  <input
+                    className="share-link"
+                    name="share-link"
+                    readOnly
+                    value={sharedLink(list)}
+                    onFocus={(e) => e.target.select()}
+                  />
+                </label>
+                <button className="primary wide" onClick={copyLink}>
+                  Copiar link
+                </button>
+              </>
+            ) : modal === "received" ? (
+              <>
+                <h2>Abrir a lista que você recebeu?</h2>
+                <p>
+                  {received?.title ? `“${received.title}”, com ` : "Com "}
+                  {plural(received?.questionIds.length, "questão", "questões")}.
+                  Você já tem uma lista em andamento com{" "}
+                  {plural(list.questionIds.length, "questão", "questões")}. Ela
+                  será trocada pela lista recebida.
+                </p>
+                <button className="primary wide" onClick={openReceived}>
+                  Abrir a lista recebida
+                </button>
+                <button
+                  className="save-button"
+                  onClick={() => {
+                    setReceived(null);
+                    setModal(null);
+                  }}
+                >
+                  Continuar com a minha lista
+                </button>
               </>
             ) : (
               <>

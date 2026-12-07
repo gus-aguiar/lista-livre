@@ -122,6 +122,20 @@ try {
     await page.locator(".selected-title").allTextContents(),
     before.toReversed(),
   );
+  // Enviar para um colega: o link abre a mesma lista em outro navegador.
+  await page.getByRole("button", { name: "Enviar para um colega" }).click();
+  const link = await page.locator(".share-link").inputValue();
+  await page.getByRole("button", { name: "Copiar link" }).click();
+  await page.getByText("Link copiado.").waitFor();
+  const colleague = await (await browser.newContext()).newPage();
+  await colleague.goto(link);
+  await colleague.locator(".selected-question").nth(1).waitFor();
+  assert.deepEqual(
+    await colleague.locator(".selected-title").allTextContents(),
+    await page.locator(".selected-title").allTextContents(),
+  );
+  assert.ok(!colleague.url().includes("lista="), "Link sai do endereço");
+  await colleague.context().close();
   await page.getByRole("button", { name: "Cabeçalho e instruções" }).click();
   await page.getByLabel("Professor(a)", { exact: true }).fill("Professora Ana");
   await page.getByLabel("Escola", { exact: true }).fill("Escola de teste");
@@ -287,7 +301,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), busca na URL e ir para a página, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), busca na URL, ir para a página e enviar para um colega, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
