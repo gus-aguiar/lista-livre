@@ -173,6 +173,19 @@ try {
     await page.locator(".filters-foot .primary").innerText(),
     /^Ver /,
   );
+  // Área, órgão e cargo: seletor com busca, sem depender de acento.
+  await page.getByLabel("Filtrar por área").click();
+  await page.getByLabel("Buscar em todas as áreas").fill("matematica");
+  await page.getByRole("option", { name: "Matemática" }).click();
+  await page.getByRole("dialog", { name: "Filtrar por área" }).waitFor({
+    state: "hidden",
+  });
+  assert.equal(
+    await page.getByLabel("Filtrar por área").innerText(),
+    "Matemática",
+  );
+  await page.locator(".area.matematica").first().waitFor();
+  await page.getByRole("button", { name: "Limpar", exact: true }).click();
   await page.getByRole("button", { name: "Fechar filtros" }).click();
   await page.locator("#filter-level").waitFor({ state: "hidden" });
   // Falha de rede: aviso em português, sem resultados antigos, com nova tentativa.
@@ -252,7 +265,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
