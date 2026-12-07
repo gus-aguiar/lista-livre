@@ -68,11 +68,18 @@ const indentOf = (line) => line.match(/^ */)[0].length;
 // 2019). O número de linha que coincide com o item esperado não abre item
 // enquanto o texto não chegou ao comando ("julgue"/"judge"); o contexto guarda
 // as linhas cruas (`raw`) para `stripLineNumbers`.
+// `fonteEmBloco` (opt-in): a referência do texto de apoio (linhas alinhadas à
+// direita, recuo >= 12) em várias linhas fica num parágrafo só, e a linha na
+// margem que vem depois dela (o comando) abre parágrafo (PF 2018).
 export function splitItems(
   columns,
   { first, last },
   contextStarts = [],
-  { numeroSozinho = false, numeracaoDeLinha = false } = {},
+  {
+    numeroSozinho = false,
+    numeracaoDeLinha = false,
+    fonteEmBloco = false,
+  } = {},
 ) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
@@ -123,26 +130,32 @@ export function splitItems(
         expected++;
         continue;
       }
+      const rel = indentOf(line) - margin;
       if (contextStarts.some((re) => re.test(trimmed))) {
-        current = { kind: "context", lines: [trimmed], raw: [line], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page, rel };
         out.push(current);
         continue;
       }
-      const atMargin = indentOf(line) - margin <= 1;
+      const atMargin = rel <= 1;
       const continuesItem =
         current?.kind === "item" && indentOf(line) > (itemIndent ?? margin) + 1;
       if (current?.kind === "item" && continuesItem) {
         current.lines.push(trimmed);
       } else if (current?.kind === "context" && !atMargin) {
         // Recuo de primeira linha = parágrafo novo (linha vazia marca a quebra).
-        if (indentOf(line) - margin >= 4) current.lines.push("");
+        const fonte =
+          fonteEmBloco && rel >= 12 && Math.abs(rel - current.rel) <= 2;
+        if (rel >= 4 && !fonte) current.lines.push("");
         current.lines.push(trimmed);
         current.raw.push(line);
+        current.rel = rel;
       } else if (current?.kind === "context" && atMargin) {
+        if (fonteEmBloco && current.rel >= 12) current.lines.push("");
         current.lines.push(trimmed);
         current.raw.push(line);
+        current.rel = rel;
       } else {
-        current = { kind: "context", lines: [trimmed], raw: [line], page };
+        current = { kind: "context", lines: [trimmed], raw: [line], page, rel };
         out.push(current);
       }
     }
@@ -220,6 +233,10 @@ export function buildItems(
   for (const b of blocks) {
     if (b.kind === "context") {
       if (!contextOpen) context = [];
+      // blocoEmParagrafo (opt-in): bloco de contexto que continua o anterior
+      // (aberto por contextStarts, ex.: o comando depois da referência do
+      // texto) começa em parágrafo novo (PF 2018).
+      else if (config.blocoEmParagrafo && context.length) context.push("");
       context.push(...b.lines);
       contextOpen = true;
       continue;
@@ -229,8 +246,12 @@ export function buildItems(
     const review = config.questions?.[n] || {};
     const faixa = disciplineFor(config, n);
     const answer = answers[n];
+    // linhaR: a fonte do caderno guarda o "ℓ" cursivo de "(ℓ.7)" como "R" na
+    // camada de texto (PF 2018). Só troca "R." seguido de número de linha.
+    const glyphs = (t) =>
+      config.linhaR ? t.replace(/(?<![\p{L}\d])R\.(?= ?\d)/gu, "ℓ.") : t;
     const flat = (lines) =>
-      joinHyphenated(lines.join("\n"))
+      glyphs(joinHyphenated(lines.join("\n")))
         .split(/\n\s*\n/)
         .map((p) => p.replace(/\s+/g, " ").trim())
         .filter(Boolean)
@@ -469,6 +490,7 @@ function textBlocks(file, config) {
     {
       numeroSozinho: config.numeroSozinho === true,
       numeracaoDeLinha: config.numeracaoDeLinha === true,
+      fonteEmBloco: config.fonteEmBloco === true,
     },
   );
   const fid = checkFidelity(columns, blocks, drop);

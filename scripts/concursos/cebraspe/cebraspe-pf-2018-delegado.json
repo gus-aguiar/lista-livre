@@ -179,5 +179,7 @@
     }
   },
   "numeracaoDeLinha": true,
+  "fonteEmBloco": true,
+  "blocoEmParagrafo": true,
   "numeroSozinho": true
 }

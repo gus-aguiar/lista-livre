@@ -116,13 +116,6 @@
       "imageOnly": {
         "recortes": [
           {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
-          {
             "page": 4,
             "x": 24,
             "y": 49,
@@ -137,19 +130,12 @@
             "h": 60
           }
         ],
-        "reviewedSha256": "7374dc95b27a669b2c588521be2273f165dd2cb2afc210882eed4487a1c7ec22"
+        "reviewedSha256": "524ceccef4981f08e56d9886c85648cad3c20495cd3663d827c0d277bcb85ba5"
       }
     },
     "42": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -165,19 +151,12 @@
             "h": 25
           }
         ],
-        "reviewedSha256": "e906c01c890ce1342649a6f700d20d7225f1a20e41a0f0d44b33d8577aab2d46"
+        "reviewedSha256": "a5261952074d08d3313851bc1c90125760efd3a78d6eef81cc918e0ae4042f3b"
       }
     },
     "43": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -193,19 +172,12 @@
             "h": 25
           }
         ],
-        "reviewedSha256": "e5ad1da28cedef420c2bfdccd1780e03b8db7d1d0b76de3e2ea48d34fbbfda09"
+        "reviewedSha256": "8c92d9d6a6755a1413a220ce26ffafed0bbcbd11733e5978b5ab56f269bfaa8d"
       }
     },
     "44": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -221,7 +193,7 @@
             "h": 37
           }
         ],
-        "reviewedSha256": "93204df5b95ce31b2fa2e82cdc74a386ffde9ef781eaea2d880cb0d3e53e9f65"
+        "reviewedSha256": "97f5a2f836d649a738b8d1cb36e8ca4ab5e9d864d80da7cf68f71daf674dceca"
       }
     },
     "45": {
@@ -701,10 +673,10 @@
             "x": 299,
             "y": 673,
             "w": 274,
-            "h": 134
+            "h": 124
           }
         ],
-        "reviewedSha256": "25a2903310eb5868835fab715064246916dbc736e330f896223a79c9e48c6256"
+        "reviewedSha256": "af3bdfcfdb62be137385d80a3dbbea05ecf4bc8c4825c9ae1aeaeba6b82fe44c"
       }
     },
     "100": {
@@ -898,5 +870,8 @@
     }
   },
   "numeracaoDeLinha": true,
+  "fonteEmBloco": true,
+  "blocoEmParagrafo": true,
+  "linhaR": true,
   "numeroSozinho": true
 }

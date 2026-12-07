@@ -44,7 +44,8 @@
     "^OBJETIVA$",
     "^PROVA$",
     "^PROVA OBJETIVA --$",
-    "^PROVA O$"
+    "^PROVA O$",
+    "^Internet: <https://laminoteca\\.wixsite\\.com>\\.$"
   ],
   "discipline": "lingua-portuguesa",
   "contextStarts": [
@@ -59,7 +60,8 @@
     "^O resultado de uma pesquisa acerca da satisfação",
     "^Em um processo de coleta de fragmentos papilares",
     "^Em um bairro nobre de determinada cidade",
-    "^O uso de campos elétricos gerados no corpo"
+    "^O uso de campos elétricos gerados no corpo",
+    "^Kathryn R\\. Chabaud et al\\."
   ],
   "pageTop": {
     "1": 191
@@ -594,13 +596,6 @@
         "recortes": [
           {
             "page": 8,
-            "x": 24,
-            "y": 800,
-            "w": 271,
-            "h": 7
-          },
-          {
-            "page": 8,
             "x": 299,
             "y": 54,
             "w": 274,
@@ -614,7 +609,7 @@
             "h": 60
           }
         ],
-        "reviewedSha256": "02eb17facde3eb0dbb1be4ab05c68de0c4f19cdbaaf058ade888c632030db4bd"
+        "reviewedSha256": "5ded6fb1cd867efe8400f3721786ac4a7324b80748ac167d793bf3afdc67410d"
       }
     },
     "112": {
@@ -695,10 +690,10 @@
             "x": 24,
             "y": 639,
             "w": 271,
-            "h": 168
+            "h": 158
           }
         ],
-        "reviewedSha256": "7bfbac190b2628c4ab91ee469da72dba5c3a9f662526bae7b11c89614071391e"
+        "reviewedSha256": "652cdb2c2d4164fae22fb0236bc1ae18e45bbc14d6da690c9fb396fd08448fb2"
       }
     },
     "118": {
@@ -766,5 +761,8 @@
     }
   },
   "numeracaoDeLinha": true,
+  "fonteEmBloco": true,
+  "blocoEmParagrafo": true,
+  "linhaR": true,
   "numeroSozinho": true
 }

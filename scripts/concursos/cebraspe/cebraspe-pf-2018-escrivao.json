@@ -123,13 +123,6 @@
       "imageOnly": {
         "recortes": [
           {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
-          {
             "page": 4,
             "x": 24,
             "y": 51,
@@ -144,19 +137,12 @@
             "h": 40
           }
         ],
-        "reviewedSha256": "4dffe6dad97c83c41b85b50d6835b7595c59d267925947b3c85e6d658de673e8"
+        "reviewedSha256": "36fafb4fd45c258ba39e349c1702f7e04aeb0dcd0d7b8cc2289cca6c3b14617c"
       }
     },
     "42": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -172,19 +158,12 @@
             "h": 26
           }
         ],
-        "reviewedSha256": "5459bfbdb2df5bd9d4213b6135911238180191dcad94a251af81a522df2e08f2"
+        "reviewedSha256": "48808bcfff65a34d6b2cf881521f10fff6a28c532276f4a5ceafdc07f8ad1893"
       }
     },
     "43": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -200,19 +179,12 @@
             "h": 28
           }
         ],
-        "reviewedSha256": "d6dcecc475a149921b53d14da1b1cb992091ec0a3a6dc3e6e5f73abc5d7eaa44"
+        "reviewedSha256": "12028ee5ad938e9d2d9e7f26e07466716bf0ba6e68a606eef640b516e75d3b69"
       }
     },
     "44": {
       "imageOnly": {
         "recortes": [
-          {
-            "page": 3,
-            "x": 299,
-            "y": 800,
-            "w": 274,
-            "h": 7
-          },
           {
             "page": 4,
             "x": 24,
@@ -228,7 +200,7 @@
             "h": 64
           }
         ],
-        "reviewedSha256": "f220398e7a316deeaa1c1aa91f0d535b72e6a0f2ad89cd6f8bcbb3e240c2d687"
+        "reviewedSha256": "169bef787779292a12a85e1ca5b6866cdccd04bff38124635a1770d7f0a2a1af"
       }
     },
     "45": {
@@ -530,17 +502,10 @@
         "recortes": [
           {
             "page": 7,
-            "x": 24,
-            "y": 800,
-            "w": 271,
-            "h": 7
-          },
-          {
-            "page": 7,
             "x": 299,
-            "y": 47,
+            "y": 75,
             "w": 274,
-            "h": 210
+            "h": 182
           },
           {
             "page": 7,
@@ -550,7 +515,7 @@
             "h": 44
           }
         ],
-        "reviewedSha256": "8ce67317fd0965481af2e97453564d57aded5d94e4de0b475b2478389610833f"
+        "reviewedSha256": "8ab9ccacf315f334958da0fbd5d8aa45a29cf87b55c646874b556b61184a8120"
       }
     },
     "98": {
@@ -558,17 +523,10 @@
         "recortes": [
           {
             "page": 7,
-            "x": 24,
-            "y": 800,
-            "w": 271,
-            "h": 7
-          },
-          {
-            "page": 7,
             "x": 299,
-            "y": 47,
+            "y": 75,
             "w": 274,
-            "h": 210
+            "h": 182
           },
           {
             "page": 7,
@@ -578,7 +536,7 @@
             "h": 45
           }
         ],
-        "reviewedSha256": "c102dc8aa919afec63d71f85b18354c715858b58c33279598790a1b3efba50c3"
+        "reviewedSha256": "f9bdf22090a27a7d1fd5500c4838d42dd4e5f1d7c7d314425a747aac09bd3d54"
       }
     },
     "99": {
@@ -586,17 +544,10 @@
         "recortes": [
           {
             "page": 7,
-            "x": 24,
-            "y": 800,
-            "w": 271,
-            "h": 7
-          },
-          {
-            "page": 7,
             "x": 299,
-            "y": 47,
+            "y": 75,
             "w": 274,
-            "h": 210
+            "h": 182
           },
           {
             "page": 7,
@@ -606,7 +557,7 @@
             "h": 45
           }
         ],
-        "reviewedSha256": "2984ae74b824523e214da395de3f87de0c4b767d1bcf85e5369eab82e2c2398d"
+        "reviewedSha256": "b1c018b7b82d0d3bb98fffb50777b34358cf15f5ba7d7475d8d9be69d583c3d1"
       }
     },
     "100": {
@@ -674,5 +625,8 @@
     }
   },
   "numeracaoDeLinha": true,
+  "fonteEmBloco": true,
+  "blocoEmParagrafo": true,
+  "linhaR": true,
   "numeroSozinho": true
 }
