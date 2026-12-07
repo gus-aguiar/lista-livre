@@ -78,13 +78,23 @@ export const MARCADOR_OCULTO = /[ \t]*!?FimDoTexto!?/g;
 // (linhas alinhadas à direita, recuo >= 12) em várias linhas fica num parágrafo
 // só, e a linha na margem que vem depois dela (o comando) abre parágrafo. Sem
 // isso a referência saía partida e com o comando colado (PF 2018 e os demais).
+// `continuaParagrafo` / `abreParagrafo` (expressões do lote): linha do texto de
+// apoio que segue no parágrafo anterior (título centralizado em duas linhas,
+// PF 2021 papiloscopista) ou que abre parágrafo mesmo rente à margem (premissas
+// "P2:", "P3:", "C:" uma por linha e o comando depois delas, PF 2021).
 // Crédito de figura ("Internet: <...>", alinhado à direita) logo depois de um
 // item não é do item: abre o contexto do grupo seguinte, onde está a figura.
 export function splitItems(
   columns,
   { first, last },
   contextStarts = [],
-  { numeroSozinho = false, numeracaoDeLinha = false, fonteEmBloco = true } = {},
+  {
+    numeroSozinho = false,
+    numeracaoDeLinha = false,
+    fonteEmBloco = true,
+    continuaParagrafo = [],
+    abreParagrafo = [],
+  } = {},
 ) {
   const out = []; // { kind: "context" | "item", number?, lines, page }
   let expected = first;
@@ -195,9 +205,12 @@ export function splitItems(
           trimmed.replace(/\s+/g, " ").length >= 20;
         const continuaFonte =
           fonteEmBloco && ((larga && current.fonte) || alinhada);
-        const abre = atMargin
-          ? fonteEmBloco && (larga ? !current.fonte : current.fonte)
-          : rel >= 4 && !continuaFonte;
+        const abre = continuaParagrafo.some((re) => re.test(trimmed))
+          ? false
+          : abreParagrafo.some((re) => re.test(trimmed)) ||
+            (atMargin
+              ? fonteEmBloco && (larga ? !current.fonte : current.fonte)
+              : rel >= 4 && !continuaFonte);
         if (abre) current.lines.push("");
         current.lines.push(trimmed);
         current.raw.push(line);
@@ -556,6 +569,10 @@ function textBlocks(file, config) {
       numeroSozinho: config.numeroSozinho === true,
       numeracaoDeLinha: config.numeracaoDeLinha === true,
       fonteEmBloco: config.fonteEmBloco !== false,
+      continuaParagrafo: (config.continuaParagrafo || []).map(
+        (r) => new RegExp(r),
+      ),
+      abreParagrafo: (config.abreParagrafo || []).map((r) => new RegExp(r)),
     },
   );
   const fid = checkFidelity(columns, blocks, drop);

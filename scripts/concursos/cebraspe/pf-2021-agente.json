@@ -52,6 +52,12 @@
     "^Determinada empresa apresentou, em 31 de dezembro de$",
     "^Idade dos traficantes$"
   ],
+  "abreParagrafo": [
+    "^P2: Se as falhas construtivas",
+    "^P3: A fiscalização foi deficiente",
+    "^C: Os mutuários tiveram prejuízos",
+    "^Considerando um argumento formado pelas proposições$"
+  ],
   "questions": {
     "37": {
       "imageOnly": {

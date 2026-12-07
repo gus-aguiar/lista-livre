@@ -45,6 +45,12 @@
     "^Determinada empresa apresentou, em 31 de dezembro de$",
     "^Idade dos traficantes$"
   ],
+  "abreParagrafo": [
+    "^P2: Se as falhas construtivas",
+    "^P3: A fiscalização foi deficiente",
+    "^C: Os mutuários tiveram prejuízos",
+    "^Considerando um argumento formado pelas proposições$"
+  ],
   "questions": {
     "37": {
       "imageOnly": {
@@ -184,7 +190,7 @@
           {
             "page": 5,
             "x": 24,
-            "y": 47.0,
+            "y": 47,
             "w": 270,
             "h": 169.1
           },
@@ -206,7 +212,7 @@
           {
             "page": 5,
             "x": 24,
-            "y": 47.0,
+            "y": 47,
             "w": 270,
             "h": 169.1
           },
@@ -228,7 +234,7 @@
           {
             "page": 5,
             "x": 24,
-            "y": 47.0,
+            "y": 47,
             "w": 270,
             "h": 169.1
           },
@@ -316,7 +322,7 @@
           {
             "page": 6,
             "x": 24,
-            "y": 606.0,
+            "y": 606,
             "w": 270,
             "h": 162.8
           },
@@ -338,16 +344,16 @@
           {
             "page": 6,
             "x": 24,
-            "y": 606.0,
+            "y": 606,
             "w": 270,
             "h": 162.8
           },
           {
             "page": 6,
             "x": 24,
-            "y": 795.0,
+            "y": 795,
             "w": 270,
-            "h": 24.0
+            "h": 24
           }
         ],
         "dedupe": "pf-2021-bloco-comum-59",
@@ -360,7 +366,7 @@
           {
             "page": 6,
             "x": 24,
-            "y": 606.0,
+            "y": 606,
             "w": 270,
             "h": 162.8
           },
@@ -374,50 +380,6 @@
         ],
         "dedupe": "pf-2021-bloco-comum-60",
         "reviewedSha256": "be70e2ad2bb39944c20856844e77d279ef205d39d9c876aa6706462faf108f5b"
-      }
-    },
-    "84": {
-      "imageOnly": {
-        "recortes": [
-          {
-            "page": 8,
-            "x": 24,
-            "y": 598.9,
-            "w": 270,
-            "h": 30.4
-          },
-          {
-            "page": 8,
-            "x": 24,
-            "y": 629.3,
-            "w": 270,
-            "h": 63.1
-          }
-        ],
-        "dedupe": "pf-2021-bloco-comum-84",
-        "reviewedSha256": "999d09a149a5a99ff3dbe02d5e07e02970d9de238233abe23cd0051b283dd6bb"
-      }
-    },
-    "85": {
-      "imageOnly": {
-        "recortes": [
-          {
-            "page": 8,
-            "x": 24,
-            "y": 598.9,
-            "w": 270,
-            "h": 30.4
-          },
-          {
-            "page": 8,
-            "x": 24,
-            "y": 692.4,
-            "w": 270,
-            "h": 126.6
-          }
-        ],
-        "dedupe": "pf-2021-bloco-comum-85",
-        "reviewedSha256": "b12e6ef944dfd78cbb671283998aacc12b81f26253a55c4c4033604001d0e10f"
       }
     },
     "63": {
@@ -470,7 +432,7 @@
           {
             "page": 8,
             "x": 24,
-            "y": 47.0,
+            "y": 47,
             "w": 270,
             "h": 236.1
           },
@@ -492,7 +454,7 @@
           {
             "page": 8,
             "x": 24,
-            "y": 47.0,
+            "y": 47,
             "w": 270,
             "h": 236.1
           },
@@ -506,6 +468,50 @@
         ],
         "dedupe": "pf-2021-bloco-comum-78",
         "reviewedSha256": "503b6f60a04eee1ced05a7efbf61cedf3f0932ab1f2671cbf1c915c7c58c54f0"
+      }
+    },
+    "84": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 598.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 629.3,
+            "w": 270,
+            "h": 63.1
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-84",
+        "reviewedSha256": "999d09a149a5a99ff3dbe02d5e07e02970d9de238233abe23cd0051b283dd6bb"
+      }
+    },
+    "85": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 598.9,
+            "w": 270,
+            "h": 30.4
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 692.4,
+            "w": 270,
+            "h": 126.6
+          }
+        ],
+        "dedupe": "pf-2021-bloco-comum-85",
+        "reviewedSha256": "b12e6ef944dfd78cbb671283998aacc12b81f26253a55c4c4033604001d0e10f"
       }
     }
   },
