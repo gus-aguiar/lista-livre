@@ -56,6 +56,13 @@ Ele não é afiliado ao INEP nem ao MEC, e não se apresenta como classificaçã
 Uma mudança se alinha quando melhora achar questões reais, montar a lista ou imprimir a folha, mantém o app rodando localmente sem conta nem chave, preserva a procedência e vem com teste e verificação.
 Uma mudança deve ser resistida quando gera ou altera texto de questão, mistura sugestão editorial com dado da fonte, exige conta, serviço pago ou rede para o uso diário, quebra teclado, celular ou impressão, ou transforma a demo em serviço sem autenticação e backup.
 
+### Fácil para qualquer professor (diretriz de 2026-12-07)
+
+A interface é julgada por uma persona: professor(a) de escola pública, com pouco tempo, celular médio e pouca intimidade com tecnologia.
+Um designer e um QA rodam um ciclo contínuo sobre seis tarefas-âncora fixas (montar e imprimir uma prova, simulado do ENEM, lista com gabarito, reabrir e trocar questões, mandar para um colega, achar por figura ou ano), medindo conclusão, toques, segundos e hesitações.
+Só entra mudança que tira passos, dúvida ou erro de uma tarefa-âncora ou destrava uma que falha; enfeite, animação, redesign por gosto e funcionalidade sem tarefa ficam de fora.
+O estatuto está em `docs/ui/ESTATUTO.md` e o antes/depois de cada ciclo em `docs/ui/placar.md`.
+
 ### Atualização de 2026-12-01 (pendente de aprovação do autor)
 
 O acervo deixou de ser só ENEM. Por decisão do autor, entraram:
