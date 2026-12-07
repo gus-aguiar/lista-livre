@@ -166,6 +166,44 @@ export function fillContext(item, fixes, has) {
   };
 }
 
+// Área pela numeração do caderno oficial. A ENEM API devolve algumas questões
+// com `discipline` de outra área (ex.: 2023, questão 93, de Ciências da
+// Natureza, como ciencias-humanas). No caderno a área é fixa por faixa de 45
+// questões, em ordem que mudou entre edições (conferida nos cadernos azuis do
+// INEP, 1º e 2º dia, de 2009 a 2023; ver docs/SOURCES.md). Edição fora dessa
+// lista ou número fora de 1 a 180: devolve null e a área da fonte fica.
+const CH = "ciencias-humanas";
+const CN = "ciencias-natureza";
+const LC = "linguagens";
+const MT = "matematica";
+const ENEM_AREAS = [CH, CN, LC, MT];
+export function enemArea(year, index) {
+  if (!Number.isInteger(index) || index < 1 || index > 180) return null;
+  if (!Number.isInteger(year) || year < 2009 || year > 2023) return null;
+  const order =
+    year === 2009
+      ? [CN, CH, LC, MT]
+      : year <= 2016
+        ? [CH, CN, LC, MT]
+        : [LC, CH, CN, MT];
+  return order[Math.floor((index - 1) / 45)];
+}
+
+// Troca a área (e a tag de área) quando a da fonte não bate com a do caderno.
+export function fixArea(item) {
+  const area = enemArea(item.year, item.index);
+  if (!area || item.discipline === area) return item;
+  return {
+    ...item,
+    discipline: area,
+    ...(item.tags && {
+      tags: [
+        ...new Set(item.tags.map((t) => (ENEM_AREAS.includes(t) ? area : t))),
+      ],
+    }),
+  };
+}
+
 export function tagEnem(item) {
   return {
     ...item,
@@ -283,6 +321,7 @@ export function buildBank(enem, sources) {
   const items = [
     ...enem
       .map(tagEnem)
+      .map(fixArea)
       .map((q) => fixFigures(q, enemFigures, hasEnemImage))
       .map((q) => fillContext(q, enemFigures, hasEnemImage))
       .map((q) => localizeImages(q, hasEnemImage)),
@@ -332,6 +371,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       total: bank.length,
       porFonte: counts,
       semFigura: broken.map((q) => q.id),
+      areaCorrigida: enem.filter((q) => fixArea(q) !== q).length,
       incompletas: bank.filter((q) => q.incomplete).length,
     }),
   );

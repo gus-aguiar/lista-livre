@@ -25,6 +25,8 @@ Algumas questões chegam da ENEM API com `https://enem.dev/broken-image.svg` no 
 
 Outras chegam da ENEM API só com a pergunta final, sem o texto-base. O `npm run bank` as marca com `incomplete` e o servidor não as indexa. As que recuperamos estão em `scripts/enem/textos-<ano>.json`: caderno oficial (url e sha256), página do PDF e o texto transcrito sem mudar palavras, conferido contra a página (camada de texto do PDF, OCR e leitura da imagem). Tabelas, esquemas e fórmulas em destaque entram como recorte do caderno (`{{figura N}}` no texto), gerado pelo mesmo `npm run import:figuras-enem`. Frações simples no meio da frase seguem a convenção da própria ENEM API (`2/3`). O `npm run bank` preenche `context` só quando a fonte não traz texto e os recortes existem, e registra caderno e página na atribuição; a questão deixa de ser `incomplete` e volta à busca.
 
+A ENEM API também devolve questões com a área trocada (por exemplo, 2023, questão 93, de Ciências da Natureza, como `ciencias-humanas`). No caderno a área é fixa por faixa de 45 questões, e a ordem mudou entre edições: em 2009, Natureza (1 a 45), Humanas (46 a 90), Linguagens (91 a 135) e Matemática (136 a 180); de 2010 a 2016, Humanas, Natureza, Linguagens e Matemática; de 2017 a 2023, Linguagens, Humanas, Natureza e Matemática. As faixas foram lidas nos cadernos azuis do INEP (Caderno 1, 1º dia, e Caderno 7, 2º dia) de cada edição de 2009 a 2023. O `npm run bank` troca `discipline` e a tag de área pela área da faixa (`enemArea` em `scripts/build-bank.mjs`), sem tocar no texto, e informa o total em `areaCorrigida`; `data/questions.json` continua como veio da fonte. Edições fora dessa lista ficam com a área da fonte até o caderno ser conferido.
+
 ## Importação reproduzível
 
 Execute `node scripts/import-data.mjs` na raiz para atualizar todas as edições disponíveis. Opcionalmente informe anos, por exemplo `node scripts/import-data.mjs 2023 2022`; isso **substitui** o snapshot por esses anos.
@@ -33,7 +35,7 @@ O importador solicita intervalos de 50 questões, espera ao menos 1,1 segundo en
 
 ## Esquema
 
-`id` combina ENEM, ano, número e idioma; as questões de inglês e espanhol podem compartilhar número. `discipline` conserva as quatro áreas da fonte: `matematica`, `linguagens`, `ciencias-humanas`, `ciencias-natureza`. Texto original em Markdown é preservado em `context` e `alternativesIntroduction`. `alternatives` contém `letter`, `text`, `file` e `isCorrect`; `files` preserva as URLs da fonte. `sourceUrl` aponta para o endpoint individual. `language` é `ingles`, `espanhol` ou `null`.
+`id` combina ENEM, ano, número e idioma; as questões de inglês e espanhol podem compartilhar número. `discipline` usa as quatro áreas da fonte: `matematica`, `linguagens`, `ciencias-humanas`, `ciencias-natureza`. Texto original em Markdown é preservado em `context` e `alternativesIntroduction`. `alternatives` contém `letter`, `text`, `file` e `isCorrect`; `files` preserva as URLs da fonte. `sourceUrl` aponta para o endpoint individual. `language` é `ingles`, `espanhol` ou `null`.
 
 `qualityWarnings` sinaliza imagens explicitamente marcadas como indisponíveis pela fonte (`broken-image.svg`) alternativas em quantidade diferente de cinco ou gabarito que não tenha exatamente uma alternativa correta. Isso não substitui revisão editorial: erros de transcrição, fórmulas e imagens incompletas podem existir mesmo sem aviso. Os totais não implicam cobertura integral de todos os cadernos, aplicações ou questões de cada ano.
 
