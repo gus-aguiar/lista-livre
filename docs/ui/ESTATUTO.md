@@ -36,7 +36,7 @@ Só entra mudança que tira passos, dúvida ou erro de uma tarefa-âncora, ou qu
 1. **QA** (`diretor-chato`) joga as seis tarefas em 390x844 e entrega as fricções ranqueadas, com print, em `docs/ui/qa/ciclo-N.md`.
 2. **Designer** (`ui-lista`) propõe a menor mudança que resolve as três piores, com esboço, em `docs/ui/qa/proposta-ciclo-N.md`.
 3. **Orquestrador** implementa em PRs pequenos, com CI verde (inclui o teste de navegador), deploy e smoke no celular.
-4. **QA** rejoga as seis tarefas e o antes/depois entra em `docs/ui/placar.md`.
+4. **QA** rejoga as seis tarefas, uma vez, no fim do ciclo, e o antes/depois entra em `docs/ui/placar.md`. O "depois" de um ciclo é o "antes" do próximo: não há rodada de linha de base separada.
 
 O ciclo roda sem parar. No canal `#lista-livre` vai só o placar de cada ciclo, numa tabela curta.
 
