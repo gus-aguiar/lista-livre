@@ -89,12 +89,29 @@ export function splitItems(
         trimmed.match(/^(\d{1,3})\s+(\S.*)$/) ||
         (numeroSozinho && trimmed.match(/^(\d{1,3})()$/));
       // Item que abre um grupo vem depois do comando ("julgue os itens..."):
-      // "1 voto." no meio do texto de apoio não é item.
+      // "1 voto." no meio do texto de apoio não é item. Com numeracaoDeLinha,
+      // só o texto numerado (título "Texto ..." ou linhas com número) espera
+      // o comando; situação hipotética sem número ("Nessa situação
+      // hipotética,") abre itens sem "julgue" (PF 2018).
+      const textoNumerado =
+        current?.kind === "context" &&
+        (/^Texto \S/.test(current.lines[0]) ||
+          (numeracaoDeLinha && current.raw?.some((l) => LINE_NUMBER.test(l))));
       const afterCommand =
         current?.kind !== "context" ||
-        (!numeracaoDeLinha && !/^Texto \S/.test(current.lines[0])) ||
+        !textoNumerado ||
         /julg|judge/i.test(current.lines.join(" "));
-      if (m && Number(m[1]) === expected && expected <= last && afterCommand) {
+      // Com numeracaoDeLinha, contextStarts vence o número: a 1ª linha do texto
+      // ("1     Imagine uma operação...") traz o número de linha 1.
+      const abreTexto =
+        numeracaoDeLinha && contextStarts.some((re) => re.test(trimmed));
+      if (
+        m &&
+        Number(m[1]) === expected &&
+        expected <= last &&
+        afterCommand &&
+        !abreTexto
+      ) {
         current = {
           kind: "item",
           number: expected,

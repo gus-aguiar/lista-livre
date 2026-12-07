@@ -1,0 +1,183 @@
+{
+  "idPrefix": "cebraspe-pf-2018-delegado",
+  "edicao": 2018,
+  "cargo": "Delegado de Polícia Federal",
+  "exame": {
+    "nome": "PF",
+    "source": "cebraspe-pf",
+    "kind": "concurso",
+    "banca": "Cebraspe",
+    "orgao": "Polícia Federal (PF)",
+    "nivel": "superior",
+    "restricted": true
+  },
+  "caderno": {
+    "nome": "Prova objetiva – Cargo 1: Delegado de Polícia Federal",
+    "url": "https://cdn.cebraspe.org.br/concursos/PF_18/arquivos/MATRIZ_408_DGPPF001__PAG_8.PDF",
+    "sha256": "7095c473f11e1427a602d1d5156d58eb2844c58df31414fa9a8aeed30221cc43"
+  },
+  "gabarito": {
+    "url": "https://cdn.cebraspe.org.br/concursos/PF_18/arquivos/GAB_DEFINITIVO_408_DGPPF001__PAG_8.PDF",
+    "sha256": "8bc587fc04df0abc2d7e4aebf42fd4dd44df76df05b3daaca462cc168e2d5a27"
+  },
+  "page": {
+    "w": 595,
+    "h": 842,
+    "top": 40,
+    "bottom": 30,
+    "split": 297
+  },
+  "pages": [1, 2, 3, 4, 5, 6, 7, 8],
+  "items": {
+    "first": 1,
+    "last": 120
+  },
+  "dropLines": [
+    "CEBRASPE – DGP/PF – Aplicação: 2018$",
+    "^Espaço livre$",
+    "^-- .* --$",
+    "^Matriz_408",
+    "^Bloco [IVX]+$",
+    "^PROVA OBJETIVA$",
+    "^-- ",
+    " --$",
+    "^OBJETIVA$",
+    "^PROVA$",
+    "^PROVA OBJETIVA --$",
+    "^PROVA O$"
+  ],
+  "discipline": "lingua-portuguesa",
+  "contextStarts": [
+    "^João, servidor público responsável pelo setor",
+    "^A possibilidade de um direito positivo supraestatal",
+    "^Diante da existência de normas gerais",
+    "^Em diligência com o objetivo de combater",
+    "^Delegado da PF instaurou IP",
+    "^Roberto é empregado da empresa XYZ",
+    "^Um segurado da previdência social, filiado",
+    "^Pedro é o responsável pelo adimplemento",
+    "^A empresa XZY Ltda\\., contribuinte do ICMS",
+    "^receitas arrecadadas\\s+R\\$ mil"
+  ],
+  "pageTop": {
+    "1": 228
+  },
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 15,
+      "discipline": "direito-administrativo"
+    },
+    {
+      "de": 16,
+      "ate": 30,
+      "discipline": "direito-constitucional"
+    },
+    {
+      "de": 31,
+      "ate": 33,
+      "discipline": "direito-civil"
+    },
+    {
+      "de": 34,
+      "ate": 36,
+      "discipline": "direito-processual-civil"
+    },
+    {
+      "de": 37,
+      "ate": 39,
+      "discipline": "direito-empresarial"
+    },
+    {
+      "de": 40,
+      "ate": 46,
+      "discipline": "direito-internacional"
+    },
+    {
+      "de": 47,
+      "ate": 60,
+      "discipline": "direito-penal"
+    },
+    {
+      "de": 61,
+      "ate": 74,
+      "discipline": "legislacao-penal-especial"
+    },
+    {
+      "de": 75,
+      "ate": 102,
+      "discipline": "direito-processual-penal"
+    },
+    {
+      "de": 103,
+      "ate": 105,
+      "discipline": "criminologia"
+    },
+    {
+      "de": 106,
+      "ate": 113,
+      "discipline": "direito-previdenciario"
+    },
+    {
+      "de": 114,
+      "ate": 116,
+      "discipline": "direito-tributario"
+    },
+    {
+      "de": 117,
+      "ate": 118,
+      "discipline": "direito-financeiro"
+    },
+    {
+      "de": 119,
+      "ate": 120,
+      "discipline": "direito-tributario"
+    }
+  ],
+  "questions": {
+    "117": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 221,
+            "w": 271,
+            "h": 294
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 524,
+            "w": 271,
+            "h": 14
+          }
+        ],
+        "reviewedSha256": "002535d6167e0d4f3d181624e4e66df4a4f739cccf5f11f2778742092b5722b1"
+      }
+    },
+    "118": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 8,
+            "x": 24,
+            "y": 221,
+            "w": 271,
+            "h": 294
+          },
+          {
+            "page": 8,
+            "x": 24,
+            "y": 542,
+            "w": 271,
+            "h": 14
+          }
+        ],
+        "reviewedSha256": "3823cecf77f77638f0ecb1a5c9e6b4e68f14fac56cab717b1811a2187004eb42"
+      }
+    }
+  },
+  "numeracaoDeLinha": true,
+  "numeroSozinho": true
+}
