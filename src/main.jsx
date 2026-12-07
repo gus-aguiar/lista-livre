@@ -2738,7 +2738,7 @@ function App() {
                   />
                 </label>
                 <p>
-                  O site escolhe questões de anos diferentes, com gabarito. Você
+                  O site põe primeiro as questões que falam no assunto. Você
                   confere e troca as que não quiser.
                 </p>
                 {build.message && (
