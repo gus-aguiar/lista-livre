@@ -62,7 +62,7 @@ function Badges({ q }) {
 }
 // Área só aparece quando acrescenta algo ao rótulo da prova.
 const areaLabel = (q) => {
-  const area = names[q.discipline] || q.discipline;
+  const area = areaName(q.discipline);
   return area &&
     area.toLowerCase() !== String(q.exam?.curso || "").toLowerCase()
     ? area
@@ -260,6 +260,22 @@ const names = {
   telecomunicacoes: "Telecomunicações",
   "conhecimentos-gerais": "Conhecimentos gerais",
 };
+// Área sem nome cadastrado: mostra o identificador de forma legível
+// ("atendimento-bancario" → "Atendimento bancario") em vez do slug cru.
+const areaName = (id) =>
+  names[id] ||
+  String(id || "")
+    .replace(/-/g, " ")
+    .replace(/^./, (c) => c.toUpperCase());
+// Trecho curto do enunciado, sem marcação, para reconhecer a questão na lista.
+const snippet = (q) =>
+  String(q.context || q.alternativesIntroduction || "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_#>`|]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 90);
 // Certo/errado (Cebraspe) numera itens, não questões.
 const kind = (q) => (q.format === "certo-errado" ? "Item" : "Questão");
 
@@ -1131,7 +1147,7 @@ function App() {
       label: "Filtrar por área",
       all: "Todas as áreas",
       value: discipline,
-      text: (id) => names[id] || id,
+      text: areaName,
       options: keep(
         [...stats.disciplines]
           .sort((a, b) => BASIC.has(b) - BASIC.has(a))
@@ -1181,6 +1197,7 @@ function App() {
         </a>
         <nav>
           <button
+            aria-label="Banco de questões"
             className="nav-active"
             onClick={() => {
               setModal(null);
@@ -1188,11 +1205,13 @@ function App() {
             }}
           >
             <BookOpen size={17} />
-            Banco de questões
+            <span className="nav-long">Banco de questões</span>
+            <span className="nav-short">Banco</span>
           </button>
-          <button onClick={openLists}>
+          <button aria-label="Minhas listas" onClick={openLists}>
             <FolderOpen size={17} />
-            Minhas listas
+            <span className="nav-long">Minhas listas</span>
+            <span className="nav-short">Listas</span>
           </button>
         </nav>
         <div className="header-actions">
@@ -1480,7 +1499,7 @@ function App() {
                 >
                   <div className="card-top">
                     <span className={"area " + q.discipline}>
-                      {names[q.discipline] || q.discipline}
+                      {areaName(q.discipline)}
                     </span>
                     <Badges q={q} />
                     <GripVertical size={19} className="grip" />
@@ -1628,6 +1647,10 @@ function App() {
               name="title"
               value={list.title}
               onChange={(e) => change("title", e.target.value)}
+              // Título de fábrica: um toque já seleciona tudo para trocar.
+              onFocus={(e) => {
+                if (list.title === empty().title) e.target.select();
+              }}
               placeholder="Dê um nome à lista"
             />
           </label>
@@ -1635,7 +1658,12 @@ function App() {
             className="settings-button"
             onClick={() => setModal("settings")}
           >
-            <SlidersHorizontal size={14} /> Cabeçalho e instruções{" "}
+            <SlidersHorizontal size={14} /> Cabeçalho e instruções
+            {(list.teacher || list.school || list.className) && (
+              <b className="filled">
+                <Check size={12} /> preenchido
+              </b>
+            )}
             <ChevronRight size={14} />
           </button>
           <div
@@ -1678,11 +1706,7 @@ function App() {
                       <div className="selected-top">
                         <GripVertical size={16} />
                         <span>{String(i + 1).padStart(2, "0")}</span>
-                        <b>
-                          {q
-                            ? names[q.discipline] || q.discipline
-                            : "Carregando…"}
-                        </b>
+                        <b>{q ? areaName(q.discipline) : "Carregando…"}</b>
                         <button
                           aria-label={`Remover item ${i + 1}`}
                           onClick={() => remove(id)}
@@ -1694,8 +1718,11 @@ function App() {
                         className="selected-title"
                         onClick={() => q && setModal(q)}
                       >
-                        {q ? `${exam(q)} · ${kind(q)} ${q.index}` : id}
+                        {q
+                          ? `${exam(q)} · ${kind(q)} ${q.index}${q.language ? " · " + q.language : ""}`
+                          : id}
                         {q && <Badges q={q} />}
+                        {q && snippet(q) && <small>{snippet(q)}</small>}
                       </button>
                       <div className="reorder">
                         <button
@@ -1720,12 +1747,16 @@ function App() {
               </div>
             )}
           </div>
-          <div className="builder-bottom">
+          <div className="builder-cta">
             <div className="summary">
               <span>{list.questionIds.length} questões</span>
               <span>
-                {new Set(picked.map((q) => q.discipline)).size} áreas de
-                conhecimento
+                {((n) =>
+                  n === 1
+                    ? "1 área de conhecimento"
+                    : `${n} áreas de conhecimento`)(
+                  new Set(picked.map((q) => q.discipline)).size,
+                )}
               </span>
             </div>
             <button
@@ -1739,6 +1770,8 @@ function App() {
               <Printer size={17} /> Visualizar e imprimir{" "}
               <ArrowRight size={16} />
             </button>
+          </div>
+          <div className="builder-bottom">
             <button
               className="save-button"
               disabled={busy || !list.title.trim()}
@@ -1753,10 +1786,10 @@ function App() {
                 disabled={!list.questionIds.length}
                 onClick={exportList}
               >
-                <Download size={15} /> Exportar arquivo
+                <Download size={15} /> Guardar em arquivo
               </button>
               <label className="text-button">
-                <Upload size={15} /> Importar arquivo
+                <Upload size={15} /> Abrir arquivo
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -1831,9 +1864,7 @@ function App() {
             </button>
             {typeof modal === "object" ? (
               <>
-                <div className="eyebrow">
-                  {names[modal.discipline] || modal.discipline}
-                </div>
+                <div className="eyebrow">{areaName(modal.discipline)}</div>
                 <h2>
                   {exam(modal)} · {kind(modal)} {modal.index}
                 </h2>
@@ -2009,7 +2040,17 @@ function App() {
           >
             <X size={22} />
           </button>
-          <img src={zoomed.src} alt={zoomed.alt} />
+          <img
+            src={zoomed.src}
+            alt={zoomed.alt}
+            className={zoomed.big ? "big" : ""}
+            onClick={() => setZoomed({ ...zoomed, big: !zoomed.big })}
+          />
+          <p className="zoom-hint">
+            {zoomed.big
+              ? "Arraste para ver o resto · toque para reduzir"
+              : "Toque na figura para ampliar"}
+          </p>
         </div>
       )}
       {preview && (
@@ -2039,7 +2080,7 @@ function App() {
                 checked={answers}
                 onChange={(e) => setAnswers(e.target.checked)}
               />{" "}
-              Incluir gabarito separado
+              Incluir gabarito no final
             </label>
             <div className="preview-actions">
               <button disabled={busy} onClick={exportDocx}>
