@@ -214,6 +214,74 @@ test("figura quebrada da ENEM API vira recorte do caderno oficial; sem o arquivo
   );
 });
 
+test("texto-base ausente na ENEM API vem do caderno oficial e a questão deixa de ser incompleta", async () => {
+  const { fillContext, incompleteReason } =
+    await import("../scripts/build-bank.mjs");
+  const q = {
+    id: "enem-x-2-pt",
+    source: "enem-dev",
+    context: "",
+    alternativesIntroduction: "Qual é o número de andares?",
+    alternatives: [{ letter: "A", text: "40" }],
+    rights: { attribution: "INEP. ENEM X, questão 2." },
+  };
+  const fixes = {
+    "enem-x-2-pt": {
+      caderno: { nome: "Caderno Sintético" },
+      pagina: 7,
+      context: "Um prédio sintético.\n\n{{figura 1}}\n\nFim.",
+      figuras: [{ recorte: { page: 7 } }],
+    },
+  };
+  assert.match(incompleteReason(q), /texto-base ausente/);
+  const filled = fillContext(q, fixes, (n) => n === "enem-x-2-pt-1.png");
+  assert.equal(
+    filled.context,
+    "Um prédio sintético.\n\n![](/media/enem/enem-x-2-pt-1.png)\n\nFim.",
+  );
+  assert.match(
+    filled.rights.attribution,
+    /Texto-base do caderno oficial \(Caderno Sintético, p\. 7\)/,
+  );
+  assert.equal(incompleteReason(filled), null);
+  // Sem o recorte no disco, ou se a fonte já trouxe o texto: não mexe.
+  assert.equal(
+    fillContext(q, fixes, () => false),
+    q,
+  );
+  const own = { ...q, context: "Texto da fonte." };
+  assert.equal(
+    fillContext(own, fixes, () => true),
+    own,
+  );
+});
+
+test("scripts/enem/textos-*.json: caderno com sha256, página e figuras que batem com o texto", async () => {
+  const { loadFigures } = await import("../scripts/import-enem-figuras.mjs");
+  const { questoes } = await loadFigures();
+  const texts = Object.entries(questoes).filter(([, q]) => q.context);
+  assert.ok(texts.length > 0);
+  for (const [id, q] of texts) {
+    assert.match(id, /^enem-\d{4}-\d+-(pt|ingles|espanhol)$/, id);
+    assert.match(q.caderno.url, /^https:\/\/download\.inep\.gov\.br\//, id);
+    assert.match(q.caderno.sha256, /^[0-9a-f]{64}$/, id);
+    assert.ok(Number.isInteger(q.pagina) && q.pagina > 0, id);
+    assert.equal(q.context, q.context.trim(), id);
+    assert.ok(q.context.length > 40, id);
+    const used = [...q.context.matchAll(/\{\{figura (\d+)\}\}/g)].map((m) =>
+      Number(m[1]),
+    );
+    assert.deepEqual(
+      used.sort((a, b) => a - b),
+      (q.figuras || []).map((f, k) => k + 1),
+      id,
+    );
+    for (const f of q.figuras || [])
+      for (const k of ["page", "x", "y", "w", "h"])
+        assert.ok(f.recorte[k] > 0, `${id} recorte.${k}`);
+  }
+});
+
 test("nível derivado da prova e stats que seguem os filtros", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "lista-nivel-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
