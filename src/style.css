@@ -1413,9 +1413,60 @@ body {
 }
 .zoom img {
   display: block;
-  width: 200%;
+  width: 100%;
   max-width: none;
-  min-width: 100%;
+  margin: 70px 0 60px;
+  cursor: zoom-in;
+}
+.zoom img.big {
+  width: 220%;
+  cursor: zoom-out;
+}
+.zoom-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #20182ad9;
+  color: white;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.nav-short {
+  display: none;
+}
+.builder-cta {
+  padding: 21px 22px 0;
+}
+.builder-cta + .builder-bottom {
+  padding-top: 0;
+}
+.settings-button .filled {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: #e6f4ec;
+  color: #2f7a52;
+  font-weight: 600;
+}
+.selected-title small {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #81708e;
 }
 .close-zoom {
   position: fixed;
@@ -1436,9 +1487,14 @@ body {
   }
   .zoom img {
     width: auto;
-    min-width: 0;
+    margin: 0;
     max-width: 96vw;
     max-height: 96vh;
+  }
+  .zoom img.big {
+    width: auto;
+    max-width: none;
+    max-height: none;
   }
 }
 .toast button {
@@ -2519,5 +2575,54 @@ body {
     display: flex;
     margin: 0;
     font-size: 14px;
+  }
+}
+
+/* Celular: "Visualizar e imprimir" sempre à vista na folha da lista; rótulos curtos no topo. */
+@media (max-width: 820px) {
+  .builder-cta {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 10px 22px 12px;
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+  .builder-cta .summary {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .builder-cta + .builder-bottom {
+    padding-top: 4px;
+  }
+  [data-theme="dark"] .builder-cta {
+    background: #201927;
+  }
+  .topbar nav button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 3px;
+    padding: 0 8px;
+  }
+  .nav-long {
+    display: none;
+  }
+  .nav-short {
+    display: inline;
+  }
+  .selected-title small {
+    font-size: 12px;
+  }
+  .settings-button {
+    white-space: nowrap;
+  }
+  .settings-button .filled {
+    flex: none;
+  }
+  .settings-button svg:last-child {
+    margin-left: 8px;
+  }
+  .file-actions {
+    justify-content: space-between;
   }
 }

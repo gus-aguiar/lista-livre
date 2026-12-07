@@ -140,7 +140,7 @@ try {
     /Professora Ana/,
   );
   assert.equal(await page.locator(".answer-key").count(), 0);
-  await page.getByLabel("Incluir gabarito separado").check();
+  await page.getByLabel("Incluir gabarito no final").check();
   assert.equal(await page.locator(".answer-key").count(), 1);
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator(".topbar").isVisible(), false);
@@ -210,7 +210,7 @@ try {
   // Falha de rede: aviso em português, sem resultados antigos, com nova tentativa.
   await page.route("**/api/questions?**", (r) => r.abort());
   await page.getByLabel("Buscar questões").fill("energia");
-  await page.getByText("Sem conexão.").waitFor();
+  await page.locator(".bank > .error", { hasText: "Sem conexão." }).waitFor();
   assert.equal(await page.locator(".question-card").count(), 0);
   await page.unroute("**/api/questions?**");
   await page.getByRole("button", { name: "Tentar de novo" }).click();
@@ -275,7 +275,7 @@ try {
   const beforeImport = await page.locator(".selected-question").count();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Exportar arquivo" }).click(),
+    page.getByRole("button", { name: "Guardar em arquivo" }).click(),
   ]);
   const file = join(dir, "lista.json");
   await download.saveAs(file);
