@@ -60,6 +60,7 @@ export function createApp(options = {}) {
     res.json({ ...store.stats(req.query), demo: Boolean(demo) }),
   );
   app.get("/api/questions", (req, res) => res.json(store.questions(req.query)));
+  app.get("/api/suggest", (req, res) => res.json(store.suggest(req.query)));
   app.get("/api/questions/:id", (req, res) => {
     const item = store.question(req.params.id);
     return item

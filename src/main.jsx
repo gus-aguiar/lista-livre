@@ -31,6 +31,9 @@ import {
   Download,
   Upload,
   Send,
+  Sparkles,
+  Repeat,
+  Trash2,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -817,6 +820,9 @@ function App() {
     [undo, setUndo] = useState(null),
     // Site em atualização: a busca espera e repete sozinha, sem mostrar erro.
     [updating, setUpdating] = useState(false),
+    // "Montar prova para mim": campos da janela e sugestão à espera de confirmação.
+    [build, setBuild] = useState(null),
+    [deleting, setDeleting] = useState(null),
     // Figura ampliada em tela cheia.
     [zoomed, setZoomed] = useState(null),
     // Seletor com busca aberto: "discipline", "orgao" ou "cargo".
@@ -1130,7 +1136,7 @@ function App() {
     });
   }
   function remove(id) {
-    setUndo(list.questionIds);
+    setUndo(list);
     setNotice("Questão removida da lista.");
     change(
       "questionIds",
@@ -1164,12 +1170,16 @@ function App() {
       const value = await api(list.id ? "/lists/" + list.id : "/lists", {
         method: list.id ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(list),
+        body: JSON.stringify({
+          ...list,
+          spare: undefined,
+          suggested: undefined,
+        }),
       });
       if (documentVersion.current === version)
         setList((current) =>
           current === snapshot
-            ? value
+            ? { ...value, spare: list.spare, suggested: list.suggested }
             : {
                 ...current,
                 id: value.id,
@@ -1290,6 +1300,107 @@ function App() {
     if (list.questionIds.length) setModal("received");
     else openReceived();
   }, []);
+  // Abre a janela com o assunto da busca e as últimas escolhas deste aparelho.
+  function openBuild() {
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem("lista-livre-build")) || {};
+    } catch {}
+    setBuild({
+      subject: query.replace(/#/g, "").replace(/-/g, " ").trim(),
+      level: LEVELS.includes(saved.level) ? saved.level : "medio",
+      n: [5, 10, 15, 20].includes(saved.n) ? saved.n : 10,
+      message: "",
+      pending: null,
+    });
+    setModal("build");
+  }
+  async function runBuild() {
+    const subject = build.subject.trim();
+    setBusy(true);
+    try {
+      localStorage.setItem(
+        "lista-livre-build",
+        JSON.stringify({ level: build.level, n: build.n }),
+      );
+    } catch {}
+    try {
+      const found = await api(
+        `/suggest?${new URLSearchParams({ q: subject, level: build.level, n: build.n })}`,
+      );
+      if (!found.items.length)
+        return setBuild({
+          ...build,
+          message: `Não achei questão sobre “${subject}” no ${levelNames[build.level]}. Tente outra palavra ou outro nível.`,
+        });
+      // Lista em andamento: pergunta antes de trocar.
+      if (list.questionIds.length) {
+        setBuild({ ...build, pending: found, message: "" });
+        return setModal("build-confirm");
+      }
+      applyBuild(found);
+    } catch (e) {
+      setBuild({ ...build, message: e.message });
+    } finally {
+      setBusy(false);
+    }
+  }
+  function applyBuild(found) {
+    const subject = build.subject.trim();
+    const ids = found.items.map((q) => q.id);
+    setSelected((old) => ({
+      ...old,
+      ...Object.fromEntries(found.items.map((q) => [q.id, q])),
+    }));
+    setUndo(list);
+    documentVersion.current++;
+    setList({
+      ...empty(),
+      title: "Prova de " + subject.replace(/^./, (c) => c.toUpperCase()),
+      questionIds: ids,
+      // Reserva e sugeridas ficam só no rascunho deste aparelho.
+      spare: found.spare,
+      suggested: ids,
+    });
+    setModal(null);
+    setBuild(null);
+    showList();
+    setNotice(
+      ids.length < build.n
+        ? `Só achei ${plural(ids.length, "questão", "questões")} sobre “${subject}” neste nível. A prova ficou com ${ids.length}.`
+        : `Prova montada: ${ids.length} questões${found.lead ? " de " + areaName(found.lead) : ""}.`,
+    );
+  }
+  // A substituta é a próxima da fila de reserva, no mesmo lugar.
+  const spareLeft = (list.spare || []).filter(
+    (id) => !list.questionIds.includes(id),
+  );
+  function swap(id) {
+    const [next, ...rest] = spareLeft;
+    if (!next) return;
+    setUndo(list);
+    setList({
+      ...list,
+      questionIds: list.questionIds.map((x) => (x === id ? next : x)),
+      suggested: (list.suggested || []).map((x) => (x === id ? next : x)),
+      spare: rest,
+    });
+    setNotice("Questão trocada.");
+  }
+  async function deleteList(id) {
+    try {
+      const r = await fetch("/api/lists/" + id, { method: "DELETE" });
+      if (!r.ok) throw Error("Não foi possível apagar. Tente novamente.");
+      setSaved((old) => old.filter((item) => item.id !== id));
+      // A lista aberta vira rascunho sem vínculo com a que foi apagada.
+      if (list.id === id) setList((old) => ({ ...old, id: undefined }));
+      setNotice("Lista apagada.");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setDeleting(null);
+    }
+  }
   async function sendToColleague() {
     const url = sharedLink(list);
     const n = list.questionIds.length;
@@ -1479,6 +1590,9 @@ function App() {
             />
             <kbd>BUSCAR</kbd>
           </form>
+          <button className="save-button build-entry" onClick={openBuild}>
+            <Sparkles size={16} /> Montar prova para mim
+          </button>
           <div className="filter-bar">
             <button
               className="filter-toggle"
@@ -1761,7 +1875,7 @@ function App() {
                         "A lista chegou ao limite de 500 questões.",
                       );
                     const added = missing.slice(0, room);
-                    setUndo(list.questionIds);
+                    setUndo(list);
                     change("questionIds", [...list.questionIds, ...added]);
                     setNotice(
                       `${added.length === 1 ? "1 adicionada" : added.length + " adicionadas"} · ${list.questionIds.length + added.length} na lista`,
@@ -2014,6 +2128,15 @@ function App() {
               </div>
             ) : (
               <div className="selected-list">
+                {(list.suggested || []).some((id) =>
+                  list.questionIds.includes(id),
+                ) && (
+                  <p className="build-note">
+                    {spareLeft.length
+                      ? "O site escolheu uma questão de cada ano, das provas mais novas para as mais antigas. Confira e troque as que não servirem."
+                      : "Não há mais questões deste assunto para trocar."}
+                  </p>
+                )}
                 {list.questionIds.map((id, i) => {
                   const q = selected[id];
                   return (
@@ -2046,6 +2169,15 @@ function App() {
                         {q && <Badges q={q} />}
                         {q && snippet(q) && <small>{snippet(q)}</small>}
                       </button>
+                      {(list.suggested || []).includes(id) &&
+                        spareLeft.length > 0 && (
+                          <button
+                            className="text-button swap"
+                            onClick={() => swap(id)}
+                          >
+                            <Repeat size={14} /> Trocar por outra
+                          </button>
+                        )}
                       <div className="reorder">
                         <button
                           aria-label={`Mover item ${i + 1} para cima`}
@@ -2166,7 +2298,7 @@ function App() {
           {undo && (
             <button
               onClick={() => {
-                change("questionIds", undo);
+                setList(undo);
                 setUndo(null);
                 setNotice("");
               }}
@@ -2296,30 +2428,158 @@ function App() {
                     Você ainda não salvou nenhuma lista.
                   </p>
                 )}
-                {saved.map((item) => (
-                  <div className="saved-row" key={item.id}>
-                    <div>
-                      <b>{item.title}</b>
-                      <small>
-                        {plural(item.questionIds.length, "questão", "questões")}
-                        {item.updatedAt && " · " + savedWhen(item.updatedAt)}
-                      </small>
+                {saved.map((item) =>
+                  deleting === item.id ? (
+                    <div className="saved-row confirm" key={item.id}>
+                      <div>
+                        <b>{item.title}</b>
+                        <small>Apagar esta lista? Ela não volta.</small>
+                        <button
+                          className="text-button"
+                          onClick={() => setDeleting(null)}
+                        >
+                          Não apagar
+                        </button>
+                      </div>
+                      <button
+                        className="danger"
+                        onClick={() => deleteList(item.id)}
+                      >
+                        <Trash2 size={15} /> Apagar
+                      </button>
                     </div>
+                  ) : (
+                    <div className="saved-row" key={item.id}>
+                      <div>
+                        <b>{item.title}</b>
+                        <small>
+                          {plural(
+                            item.questionIds.length,
+                            "questão",
+                            "questões",
+                          )}
+                          {item.updatedAt && " · " + savedWhen(item.updatedAt)}
+                        </small>
+                        <button
+                          className="text-button"
+                          onClick={() => setDeleting(item.id)}
+                        >
+                          Apagar
+                        </button>
+                      </div>
+                      <button
+                        onClick={() => {
+                          documentVersion.current++;
+                          setList(item);
+                          setModal(null);
+                          showList();
+                          setNotice(
+                            `Lista aberta: ${item.title} · ${plural(item.questionIds.length, "questão", "questões")}`,
+                          );
+                        }}
+                      >
+                        Abrir <ArrowRight size={15} />
+                      </button>
+                    </div>
+                  ),
+                )}
+              </>
+            ) : modal === "build" && build ? (
+              <>
+                <h2>Montar prova para mim</h2>
+                <label className="form-label">
+                  Assunto
+                  <input
+                    name="build-subject"
+                    placeholder="Ex.: probabilidade"
+                    autoComplete="off"
+                    enterKeyHint="done"
+                    value={build.subject}
+                    onChange={(e) =>
+                      setBuild({
+                        ...build,
+                        subject: e.target.value,
+                        message: "",
+                      })
+                    }
+                  />
+                </label>
+                <p className="form-label">Nível de ensino</p>
+                <div
+                  className="choice-row"
+                  role="group"
+                  aria-label="Nível de ensino"
+                >
+                  {LEVELS.map((id) => (
                     <button
-                      onClick={() => {
-                        documentVersion.current++;
-                        setList(item);
-                        setModal(null);
-                        showList();
-                        setNotice(
-                          `Lista aberta: ${item.title} · ${plural(item.questionIds.length, "questão", "questões")}`,
-                        );
-                      }}
+                      key={id}
+                      type="button"
+                      aria-pressed={build.level === id}
+                      onClick={() =>
+                        setBuild({ ...build, level: id, message: "" })
+                      }
                     >
-                      Abrir <ArrowRight size={15} />
+                      {levelShort[id]}
                     </button>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <p className="form-label">Quantas questões</p>
+                <div
+                  className="choice-row"
+                  role="group"
+                  aria-label="Quantas questões"
+                >
+                  {[5, 10, 15, 20].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      aria-pressed={build.n === n}
+                      onClick={() => setBuild({ ...build, n })}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+                <p>
+                  O site escolhe questões de anos diferentes, com gabarito. Você
+                  confere e troca as que não quiser.
+                </p>
+                {build.message && (
+                  <p role="alert" className="warning">
+                    {build.message}
+                  </p>
+                )}
+                <button
+                  className="primary wide"
+                  disabled={busy || !build.subject.trim()}
+                  onClick={runBuild}
+                >
+                  {busy ? "Montando…" : "Montar prova"}
+                </button>
+              </>
+            ) : modal === "build-confirm" && build?.pending ? (
+              <>
+                <h2>Montar uma prova nova?</h2>
+                <p>
+                  Você já tem uma lista em andamento com{" "}
+                  {plural(list.questionIds.length, "questão", "questões")}. Ela
+                  será trocada pela prova nova.
+                </p>
+                <button
+                  className="primary wide"
+                  onClick={() => applyBuild(build.pending)}
+                >
+                  Montar a prova nova
+                </button>
+                <button
+                  className="save-button"
+                  onClick={() => {
+                    setBuild(null);
+                    setModal(null);
+                  }}
+                >
+                  Continuar com a minha lista
+                </button>
               </>
             ) : modal === "share" ? (
               <>
@@ -2379,6 +2639,8 @@ function App() {
                       documentVersion.current++;
                       setList(empty());
                       setModal(null);
+                      setListOpen(false);
+                      setNotice("Lista nova. Escolha as questões.");
                     }
                   }}
                 >
@@ -2390,6 +2652,8 @@ function App() {
                     documentVersion.current++;
                     setList(empty());
                     setModal(null);
+                    setListOpen(false);
+                    setNotice("Lista nova. Escolha as questões.");
                   }}
                 >
                   Começar uma lista vazia

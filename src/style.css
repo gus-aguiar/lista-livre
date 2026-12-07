@@ -1268,6 +1268,79 @@ body {
     font-size: 13px;
   }
 }
+.build-entry {
+  margin-top: 12px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  border-color: #c9abea;
+  color: #5b21b6;
+}
+.choice-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 7px;
+}
+.choice-row button {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-size: 15px;
+  color: #382b4a;
+}
+.choice-row button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: #f2ebff;
+  color: #5b21b6;
+  font-weight: 600;
+}
+.modal p.form-label {
+  margin-bottom: 0;
+}
+.choice-row + p:not(.form-label) {
+  margin-top: 14px;
+}
+.build-note {
+  margin: 2px 4px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #725798;
+}
+.selected-question .swap {
+  min-height: 44px;
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b21b6;
+}
+.saved-row .text-button {
+  display: inline-flex;
+  min-height: 44px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.saved-row.confirm small {
+  color: #9b1c1c;
+}
+.saved-row .danger {
+  background: #fde8e8;
+  color: #9b1c1c;
+  min-height: 44px;
+  padding: 0 14px;
+}
+[data-theme="dark"] .choice-row button {
+  background: #201927;
+  border-color: #3d2e4c;
+  color: #ede6f6;
+}
+[data-theme="dark"] .choice-row button[aria-pressed="true"] {
+  background: #2d203e;
+  border-color: #bb91ff;
+  color: #d9c2ff;
+}
 .add-page {
   margin: 0 0 15px;
   min-height: 44px;
