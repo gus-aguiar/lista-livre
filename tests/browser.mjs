@@ -149,6 +149,14 @@ try {
   await page.locator(".builder").waitFor({ state: "hidden" });
   await page.locator(".list-bar").click();
   await page.getByRole("button", { name: "Visualizar e imprimir" }).waitFor();
+  // Remover tem "Desfazer"; botões do item com 44px.
+  const inList = await page.locator(".selected-question").count();
+  const removeBox = await page.getByLabel("Remover item 1").boundingBox();
+  assert.ok(removeBox.width >= 44 && removeBox.height >= 44, "Alvo de 44px");
+  await page.getByLabel("Remover item 1").click();
+  assert.equal(await page.locator(".selected-question").count(), inList - 1);
+  await page.getByRole("button", { name: "Desfazer" }).click();
+  assert.equal(await page.locator(".selected-question").count(), inList);
   await page.getByRole("button", { name: "Fechar lista" }).click();
   await page.locator(".builder").waitFor({ state: "hidden" });
   // Celular: filtros numa folha, com a contagem ao lado do botão.
@@ -238,7 +246,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();
