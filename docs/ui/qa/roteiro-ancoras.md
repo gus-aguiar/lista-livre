@@ -1,0 +1,91 @@
+# Roteiro das 6 tarefas-âncora (QA de usabilidade no celular)
+
+Repetir **igual** em todo ciclo. Se a tela mudar e um passo deixar de existir, siga o caminho que a tela oferecer e anote a diferença no relatório do ciclo.
+
+## Ambiente
+
+- Site: https://lista.72-60-148-65.sslip.io
+- Chromium via Playwright, celular emulado: 390x844, escala 2, toque ligado, `isMobile`, pt-BR, user agent de Android/Chrome.
+- Cada tarefa começa numa **aba limpa** (contexto novo do navegador: sem rascunho, sem listas salvas).
+- Sem ler o código: só o que a tela mostra.
+- Persona: professor(a) de escola pública, pouco tempo, celular médio, pouca intimidade com tecnologia.
+
+## Como contar
+
+- **Toque** = 1 para cada tap em botão, chip, caixa de marcar ou item de lista.
+- **Campo preenchido** = 1 (tocar no campo e digitar o texto inteiro conta 1).
+- **Caixa de seleção nativa** (`select`) = 2 (abrir e escolher).
+- Rolar a tela e recarregar a página **não contam**.
+- Toques gastos por erro do servidor (fechar aviso, "Tentar de novo") **contam** e são anotados à parte.
+- Toques errados do script de automação **não contam** e são anotados.
+- **Segundos** = soma do tempo de execução dos comandos da automação na tarefa (inclui as esperas fixas de 0,4 a 3 s depois de cada ação). Não é tempo humano; serve só para comparar ciclos. Tempo perdido em espera de seletor errado da automação é descontado.
+- **Concluiu**: sim / parcial / não. "Parcial" quando o resultado sai mas falta um pedaço do pedido ou ele depende de algo fora do app.
+
+## T1 — Prova de 10 questões de um assunto para uma série, impressa com cabeçalho da escola
+
+1. Campo de busca: `probabilidade`.
+2. Filtros → Nível de ensino: `Ensino médio` → botão "Ver N questões".
+3. Adicionar pelos cartões, na ordem em que aparecem, só as de **Matemática** que tratam de probabilidade, até 10. No ciclo 1: ENEM 2023 Q138, Q143, Q168; 2022 Q137, Q141; 2021 Q142; 2020 Q142, Q157; (próxima página) 2019 Q159; 2018 Q150.
+4. "Ver lista" → título `Prova de Probabilidade`.
+5. "Cabeçalho e instruções" → Professor(a) `Prof. Teste`, Escola `Escola Estadual Modelo`, Turma `2º B` → "Concluir".
+6. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+
+Critério: a prévia mostra escola, título, professor, turma e 10 questões; a impressão é acionada.
+
+## T2 — Simulado do ENEM de uma área
+
+1. Filtros → Área ou disciplina: `Ciências da natureza`.
+2. Prova: `ENEM` (primeira opção) → "Ver N questões".
+3. Adicionar as **12 questões da primeira página**, uma a uma.
+4. "Ver lista" → título `Simulado ENEM - Ciências da Natureza`.
+5. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+
+Critério: prévia com 12 questões do ENEM da área. Anotar se existir atalho para adicionar várias de uma vez ou montar o simulado inteiro (45 questões).
+
+## T3 — Lista de exercícios com gabarito no final
+
+1. Chip `#porcentagem`.
+2. Adicionar as 5 primeiras questões de **Matemática**. No ciclo 1: ENEM 2023 Q157, Q161, Q167; 2022 Q163, Q167.
+3. "Ver lista" → título `Lista de Porcentagem`.
+4. "Visualizar e imprimir" → marcar "Incluir gabarito no final".
+5. "Baixar .docx" → "Imprimir / salvar PDF".
+
+Critério: gabarito com 5 respostas no fim da prévia, no .docx e no PDF.
+
+## T4 — Reabrir uma lista de ontem e trocar 2 questões
+
+1. Chip `#energia` → adicionar as 5 primeiras questões.
+2. "Ver lista" → título `QA ciclo N - Energia` → "Salvar lista".
+3. Recarregar a página (não conta).
+4. Aba "Listas" → "Abrir" na lista salva.
+5. "Ver lista" → remover os itens 1 e 2 → "Fechar lista".
+6. Chip `#energia` → adicionar as 2 primeiras questões que **ainda não estavam** na lista (no ciclo 1: ENEM 2023 Q109 e Q115).
+7. "Ver lista" → "Salvar lista".
+8. Limpeza (fora da medição): apagar a lista de teste. Se a tela não tiver como, apagar pela API com a sessão do navegador (`DELETE /api/lists/<id>`) e conferir que a listagem ficou vazia.
+
+Critério: a lista reaberta tem as 3 antigas + 2 novas e o salvamento atualiza a mesma lista.
+
+## T5 — Mandar a lista para um colega
+
+1. Chip `#tecnologia` → adicionar as 3 primeiras questões.
+2. "Ver lista" → título `Lista para colega`.
+3. Procurar, na lista e na prévia, qualquer ação de compartilhar, enviar, copiar link ou WhatsApp. Se existir, usar.
+4. Se não existir: "Visualizar e imprimir" → "Baixar .docx" (o envio do arquivo fica fora do app).
+
+Critério: "sim" só se o app entregar algo enviável sem sair dele (link ou folha de compartilhar). Só download = "parcial".
+
+## T6 — Achar questões com figura e questões de um ano específico
+
+1. Filtros → Ano da prova: `2019` → "Ver N questões". Conferir que os 12 cartões são de 2019.
+2. Filtros de novo: procurar filtro de figura/imagem. Se existir, usar.
+3. Se não existir: "Fechar filtros" → campo de busca `figura`.
+4. "Ver questão" no primeiro cartão de Ciências da natureza ou Matemática para conferir a figura → fechar.
+
+Critério: ano = filtro funciona; figura = "sim" só com filtro ou marca de figura no cartão; busca pela palavra = "parcial".
+
+## Revalidações fixas (fora da medição)
+
+- Buscar `probabilidade` e percorrer até 10 páginas: listar cartões com prévia vazia ou com menos de 140 caracteres.
+- Marcar "Incluir gabarito no final", recarregar e conferir se continua marcado.
+- Abrir ENEM 2022 Q141 (busca `jogo de bingo cartelas`): alternativas em figura alinhadas com a letra; ampliar figura.
+- Anotar todo erro 4xx/5xx de rede com horário.
