@@ -16,10 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run format:check
-      - run: npm test
+      # Por ora, sem rodadas de teste (AGENTS.md): o CI só faz o que o deploy
+      # exige. `npm test` e `node tests/browser.mjs` ficam no repositório,
+      # sem rodar, até existir o funcionário de testes do projeto.
       - run: npm run build
-      # Smoke de navegador (desktop e celular) com a amostra versionada em
-      # tests/fixtures; usa o Chrome já instalado no runner.
-      - run: node tests/browser.mjs
-        env:
-          BROWSER_DATA: tests/fixtures/questions.json
