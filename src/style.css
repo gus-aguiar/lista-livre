@@ -1220,6 +1220,16 @@ body {
 .preview-actions {
   display: contents;
 }
+.filter-label {
+  display: none;
+}
+/* Alternativa em figura: a letra fica no topo da figura, não na base. */
+.alternative:has(img) {
+  align-items: flex-start;
+}
+.alternative:has(img) img {
+  margin-top: 0;
+}
 .sheet-error {
   display: none;
 }
@@ -2624,5 +2634,26 @@ body {
   }
   .file-actions {
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 820px) {
+  .filter-label {
+    display: block;
+    margin: 6px 0 -4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4c3a65;
+  }
+  .filter-label small {
+    font-size: 12px;
+    font-weight: 400;
+    color: #725798;
+  }
+  [data-theme="dark"] .filter-label {
+    color: #ede6f6;
+  }
+  [data-theme="dark"] .filter-label small {
+    color: #baa9cd;
   }
 }
