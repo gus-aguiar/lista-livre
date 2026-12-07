@@ -79,6 +79,8 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         db.exec("DELETE FROM questions; DELETE FROM question_search;");
         for (const item of source) {
           if (item.rights?.restricted && !enabled.has(item.source)) continue;
+          // Sem o texto-base não dá para responder: fica fora até ser recuperada.
+          if (item.incomplete) continue;
           const question = { ...item, id: String(item.id) };
           insert.run(
             question.id,
