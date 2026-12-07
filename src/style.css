@@ -1220,6 +1220,15 @@ body {
 .preview-actions {
   display: contents;
 }
+.lead-note {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+@media (max-width: 820px) {
+  .lead-note {
+    font-size: 13px;
+  }
+}
 .add-page {
   margin: 0 0 15px;
   min-height: 44px;

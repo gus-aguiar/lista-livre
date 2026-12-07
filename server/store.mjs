@@ -29,6 +29,9 @@ const NOT_ASSUNTO =
 const ASSUNTO_EXCLUDE = (tag) =>
   NOT_ASSUNTO.test(tag) || tag.length < 3 || /[\s/\d]/.test(tag);
 
+// Ordem das provas no resultado: ENEM, vestibulares, ENCCEJA, demais.
+const GROUP =
+  "CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END";
 // WHERE dos filtros recebidos; `skip` deixa um filtro de fora (para contar as
 // opções do próprio menu).
 export function filterWhere(params = {}, skip) {
@@ -237,17 +240,43 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       const total = db
         .prepare(`SELECT COUNT(*) AS n FROM questions ${clause}`)
         .get(...args).n;
+      // Busca por texto sem área escolhida: se pelo menos metade dos achados
+      // do grupo de prova que vem primeiro é de uma área, ela passa à frente.
+      // Só ordena: total, páginas e resultados são os mesmos.
+      let lead;
+      if (terms.length && !params.discipline) {
+        const groups = db
+          .prepare(
+            `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
+          )
+          .all(...args);
+        const first = groups.filter((r) => r.g === groups[0]?.g);
+        const found = first.reduce((sum, r) => sum + r.n, 0);
+        // Empate entre duas áreas não elege nenhuma.
+        if (
+          first.length > 1 &&
+          first[0].n * 2 >= found &&
+          first[0].n > first[1].n
+        )
+          lead = first[0].discipline;
+      }
       const items = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ORDER BY CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT ? OFFSET ?`,
+          `SELECT payload FROM questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT ? OFFSET ?`,
         )
-        .all(...args, parsedLimit, (parsedPage - 1) * parsedLimit)
+        .all(
+          ...args,
+          ...(lead ? [lead] : []),
+          parsedLimit,
+          (parsedPage - 1) * parsedLimit,
+        )
         .map((r) => JSON.parse(r.payload));
       return {
         items,
         total,
         page: parsedPage,
         pages: Math.ceil(total / parsedLimit),
+        ...(lead ? { lead } : {}),
       };
     },
     question(id) {

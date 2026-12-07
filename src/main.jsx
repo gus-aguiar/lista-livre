@@ -1671,6 +1671,12 @@ function App() {
             </h2>
             <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
           </div>
+          {result.lead && !loading && (
+            <p className="tag-note lead-note">
+              Primeiro as de {areaName(result.lead)}. As de outras áreas vêm
+              depois.
+            </p>
+          )}
           <p className="tag-note">
             Assuntos e hashtags sugeridos automaticamente; revise a pertinência
             pedagógica.

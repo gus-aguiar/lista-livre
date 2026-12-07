@@ -450,3 +450,52 @@ test("filtro figura=1 traz só questões com figura; imagem de erro da fonte nã
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("busca por texto põe na frente a área que tem metade ou mais dos achados, sem esconder nada", () => {
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-lead-"));
+  try {
+    const q = (index, discipline, text) => ({
+      id: `enem-2023-${index}`,
+      source: "enem-dev",
+      year: 2023,
+      index,
+      discipline,
+      context: text,
+      alternatives: [],
+    });
+    const dataPath = join(dir, "bank.json");
+    writeFileSync(
+      dataPath,
+      JSON.stringify([
+        q(1, "linguagens", "porcentagem no texto"),
+        q(2, "matematica", "porcentagem de aumento"),
+        q(3, "matematica", "porcentagem de desconto"),
+        q(4, "ciencias-humanas", "revolução industrial"),
+        q(5, "ciencias-natureza", "energia e trabalho"),
+        q(6, "linguagens", "energia do poema"),
+      ]),
+    );
+    const store = createStore({ dbPath: join(dir, "t.sqlite"), dataPath });
+    const found = store.questions({ q: "porcentagem" });
+    assert.equal(found.lead, "matematica");
+    assert.equal(found.total, 3);
+    assert.deepEqual(
+      found.items.map((x) => x.index),
+      [2, 3, 1],
+    );
+    // Empate não elege área; sem busca ou com área escolhida, ordem da prova.
+    assert.equal(store.questions({ q: "energia" }).lead, undefined);
+    assert.equal(store.questions({}).lead, undefined);
+    assert.deepEqual(
+      store.questions({}).items.map((x) => x.index),
+      [1, 2, 3, 4, 5, 6],
+    );
+    assert.equal(
+      store.questions({ q: "porcentagem", discipline: "linguagens" }).lead,
+      undefined,
+    );
+    store.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
