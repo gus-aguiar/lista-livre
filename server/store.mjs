@@ -282,6 +282,77 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         ...(lead ? { lead, others } : {}),
       };
     },
+    // "Montar prova para mim": sugere n questões de um assunto e nível, mais
+    // uma fila de reserva para trocas. Critério (sem dificuldade nem série, que
+    // o acervo não tem): palavra do assunto + nível; só a área dominante quando
+    // há; fora o que tem aviso de qualidade, anulada ou só imagem; uma por
+    // texto-base; espalhadas uma por prova e ano, das mais novas para as mais
+    // antigas, ENEM na frente. A mesma busca dá sempre a mesma sugestão.
+    suggest({ q = "", level = "", n = 10 } = {}) {
+      const terms = normalize(q).match(/[\p{L}\p{N}]+/gu) || [];
+      const size = Math.min(50, Math.max(1, Math.floor(Number(n)) || 10));
+      if (!terms.length) return { items: [], spare: [], total: 0 };
+      const [filters, args] = filterWhere({ level });
+      args.unshift(
+        terms
+          .slice(0, 30)
+          .map((t) => `"${t}"*`)
+          .join(" AND "),
+      );
+      const clause = `WHERE id IN (SELECT id FROM question_search WHERE text MATCH ?) ${filters}
+        AND json_array_length(coalesce(json_extract(payload, '$.qualityWarnings'), '[]')) = 0
+        AND coalesce(json_extract(payload, '$.answer.annulled'), 0) = 0
+        AND coalesce(json_extract(payload, '$.imageOnly'), 0) = 0`;
+      const groups = db
+        .prepare(
+          `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
+        )
+        .all(...args);
+      const first = groups.filter((r) => r.g === groups[0]?.g);
+      const found = first.reduce((sum, r) => sum + r.n, 0);
+      const lead =
+        first.length &&
+        first[0].n * 2 >= found &&
+        (first.length === 1 || first[0].n > first[1].n)
+          ? first[0].discipline
+          : undefined;
+      const rows = db
+        .prepare(
+          `SELECT payload FROM questions ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT 3000`,
+        )
+        .all(...args, ...(lead ? [lead] : []))
+        .map((r) => JSON.parse(r.payload));
+      // Uma por texto-base, depois uma de cada prova e ano por rodada.
+      const seen = new Set();
+      const buckets = new Map();
+      for (const item of rows) {
+        const base = normalize(item.context).replace(/\s+/g, " ").trim();
+        if (base.length > 80) {
+          const key = `${item.source}|${item.year}|${base}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+        }
+        const bucket = `${item.source}|${item.year}`;
+        if (!buckets.has(bucket)) buckets.set(bucket, []);
+        buckets.get(bucket).push(item);
+      }
+      const ordered = [];
+      for (let round = 0; ordered.length < size + 30; round++) {
+        let any = false;
+        for (const list of buckets.values())
+          if (list[round]) {
+            ordered.push(list[round]);
+            any = true;
+          }
+        if (!any) break;
+      }
+      return {
+        items: ordered.slice(0, size),
+        spare: ordered.slice(size, size + 30).map((x) => x.id),
+        total: [...buckets.values()].reduce((sum, l) => sum + l.length, 0),
+        ...(lead ? { lead } : {}),
+      };
+    },
     question(id) {
       const row = db
         .prepare("SELECT payload FROM questions WHERE id=?")
