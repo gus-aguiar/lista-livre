@@ -86,12 +86,15 @@ try {
     () => document.querySelector(".page-jump input").value === "1",
   );
   await shared.close();
-  const disciplines = new Set(
-    (
-      await (await fetch(url + "/api/questions?q=energia&limit=100")).json()
-    ).items.map((q) => q.discipline),
-  );
-  assert.ok(disciplines.size > 1, "Pesquisa deve cruzar áreas");
+  // A busca cruza áreas: a área dominante vem primeiro (lead), mas as outras
+  // continuam no resultado.
+  const energia = await (await fetch(url + "/api/questions?q=energia")).json();
+  const onlyLead = await (
+    await fetch(
+      url + "/api/questions?q=energia&discipline=" + (energia.lead || "x"),
+    )
+  ).json();
+  assert.ok(energia.total > onlyLead.total, "Pesquisa deve cruzar áreas");
   await page
     .locator(".question-card")
     .first()
