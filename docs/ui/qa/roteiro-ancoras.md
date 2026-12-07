@@ -25,24 +25,28 @@ Repetir **igual** em todo ciclo. Se a tela mudar e um passo deixar de existir, s
 
 **O roteiro da T1 mudou no ciclo 4, por decisão do hub, em dois pontos.** (A) O caminho passou a ser o "Montar prova para mim", no lugar de buscar e adicionar uma a uma. (B) A tarefa ganhou uma segunda lista na mesma aba, para o cabeçalho lembrado entrar na medição. Toques e segundos da T1 até o ciclo 3 não são comparáveis com os do ciclo 4 em diante. O roteiro antigo está guardado no fim desta seção.
 
-Primeira lista:
+**Os passos mudaram de novo no ciclo 5** (o ciclo mexeu só na T1): (A) o cabeçalho é preenchido dentro da janela "Montar prova para mim", sem abrir "Cabeçalho e instruções"; (B) a segunda prova começa pelo botão "Montar outra prova", na barra do topo da prévia. Os passos do ciclo 4 estão logo abaixo dos atuais, para referência.
+
+Primeira prova:
 
 1. "Montar prova para mim" (abaixo da busca).
-2. Na janela: Assunto `probabilidade`. Nível "Médio" e quantidade "10" já vêm marcados; se não vierem, tocar e anotar.
-3. "Montar prova". A folha abre com 10 questões e título automático.
-4. "Cabeçalho e instruções" → Professor(a) `Prof. Teste`, Escola `Escola Estadual Modelo`, Turma `2º B` → "Concluir".
-5. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+2. Na janela: Assunto `probabilidade`; no bloco "Para o cabeçalho da prova", Professor(a) `Prof. Teste`, Escola `Escola Estadual Modelo`, Turma `2º B`. Nível "Médio" e quantidade "10" já vêm marcados; se não vierem, tocar e anotar.
+3. "Montar prova". A folha abre com as 10 questões inteiras, título automático e cabeçalho "preenchido".
+4. "Visualizar e imprimir" → "Imprimir / salvar PDF".
 
-Segunda lista, na mesma aba:
+Segunda prova, na mesma aba:
 
-6. "Voltar ao editor" → "Criar outra lista" → "Começar uma lista vazia".
-7. "Montar prova para mim" → Assunto `porcentagem` → "Montar prova".
-8. "Cabeçalho e instruções" → Turma `3º A` → "Concluir" (professor e escola devem vir preenchidos; se não vierem, preencher e anotar).
-9. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+5. "Montar outra prova" (barra do topo da prévia).
+6. Na janela: Assunto `porcentagem`; campo "Outra turma" `3º A` (professor e escola devem aparecer numa linha com "Mudar"; se não aparecerem, preencher e anotar).
+7. "Montar prova". O site deve avisar que a prova anterior ficou guardada em Listas.
+8. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+9. Limpeza (fora da medição): apagar pela tela a prova que ficou guardada em Listas.
+
+Passos do ciclo 4, só para referência: primeira lista = "Montar prova para mim" → Assunto → "Montar prova" → "Cabeçalho e instruções" → três campos → "Concluir" → "Visualizar e imprimir" → "Imprimir / salvar PDF" (10 toques); segunda lista = "Voltar ao editor" → "Criar outra lista" → "Começar uma lista vazia" → "Montar prova para mim" → Assunto → "Montar prova" → "Cabeçalho e instruções" → Turma → "Concluir" → "Visualizar e imprimir" → "Imprimir / salvar PDF" (11 toques).
 
 Reportar os toques e os segundos da 1ª e da 2ª lista **separados**.
 
-Fora da contagem, depois de imprimir a primeira lista: conferir as 10 sugeridas como leigo (são do assunto? repetidas? de anos diferentes?) e usar "Trocar por outra" em pelo menos uma, dizendo se a substituta serve.
+Fora da contagem: conferir as 10 sugeridas como leigo (são do assunto? repetidas? vêm marcadas as que não trazem a palavra?), dizer se dá para conferir a prova inteira na folha, sem abrir a prévia, e, quando o ciclo pedir, usar "Trocar por outra" e dizer se a substituta serve.
 
 Critério: cada prévia mostra escola, título, professor, turma e 10 questões do assunto; a impressão é acionada nas duas.
 
