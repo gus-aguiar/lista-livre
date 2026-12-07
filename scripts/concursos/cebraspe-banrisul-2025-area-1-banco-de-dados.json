@@ -180,6 +180,7 @@
       "reviewedSha256": "e1196ea62eac6362254113b6ca26bea0d4d2cd9ff794eca32d053e8df762dd4e"
     },
     "57": {
+      "juntarComAnterior": ["5a66bb5571315792"],
       "reviewedSha256": "73c5a42a9cdfc4fbe0a78dc6cd019e3c316e0b828310c864a83225e7ec59ab15"
     },
     "58": {

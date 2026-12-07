@@ -86,6 +86,7 @@
     "2": "duas-colunas",
     "3": "duas-colunas"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "itensRomanos": true,
   "questions": {
@@ -209,6 +210,7 @@
       "reviewedSha256": "fb0c20733a487e3461c0d4a46327bd688c349e9902d9b892032da03513e4c789"
     },
     "20": {
+      "juntarComAnterior": ["5685670b1d6c6a71"],
       "reviewedSha256": "4d389b39b840d3bc21ba22fcd5a909764949609ffe858b2b8145ffa9bb1cba2b"
     }
   },

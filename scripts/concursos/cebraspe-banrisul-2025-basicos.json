@@ -203,6 +203,7 @@
       "reviewedSha256": "c01fed982813aafd4b3865eda1b05bcc893b6431ac47684b0554976dfc03e618"
     },
     "29": {
+      "juntarComAnterior": ["5c5d032d65353862"],
       "reviewedSha256": "fde6a7dfcd3bed3f3c1399fd4b486a38a516a146e3293a791f32361a4db58c72"
     },
     "30": {

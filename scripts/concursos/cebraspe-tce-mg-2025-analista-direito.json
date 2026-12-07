@@ -73,6 +73,7 @@
     "8": "duas-colunas",
     "9": "largura-total"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "questions": {
     "31": {
@@ -178,15 +179,6 @@
       "reviewedSha256": "e04b8d62a5edde5b40a8c331c9b64347c64f58607e692456de0ea6030fe10c8e"
     },
     "65": {
-      "juntarComAnterior": [
-        "65c74c15a686187b",
-        "5d4a71e1dbb988d7",
-        "3f79bb7b435b0532",
-        "f652aa48b5a94d7c",
-        "210e8e7923abb27d",
-        "840a8dcfeae95966",
-        "f20f5c96f782387f"
-      ],
       "reviewedSha256": "487314d0016f2da5719542d77097ea5141496c85c598b2966f6eec3a5fa62ce5"
     },
     "66": {

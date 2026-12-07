@@ -93,6 +93,7 @@
     "9": "duas-colunas",
     "10": "duas-colunas"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "itensRomanos": true,
   "questions": {
@@ -197,10 +198,18 @@
       "reviewedSha256": "734076905d6dbcac40bf956934d584f25356447f427c19d7a8d9cad81f79ec97"
     },
     "48": {
+      "figureThirdParty": "Cromatogramas de terceiros (scielo.br), necessários ao item.",
       "reviewedSha256": "e36e3b94bac21c5a97c529e5da8bf0b1c739af67767daa9fd41811effc2bb91b"
     },
     "49": {
-      "reviewedSha256": "345ecae97110119b787baab561f228ecd9747fd18733453f42198680697ae7f8"
+      "reviewedSha256": "1db3f72d2db66084c0c0cf4cc23ed17906e2965007c9b3f1d88deb1a14faa17c",
+      "imageOnly": {
+        "page": 3,
+        "x": 299,
+        "y": 65,
+        "w": 274,
+        "h": 414
+      }
     },
     "50": {
       "reviewedSha256": "f23cf8b582882dc2a530fc3acd47fd1f0053ab4eea168424064a8673235a41bb",

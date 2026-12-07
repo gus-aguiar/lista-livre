@@ -1113,7 +1113,30 @@ export function bboxLines(xml, box) {
     const breakBefore =
       indented || (l.blockStart && lowest !== null && l.top - lowest > limit);
     lowest = Math.max(lowest ?? l.bottom, l.bottom);
-    return { key: l.words.join(" "), breakBefore };
+    // Linha justificada com espaços largos (última linha cheia de um comando
+    // do Cebraspe) sai do pdftotext com um bloco por palavra, e cada bloco
+    // viraria um parágrafo ("Assinale" / "a" / "opção"). Com
+    // config.linhaJustificada, pedaço que tem outro na mesma altura, à sua
+    // esquerda, continua a linha. Fica por config porque rótulos de figura
+    // e células de tabela também saem lado a lado, e há lotes revisados que
+    // contam com eles em linhas separadas (dropLineHashes).
+    // O -bbox-layout nem sempre traz os pedaços em ordem: vale haver outra
+    // linha na mesma altura, mais à esquerda.
+    const fragment =
+      Boolean(box?.linhaJustificada) &&
+      !recuo &&
+      lines.some(
+        (o) =>
+          o !== l &&
+          Math.abs(l.top - o.top) < 2 &&
+          Math.abs(l.bottom - o.bottom) < 2 &&
+          o.left < l.left,
+      );
+    return {
+      key: l.words.join(" "),
+      breakBefore: breakBefore && !fragment,
+      fragment,
+    };
   });
   // A ordem dos blocos no -bbox-layout nem sempre é a de leitura: a primeira
   // linha é a mais alta.
@@ -1124,19 +1147,39 @@ export function bboxLines(xml, box) {
   return out;
 }
 
-// Insere linha em branco antes das linhas que abrem parágrafo. Só acrescenta
-// quebras, nunca muda palavra nem ordem. Cada linha do texto é casada com a
+// Insere linha em branco antes das linhas que abrem parágrafo e reúne os
+// pedaços de uma linha justificada. Só mexe em quebras de linha, nunca muda
+// palavra nem ordem. Cada linha do texto é casada com a
 // linha do bbox de mesmo conteúdo (a ordem das duas extrações pode diferir).
 export function withParagraphBreaks(text, lines) {
   const queue = new Map();
   for (const l of lines) {
     if (!queue.has(l.key)) queue.set(l.key, []);
-    queue.get(l.key).push(l.breakBefore);
+    queue.get(l.key).push(l);
   }
   const out = [];
+  // Depois de uma linha reunida, a linha em branco que o pdftotext pôs antes
+  // do bloco seguinte só fica se esse bloco abre parágrafo (pelo vão).
+  let reunida = false;
   for (const line of text.split("\n")) {
     const key = tokens(line).join(" ");
-    const breakBefore = key && queue.get(key)?.shift();
+    const { breakBefore, fragment } = (key && queue.get(key)?.shift()) || {};
+    if (!key) {
+      out.push(line);
+      continue;
+    }
+    if (reunida && !fragment && !breakBefore)
+      while (out.length > 1 && out.at(-1).trim() === "") out.pop();
+    reunida = Boolean(fragment);
+    // Pedaço de linha justificada: volta para a linha de que faz parte, sem
+    // a linha em branco que o pdftotext pôs entre os blocos.
+    if (fragment) {
+      while (out.length > 1 && out.at(-1).trim() === "") out.pop();
+      if (out.length && out.at(-1).trim() !== "") {
+        out[out.length - 1] = `${out.at(-1).trimEnd()} ${line.trim()}`;
+        continue;
+      }
+    }
     if (breakBefore && out.length && out.at(-1).trim() !== "") out.push("");
     out.push(line);
   }
@@ -1235,7 +1278,12 @@ export function extractPages(file, config) {
           : [[0, width]]
         ).map(([x, w]) => ({ x, w }));
     for (const b of boxes) {
-      const box = { y: top, h: height, ...b };
+      const box = {
+        y: top,
+        h: height,
+        linhaJustificada: config.linhaJustificada,
+        ...b,
+      };
       const args = [
         ...p,
         "-x",

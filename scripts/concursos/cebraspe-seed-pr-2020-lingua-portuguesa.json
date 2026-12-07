@@ -62,6 +62,7 @@
     "5": "duas-colunas",
     "6": "duas-colunas"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "blocoInicio": ["^Texto \\S+$"],
   "itensRomanos": true,

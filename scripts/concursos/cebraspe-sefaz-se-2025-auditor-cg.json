@@ -30,7 +30,8 @@
     "^CEBRASPE – SEFAZ/SE – Edital: 2025$",
     "^Espaço livre$",
     "^-- .* --$",
-    "^LÍNGUA PORTUGUESA$"
+    "^LÍNGUA PORTUGUESA$",
+    "^CONHECIMENTOS SOBRE O ESTADO DE SERGIPE$"
   ],
   "letters": ["A", "B", "C", "D", "E"],
   "crop": {
@@ -80,7 +81,7 @@
       "reviewedSha256": "2986c4630e8ed90fc4aad406498308b5c9557377448629b67486be02480024c3"
     },
     "8": {
-      "reviewedSha256": "4151e5599750780952b55b850f3542b6cbbb818cc9784bd28eca9125edc39a17"
+      "reviewedSha256": "d1e03474a5c4654ba980a9bf72528f90919e65795b16288ce151d9692acbd484"
     },
     "9": {
       "reviewedSha256": "86b058b226456b861a79113266178e2d8c85c755929403cdab2bf016cc3a4f64"

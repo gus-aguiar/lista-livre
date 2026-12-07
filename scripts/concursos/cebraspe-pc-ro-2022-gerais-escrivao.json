@@ -238,12 +238,14 @@
       "reviewedSha256": "e7f5b1a49aa7b491bfba92ef00d55da6e4509eec03af8db580ad08e75af88616"
     },
     "26": {
+      "juntarComAnterior": ["63270937ac4500c4"],
       "reviewedSha256": "626be7f2ee043068f347c89c938874f7c178c1a2d4d478c2311fc1cd5c2a5484"
     },
     "27": {
       "reviewedSha256": "83e7396cfe916aae01e5728c0be1c0f79d91cad582b3afa1a869999390da0f2e"
     },
     "28": {
+      "figureThirdParty": "Mapa de terceiros (Movimento Pró-Logística), necessário ao item.",
       "reviewedSha256": "b8bb61529f61c5d8a9512457eee53a2f65861576b793cf1eaa336889f816d418"
     },
     "29": {

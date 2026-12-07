@@ -67,6 +67,7 @@
     "7": "duas-colunas",
     "8": "duas-colunas"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "trechosNaPagina": 3,
   "questions": {

@@ -10,6 +10,28 @@
 //               ("Internet: <...>", "(com adaptações)"): é de outro bloco;
 //   marcador    marcador invisível de diagramação ("FimDoTexto") no texto.
 //
+// Só na múltipla escolha (scripts/import-encceja.mjs), onde enunciado e
+// alternativas são campos separados:
+//
+//   estilhaco   linha justificada que saiu com uma palavra por parágrafo
+//               ("Assinale" / "a" / "opção" / ...), ou número de item ("I")
+//               sozinho num parágrafo;
+//   comando     comando partido: o enunciado começa em minúscula, ou o texto
+//               de apoio termina em artigo/preposição, sem pontuação;
+//   paragrafo   parágrafo do texto de apoio (ou do enunciado) partido no meio
+//               da frase: o seguinte começa em minúscula, ou o anterior
+//               termina em artigo/preposição/vírgula;
+//   titulo      título de seção ("MICROECONOMIA") colado no fim de alternativa
+//               ou do enunciado;
+//   colada      texto-base (ou outro bloco) colado em alternativa: parágrafo
+//               dentro dela, rótulo de texto/questão, ou tamanho muito acima
+//               das outras;
+//   truncada    alternativa vazia, que termina em artigo/preposição/vírgula,
+//               ou igual a outra do mesmo item;
+//   lacuna      figura embutida na frase que não veio ("o botão indica").
+//   figura      o texto cita figura, gráfico, tirinha ou imagem ("na figura
+//               precedente", "o gráfico a seguir") e o item não tem figura.
+//
 // Lê as configs (scripts/concursos/cebraspe/*.json e
 // scripts/concursos/cebraspe-*.json), a saída de cada uma em data/sources e,
 // para os recortes, o PDF do caderno no cache (scripts/fetch-oficial.mjs).
@@ -18,6 +40,8 @@
 //   node scripts/varredura-cebraspe.mjs            # totais por lote
 //   node scripts/varredura-cebraspe.mjs --json     # relatório completo
 //   node scripts/varredura-cebraspe.mjs --dir <d>  # saídas em <d>, não em data/sources
+//   node scripts/varredura-cebraspe.mjs --multipla # só os lotes de múltipla escolha
+//   node scripts/varredura-cebraspe.mjs --todos    # lista também os lotes sem achado
 //
 // O que a regra NÃO vê está em docs/FONTES-RESTRITAS.md (Varredura).
 import { execFileSync } from "node:child_process";
@@ -265,6 +289,164 @@ export function margemNoRecorte(file, box, regexes, alturaPagina) {
   return motivos;
 }
 
+// ---- Múltipla escolha ----
+
+const FUNCIONAL =
+  "a|o|as|os|um|uma|de|da|do|das|dos|e|ou|que|em|na|no|nas|nos|para|por|com|ao|aos|à|às|pela|pelo|se|como|sobre|entre";
+// Termina em palavra funcional (sem pontuação) ou em pontuação de continuação.
+const SEM_FIM = new RegExp(`(?:^|\\s)(?:${FUNCIONAL})$|[,(–—-]$`, "i");
+const FIM_DE_FRASE = /[.!?…”"»)\]]$/;
+// Título de seção colado: depois do fim da frase, só palavras em caixa alta
+// (8+ letras ao todo), ou três ou mais palavras em caixa alta no fim.
+const TITULO =
+  /[.!?…”"»)]\s+((?:[A-ZÀ-Ý]{2,}[\s,–-]*)+)$|(?:^|\s)((?:[A-ZÀ-Ý]{2,}\s+){2,}[A-ZÀ-Ý]{2,})$/;
+const ROTULO = /\bTexto \d+A\d|\bQUESTÃO \d|\bQuestão \d+\b|Espaço livre/;
+// Substantivo que anuncia uma figura embutida, seguido direto de verbo ou
+// pontuação: o ícone não veio.
+const LACUNA =
+  /\b(?:botão|ícone|símbolo)\s+(?:indica|representa|é|serve|permite|tem|,|\.|;)/i;
+
+// Remissão a uma figura da prova. Tabela e quadro ficam de fora: costumam
+// vir transcritos como texto.
+const CITA_FIGURA =
+  /\b(?:figuras?|gráficos?|imagem|imagens|ilustraç(?:ão|ões)|tirinha|charge|cartum|mapa|esquema|fotografia|foto|diagrama|infográfico)\s+(?:precedentes?|a seguir|abaixo|acima|seguintes?|anterior(?:es)?|apresentad[oa]s?|mostrad[oa]s?|ilustrad[oa]s?|representad[oa]s?)\b|\b(?:n[oa]s?|d[oa]s?|pel[oa]s?)\s+(?:figuras?|gráficos?|tirinha|charge|cartum|imagem)\b(?!\s+de\b)/i;
+
+const paragrafosCrus = (text) =>
+  String(text || "")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+// Três ou mais parágrafos seguidos de até duas palavras, ou o número de um
+// item ("I") sozinho num parágrafo, separado do texto do item.
+export function estilhacado(text) {
+  let seguidos = 0;
+  for (const p of paragrafosCrus(text)) {
+    if (/^[IVX]{1,4}$/.test(p)) return true;
+    seguidos = p.split(/\s+/).length <= 2 ? seguidos + 1 : 0;
+    if (seguidos >= 3) return true;
+  }
+  return false;
+}
+
+// Comando partido entre o texto de apoio e o enunciado.
+export function comandoPartido(context, intro) {
+  const i = String(intro || "").trim();
+  if (/^[a-zà-ÿ]/.test(i)) return "enunciado começa em minúscula";
+  const ultimo = paragrafosCrus(context).at(-1);
+  // Linha de lista ("IV gerenciar a ata") e código não terminam em ponto.
+  if (ultimo && !/\n/.test(ultimo) && SEM_FIM.test(ultimo))
+    return "texto de apoio termina sem fechar a frase";
+  return null;
+}
+
+// Parágrafos partidos no meio da frase dentro de um mesmo campo. Linha de
+// lista ou de código (quebra simples dentro do parágrafo) não conta, nem
+// parágrafo que abre com reticências ou é continuação de citação.
+export function paragrafosPartidos(text) {
+  const ps = paragrafosCrus(text);
+  const achados = [];
+  for (let i = 1; i < ps.length; i++) {
+    const antes = ps[i - 1];
+    const depois = ps[i];
+    if (/\n/.test(antes) || /\n/.test(depois)) continue;
+    if (FIM_DE_FRASE.test(antes) || /[:;]$/.test(antes)) continue;
+    if (/^[a-zà-ÿ]/.test(depois) || SEM_FIM.test(antes))
+      achados.push(`${antes.slice(-40)} ¶ ${depois.slice(0, 40)}`);
+  }
+  return achados;
+}
+
+export function tituloColado(text) {
+  const t = String(text || "").trim();
+  const m = t.match(TITULO);
+  if (!m) return null;
+  const titulo = (m[1] ?? m[2]).trim();
+  // O texto todo em caixa alta (sigla, comando SQL) não é título colado.
+  if (titulo.replace(/[^A-ZÀ-Ý]/g, "").length < 8) return null;
+  if (!/[a-zà-ÿ]/.test(t.slice(0, t.length - titulo.length))) return null;
+  return titulo;
+}
+
+// Motivos pelos quais uma alternativa parece trazer outro bloco, ou vir
+// cortada. `todas`: os textos das alternativas do item.
+export function alternativaSuspeita(text, todas) {
+  const t = String(text || "").trim();
+  const motivos = { colada: [], truncada: [] };
+  if (!t) motivos.truncada.push("vazia");
+  else if (SEM_FIM.test(t)) motivos.truncada.push("termina sem fechar");
+  if (t && todas.filter((o) => o.trim() === t).length > 1)
+    motivos.truncada.push("igual a outra alternativa");
+  if (/\n\s*\n/.test(t)) motivos.colada.push("parágrafo dentro");
+  if (ROTULO.test(t)) motivos.colada.push("rótulo de texto ou questão");
+  const tamanhos = todas.map((o) => o.trim().length).sort((a, b) => a - b);
+  const mediana = tamanhos[tamanhos.length >> 1] ?? 0;
+  if (t.length > 2.5 * mediana + 120)
+    motivos.colada.push(`${t.length} caracteres, mediana ${mediana}`);
+  return motivos;
+}
+
+export const CATEGORIAS_MULTIPLA = [
+  "estilhaco",
+  "comando",
+  "paragrafo",
+  "titulo",
+  "colada",
+  "truncada",
+  "lacuna",
+  "figura",
+];
+
+// Varre os itens de um lote de múltipla escolha. Recorte (imageOnly) não tem
+// texto: fica para a regra `recorte`.
+export function varrerMultipla(items) {
+  const achados = Object.fromEntries(CATEGORIAS_MULTIPLA.map((k) => [k, []]));
+  for (const it of items) {
+    if (it.imageOnly || it.status === "excluida") continue;
+    const n = it.number ?? it.index;
+    const base = { id: it.id, n };
+    const intro = it.alternativesIntroduction || "";
+    const alts = (it.alternatives || []).map((a) => a.text || "");
+    if (estilhacado(it.context) || estilhacado(intro))
+      achados.estilhaco.push(base);
+    const comando = comandoPartido(it.context, intro);
+    if (comando) achados.comando.push({ ...base, motivo: comando });
+    const cita = `${it.context || ""} ${intro}`.match(CITA_FIGURA);
+    // Só o que está publicado: item fora do acervo por figura já foi visto.
+    if (
+      cita &&
+      it.status === "revisado" &&
+      !(it.figures || []).length &&
+      !(it.files || []).length
+    )
+      achados.figura.push({ ...base, cita: cita[0] });
+    const partidos = [
+      ...paragrafosPartidos(it.context),
+      ...paragrafosPartidos(intro),
+    ];
+    if (partidos.length) achados.paragrafo.push({ ...base, onde: partidos });
+    const campos = [
+      ["enunciado", intro],
+      ...it.alternatives.map((a) => [`alternativa ${a.letter}`, a.text || ""]),
+    ];
+    for (const [campo, t] of campos) {
+      const titulo = tituloColado(t);
+      if (titulo) achados.titulo.push({ ...base, campo, titulo });
+      // No enunciado, a frase pode vir do texto de apoio ("o botão" / "indica").
+      const frase =
+        campo === "enunciado"
+          ? `${it.context || ""} ${t}`.replace(/\s+/g, " ")
+          : t;
+      if (LACUNA.test(frase)) achados.lacuna.push({ ...base, campo });
+      if (campo === "enunciado") continue;
+      const m = alternativaSuspeita(t, alts);
+      for (const k of ["colada", "truncada"])
+        if (m[k].length) achados[k].push({ ...base, campo, motivos: m[k] });
+    }
+  }
+  return achados;
+}
+
 export async function configsCebraspe(base = root) {
   const dir = path.join(base, "scripts", "concursos");
   const ce = (await readdir(path.join(dir, "cebraspe")))
@@ -345,66 +527,78 @@ async function varrerLote(configPath, dir) {
             : margemNoRecorte(file, box, regexes, config.page?.h)
       : undefined,
   });
+  const multipla = !configPath.includes(`${path.sep}cebraspe${path.sep}`);
   return {
     ...lote,
-    formato: configPath.includes(`${path.sep}cebraspe${path.sep}`)
-      ? "certo-errado"
-      : "multipla-escolha",
+    formato: multipla ? "multipla-escolha" : "certo-errado",
     itens: items.length,
     recortes: comRecorte,
     ...achados,
+    ...(multipla ? varrerMultipla(items) : {}),
   };
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const json = args.includes("--json");
+  const todos = args.includes("--todos");
+  const so = args.includes("--multipla")
+    ? "multipla-escolha"
+    : args.includes("--certo-errado")
+      ? "certo-errado"
+      : null;
   const d = args.indexOf("--dir");
   const dir =
     d >= 0 ? path.resolve(args[d + 1]) : path.join(root, "data", "sources");
   const lotes = [];
-  for (const c of await configsCebraspe()) lotes.push(await varrerLote(c, dir));
+  for (const c of await configsCebraspe()) {
+    const multipla = !c.includes(`${path.sep}cebraspe${path.sep}`);
+    if (so && multipla !== (so === "multipla-escolha")) continue;
+    lotes.push(await varrerLote(c, dir));
+  }
   if (json) {
     console.log(JSON.stringify(lotes, null, 1));
     return;
   }
-  const tot = {
-    itens: 0,
-    recortes: 0,
-    recorte: 0,
-    referencia: 0,
-    credito: 0,
-    marcador: 0,
-  };
-  console.log("lote\titens\trecortes\trecorte\treferencia\tcredito\tmarcador");
+  const colunas = [
+    "recorte",
+    "referencia",
+    "credito",
+    "marcador",
+    ...CATEGORIAS_MULTIPLA,
+  ];
+  const tot = Object.fromEntries(
+    ["itens", "recortes", ...colunas].map((k) => [k, 0]),
+  );
+  const quantos = (l, k) =>
+    typeof l[k] === "number"
+      ? l[k]
+      : new Set((l[k] || []).map((x) => x.n)).size;
+  console.log(["lote", "itens", "recortes", ...colunas].join("\t"));
   const ids = (l) =>
-    ["recorte", "referencia", "credito", "marcador"]
-      .filter((k) => l[k].length)
-      .map((k) => `${k}: ${l[k].map((x) => x.n).join(",")}`)
+    colunas
+      .filter((k) => l[k]?.length)
+      .map((k) => `${k}: ${[...new Set(l[k].map((x) => x.n))].join(",")}`)
       .join(" | ");
   for (const l of lotes) {
     if (l.erro) {
       console.log(`${l.lote}\t${l.erro}`);
       continue;
     }
-    for (const k of Object.keys(tot))
-      tot[k] += typeof l[k] === "number" ? l[k] : l[k].length;
-    if (ids(l))
+    for (const k of Object.keys(tot)) tot[k] += quantos(l, k);
+    if (todos || ids(l))
       console.log(
         [
           l.lote,
           l.itens,
           l.recortes,
-          l.recorte.length,
-          l.referencia.length,
-          l.credito.length,
-          l.marcador.length,
+          ...colunas.map((k) => (l[k] ? quantos(l, k) : "-")),
           ids(l),
         ].join("\t"),
       );
   }
   console.log(
-    `TOTAL (${lotes.length} lotes)\t${tot.itens}\t${tot.recortes}\t${tot.recorte}\t${tot.referencia}\t${tot.credito}\t${tot.marcador}`,
+    [`TOTAL (${lotes.length} lotes)`, ...Object.values(tot)].join("\t"),
   );
 }
 

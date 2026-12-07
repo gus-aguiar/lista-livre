@@ -32,7 +32,8 @@
     "^-- .* --$",
     "^ADMINISTRAÇÃO FINANCEIRA E ORÇAMENTÁRIA$",
     "^ECONOMIA BRASILEIRA E$",
-    "^ECONOMIA NO SETOR PÚBLICO$"
+    "^ECONOMIA NO SETOR PÚBLICO$",
+    "^MICROECONOMIA$"
   ],
   "letters": ["A", "B", "C", "D", "E"],
   "crop": {
@@ -277,7 +278,7 @@
       "reviewedSha256": "8d382235c04f1cd1e31f19c22d39e2126f1222e0fe9f1ec5e8059f3d70731de7"
     },
     "45": {
-      "reviewedSha256": "5ea81bc707ff63cf7500ec4ea91ed146a1dc498c1b095f9a5c6f8b85e06c40e1"
+      "reviewedSha256": "6814a79545d418910337e13789fa6b985c2b50ae48d2af2be79d684eb6e86137"
     },
     "46": {
       "imageOnly": {

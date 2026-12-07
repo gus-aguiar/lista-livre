@@ -71,6 +71,7 @@
     "9": "duas-colunas",
     "10": "largura-total"
   },
+  "linhaJustificada": true,
   "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
   "questions": {
     "11": {
