@@ -486,6 +486,24 @@ function savedWhen(iso) {
 // "1 questão", "21.661 questões".
 const found = (n) =>
   `${n.toLocaleString("pt-BR")} ${n === 1 ? "questão" : "questões"}`;
+// Frase do topo da prova montada: conta quantas trazem a palavra do assunto.
+function buildNote(list) {
+  const ids = (list.suggested || []).filter((id) =>
+    list.questionIds.includes(id),
+  );
+  const why = list.why || {};
+  if (!list.subject || !ids.some((id) => why[id])) return "";
+  const direct = ids.filter((id) => why[id]?.direct).length;
+  const word = `“${list.subject}”`;
+  if (direct === ids.length)
+    return ids.length === 1
+      ? `Ela fala em ${word}.`
+      : `As ${ids.length} falam em ${word}.`;
+  if (!direct)
+    return `Nenhuma questão fala em ${word} com essa palavra. O site trouxe as de palavras parecidas; cada uma diz qual.`;
+  const other = ids.length - direct;
+  return `${direct} das ${ids.length} falam em ${word}. ${other === 1 ? "1 entrou por palavra parecida e está marcada." : other + " entraram por palavra parecida e estão marcadas."}`;
+}
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // Lista mandada por link: ?lista=<códigos separados por ponto>&titulo=<título>.
 // O link carrega a lista inteira, então não depende de salvar nem de conta.
@@ -556,6 +574,15 @@ function rememberedHeader() {
     return { teacher: String(teacher), school: String(school) };
   } catch {
     return { teacher: "", school: "" };
+  }
+}
+// Últimas turmas digitadas neste aparelho, para escolher com um toque.
+function recentClasses() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("lista-livre-classes"));
+    return Array.isArray(saved) ? saved.map(String).slice(0, 4) : [];
+  } catch {
+    return [];
   }
 }
 const empty = () => ({
@@ -835,6 +862,8 @@ function App() {
     [updating, setUpdating] = useState(false),
     // "Montar prova para mim": campos da janela e sugestão à espera de confirmação.
     [build, setBuild] = useState(null),
+    // Prova montada pelo site abre com as questões inteiras; isto as fecha.
+    [compact, setCompact] = useState(false),
     [deleting, setDeleting] = useState(null),
     // Figura ampliada em tela cheia.
     [zoomed, setZoomed] = useState(null),
@@ -1194,12 +1223,20 @@ function App() {
           ...list,
           spare: undefined,
           suggested: undefined,
+          why: undefined,
+          subject: undefined,
         }),
       });
       if (documentVersion.current === version)
         setList((current) =>
           current === snapshot
-            ? { ...value, spare: list.spare, suggested: list.suggested }
+            ? {
+                ...value,
+                spare: list.spare,
+                suggested: list.suggested,
+                why: list.why,
+                subject: list.subject,
+              }
             : {
                 ...current,
                 id: value.id,
@@ -1326,13 +1363,22 @@ function App() {
     try {
       saved = JSON.parse(localStorage.getItem("lista-livre-build")) || {};
     } catch {}
+    const header = rememberedHeader();
     setBuild({
-      subject: query.replace(/#/g, "").replace(/-/g, " ").trim(),
+      // Vindo da prévia ("Montar outra prova") o assunto começa vazio.
+      subject: preview ? "" : query.replace(/#/g, "").replace(/-/g, " ").trim(),
       level: LEVELS.includes(saved.level) ? saved.level : "medio",
       n: [5, 10, 15, 20].includes(saved.n) ? saved.n : 10,
+      teacher: header.teacher,
+      school: header.school,
+      className: "",
+      // Professor e escola já lembrados aparecem numa linha, com "Mudar".
+      editHeader: !(header.teacher && header.school),
+      classes: recentClasses(),
       message: "",
       pending: null,
     });
+    setPreview(false);
     setModal("build");
   }
   async function runBuild() {
@@ -1353,8 +1399,10 @@ function App() {
           ...build,
           message: `Não achei questão sobre “${subject}” no ${levelNames[build.level]}. Tente outra palavra ou outro nível.`,
         });
-      // Lista em andamento: pergunta antes de trocar.
+      // Lista em andamento: guarda em "Listas" antes de trocar; se não der
+      // para guardar, pergunta.
       if (list.questionIds.length) {
+        if (list.title.trim() && (await save())) return applyBuild(found, true);
         setBuild({ ...build, pending: found, message: "" });
         return setModal("build-confirm");
       }
@@ -1365,7 +1413,7 @@ function App() {
       setBusy(false);
     }
   }
-  function applyBuild(found) {
+  function applyBuild(found, kept = false) {
     const subject = build.subject.trim();
     const ids = found.items.map((q) => q.id);
     setSelected((old) => ({
@@ -1377,20 +1425,41 @@ function App() {
     setList({
       ...empty(),
       title: "Prova de " + subject.replace(/^./, (c) => c.toUpperCase()),
+      teacher: build.teacher.trim(),
+      school: build.school.trim(),
+      className: build.className.trim(),
       questionIds: ids,
-      // Reserva e sugeridas ficam só no rascunho deste aparelho.
+      // Reserva, sugeridas e o porquê ficam só no rascunho deste aparelho.
       spare: found.spare,
       suggested: ids,
+      why: found.why,
+      subject: found.subject,
     });
+    if (build.className.trim())
+      try {
+        localStorage.setItem(
+          "lista-livre-classes",
+          JSON.stringify(
+            [...new Set([build.className.trim(), ...recentClasses()])].slice(
+              0,
+              4,
+            ),
+          ),
+        );
+      } catch {}
+    setCompact(false);
     setModal(null);
     setBuild(null);
     showList();
     setNotice(
       ids.length < build.n
         ? `Só achei ${plural(ids.length, "questão", "questões")} sobre “${subject}” neste nível. A prova ficou com ${ids.length}.`
-        : `Prova montada: ${ids.length} questões${found.lead ? " de " + areaName(found.lead) : ""}.`,
+        : `Prova montada: ${ids.length} questões${found.lead ? " de " + areaName(found.lead) : ""}.${kept ? " A anterior está guardada em Listas." : ""}`,
     );
   }
+  // Questão sugerida pelo site aparece inteira na folha (enunciado, figura,
+  // alternativas), a menos que a pessoa peça só a lista.
+  const full = (id) => !compact && (list.suggested || []).includes(id);
   // A substituta é a próxima da fila de reserva, no mesmo lugar.
   const spareLeft = (list.spare || []).filter(
     (id) => !list.questionIds.includes(id),
@@ -2151,17 +2220,30 @@ function App() {
                 {(list.suggested || []).some((id) =>
                   list.questionIds.includes(id),
                 ) && (
-                  <p className="build-note">
-                    {spareLeft.length
-                      ? "O site escolheu uma questão de cada ano, das provas mais novas para as mais antigas. Confira e troque as que não servirem."
-                      : "Não há mais questões deste assunto para trocar."}
-                  </p>
+                  <>
+                    <p className="build-note">
+                      {buildNote(list)}{" "}
+                      {spareLeft.length
+                        ? "Confira e troque as que não servirem."
+                        : "Não há mais questões deste assunto para trocar."}
+                    </p>
+                    <button
+                      className="save-button read-toggle"
+                      onClick={() => setCompact(!compact)}
+                    >
+                      {compact
+                        ? "Ler as questões inteiras"
+                        : "Mostrar só a lista"}
+                    </button>
+                  </>
                 )}
                 {list.questionIds.map((id, i) => {
                   const q = selected[id];
                   return (
                     <div
-                      className="selected-question"
+                      className={
+                        "selected-question " + (full(id) ? "full" : "")
+                      }
                       key={id}
                       draggable
                       onDragStart={(e) => drag(e, id)}
@@ -2187,8 +2269,22 @@ function App() {
                           ? `${exam(q)} · ${kind(q)} ${q.index}${q.language ? " · " + q.language : ""}`
                           : id}
                         {q && <Badges q={q} />}
-                        {q && snippet(q) && <small>{snippet(q)}</small>}
+                        {q && !full(id) && snippet(q) && (
+                          <small>{snippet(q)}</small>
+                        )}
                       </button>
+                      {list.why?.[id] && (
+                        <p
+                          className={
+                            "why " + (list.why[id].direct ? "" : "weak")
+                          }
+                        >
+                          {list.why[id].direct
+                            ? `Fala em “${list.subject}”.`
+                            : `Não fala em “${list.subject}”. ${list.why[id].word ? `Entrou por “${list.why[id].word}”.` : "Entrou pela hashtag do assunto."}`}
+                        </p>
+                      )}
+                      {q && full(id) && <QuestionBody q={q} />}
                       {(list.suggested || []).includes(id) &&
                         spareLeft.length > 0 && (
                           <button
@@ -2198,7 +2294,7 @@ function App() {
                             <Repeat size={14} /> Trocar por outra
                           </button>
                         )}
-                      <div className="reorder">
+                      <div className="reorder" hidden={full(id)}>
                         <button
                           aria-label={`Mover item ${i + 1} para cima`}
                           disabled={i === 0}
@@ -2561,6 +2657,79 @@ function App() {
                     </button>
                   ))}
                 </div>
+                <p className="form-label">Para o cabeçalho da prova</p>
+                {build.editHeader ? (
+                  <>
+                    <label className="form-label">
+                      Professor(a)
+                      <input
+                        name="build-teacher"
+                        autoComplete="name"
+                        value={build.teacher}
+                        onChange={(e) =>
+                          setBuild({ ...build, teacher: e.target.value })
+                        }
+                      />
+                    </label>
+                    <label className="form-label">
+                      Escola
+                      <input
+                        name="build-school"
+                        autoComplete="organization"
+                        value={build.school}
+                        onChange={(e) =>
+                          setBuild({ ...build, school: e.target.value })
+                        }
+                      />
+                    </label>
+                  </>
+                ) : (
+                  <p className="header-line">
+                    <span>
+                      {build.teacher} · {build.school}
+                    </span>
+                    <button
+                      className="text-button"
+                      onClick={() => setBuild({ ...build, editHeader: true })}
+                    >
+                      Mudar
+                    </button>
+                  </p>
+                )}
+                {build.classes.length > 0 && (
+                  <div className="choice-row" role="group" aria-label="Turma">
+                    {build.classes.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        aria-pressed={build.className === c}
+                        onClick={() =>
+                          setBuild({
+                            ...build,
+                            className: build.className === c ? "" : c,
+                          })
+                        }
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <label className="form-label">
+                  {build.classes.length ? "Outra turma" : "Turma"}
+                  <input
+                    name="build-class"
+                    autoComplete="off"
+                    value={
+                      build.classes.includes(build.className)
+                        ? ""
+                        : build.className
+                    }
+                    onChange={(e) =>
+                      setBuild({ ...build, className: e.target.value })
+                    }
+                  />
+                </label>
                 <p>
                   O site escolhe questões de anos diferentes, com gabarito. Você
                   confere e troca as que não quiser.
@@ -2741,6 +2910,10 @@ function App() {
             <button onClick={() => setPreview(false)}>
               <ChevronLeft size={18} />
               Voltar ao editor
+            </button>
+            <button className="build-again" onClick={openBuild}>
+              <Sparkles size={16} />
+              Montar outra prova
             </button>
             <label>
               <input

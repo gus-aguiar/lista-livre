@@ -1302,6 +1302,63 @@ body {
 .choice-row + p:not(.form-label) {
   margin-top: 14px;
 }
+.saved-row.confirm small {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.reorder[hidden] {
+  display: none;
+}
+.read-toggle {
+  margin: 0 0 10px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.selected-question .why {
+  margin: 2px 8px 6px 23px;
+  font-size: 12px;
+  color: #2f7a52;
+}
+.selected-question .why.weak {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fff8d6;
+  color: #8a5a00;
+  font-weight: 600;
+}
+.selected-question.full {
+  cursor: default;
+}
+.selected-question.full .selected-title {
+  width: auto;
+}
+.selected-question.full .question-body {
+  padding: 4px 8px 4px 4px;
+  font-size: 15px;
+}
+.selected-question.full .question-body img {
+  max-height: 320px;
+}
+.selected-question.full .swap {
+  margin: 4px 0 6px;
+}
+.header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 0;
+  color: #382b4a;
+}
+.header-line .text-button {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .build-note {
   margin: 2px 4px 10px;
   font-size: 12px;
