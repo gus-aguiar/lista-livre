@@ -244,6 +244,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       // do grupo de prova que vem primeiro é de uma área, ela passa à frente.
       // Só ordena: total, páginas e resultados são os mesmos.
       let lead;
+      let others = [];
       if (terms.length && !params.discipline) {
         const groups = db
           .prepare(
@@ -259,6 +260,8 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           first[0].n > first[1].n
         )
           lead = first[0].discipline;
+        // As outras áreas do mesmo grupo de prova viram atalho na tela.
+        if (lead) others = first.slice(1, 4).map((r) => r.discipline);
       }
       const items = db
         .prepare(
@@ -276,7 +279,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         total,
         page: parsedPage,
         pages: Math.ceil(total / parsedLimit),
-        ...(lead ? { lead } : {}),
+        ...(lead ? { lead, others } : {}),
       };
     },
     question(id) {

@@ -287,7 +287,7 @@ const kind = (q) => (q.format === "certo-errado" ? "Item" : "Questão");
 // Rótulo visível de cada filtro na folha do celular: diz, em palavra de
 // leigo, o que é banca, órgão e cargo.
 const CAPTIONS = {
-  level: ["Nível de ensino"],
+  level: ["Nível de ensino", "as provas não dizem a série"],
   discipline: ["Área ou disciplina"],
   year: ["Ano da prova"],
   source: ["Prova", "ENEM, vestibular ou concurso"],
@@ -528,10 +528,20 @@ function PageJump({ page, pages, disabled, onGo }) {
   );
 }
 
+// Professor(a) e escola ficam lembrados neste aparelho e já vêm preenchidos na
+// próxima lista. A turma não: muda de lista para lista.
+function rememberedHeader() {
+  try {
+    const { teacher = "", school = "" } =
+      JSON.parse(localStorage.getItem("lista-livre-header")) || {};
+    return { teacher: String(teacher), school: String(school) };
+  } catch {
+    return { teacher: "", school: "" };
+  }
+}
 const empty = () => ({
   title: "Minha lista de exercícios",
-  teacher: "",
-  school: "",
+  ...rememberedHeader(),
   className: "",
   instructions:
     "Leia as questões com atenção e assinale a alternativa correta.",
@@ -685,6 +695,11 @@ const levelNames = {
   fundamental: "Ensino fundamental",
   medio: "Ensino médio",
   superior: "Ensino superior e profissional",
+};
+const levelShort = {
+  fundamental: "Fundamental",
+  medio: "Médio",
+  superior: "Superior",
 };
 const BASIC = new Set([
   "matematica",
@@ -1039,6 +1054,15 @@ function App() {
       localStorage.setItem("lista-livre-answers", answers ? "1" : "0");
     } catch {}
   }, [answers]);
+  useEffect(() => {
+    if (!list.teacher && !list.school) return;
+    try {
+      localStorage.setItem(
+        "lista-livre-header",
+        JSON.stringify({ teacher: list.teacher, school: list.school }),
+      );
+    } catch {}
+  }, [list.teacher, list.school]);
   useEffect(() => {
     let active = true;
     Promise.allSettled(
@@ -1490,29 +1514,37 @@ function App() {
             </div>
             <SlidersHorizontal size={17} />
             <Caption id="level" />
-            <select
+            <div
               id="filter-level"
-              name="level"
+              className="level-buttons"
+              role="group"
               aria-label="Filtrar por nível"
-              value={level}
-              onChange={(e) => {
-                setLevel(e.target.value);
-                setPage(1);
-              }}
             >
-              <option value="">Todos os níveis</option>
-              {level && !(stats.levels || []).some((l) => l.id === level) && (
-                <option value={level}>{levelNames[level] || level}</option>
-              )}
               {(stats.levels || [])
-                .slice()
-                .sort((a, b) => LEVELS.indexOf(a.id) - LEVELS.indexOf(b.id))
-                .map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {levelNames[l.id] || l.id}
-                  </option>
+                .map((l) => l.id)
+                .concat(
+                  level && !(stats.levels || []).some((l) => l.id === level)
+                    ? [level]
+                    : [],
+                )
+                .sort((a, b) => LEVELS.indexOf(a) - LEVELS.indexOf(b))
+                .map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={level === id}
+                    onClick={() => {
+                      setLevel(level === id ? "" : id);
+                      setPage(1);
+                    }}
+                  >
+                    {levelShort[id] || id}
+                  </button>
                 ))}
-            </select>
+            </div>
+            <p className="filter-hint">
+              Para uma série, escolha o nível e busque pelo assunto da série.
+            </p>
             {pickerButton("discipline")}
             <Caption id="year" />
             <select
@@ -1673,8 +1705,32 @@ function App() {
           </div>
           {result.lead && !loading && (
             <p className="tag-note lead-note">
-              Primeiro as de {areaName(result.lead)}. As de outras áreas vêm
-              depois.
+              Primeiro as de {areaName(result.lead)}.
+              {(result.others || []).length > 0 && " Ver só as de:"}
+              {(result.others || []).map((id) => (
+                <button
+                  key={id}
+                  onClick={() => {
+                    setDiscipline(id);
+                    setPage(1);
+                  }}
+                >
+                  {areaName(id)}
+                </button>
+              ))}
+            </p>
+          )}
+          {discipline && query.trim() && !loading && (
+            <p className="tag-note lead-note">
+              Só as de {areaName(discipline)}.
+              <button
+                onClick={() => {
+                  setDiscipline("");
+                  setPage(1);
+                }}
+              >
+                Ver todas as áreas
+              </button>
             </p>
           )}
           <p className="tag-note">
@@ -1917,8 +1973,14 @@ function App() {
           >
             <SlidersHorizontal size={14} /> Cabeçalho e instruções
             {(list.teacher || list.school || list.className) && (
-              <b className="filled">
-                <Check size={12} /> preenchido
+              <b className={"filled " + (list.className ? "" : "partial")}>
+                {list.className ? (
+                  <>
+                    <Check size={12} /> preenchido
+                  </>
+                ) : (
+                  "falta a turma"
+                )}
               </b>
             )}
             <ChevronRight size={14} />

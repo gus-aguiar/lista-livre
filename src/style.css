@@ -1221,8 +1221,47 @@ body {
   display: contents;
 }
 .lead-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
   margin-bottom: 0;
   font-weight: 600;
+}
+.lead-note button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #ddd0ef;
+  border-radius: 8px;
+  background: white;
+  color: #5b3d86;
+  font-size: inherit;
+  font-weight: 600;
+}
+.level-buttons {
+  display: inline-flex;
+  gap: 6px;
+}
+.level-buttons button {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  font-size: 11px;
+  color: #382b4a;
+}
+.level-buttons button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: #f2ebff;
+  color: #5b21b6;
+  font-weight: 600;
+}
+.filter-hint {
+  display: none;
+}
+.settings-button .filled.partial {
+  background: #fff4dc;
+  color: #8a5a00;
 }
 @media (max-width: 820px) {
   .lead-note {
@@ -2750,5 +2789,38 @@ body {
   .toast.top {
     top: calc(12px + env(safe-area-inset-top));
     bottom: auto;
+  }
+}
+
+@media (max-width: 820px) {
+  .lead-note button {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .level-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .level-buttons button {
+    flex: 1;
+    min-height: 48px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+  .filter-hint {
+    display: block;
+    margin: -4px 0 0;
+    font-size: 12px;
+    color: #725798;
+  }
+  [data-theme="dark"] :is(.level-buttons button, .lead-note button) {
+    background: #201927;
+    border-color: #3d2e4c;
+    color: #ede6f6;
+  }
+  [data-theme="dark"] .level-buttons button[aria-pressed="true"] {
+    background: #2d203e;
+    border-color: #bb91ff;
+    color: #d9c2ff;
   }
 }
