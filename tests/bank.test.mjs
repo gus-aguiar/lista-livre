@@ -167,6 +167,49 @@ test("H4: imagem do ENEM baixada vira /media/enem; ausente continua remota", asy
   assert.equal(q.alternatives[0].file, b);
 });
 
+test("figura quebrada da ENEM API vira recorte do caderno oficial; sem o arquivo, fica como veio", async () => {
+  const { fixFigures } = await import("../scripts/build-bank.mjs");
+  const broken = "![](https://enem.dev/broken-image.svg)";
+  const q = {
+    id: "enem-x-1-pt",
+    context: `Fórmula ${broken}, na figura.\n\n${broken}\n\nFonte.`,
+    qualityWarnings: [
+      "A fonte sinaliza imagem indisponível. Confira o caderno original.",
+      "Outro aviso.",
+    ],
+    rights: { attribution: "INEP. ENEM X, questão 1." },
+  };
+  const fixes = {
+    "enem-x-1-pt": {
+      caderno: { nome: "Caderno Sintético" },
+      figuras: [{ texto: "H₂O" }, { recorte: { page: 1 } }],
+    },
+  };
+  const fixed = fixFigures(q, fixes, (name) => name === "enem-x-1-pt-2.png");
+  assert.equal(
+    fixed.context,
+    "Fórmula H₂O, na figura.\n\n![](/media/enem/enem-x-1-pt-2.png)\n\nFonte.",
+  );
+  assert.deepEqual(fixed.qualityWarnings, ["Outro aviso."]);
+  assert.match(
+    fixed.rights.attribution,
+    /Figura do caderno oficial \(Caderno Sintético\)/,
+  );
+  // Recorte ainda não gerado, ou número de marcadores diferente: não mexe.
+  assert.equal(
+    fixFigures(q, fixes, () => false),
+    q,
+  );
+  assert.equal(
+    fixFigures({ ...q, context: broken }, fixes, () => true).context,
+    broken,
+  );
+  assert.equal(
+    fixFigures({ ...q, id: "outra" }, fixes, () => true).id,
+    "outra",
+  );
+});
+
 test("nível derivado da prova e stats que seguem os filtros", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "lista-nivel-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

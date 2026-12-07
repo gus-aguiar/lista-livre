@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { keywordTags } from "./tags.mjs";
 import { localName } from "./import-enem-images.mjs";
+import { figureName, loadFigures } from "./import-enem-figuras.mjs";
 import { existsSync } from "node:fs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -110,6 +111,37 @@ export function localizeImages(item, has) {
   };
 }
 
+// Figura que a ENEM API devolve como broken-image.svg, recuperada do caderno
+// oficial (scripts/enem/figuras-*.json + import-enem-figuras.mjs). Só troca se
+// todos os marcadores da questão tiverem substituto e os recortes existirem;
+// senão a questão segue como veio, com o aviso da fonte.
+const BROKEN = /!\[[^\]]*\]\(https:\/\/enem\.dev\/broken-image\.svg\)/g;
+export function fixFigures(item, fixes, has) {
+  const fix = fixes?.[item.id];
+  if (!fix) return item;
+  const found = String(item.context || "").match(BROKEN)?.length ?? 0;
+  const ready = fix.figuras.every(
+    (f, k) => f.texto || has(figureName(item.id, k + 1)),
+  );
+  if (found !== fix.figuras.length || !ready) return item;
+  let k = 0;
+  const context = item.context.replace(BROKEN, () => {
+    const f = fix.figuras[k++];
+    return f.texto ?? `![](/media/enem/${figureName(item.id, k)})`;
+  });
+  return {
+    ...item,
+    context,
+    qualityWarnings: (item.qualityWarnings || []).filter(
+      (w) => !/imagem indisponível/i.test(w),
+    ),
+    rights: {
+      ...item.rights,
+      attribution: `${item.rights.attribution} Figura do caderno oficial (${fix.caderno.nome}).`,
+    },
+  };
+}
+
 export function tagEnem(item) {
   return {
     ...item,
@@ -191,9 +223,13 @@ export function levelOf(q) {
 }
 
 let hasEnemImage = () => false;
+let enemFigures = {};
 export function buildBank(enem, sources) {
   const items = [
-    ...enem.map(tagEnem).map((q) => localizeImages(q, hasEnemImage)),
+    ...enem
+      .map(tagEnem)
+      .map((q) => fixFigures(q, enemFigures, hasEnemImage))
+      .map((q) => localizeImages(q, hasEnemImage)),
     // Mesmas hashtags por palavra-chave do ENEM em todas as fontes.
     ...dedupeByText(sources.flatMap(pickSource)).map((q) => ({
       ...q,
@@ -223,11 +259,19 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     sources.push(JSON.parse(await readFile(path.join(dir, n), "utf8")));
   const enemDir = path.join(data, "media/enem");
   hasEnemImage = (name) => existsSync(path.join(enemDir, name));
+  enemFigures = (await loadFigures()).questoes;
   const bank = buildBank(enem, sources);
   const target = path.join(data, "bank.json");
   await writeFile(`${target}.tmp`, JSON.stringify(bank));
   await rename(`${target}.tmp`, target);
   const counts = {};
   for (const q of bank) counts[q.source] = (counts[q.source] || 0) + 1;
-  console.log(JSON.stringify({ total: bank.length, porFonte: counts }));
+  const broken = bank.filter((q) => JSON.stringify(q).includes("broken-image"));
+  console.log(
+    JSON.stringify({
+      total: bank.length,
+      porFonte: counts,
+      semFigura: broken.map((q) => q.id),
+    }),
+  );
 }

@@ -12,6 +12,7 @@
     "import": "node scripts/import-data.mjs",
     "bank": "node scripts/build-bank.mjs",
     "import:imagens": "node scripts/import-enem-images.mjs",
+    "import:figuras-enem": "node scripts/import-enem-figuras.mjs",
     "import:restritas": "node scripts/import-hf.mjs",
     "import:ufrgs": "node scripts/import-ufrgs-gabarito.mjs",
     "import:encceja": "node scripts/import-encceja.mjs scripts/encceja/*.json",
