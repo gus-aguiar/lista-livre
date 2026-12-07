@@ -576,6 +576,15 @@ function rememberedHeader() {
     return { teacher: "", school: "" };
   }
 }
+// Códigos das provas que o site guardou sozinho neste aparelho.
+function autoSaved() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("lista-livre-auto"));
+    return Array.isArray(saved) ? saved.map(String) : [];
+  } catch {
+    return [];
+  }
+}
 // Últimas turmas digitadas neste aparelho, para escolher com um toque.
 function recentClasses() {
   try {
@@ -1246,7 +1255,7 @@ function App() {
               },
         );
       setNotice("Lista salva no servidor.");
-      return true;
+      return value;
     } catch (e) {
       setError(e.message);
       return false;
@@ -1382,6 +1391,27 @@ function App() {
     setPreview(false);
     setModal("build");
   }
+  // Provas guardadas sozinhas pelo site ("Montar outra prova") não se
+  // acumulam: ficam as 3 últimas deste aparelho; as mais antigas são apagadas.
+  // Lista que a pessoa salvou pelo botão nunca entra nessa conta.
+  function keepAuto(id) {
+    const ids = [id, ...autoSaved().filter((x) => x !== id)];
+    for (const old of ids.slice(3))
+      fetch("/api/lists/" + old, { method: "DELETE" }).catch(() => {});
+    try {
+      localStorage.setItem("lista-livre-auto", JSON.stringify(ids.slice(0, 3)));
+    } catch {}
+  }
+  async function saveByHand() {
+    const value = await save();
+    if (value)
+      try {
+        localStorage.setItem(
+          "lista-livre-auto",
+          JSON.stringify(autoSaved().filter((x) => x !== value.id)),
+        );
+      } catch {}
+  }
   async function runBuild() {
     const subject = build.subject.trim();
     setBusy(true);
@@ -1403,7 +1433,13 @@ function App() {
       // Lista em andamento: guarda em "Listas" antes de trocar; se não der
       // para guardar, pergunta.
       if (list.questionIds.length) {
-        if (list.title.trim() && (await save())) return applyBuild(found, true);
+        const wasSaved = Boolean(list.id);
+        const kept = list.title.trim() && (await save());
+        if (kept) {
+          // Prova nunca salva pela pessoa: fica como guardada automaticamente.
+          if (!wasSaved) keepAuto(kept.id);
+          return applyBuild(found, true);
+        }
         setBuild({ ...build, pending: found, message: "" });
         return setModal("build-confirm");
       }
@@ -2347,7 +2383,7 @@ function App() {
               <button
                 className="save-button"
                 disabled={busy || !list.title.trim()}
-                onClick={save}
+                onClick={saveByHand}
               >
                 <Save size={16} />
                 {busy ? "Salvando…" : "Salvar lista"}
@@ -2544,6 +2580,12 @@ function App() {
                     ? "Salvas no servidor e ligadas a este navegador: outro navegador ou dispositivo não vê estas listas."
                     : "Salvas no servidor desta instalação da Lista Livre."}
                 </p>
+                {saved.some((item) => autoSaved().includes(item.id)) && (
+                  <p>
+                    O site guarda sozinho as 3 últimas provas montadas; as mais
+                    antigas saem. As que você salvou pelo botão ficam.
+                  </p>
+                )}
                 {!saved.length && (
                   <p className="empty-results">
                     Você ainda não salvou nenhuma lista.
@@ -2580,6 +2622,8 @@ function App() {
                             "questões",
                           )}
                           {item.updatedAt && " · " + savedWhen(item.updatedAt)}
+                          {autoSaved().includes(item.id) &&
+                            " · guardada sozinha pelo site"}
                         </small>
                         <button
                           className="text-button"

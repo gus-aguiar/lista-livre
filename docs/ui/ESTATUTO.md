@@ -40,6 +40,10 @@ Só entra mudança que tira passos, dúvida ou erro de uma tarefa-âncora, ou qu
 
 O ciclo roda sem parar. No canal `#lista-livre` vai só o placar de cada ciclo, numa tabela curta.
 
+## Estado
+
+**Pausado em 2026-12-07, depois do ciclo 5**, por decisão do hub: o placar parou de render (T2 a T6 iguais há três ciclos; o que sobra na T1 é digitação do cabeçalho). O ciclo volta quando o Gustavo testar no celular e trouxer queixa nova. O acumulado está em `docs/ui/placar.md`.
+
 ## Limites
 
 - Tudo é medido em Chromium emulado. O que depende de aparelho real (teclado, seletor nativo, diálogo de impressão, Safari do iPhone) entra no relatório como não verificado.
