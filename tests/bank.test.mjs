@@ -499,3 +499,73 @@ test("busca por texto põe na frente a área que tem metade ou mais dos achados,
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("área do ENEM segue a faixa de numeração do caderno oficial de cada edição", async () => {
+  const { enemArea } = await import("../scripts/build-bank.mjs");
+  const areas = (year) => [1, 46, 91, 136].map((n) => enemArea(year, n));
+  // 2009: Natureza e Humanas no 1º dia; Linguagens e Matemática no 2º.
+  assert.deepEqual(areas(2009), [
+    "ciencias-natureza",
+    "ciencias-humanas",
+    "linguagens",
+    "matematica",
+  ]);
+  // 2010 a 2016: Humanas e Natureza no 1º dia.
+  for (const year of [2010, 2016])
+    assert.deepEqual(areas(year), [
+      "ciencias-humanas",
+      "ciencias-natureza",
+      "linguagens",
+      "matematica",
+    ]);
+  // 2017 a 2023: Linguagens e Humanas no 1º dia; Natureza e Matemática no 2º.
+  for (const year of [2017, 2023])
+    assert.deepEqual(areas(year), [
+      "linguagens",
+      "ciencias-humanas",
+      "ciencias-natureza",
+      "matematica",
+    ]);
+  assert.equal(enemArea(2023, 45), "linguagens");
+  assert.equal(enemArea(2023, 135), "ciencias-natureza");
+  assert.equal(enemArea(2023, 180), "matematica");
+  // Edição sem caderno conferido ou número fora de 1 a 180: não opina.
+  assert.equal(enemArea(2024, 93), null);
+  assert.equal(enemArea(2008, 10), null);
+  assert.equal(enemArea(2023, 181), null);
+  assert.equal(enemArea(2023, 0), null);
+});
+
+test("ENEM com área trocada na ENEM API sai com a área da faixa oficial, sem mexer no texto", () => {
+  const q = {
+    id: "enem-2023-93-pt",
+    year: 2023,
+    index: 93,
+    discipline: "ciencias-humanas",
+    context: "",
+    alternativesIntroduction:
+      "A geração dessa energia tem como característica:",
+    alternatives: [{ letter: "A", text: "a", isCorrect: true }],
+    tags: ["ciencias-humanas", "energia"],
+  };
+  const certa = {
+    ...q,
+    id: "enem-2023-136-pt",
+    index: 136,
+    discipline: "matematica",
+    tags: ["matematica"],
+  };
+  const semFaixa = { ...q, id: "enem-2024-93-pt", year: 2024 };
+  const [fixed, same, untouched] = buildBank([q, certa, semFaixa], []);
+  assert.equal(fixed.discipline, "ciencias-natureza");
+  assert.deepEqual(fixed.tags, ["ciencias-natureza", "energia"]);
+  assert.equal(fixed.alternativesIntroduction, q.alternativesIntroduction);
+  assert.deepEqual(
+    fixed.alternatives.map((a) => [a.letter, a.text, a.isCorrect]),
+    [["A", "a", true]],
+  );
+  assert.equal(same.discipline, "matematica");
+  assert.deepEqual(same.tags, ["matematica"]);
+  assert.equal(untouched.discipline, "ciencias-humanas");
+  assert.deepEqual(untouched.tags, ["ciencias-humanas", "energia"]);
+});
