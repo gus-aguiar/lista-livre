@@ -64,6 +64,25 @@ try {
     (r) => r.url().includes("/api/questions?") && r.url().includes("energia"),
   );
   await page.locator(".question-card").first().waitFor();
+  // Busca vai para a URL: o link abre a mesma busca e "voltar" a desfaz.
+  await page.waitForURL(/[?&]q=%23energia/);
+  const shared = await browser.newPage();
+  await shared.goto(page.url());
+  await shared.locator(".question-card").first().waitFor();
+  assert.equal(
+    await shared.getByLabel("Buscar questões").inputValue(),
+    "#energia",
+  );
+  // Ir direto para uma página.
+  await shared.getByLabel(/Ir para a página/).fill("2");
+  await shared.getByLabel(/Ir para a página/).press("Enter");
+  await shared.waitForURL(/[?&]page=2/);
+  await shared.goBack();
+  await shared.waitForURL((u) => !u.search.includes("page="));
+  await shared.waitForFunction(
+    () => document.querySelector(".page-jump input").value === "1",
+  );
+  await shared.close();
   const disciplines = new Set(
     (
       await (await fetch(url + "/api/questions?q=energia&limit=100")).json()
@@ -265,7 +284,7 @@ try {
   assert.equal(await page.locator(".selected-question").count(), beforeImport);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
+    "PASS: temas claro/escuro/sistema, preferência persistida, busca multidisciplinar, drag/drop, reordenação, cabeçalho, salvar/reabrir, persistência, impressão/PDF, mobile (busca no topo, folha da lista, folha de filtros, erro de rede, desfazer remoção, voltar fecha a questão, seletor com busca), busca na URL e ir para a página, estado vazio, fontes (filtro, nível, selo, rodapé), exportar/importar lista e .docx.",
   );
 } finally {
   await browser.close();

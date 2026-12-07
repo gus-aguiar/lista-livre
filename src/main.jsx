@@ -380,6 +380,68 @@ function PickerSheet({ label, all, value, options, text, onPick, onClose }) {
   );
 }
 
+// Busca, filtros e página moram na URL: dá para compartilhar o link e o
+// "voltar" do navegador desfaz a última mudança.
+const URL_KEYS = [
+  "q",
+  "level",
+  "discipline",
+  "year",
+  "source",
+  "banca",
+  "orgao",
+  "cargo",
+  "assunto",
+];
+function readUrl() {
+  const params = new URLSearchParams(location.search);
+  const state = Object.fromEntries(
+    URL_KEYS.map((k) => [k, params.get(k) || ""]),
+  );
+  return { ...state, page: Math.max(1, parseInt(params.get("page")) || 1) };
+}
+function toUrl(state) {
+  const params = new URLSearchParams();
+  for (const k of URL_KEYS) if (state[k]) params.set(k, state[k]);
+  if (state.page > 1) params.set("page", state.page);
+  const search = params.toString();
+  return location.pathname + (search ? "?" + search : "");
+}
+// "Página N de M" com campo para ir direto a uma página.
+function PageJump({ page, pages, disabled, onGo }) {
+  const [text, setText] = useState(String(page));
+  useEffect(() => setText(String(page)), [page]);
+  const go = () => {
+    const n = Math.min(pages, Math.max(1, parseInt(text) || page));
+    setText(String(n));
+    if (n !== page) onGo(n);
+  };
+  return (
+    <form
+      className="page-jump"
+      onSubmit={(e) => {
+        e.preventDefault();
+        document.activeElement?.blur();
+      }}
+    >
+      Página
+      <input
+        name="page"
+        aria-label={`Ir para a página (1 a ${pages})`}
+        inputMode="numeric"
+        enterKeyHint="go"
+        autoComplete="off"
+        disabled={disabled}
+        value={text}
+        onChange={(e) => setText(e.target.value.replace(/\D/g, ""))}
+        onFocus={(e) => e.target.select()}
+        onBlur={go}
+      />
+      de {pages.toLocaleString("pt-BR")}
+    </form>
+  );
+}
+
 const empty = () => ({
   title: "Minha lista de exercícios",
   teacher: "",
@@ -550,6 +612,7 @@ function printFooter(qs) {
 }
 function App() {
   const documentVersion = useRef(0);
+  const initial = useRef(readUrl()).current;
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light",
   );
@@ -584,16 +647,16 @@ function App() {
       disciplines: [],
       sources: [],
     }),
-    [query, setQuery] = useState(""),
-    [discipline, setDiscipline] = useState(""),
-    [year, setYear] = useState(""),
-    [source, setSource] = useState(""),
-    [level, setLevel] = useState(""),
-    [banca, setBanca] = useState(""),
-    [orgao, setOrgao] = useState(""),
-    [cargo, setCargo] = useState(""),
-    [assunto, setAssunto] = useState(""),
-    [page, setPage] = useState(1),
+    [query, setQuery] = useState(initial.q),
+    [discipline, setDiscipline] = useState(initial.discipline),
+    [year, setYear] = useState(initial.year),
+    [source, setSource] = useState(initial.source),
+    [level, setLevel] = useState(initial.level),
+    [banca, setBanca] = useState(initial.banca),
+    [orgao, setOrgao] = useState(initial.orgao),
+    [cargo, setCargo] = useState(initial.cargo),
+    [assunto, setAssunto] = useState(initial.assunto),
+    [page, setPage] = useState(initial.page),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
@@ -652,12 +715,76 @@ function App() {
       history.go(-extra);
     }
   }, [layers.length]);
+  const wanted = toUrl({
+    q: query,
+    level,
+    discipline,
+    year,
+    source,
+    banca,
+    orgao,
+    cargo,
+    assunto,
+    page,
+  });
+  const wantedRef = useRef(wanted);
+  wantedRef.current = wanted;
+  const here = () => location.pathname + location.search;
+  // Sessão de digitação na busca vira uma entrada só no histórico.
+  const lastWrite = useRef({ url: here(), typing: false });
   useEffect(() => {
+    if (wanted === here()) return;
+    const parts = (url) => {
+      const params = new URLSearchParams(url.split("?")[1] || "");
+      const q = params.get("q") || "";
+      params.delete("q");
+      params.delete("page");
+      return [q, params.toString()];
+    };
+    const [q, filters] = parts(wanted);
+    const [lastQ, lastFilters] = parts(lastWrite.current.url);
+    const typing = q !== lastQ && filters === lastFilters;
+    // Com uma camada aberta (ex.: folha de filtros) a entrada do topo é dela:
+    // só troca o endereço; a entrada própria entra quando a camada fechar.
+    if (
+      pushed.current ||
+      skipPop.current ||
+      (typing && lastWrite.current.typing)
+    )
+      history.replaceState(history.state, "", wanted);
+    else history.pushState(null, "", wanted);
+    lastWrite.current = { url: wanted, typing };
+  }, [wanted]);
+  useEffect(() => {
+    // Depois de fechar camadas, a entrada em que caímos tem o endereço antigo.
+    const settle = () => {
+      if (pushed.current || wantedRef.current === here()) return;
+      history.pushState(null, "", wantedRef.current);
+      lastWrite.current = { url: wantedRef.current, typing: false };
+    };
     const onPop = () => {
-      if (skipPop.current) return void skipPop.current--;
-      if (!pushed.current) return;
-      pushed.current--;
-      layersRef.current.at(-1)?.[1]();
+      if (skipPop.current) {
+        skipPop.current--;
+        return settle();
+      }
+      if (pushed.current) {
+        pushed.current--;
+        layersRef.current.at(-1)?.[1]();
+        return settle();
+      }
+      // "Voltar"/"avançar" entre buscas: a URL manda.
+      const state = readUrl();
+      setQuery(state.q);
+      setLevel(state.level);
+      setDiscipline(state.discipline);
+      setYear(state.year);
+      setSource(state.source);
+      setBanca(state.banca);
+      setOrgao(state.orgao);
+      setCargo(state.cargo);
+      setAssunto(state.assunto);
+      setPage(state.page);
+      lastWrite.current = { url: here(), typing: false };
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -717,6 +844,9 @@ function App() {
           .then((data) => {
             if (active) {
               setResult(data);
+              // Link com página além do fim cai na última.
+              if (page > Math.max(1, data.pages))
+                setPage(Math.max(1, data.pages));
               setError("");
               setSearchFailed(false);
               setSelected((old) => ({
@@ -1403,9 +1533,15 @@ function App() {
               >
                 <ChevronLeft size={18} />
               </button>
-              <span>
-                Página {page} de {Math.max(1, result.pages)}
-              </span>
+              <PageJump
+                page={page}
+                pages={Math.max(1, result.pages)}
+                disabled={loading}
+                onGo={(n) => {
+                  setPage(n);
+                  toResults();
+                }}
+              />
               <button
                 aria-label="Próxima página"
                 disabled={page >= result.pages || loading}
