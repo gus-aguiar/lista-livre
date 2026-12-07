@@ -300,3 +300,70 @@ test("numeracaoDeLinha: número de linha não abre item e sai do texto", () => {
     "No que se refere ao texto, julgue os itens.",
   ]);
 });
+
+test("fonteEmBloco: referência em várias linhas fica num parágrafo e o comando abre outro", () => {
+  const text = [
+    "Texto de apoio que ocupa a linha inteira da coluna.",
+    "                    Fulano de Tal. Título da obra citada em",
+    "                    duas linhas (com adaptações).",
+    "Considerando o texto precedente, julgue os itens a seguir.",
+    "1 Item um.",
+  ].join("\n");
+  const sem = splitItems([{ page: 1, text }], { first: 1, last: 1 });
+  assert.deepEqual(sem[0].lines.slice(2), [
+    "Fulano de Tal. Título da obra citada em",
+    "",
+    "duas linhas (com adaptações).",
+    "Considerando o texto precedente, julgue os itens a seguir.",
+  ]);
+  const com = splitItems([{ page: 1, text }], { first: 1, last: 1 }, [], {
+    fonteEmBloco: true,
+  });
+  const paragrafos = com[0].lines
+    .join("\n")
+    .split(/\n\s*\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim());
+  assert.equal(
+    paragrafos.at(-2),
+    "Fulano de Tal. Título da obra citada em duas linhas (com adaptações).",
+  );
+  assert.equal(
+    paragrafos.at(-1),
+    "Considerando o texto precedente, julgue os itens a seguir.",
+  );
+  assert.equal(com[1].number, 1);
+});
+
+test("blocoEmParagrafo: bloco de contexto que continua o anterior abre parágrafo", () => {
+  const blocks = [
+    { kind: "context", lines: ["Texto de apoio."], page: 1 },
+    { kind: "context", lines: ["Julgue o item."], page: 1 },
+    { kind: "item", number: 1, lines: ["Afirmação."], page: 1 },
+  ];
+  const config = {
+    idPrefix: "x",
+    edicao: 2018,
+    discipline: "d",
+    exame: {
+      nome: "PF",
+      source: "cebraspe-pf",
+      kind: "concurso",
+      banca: "Cebraspe",
+      orgao: "PF",
+    },
+    caderno: { nome: "CB", url: "https://c/p.pdf" },
+    gabarito: { url: "https://c/g.pdf" },
+  };
+  const run = (extra) =>
+    buildItems(blocks, {
+      config: { ...config, ...extra },
+      answers: { 1: "C" },
+      retrievedAt: "2026-12-07",
+      hashes: { caderno: "a", gabarito: "b" },
+    })[0].context;
+  assert.equal(run({}), "Texto de apoio. Julgue o item.");
+  assert.equal(
+    run({ blocoEmParagrafo: true }),
+    "Texto de apoio.\n\nJulgue o item.",
+  );
+});
