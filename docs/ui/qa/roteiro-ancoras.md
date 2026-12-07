@@ -23,14 +23,37 @@ Repetir **igual** em todo ciclo. Se a tela mudar e um passo deixar de existir, s
 
 ## T1 — Prova de 10 questões de um assunto para uma série, impressa com cabeçalho da escola
 
+**O roteiro da T1 mudou no ciclo 4, por decisão do hub, em dois pontos.** (A) O caminho passou a ser o "Montar prova para mim", no lugar de buscar e adicionar uma a uma. (B) A tarefa ganhou uma segunda lista na mesma aba, para o cabeçalho lembrado entrar na medição. Toques e segundos da T1 até o ciclo 3 não são comparáveis com os do ciclo 4 em diante. O roteiro antigo está guardado no fim desta seção.
+
+Primeira lista:
+
+1. "Montar prova para mim" (abaixo da busca).
+2. Na janela: Assunto `probabilidade`. Nível "Médio" e quantidade "10" já vêm marcados; se não vierem, tocar e anotar.
+3. "Montar prova". A folha abre com 10 questões e título automático.
+4. "Cabeçalho e instruções" → Professor(a) `Prof. Teste`, Escola `Escola Estadual Modelo`, Turma `2º B` → "Concluir".
+5. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+
+Segunda lista, na mesma aba:
+
+6. "Voltar ao editor" → "Criar outra lista" → "Começar uma lista vazia".
+7. "Montar prova para mim" → Assunto `porcentagem` → "Montar prova".
+8. "Cabeçalho e instruções" → Turma `3º A` → "Concluir" (professor e escola devem vir preenchidos; se não vierem, preencher e anotar).
+9. "Visualizar e imprimir" → "Imprimir / salvar PDF".
+
+Reportar os toques e os segundos da 1ª e da 2ª lista **separados**.
+
+Fora da contagem, depois de imprimir a primeira lista: conferir as 10 sugeridas como leigo (são do assunto? repetidas? de anos diferentes?) e usar "Trocar por outra" em pelo menos uma, dizendo se a substituta serve.
+
+Critério: cada prévia mostra escola, título, professor, turma e 10 questões do assunto; a impressão é acionada nas duas.
+
+Roteiro antigo (ciclos 1 a 3), só para referência:
+
 1. Campo de busca: `probabilidade`.
 2. Filtros → Nível de ensino: botão `Médio` → botão "Ver N questões". **Mudou no ciclo 3**: o nível era uma caixa de seleção (`Ensino médio`, 2 toques) e virou três botões (Fundamental, Médio, Superior); agora conta 1 toque.
 3. Adicionar pelos cartões, na ordem em que aparecem, só as de **Matemática** que tratam de probabilidade, até 10. No ciclo 1: ENEM 2023 Q138, Q143, Q168; 2022 Q137, Q141; 2021 Q142; 2020 Q142, Q157; (próxima página) 2019 Q159; 2018 Q150. **A lista de exemplo mudou no ciclo 2** (a busca passou a trazer primeiro a área dominante): ENEM 2023 Q138, Q141, Q143, Q160, Q168; 2022 Q137, Q141; 2021 Q142; 2020 Q142, Q157, todas na primeira página. Vale a regra, não a lista: se a tela mudar de novo, siga a ordem da tela e anote.
 4. "Ver lista" → título `Prova de Probabilidade`.
 5. "Cabeçalho e instruções" → Professor(a) `Prof. Teste`, Escola `Escola Estadual Modelo`, Turma `2º B` → "Concluir".
 6. "Visualizar e imprimir" → "Imprimir / salvar PDF".
-
-Critério: a prévia mostra escola, título, professor, turma e 10 questões; a impressão é acionada.
 
 ## T2 — Simulado do ENEM de uma área
 
@@ -61,7 +84,7 @@ Critério: gabarito com 5 respostas no fim da prévia, no .docx e no PDF.
 5. "Ver lista" → remover os itens 1 e 2 → "Fechar lista".
 6. Chip `#energia` → adicionar as 2 primeiras questões que **ainda não estavam** na lista (no ciclo 1: ENEM 2023 Q109 e Q115; no ciclo 2, com a nova ordem: Q120 e Q122; no ciclo 3: Q117 e Q118).
 7. "Ver lista" → "Salvar lista".
-8. Limpeza (fora da medição): apagar a lista de teste. Se a tela não tiver como, apagar pela API com a sessão do navegador (`DELETE /api/lists/<id>`) e conferir que a listagem ficou vazia.
+8. Limpeza (fora da medição): apagar a lista de teste **pela tela** (desde o ciclo 4: "Listas" → "Apagar" → "Apagar"), dizer quantos toques custou e conferir que a listagem ficou vazia. O que segue vale só se a tela não tiver como. Se a tela não tiver como, apagar pela API com a sessão do navegador (`DELETE /api/lists/<id>`) e conferir que a listagem ficou vazia.
 
 Critério: a lista reaberta tem as 3 antigas + 2 novas e o salvamento atualiza a mesma lista.
 

@@ -101,3 +101,45 @@ As três piores que sobram e abrem o ciclo 4:
 3. T6: o filtro de figura não chega na disciplina sem somar o filtro de área (3 toques a mais para Matemática).
 
 Não verificado (rodada única): casos de borda, compartilhar real do aparelho, queda real do servidor, cabeçalho lembrado depois de fechar o navegador.
+
+## Ciclo 4
+
+Medido em 2026-12-07, numa rodada única no fim do ciclo: [proposta do designer](qa/proposta-ciclo-4.md), [relatório do QA](qa/ciclo-4.md). Por decisão do hub, este ciclo trocou o aparar de toques por um salto na T1 ("Montar prova para mim") e o roteiro da T1 mudou em dois pontos: usa o caminho novo e ganhou uma segunda lista na mesma aba, para o cabeçalho lembrado aparecer. O roteiro antigo da T1 ficou guardado em `qa/roteiro-ancoras.md`.
+
+| Tarefa                                       | Concluiu (antes → depois) | Toques (antes → depois) | Segundos (antes → depois) |
+| -------------------------------------------- | ------------------------- | ----------------------- | ------------------------- |
+| T1 Prova de 10 questões com cabeçalho        | sim → sim                 | 23 → **10**             | 22 → 10 (não comparável)  |
+| T1 Segunda prova na mesma aba (medição nova) | não existia → sim         | — → 11                  | — → 12                    |
+| T2 Simulado do ENEM de uma área              | sim → sim                 | 11 → 11                 | 12 → 12                   |
+| T3 Lista com gabarito no final               | sim → sim                 | 12 → 12                 | 13 → 13                   |
+| T4 Reabrir lista e trocar 2 questões         | sim → sim                 | 19 → 19                 | 23 → 23                   |
+| T5 Mandar a lista para um colega             | sim → sim                 | 8 → 8                   | 8 → 8                     |
+| T6 Achar por figura e por ano                | sim → sim                 | 9 → 9                   | 10 → 10                   |
+
+Os segundos da T1 não são comparáveis, porque o roteiro e o script da T1 são novos. Na segunda prova, 3 dos 11 toques são para chegar à lista vazia e o cabeçalho custa 3 (só a turma).
+
+O que entrou no ciclo (#163, #164):
+
+| Fricção                                          | Mudança                                                                                                 | Resultado                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| T1: 10 toques de "Adicionar" numa prova de 10    | "Montar prova para mim": assunto, nível e quantidade; sugere as questões de uma vez; "Trocar por outra" | T1 de 23 para 10 toques (meta do hub: no máximo 10) |
+| T4: não dava para apagar uma lista salva         | "Apagar" em "Minhas listas", com pergunta na própria linha                                              | Limpeza pela tela em 3 toques; antes, só pela API   |
+| "Começar uma lista vazia" deixava a folha aberta | A folha fecha e avisa "Lista nova. Escolha as questões."                                                | Confirmado pelo QA                                  |
+
+O que o QA achou das questões sugeridas, lendo como leigo:
+
+- "probabilidade": as 10 são de Matemática, todas do assunto, nenhuma repetida, uma por ano de 2023 a 2014. Ele imprimiria depois de conferir as figuras (4 das 10 dependem de figura ou tabela; não conferiu figura por figura).
+- "porcentagem" (só leu): 7 de 10 no ponto; 3 fora do tom (duas de juros compostos e uma de expressão algébrica), que ele trocaria.
+- "Trocar por outra", duas vezes: as substitutas eram do assunto e serviam; vêm de anos mais antigos.
+
+O critério da sugestão não usa dificuldade nem série, porque o acervo não tem esses dados: as questões variam em ano e prova.
+
+Depois da rodada, o validador final reprovou dois pontos, corrigidos no #164: o aviso de uma ação anterior cobria a pergunta de "Apagar esta lista?", e a questão que começa por figura ficava sem trecho de enunciado na folha (o QA viu o mesmo). O #164 não foi medido pelo QA.
+
+As três piores que sobram:
+
+1. T1 (nova): conferir a prova montada exige ir e voltar entre a folha e a prévia; a folha mostra cerca de 35 caracteres por questão e o "Trocar por outra" fica na folha.
+2. T1: o cabeçalho custa 5 dos 10 toques da primeira prova.
+3. T1: chegar a uma segunda prova custa 3 toques antes de começar.
+
+Não verificado (rodada única): montar com 5, 15 ou 20 questões, outros níveis, assunto sem questões, montar com lista em andamento, "Desfazer", "Não apagar".
