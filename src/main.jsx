@@ -452,12 +452,20 @@ const empty = () => ({
   questionIds: [],
 });
 async function api(path, options) {
+  // Leitura que falha por instantes (rede, servidor reiniciando numa
+  // atualização: 502/503/504) é repetida sozinha antes de virar erro.
+  const reading = !options?.method || options.method === "GET";
   let r;
-  try {
-    r = await fetch("/api" + path, options);
-  } catch {
-    throw Error("Sem conexão. Verifique a internet e tente de novo.");
+  for (const wait of reading ? [700, 1800, 0] : [0]) {
+    try {
+      r = await fetch("/api" + path, options);
+    } catch {
+      r = null;
+    }
+    if (r && ![502, 503, 504].includes(r.status)) break;
+    if (wait) await new Promise((done) => setTimeout(done, wait));
   }
+  if (!r) throw Error("Sem conexão. Verifique a internet e tente de novo.");
   if (!r.ok) {
     let message;
     try {
@@ -815,6 +823,9 @@ function App() {
   }
   useEffect(() => setKeyOpen(false), [modal]);
   useEffect(() => {
+    // Já deixa o gerador de .docx baixado: uma atualização do site durante a
+    // conferência da folha não quebra o botão.
+    if (preview) import("./docxExport.js").catch(() => {});
     if (!preview && !modal && !picker) return;
     const html = document.documentElement;
     html.classList.add("preview-open");
@@ -1027,7 +1038,12 @@ function App() {
       URL.revokeObjectURL(url);
       setNotice("Arquivo .docx baixado.");
     } catch (e) {
-      setError("Não foi possível gerar o .docx: " + e.message);
+      // Site atualizado no meio do uso: o pedaço antigo do .docx não existe mais.
+      setError(
+        /import|module/i.test(e.message)
+          ? "O site foi atualizado enquanto você usava. Recarregue a página (sua lista fica guardada) e baixe o .docx de novo."
+          : "Não foi possível gerar o .docx: " + e.message,
+      );
     } finally {
       setBusy(false);
     }
@@ -1366,6 +1382,20 @@ function App() {
                 <X size={14} /> Limpar filtros
               </button>
             )}
+            {searchFailed && !loading && (
+              <div role="alert" className="error sheet-error">
+                <span>{error || "Não foi possível buscar."}</span>
+                <button
+                  className="retry"
+                  onClick={() => {
+                    setError("");
+                    setAttempt((n) => n + 1);
+                  }}
+                >
+                  Tentar de novo
+                </button>
+              </div>
+            )}
             <div className="filters-foot">
               <button
                 className="save-button"
@@ -1383,7 +1413,9 @@ function App() {
               >
                 {loading
                   ? "Buscando…"
-                  : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
+                  : searchFailed
+                    ? "Fechar"
+                    : `Ver ${result.total.toLocaleString("pt-BR")} questões`}
               </button>
             </div>
           </div>
@@ -1506,6 +1538,11 @@ function App() {
               );
             })}
           </div>
+          {loading && !result.items.length && (
+            <p className="searching" role="status">
+              Buscando questões…
+            </p>
+          )}
           {!loading && !searchFailed && !result.items.length && (
             <div className="empty-results">
               <Search size={30} />
@@ -1977,6 +2014,19 @@ function App() {
       )}
       {preview && (
         <div className="preview">
+          {error && (
+            <div role="alert" className="error preview-error">
+              <span>{error}</span>
+              {/atualizado/.test(error) && (
+                <button className="retry" onClick={() => location.reload()}>
+                  Recarregar
+                </button>
+              )}
+              <button onClick={() => setError("")} aria-label="Fechar aviso">
+                <X size={15} />
+              </button>
+            </div>
+          )}
           <div className="preview-toolbar">
             <button onClick={() => setPreview(false)}>
               <ChevronLeft size={18} />
