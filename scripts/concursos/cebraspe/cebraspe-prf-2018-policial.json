@@ -150,6 +150,27 @@
     }
   ],
   "questions": {
+    "23": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 2,
+            "x": 299,
+            "y": 46,
+            "w": 274,
+            "h": 101
+          },
+          {
+            "page": 2,
+            "x": 299,
+            "y": 222,
+            "w": 274,
+            "h": 25
+          }
+        ],
+        "reviewedSha256": "7b22b1f9f212548ad0d00c99bfb7d2a5f04dbe849a844854413fbd8a121f8a60"
+      }
+    },
     "24": {
       "imageOnly": {
         "recortes": [
@@ -211,6 +232,48 @@
           }
         ],
         "reviewedSha256": "a0241aba4e9e6facd00a089e825de8356c293aa6947ce4ff5bd52973e16dc306"
+      }
+    },
+    "27": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 494,
+            "w": 271,
+            "h": 90
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 585,
+            "w": 271,
+            "h": 32
+          }
+        ],
+        "reviewedSha256": "663b1975653f2ee38e6033111ff565b85dbef3428af54a1ef98507d338a5bf3b"
+      }
+    },
+    "28": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 3,
+            "x": 24,
+            "y": 494,
+            "w": 271,
+            "h": 90
+          },
+          {
+            "page": 3,
+            "x": 24,
+            "y": 618,
+            "w": 271,
+            "h": 43
+          }
+        ],
+        "reviewedSha256": "8c8dc3f6bed01284a2f8baf59fe3a88ce4317cfd1122e15816ade110479cd35f"
       }
     },
     "35": {
@@ -386,10 +449,10 @@
         "recortes": [
           {
             "page": 7,
-            "x": 24,
-            "y": 49,
-            "w": 271,
-            "h": 37
+            "x": 299,
+            "y": 46,
+            "w": 274,
+            "h": 52
           },
           {
             "page": 7,
@@ -399,7 +462,7 @@
             "h": 292
           }
         ],
-        "reviewedSha256": "2c2bf34d4fcca316327f751b5253598442c759ef879c9ab54d2a67f03c9b351a"
+        "reviewedSha256": "8a605fa1d46e158c6b5ebc108cb47965a4e7226c8b6317ab69b4b58068efd463"
       }
     }
   },

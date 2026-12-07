@@ -456,13 +456,17 @@ export function cutJustificativa(blocks) {
 // que não entram na transcrição (como na UEM). Parágrafo novo: linha com recuo
 // além do recuo dominante do texto, ou volta à margem (comando).
 const LINE_NUMBER = /^(\s*)(?:\\t\/\d{1,3}|\d{1,3})(?=\s{2,}\S)/;
+const LONE_LINE_NUMBER = /^\s*(?:\\t\/)?\d{1,3}\s*$/;
 export function stripLineNumbers(blocks) {
   for (const b of blocks) {
     if (b.kind !== "context" || !b.raw?.some((l) => LINE_NUMBER.test(l)))
       continue;
-    const raw = b.raw.map((l) =>
-      l.replace(LINE_NUMBER, (m) => " ".repeat(m.length)),
-    );
+    // Número de linha sozinho na linha (o pdftotext às vezes o separa do
+    // texto: "19" / "dormimos pode reduzir...") também sai, sem abrir
+    // parágrafo (PRF 2018).
+    const raw = b.raw
+      .filter((l) => !LONE_LINE_NUMBER.test(l))
+      .map((l) => l.replace(LINE_NUMBER, (m) => " ".repeat(m.length)));
     const count = {};
     for (const l of raw) count[indentOf(l)] = (count[indentOf(l)] || 0) + 1;
     const body = Number(
