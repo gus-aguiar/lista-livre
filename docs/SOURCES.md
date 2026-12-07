@@ -21,6 +21,8 @@ Os arquivos de questões e o manifesto são gerados por `npm run import` e não 
 
 O manifesto `data/manifest.json` registra a data exata de coleta, edições, total e distribuição por área. `data/questions.json` é o snapshot local: pesquisar não depende da disponibilidade da API. As imagens do ENEM podem ser baixadas para `data/media/enem/` com `npm run import:imagens`, que faz uma requisição por vez com pausa e pode ser retomado. O `npm run bank` troca a URL remota pela local quando o arquivo existe.
 
+Algumas questões chegam da ENEM API com `https://enem.dev/broken-image.svg` no lugar da figura. As que conseguimos recuperar com fidelidade estão descritas em `scripts/enem/figuras-*.json` (caderno oficial do INEP, sha256, página e recorte em pontos do PDF). `npm run import:figuras-enem` baixa o caderno com `fetch-oficial`, confere o sha256 e recorta cada figura para `data/media/enem/<id>-<n>.png`; o `npm run bank` troca o marcador pela figura, retira o aviso de imagem indisponível e registra o caderno na atribuição. Sem o recorte no disco a questão fica como veio. O `npm run bank` lista em `semFigura` as questões que ainda carregam o marcador. O servidor `download.inep.gov.br` não envia o certificado intermediário (RNP ICPEdu, emitido pela GlobalSign): baixe-o pelo endereço AIA do certificado, valide com `openssl verify` e aponte `NODE_EXTRA_CA_CERTS` para ele; não desligue a verificação TLS.
+
 ## Importação reproduzível
 
 Execute `node scripts/import-data.mjs` na raiz para atualizar todas as edições disponíveis. Opcionalmente informe anos, por exemplo `node scripts/import-data.mjs 2023 2022`; isso **substitui** o snapshot por esses anos.
