@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildBank, pickSource } from "../scripts/build-bank.mjs";
+import {
+  buildBank,
+  pickSource,
+  incompleteReason,
+} from "../scripts/build-bank.mjs";
 import { createStore } from "../server/store.mjs";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -250,4 +254,90 @@ test("nível derivado da prova e stats que seguem os filtros", (t) => {
     { id: "inep-encceja", total: 1 },
   ]);
   assert.deepEqual(st.disciplines, ["ciencias-humanas", "linguagens"]);
+});
+
+test("questão sem o texto-base é marcada como incompleta e não é indexada", () => {
+  const q = (extra) => ({
+    source: "enem-dev",
+    context: "",
+    alternativesIntroduction: "",
+    files: [],
+    alternatives: [],
+    ...extra,
+  });
+  // ENEM: só a pergunta final, sem texto-base nem figura.
+  assert.match(
+    incompleteReason(
+      q({
+        alternativesIntroduction: "Qual é o número de andares desse edifício?",
+      }),
+    ),
+    /ENEM API/,
+  );
+  // Enunciado inteiro guardado em alternativesIntroduction é legítimo.
+  assert.equal(
+    incompleteReason(q({ alternativesIntroduction: "x".repeat(400) })),
+    null,
+  );
+  // Questão que é uma imagem é legítima.
+  assert.equal(
+    incompleteReason(
+      q({ alternativesIntroduction: "Questão 5", files: ["/media/a.png"] }),
+    ),
+    null,
+  );
+  // Texto rotulado citado mas ausente; presente no item, tudo certo.
+  const cited = {
+    source: "cebraspe-x",
+    alternativesIntroduction: "No texto CG1A1-I, a palavra “x” significa",
+  };
+  assert.match(incompleteReason(q(cited)), /CG1A1-I/);
+  assert.equal(
+    incompleteReason(q({ ...cited, context: "Texto CG1A1-I\n\nEra uma vez." })),
+    null,
+  );
+  // Item certo/errado autossuficiente fica como está.
+  assert.equal(
+    incompleteReason(
+      q({
+        source: "cebraspe-x",
+        format: "certo-errado",
+        alternativesIntroduction:
+          "Tabelas na primeira forma normal exigem atributos atômicos.",
+      }),
+    ),
+    null,
+  );
+  const dir = mkdtempSync(join(tmpdir(), "lista-livre-incompleta-"));
+  try {
+    const bank = buildBank(
+      [
+        {
+          id: "enem-ok",
+          year: 2023,
+          index: 1,
+          context: "Texto-base.",
+          alternativesIntroduction: "Pergunta?",
+          alternatives: [],
+        },
+        {
+          id: "enem-solta",
+          year: 2016,
+          index: 2,
+          alternativesIntroduction: "O filtro descartado é o",
+          alternatives: [],
+        },
+      ],
+      [],
+    );
+    assert.match(bank.find((x) => x.id === "enem-solta").incomplete, /ENEM/);
+    const dataPath = join(dir, "bank.json");
+    writeFileSync(dataPath, JSON.stringify(bank));
+    const store = createStore({ dbPath: join(dir, "t.sqlite"), dataPath });
+    assert.equal(store.questions({}).total, 1);
+    assert.equal(store.question("enem-solta"), null);
+    store.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

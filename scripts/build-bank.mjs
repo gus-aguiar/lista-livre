@@ -222,6 +222,37 @@ export function levelOf(q) {
   return "superior";
 }
 
+// Questão que não dá para responder com o que está no acervo: recebe
+// `incomplete` (o motivo) e o servidor não a indexa (nem busca, nem contagem,
+// nem por id) até o texto ser recuperado. Só marca o que é verificável:
+//  - ENEM: a ENEM API devolve algumas questões sem o texto-base, só com a
+//    pergunta final ("Qual é o número de andares desse edifício?");
+//  - item que cita um texto rotulado ("texto CG1A1-I") que não está no item;
+//  - pergunta curta que aponta para texto/figura "precedente", "acima" etc.
+// Enunciado guardado só em alternativesIntroduction ou em imagem é legítimo.
+const TEXT_LABEL =
+  /\btextos?\s+((?:CG|CB|CE)?\d+A\d+(?:[-–][IVX]+)?|C[GB]\w*\d\w*)/i;
+const DANGLING =
+  /\b(textos?|fragmento|trecho|poema|charge|tirinha|figura|gr[áa]fico|tabela|imagem|situa[çc][ãa]o hipot[ée]tica)\s+(precedentes?|anterior(?:es)?|acima|apresentad[oa]s? (?:acima|anteriormente))\b|\bcom base no trecho\b/i;
+export function incompleteReason(q) {
+  const context = String(q.context || "").trim();
+  const intro = String(q.alternativesIntroduction || "").trim();
+  const figure =
+    (q.files || []).length > 0 || q.imageOnly || /!\[/.test(context + intro);
+  const body = [intro, ...(q.alternatives || []).map((a) => a.text || "")].join(
+    " ",
+  );
+  const label = body.match(TEXT_LABEL)?.[1];
+  if (label && !context.toLowerCase().includes(label.toLowerCase()))
+    return `texto-base ${label} não está no item`;
+  if (context || figure) return null;
+  if (q.source === "enem-dev" && intro && intro.length <= 200)
+    return "texto-base ausente na fonte (ENEM API)";
+  if (intro.length < 300 && DANGLING.test(intro))
+    return "refere texto ou figura que não está no item";
+  return null;
+}
+
 let hasEnemImage = () => false;
 let enemFigures = {};
 export function buildBank(enem, sources) {
@@ -236,7 +267,11 @@ export function buildBank(enem, sources) {
       tags: [...new Set([...(q.tags || []), ...keywordTags(q)])],
     })),
   ];
-  for (const q of items) q.level = levelOf(q);
+  for (const q of items) {
+    q.level = levelOf(q);
+    const reason = incompleteReason(q);
+    if (reason) q.incomplete = reason;
+  }
   const ids = new Set();
   for (const { id } of items) {
     if (ids.has(id)) throw new Error(`ID repetido: ${id}`);
@@ -272,6 +307,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       total: bank.length,
       porFonte: counts,
       semFigura: broken.map((q) => q.id),
+      incompletas: bank.filter((q) => q.incomplete).length,
     }),
   );
 }
