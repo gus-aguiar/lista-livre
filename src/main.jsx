@@ -243,6 +243,7 @@ const names = {
   "trabalho-e-saude-do-servidor": "Trabalho e saúde do servidor",
   "politicas-sociais": "Políticas sociais",
   "lingua-inglesa": "Língua inglesa",
+  "lingua-espanhola": "Língua espanhola",
   "comportamentos-digitais": "Conhecimentos e comportamentos digitais",
   "etica-e-compliance": "Comportamentos éticos e compliance",
   "probabilidade-e-estatistica": "Probabilidade e estatística",
