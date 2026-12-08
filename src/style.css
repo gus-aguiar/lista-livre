@@ -1296,6 +1296,15 @@ body {
   color: #5b21b6;
   font-weight: 600;
 }
+/* Turmas lembradas: botão do tamanho do texto, para não parecer o campo
+   "Outra turma" já preenchido. */
+.class-row {
+  flex-wrap: wrap;
+}
+.class-row button {
+  flex: 0 1 auto;
+  padding: 0 18px;
+}
 .modal p.form-label {
   margin-bottom: 0;
 }
