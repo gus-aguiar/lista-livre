@@ -1,0 +1,1067 @@
+{
+  "idPrefix": "udesc-2016-1-matutino",
+  "edicao": 2016,
+  "aplicacao": "2016-1-matutino",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "Vestibular Udesc 2016/1",
+    "source": "udesc",
+    "kind": "vestibular",
+    "banca": "Udesc",
+    "orgao": "Universidade do Estado de Santa Catarina",
+    "restricted": true
+  },
+  "discipline": "matematica",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 14,
+      "discipline": "matematica"
+    },
+    {
+      "de": 15,
+      "ate": 28,
+      "discipline": "biologia"
+    },
+    {
+      "de": 29,
+      "ate": 36,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 37,
+      "ate": 50,
+      "discipline": "lingua-portuguesa"
+    }
+  ],
+  "caderno": {
+    "nome": "Prova Matutina (Matemática, Biologia, Língua Estrangeira e Português)",
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/17802/2016_1___Prova_Matutina_17134625467761_17802.pdf",
+    "sha256": "a099304a3aa4a887ce0607db1e73b3098c0192da4ebecfa60b475e8c648571ad"
+  },
+  "gabarito": {
+    "url": "https://www.udesc.br/arquivos/udesc/id_cpmenu/17802/2016_1___Gabarito_17134625467754_17802.pdf",
+    "sha256": "a987daa1ca21182c84385e71d93bf7c87ff4b3b95a4250a6f2964275bd60739e",
+    "formato": "transcrito",
+    "respostas": {
+      "1": "A",
+      "2": "D",
+      "3": "D",
+      "4": "C",
+      "5": "C",
+      "6": "D",
+      "7": "E",
+      "8": "A",
+      "9": "A",
+      "10": "B",
+      "11": "A",
+      "12": "B",
+      "13": "D",
+      "14": "B",
+      "15": "D",
+      "16": "E",
+      "17": "C",
+      "18": "D",
+      "19": "A",
+      "20": "A",
+      "21": "B",
+      "22": "C",
+      "23": "B",
+      "24": "A",
+      "25": "D",
+      "26": "C",
+      "27": "D",
+      "28": "E",
+      "29": "C",
+      "30": "A",
+      "31": "B",
+      "32": "D",
+      "33": "E",
+      "34": "A",
+      "35": "D",
+      "36": "A",
+      "37": "C",
+      "38": "C",
+      "39": "E",
+      "40": "D",
+      "41": "E",
+      "42": "D",
+      "43": "A",
+      "44": "D",
+      "45": "C",
+      "46": "B",
+      "47": "B",
+      "48": "B",
+      "49": "E",
+      "50": "C",
+      "29-es": "A",
+      "30-es": "D",
+      "31-es": "C",
+      "32-es": "E",
+      "33-es": "A",
+      "34-es": "D",
+      "35-es": "B",
+      "36-es": "B"
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^(?:Questão|Question|Cuestión) (\\d{2})$",
+  "secao": "^(?:(?:MATEMÁTICA|BIOLOGIA|LÍNGUA ESTRANGEIRA|LÍNGUA PORTUGUESA E LITERATURA BRASILEIRA|PORTUGUÊS)(?: \\(\\d{1,2} questões\\))?|()(Inglês|Espanhol)(?: \\(\\d{1,2} questões\\))?)$",
+  "ignorar": [
+    "^\\(\\d{1,2} questões\\)$",
+    "^Vestibular 2016\\.1$",
+    "^Formulário pp?\\. ?.*$",
+    "^\\d{1,2}$"
+  ],
+  "letters": ["A. ( )", "B. ( )", "C. ( )", "D. ( )", "E. ( )"],
+  "crop": {
+    "top": 80,
+    "height": 695,
+    "width": 581,
+    "columnSplit": 290
+  },
+  "layout": {
+    "3": "largura-total",
+    "4": "largura-total",
+    "5": "largura-total",
+    "6": "largura-total",
+    "7": "largura-total",
+    "8": "largura-total",
+    "9": "largura-total",
+    "10": "largura-total",
+    "13": "largura-total",
+    "14": "largura-total",
+    "15": "largura-total",
+    "16": "largura-total",
+    "17": "largura-total",
+    "18": "largura-total",
+    "19": "largura-total",
+    "20": "largura-total",
+    "21": "largura-total",
+    "22": "largura-total",
+    "23": "largura-total",
+    "24": "largura-total",
+    "25": "largura-total",
+    "26": "largura-total",
+    "27": "largura-total",
+    "28": "largura-total",
+    "29": "largura-total",
+    "30": "largura-total",
+    "31": "largura-total",
+    "32": "largura-total",
+    "33": "largura-total",
+    "34": "largura-total",
+    "35": "largura-total",
+    "36": "largura-total",
+    "37": "largura-total",
+    "38": "largura-total",
+    "39": "largura-total",
+    "40": "largura-total",
+    "41": "largura-total",
+    "42": "largura-total"
+  },
+  "layoutTexto": true,
+  "trechosNaPagina": 3,
+  "textoBase": "(?:quest(?:ão|ões|ions?)|cuesti(?:ón|ones))\\s+(?:de\\s+)?(\\d+)(?:(?:,\\s*\\d+)*,?\\s+(?:e|y|and|a|to)\\s+(\\d+))?",
+  "variantes": {
+    "Espanhol": "es"
+  },
+  "faixasTextoBase": [
+    {
+      "de": 29,
+      "ate": 32
+    },
+    {
+      "de": 33,
+      "ate": 36
+    },
+    {
+      "de": 37,
+      "ate": 37
+    },
+    {
+      "de": 38,
+      "ate": 39
+    },
+    {
+      "de": 40,
+      "ate": 40
+    },
+    {
+      "de": 41,
+      "ate": 42
+    },
+    {
+      "de": 43,
+      "ate": 43
+    },
+    {
+      "de": 44,
+      "ate": 45
+    },
+    {
+      "de": 46,
+      "ate": 48
+    },
+    {
+      "de": 49,
+      "ate": 50
+    }
+  ],
+  "questions": {
+    "1": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 63,
+          "y": 194,
+          "w": 484,
+          "h": 158
+        }
+      ],
+      "reviewedSha256": "50c42c2fa74364f774a5fc371daea10e6326e0d716b4f4b5c35f717693a09342"
+    },
+    "2": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 63,
+          "y": 383,
+          "w": 484,
+          "h": 265
+        }
+      ],
+      "reviewedSha256": "dafe8cfbbd33a8eb43529e1be53a4d72e565ba363f2305980ceeb6a50e0b7290"
+    },
+    "3": {
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 426
+        }
+      ],
+      "reviewedSha256": "7f23b9a2a1a6c196af6a3a4291355a1bcf2090963415a9aacf713dc1f4d59301"
+    },
+    "4": {
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 63,
+          "y": 552,
+          "w": 484,
+          "h": 114
+        }
+      ],
+      "reviewedSha256": "a3551c5c72aee9a8fb667a102e6bcc8582aa2b7b77755483e47078f3af16a8ff"
+    },
+    "5": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 305
+        }
+      ],
+      "reviewedSha256": "0d23b8d4c40600298e68888810d007d2510747751cdab26f51184584936d55e5"
+    },
+    "6": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 63,
+          "y": 426,
+          "w": 484,
+          "h": 122
+        }
+      ],
+      "reviewedSha256": "c4b48298e02828375b1bdfffc4810234c04482c938e8768770ab7f8c5ddd3dda"
+    },
+    "7": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 63,
+          "y": 602,
+          "w": 484,
+          "h": 172
+        }
+      ],
+      "reviewedSha256": "b8c27b1b3b53b7e7b8626331c62add0901be8990d5b31083815a7c15e7aa1256"
+    },
+    "8": {
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 63,
+          "y": 117,
+          "w": 484,
+          "h": 625
+        }
+      ],
+      "reviewedSha256": "c33f6143efdd04dcca56bb32eda07ed3378f3cb2d9c4574a60c126556ded1950"
+    },
+    "9": {
+      "imageOnly": [
+        {
+          "page": 7,
+          "x": 63,
+          "y": 108,
+          "w": 484,
+          "h": 662
+        }
+      ],
+      "reviewedSha256": "ba69dc1abf398fa4742fbc70c177531aeb1b4938ef6eee1652063308d5cd4003"
+    },
+    "10": {
+      "imageOnly": [
+        {
+          "page": 8,
+          "x": 63,
+          "y": 114,
+          "w": 484,
+          "h": 379
+        }
+      ],
+      "reviewedSha256": "7890ea2d9d1a9689b312b3c660c0626a86d6eeee39b2bfac454b51cdc70e3fc0"
+    },
+    "11": {
+      "imageOnly": [
+        {
+          "page": 8,
+          "x": 63,
+          "y": 523,
+          "w": 484,
+          "h": 186
+        }
+      ],
+      "reviewedSha256": "2fa2f941a530b9b65bedbfe7ecf961ab5395566eb2aa4eb09c5ee29d32491bc1"
+    },
+    "12": {
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 433
+        }
+      ],
+      "reviewedSha256": "e71ac29acbad1745f6f9eca95b454c0513ebecf87fbf96c3531464559a91e489"
+    },
+    "13": {
+      "reviewedSha256": "1fa981d31de6df07ec73cc6085ff76b29589af2958b7283082e32ae0b1b84ebb"
+    },
+    "14": {
+      "reviewedSha256": "42c0f8350a03f8f206d6785732f541804667b13a4e08d54660eee54da0899395"
+    },
+    "15": {
+      "reviewedSha256": "98d80d051bdf38fba959ce87abac21fb5ea9919fde39f90d2383a196880ffd6b"
+    },
+    "16": {
+      "imageOnly": [
+        {
+          "page": 13,
+          "x": 63,
+          "y": 360,
+          "w": 484,
+          "h": 115
+        }
+      ],
+      "reviewedSha256": "06bc741bed72ddbecdf25f14eae23b04cc61ea74e55083cac675fd618c30fd9d"
+    },
+    "17": {
+      "reviewedSha256": "ba3c40f33dccccd02ca34c23a44a2bd6118b4237e2ad37d8a4577a8ac145010b"
+    },
+    "18": {
+      "imageOnly": [
+        {
+          "page": 14,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 573
+        }
+      ],
+      "reviewedSha256": "d12d4defab3459399e93309ed23911a544b9817f8a58f51e69fc90790ed2380a"
+    },
+    "19": {
+      "imageOnly": [
+        {
+          "page": 15,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 351
+        }
+      ],
+      "reviewedSha256": "7728a0aedcc2c2a70d3425dd625f1529868a8b52c62e4bd8443aae0dbdf6f433"
+    },
+    "20": {
+      "imageOnly": [
+        {
+          "page": 15,
+          "x": 63,
+          "y": 477,
+          "w": 484,
+          "h": 297
+        }
+      ],
+      "reviewedSha256": "c6906476df2e14623d67dd0fba0ebc5d0d8ff150e79d323b5a0f8e01dc26155c"
+    },
+    "21": {
+      "imageOnly": [
+        {
+          "page": 16,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 225
+        }
+      ],
+      "reviewedSha256": "36840381e0e1745309bed1f50a88d70d41135cce37a522e3b37b4a194dde8beb"
+    },
+    "22": {
+      "reviewedSha256": "44da18716c6951c1c1ee3dd01b233a4ca9662b033aa17a311c529416e0557afa"
+    },
+    "23": {
+      "imageOnly": [
+        {
+          "page": 16,
+          "x": 63,
+          "y": 482,
+          "w": 484,
+          "h": 299
+        }
+      ],
+      "reviewedSha256": "0b885a5eb2978dc48e068d0dba76ad0def87471cbef5e5cc8517e99239b366df"
+    },
+    "24": {
+      "imageOnly": [
+        {
+          "page": 17,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 449
+        }
+      ],
+      "reviewedSha256": "08142cf2089161f1cb0d19397cbee769e2874321ccaad31d1f4e3ddfbac2654c"
+    },
+    "25": {
+      "imageOnly": [
+        {
+          "page": 17,
+          "x": 63,
+          "y": 151,
+          "w": 484,
+          "h": 173
+        },
+        {
+          "page": 17,
+          "x": 63,
+          "y": 574,
+          "w": 484,
+          "h": 150
+        }
+      ],
+      "reviewedSha256": "4be7b8b198f55649ca6868cf95591fae0e77f5c19c0500b4f12e6ec937265e4c"
+    },
+    "26": {
+      "imageOnly": [
+        {
+          "page": 18,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 627
+        }
+      ],
+      "reviewedSha256": "4703ad33874bcbce41ee5047a8624155c0586f39d934157e8f0e20869e7f1dbc"
+    },
+    "27": {
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 444
+        },
+        {
+          "page": 19,
+          "x": 63,
+          "y": 554,
+          "w": 484,
+          "h": 187
+        }
+      ],
+      "reviewedSha256": "0af66a574b9079d026e284b2b32ee41b91d1053e77a55d4d9f3a14de77523bb6"
+    },
+    "28": {
+      "imageOnly": [
+        {
+          "page": 19,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 444
+        },
+        {
+          "page": 20,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 188
+        }
+      ],
+      "reviewedSha256": "e3fbba49e0a71a5f2b94be330ca49c17d5099a4379b4faa25d83027f1c55b165"
+    },
+    "29": {
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 485
+        },
+        {
+          "page": 22,
+          "x": 63,
+          "y": 137,
+          "w": 484,
+          "h": 126
+        }
+      ],
+      "reviewedSha256": "7c705acadd188992a38a5eb86e840a82282518536b15a79be6f0af52443220c5"
+    },
+    "30": {
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 485
+        },
+        {
+          "page": 22,
+          "x": 63,
+          "y": 293,
+          "w": 484,
+          "h": 138
+        }
+      ],
+      "reviewedSha256": "1131145a574fd8db0c94ab4e28f8a4377190c7c29f8fee42091531bfbe4bf218"
+    },
+    "31": {
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 485
+        },
+        {
+          "page": 22,
+          "x": 63,
+          "y": 465,
+          "w": 484,
+          "h": 125
+        }
+      ],
+      "reviewedSha256": "d2b32e1551431a621296762dfabe17cecf428cacde455084586c73e00e98eeca"
+    },
+    "32": {
+      "imageOnly": [
+        {
+          "page": 21,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 485
+        },
+        {
+          "page": 22,
+          "x": 63,
+          "y": 622,
+          "w": 484,
+          "h": 161
+        }
+      ],
+      "reviewedSha256": "41b7e809a939ae08a03f789a30048b59dd1cf6f6581aa5b55a1aaab86772f9b1"
+    },
+    "33": {
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 60,
+          "y": 96,
+          "w": 490,
+          "h": 490
+        },
+        {
+          "page": 23,
+          "x": 63,
+          "y": 612,
+          "w": 484,
+          "h": 137
+        }
+      ],
+      "reviewedSha256": "d0fca0dbba6ed1136c5fde2b482f2ffc41c948c99cbac81dd6d70e13cd34d6f8"
+    },
+    "34": {
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 60,
+          "y": 96,
+          "w": 490,
+          "h": 490
+        },
+        {
+          "page": 24,
+          "x": 63,
+          "y": 102,
+          "w": 484,
+          "h": 175
+        }
+      ],
+      "reviewedSha256": "3a6f8654097de23031a8107901df9a9c97de42e11d1844666dfe3a5947ccc8ce"
+    },
+    "35": {
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 60,
+          "y": 96,
+          "w": 490,
+          "h": 490
+        },
+        {
+          "page": 24,
+          "x": 63,
+          "y": 310,
+          "w": 484,
+          "h": 140
+        }
+      ],
+      "reviewedSha256": "fe008fdd57a2d426201d21a96b49c409467a1649f40747ae439029f20fa21c3b"
+    },
+    "36": {
+      "imageOnly": [
+        {
+          "page": 23,
+          "x": 60,
+          "y": 96,
+          "w": 490,
+          "h": 490
+        },
+        {
+          "page": 24,
+          "x": 63,
+          "y": 487,
+          "w": 484,
+          "h": 140
+        }
+      ],
+      "reviewedSha256": "2d40f8a46ec59b699678e8b68cfe8c0381708d38943e08664079e4ae94b4971a"
+    },
+    "37": {
+      "imageOnly": [
+        {
+          "page": 30,
+          "x": 63,
+          "y": 126,
+          "w": 484,
+          "h": 614
+        }
+      ],
+      "reviewedSha256": "cedae5f51612b94650ddaf040f27ffe633e00ca0f01027db5a8e9c7c799fb132"
+    },
+    "38": {
+      "imageOnly": [
+        {
+          "page": 31,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 307
+        },
+        {
+          "page": 31,
+          "x": 63,
+          "y": 429,
+          "w": 498,
+          "h": 291
+        }
+      ],
+      "reviewedSha256": "4a74ccc45f2b020f697ddb8fb616c6b3724e5caf9cc69c5cd267f9c6d1894932"
+    },
+    "39": {
+      "imageOnly": [
+        {
+          "page": 31,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 307
+        },
+        {
+          "page": 32,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 467
+        }
+      ],
+      "reviewedSha256": "af2ca8d804950e395b95be11b6659c9f98f52bb8f88e18bc20ed3c6e51b38c42"
+    },
+    "40": {
+      "imageOnly": [
+        {
+          "page": 33,
+          "x": 63,
+          "y": 89,
+          "w": 498,
+          "h": 494
+        }
+      ],
+      "reviewedSha256": "de32e8ac792fe372d239a1214dc18b5f40c8546dbc5c21e996d947922d4518a5"
+    },
+    "41": {
+      "imageOnly": [
+        {
+          "page": 34,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 233
+        },
+        {
+          "page": 34,
+          "x": 63,
+          "y": 356,
+          "w": 498,
+          "h": 328
+        }
+      ],
+      "reviewedSha256": "f75ab647eb50b7b49d2135389d35eae3fe89e5e5ac443a11e6f3374c0fb41562"
+    },
+    "42": {
+      "imageOnly": [
+        {
+          "page": 34,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 233
+        },
+        {
+          "page": 35,
+          "x": 63,
+          "y": 102,
+          "w": 498,
+          "h": 391
+        }
+      ],
+      "reviewedSha256": "71810ae119bd856212f4c999b07903e26b3e471072275be51253205a7857b663"
+    },
+    "43": {
+      "imageOnly": [
+        {
+          "page": 36,
+          "x": 63,
+          "y": 89,
+          "w": 498,
+          "h": 454
+        }
+      ],
+      "reviewedSha256": "d77d7a3d3e52394db7dec94799596ae1012948b4fff6ab8f3305a5003ad2824f"
+    },
+    "44": {
+      "imageOnly": [
+        {
+          "page": 37,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 279
+        },
+        {
+          "page": 37,
+          "x": 63,
+          "y": 377,
+          "w": 484,
+          "h": 405
+        }
+      ],
+      "reviewedSha256": "99b5238241724be4cb5192cf62903d085ff3108b08315fb64597d8ebbaea44da"
+    },
+    "45": {
+      "imageOnly": [
+        {
+          "page": 37,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 279
+        },
+        {
+          "page": 38,
+          "x": 63,
+          "y": 102,
+          "w": 484,
+          "h": 480
+        }
+      ],
+      "reviewedSha256": "95a2a8222d8d6064e9367e03e731c1102a293d5e71c5f0a4695e122cc49faae1"
+    },
+    "46": {
+      "imageOnly": [
+        {
+          "page": 39,
+          "x": 63,
+          "y": 419,
+          "w": 484,
+          "h": 364
+        }
+      ],
+      "reviewedSha256": "80c33e67a419a339ef96de6506ea611efb53a4f9dd91ccb49e82122040bbcc4b"
+    },
+    "47": {
+      "imageOnly": [
+        {
+          "page": 39,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 309
+        },
+        {
+          "page": 40,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 336
+        }
+      ],
+      "reviewedSha256": "f2f066a3317a1120ff385ece08e960a19703327d4f6d136589d3509a12479af0"
+    },
+    "48": {
+      "imageOnly": [
+        {
+          "page": 39,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 309
+        },
+        {
+          "page": 40,
+          "x": 63,
+          "y": 454,
+          "w": 484,
+          "h": 219
+        }
+      ],
+      "reviewedSha256": "7095999bab94e3ea49f7473203ed77f8cf6a0c17a1cb19200f6680217eeaf606"
+    },
+    "49": {
+      "imageOnly": [
+        {
+          "page": 41,
+          "x": 60,
+          "y": 104,
+          "w": 490,
+          "h": 331
+        },
+        {
+          "page": 41,
+          "x": 63,
+          "y": 469,
+          "w": 484,
+          "h": 314
+        }
+      ],
+      "reviewedSha256": "992b110b1f29543a968afb958fce78e9ccd77db11ebcbf610e06cad74f82330a"
+    },
+    "50": {
+      "imageOnly": [
+        {
+          "page": 41,
+          "x": 60,
+          "y": 104,
+          "w": 490,
+          "h": 331
+        },
+        {
+          "page": 42,
+          "x": 63,
+          "y": 102,
+          "w": 484,
+          "h": 238
+        }
+      ],
+      "reviewedSha256": "1734e9c6307dcede87c9bda9a78bcecb14a4eee25f0185c098686b4c2200f300"
+    },
+    "29-es": {
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 360
+        },
+        {
+          "page": 25,
+          "x": 63,
+          "y": 542,
+          "w": 484,
+          "h": 138
+        }
+      ],
+      "reviewedSha256": "cfe097f093c43d8ecda2bbf72e76f961a4fc4b363c5be34e287110497cb73bfe"
+    },
+    "30-es": {
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 360
+        },
+        {
+          "page": 26,
+          "x": 63,
+          "y": 89,
+          "w": 484,
+          "h": 226
+        }
+      ],
+      "reviewedSha256": "69163ee2cd6a3bb58e73cdcf239f641196f8a53bcb5f1f8c257c5da1b784d6dc"
+    },
+    "31-es": {
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 360
+        },
+        {
+          "page": 26,
+          "x": 63,
+          "y": 347,
+          "w": 484,
+          "h": 137
+        }
+      ],
+      "reviewedSha256": "0beb4089352756118a8c82fab7b1277f1a850435c307df7f3cb8b07d7048b76e"
+    },
+    "32-es": {
+      "imageOnly": [
+        {
+          "page": 25,
+          "x": 60,
+          "y": 150,
+          "w": 490,
+          "h": 360
+        },
+        {
+          "page": 26,
+          "x": 63,
+          "y": 516,
+          "w": 484,
+          "h": 125
+        }
+      ],
+      "reviewedSha256": "b5dc7cd48103fd7463955c9428030f25a050015eeb8e0fc7ff4f5464df6e196a"
+    },
+    "33-es": {
+      "imageOnly": [
+        {
+          "page": 27,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 246
+        },
+        {
+          "page": 27,
+          "x": 63,
+          "y": 369,
+          "w": 484,
+          "h": 137
+        }
+      ],
+      "reviewedSha256": "f6114f3c9f4a6a108505b0129202173bf8c0ebafa42b68a4aad10686d1219d12"
+    },
+    "34-es": {
+      "imageOnly": [
+        {
+          "page": 27,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 246
+        },
+        {
+          "page": 27,
+          "x": 63,
+          "y": 538,
+          "w": 484,
+          "h": 238
+        }
+      ],
+      "reviewedSha256": "6c5d32235f4dc5ab6ca5194c3a53d82a234bf7be6e5db2fd7aa59650d2a9ef96"
+    },
+    "35-es": {
+      "imageOnly": [
+        {
+          "page": 28,
+          "x": 60,
+          "y": 89,
+          "w": 490,
+          "h": 94
+        },
+        {
+          "page": 28,
+          "x": 63,
+          "y": 217,
+          "w": 484,
+          "h": 226
+        }
+      ],
+      "reviewedSha256": "b68c9d51f441b215338beb2c07a80532ebc9fbf98e9ac91d61af3c1cac423c36"
+    },
+    "36-es": {
+      "imageOnly": [
+        {
+          "page": 29,
+          "x": 60,
+          "y": 102,
+          "w": 510,
+          "h": 103
+        },
+        {
+          "page": 29,
+          "x": 63,
+          "y": 238,
+          "w": 484,
+          "h": 252
+        }
+      ],
+      "reviewedSha256": "9c735ae0017cb5e36d72b075c13ec54ed94db4efeafa0d4ce850e2db4ff1168c"
+    }
+  }
+}
