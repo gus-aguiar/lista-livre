@@ -1,0 +1,303 @@
+{
+  "idPrefix": "ufjf-pism-2026-m1-dia2",
+  "edicao": 2026,
+  "aplicacao": "modulo-1-2o-dia",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "PISM",
+    "source": "ufjf-pism",
+    "kind": "vestibular",
+    "banca": "UFJF",
+    "orgao": "Universidade Federal de Juiz de Fora",
+    "restricted": true
+  },
+  "discipline": "linguagens",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 5,
+      "discipline": "linguagens"
+    },
+    {
+      "de": 6,
+      "ate": 15,
+      "discipline": "ciencias-natureza"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "ciencias-humanas"
+    }
+  ],
+  "caderno": {
+    "nome": "Módulo I - 2º dia (Literaturas, Biologia, Física e História)",
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2025/12/Pism-1-dia-2.pdf",
+    "sha256": "982f143bbf4fa83e99dd699e2468aa7ce1fbbd5a5f141e3473e319c3f0790161"
+  },
+  "gabarito": {
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2025/12/GABARITO-PISM-2026-OBJETIVA-D2-P1.pdf",
+    "sha256": "9785cd58553543911ebc2af11e1161cd6f02d5361a2f9f8083cc7328582206be",
+    "formato": "transcrito",
+    "nota": "Grade com o nome da disciplina na linha dos números; transcrito do PDF. Sem alteração nem anulada; é o gabarito que está na página da edição encerrada.",
+    "respostas": {
+      "1": "D",
+      "2": "B",
+      "3": "D",
+      "4": "E",
+      "5": "B",
+      "6": "D",
+      "7": "B",
+      "8": "C",
+      "9": "C",
+      "10": "E",
+      "11": "D",
+      "12": "C",
+      "13": "E",
+      "14": "A",
+      "15": "D",
+      "16": "B",
+      "17": "B",
+      "18": "C",
+      "19": "D",
+      "20": "E"
+    }
+  },
+  "errata": {
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2025/12/ERRATAS.pdf",
+    "sha256": "179ef3f52172fe42b51b9fe7d8d0e659ddaf23036aeb4d0fbb9e2529ce5d5c68",
+    "nota": "Dia 2, Módulo 1, Física, questão 12: nova redação da alternativa E ('o robô desacelera durante o percurso de t = 0 min a t = 8,0 min'). O caderno publicado traz a redação antiga, então a questão 12 fica fora."
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^QUESTÃO\\s+(\\d+)\\.$",
+  "sequencial": true,
+  "layoutTexto": true,
+  "ignorar": ["^.+ - (Objetivas|Discursivas)$"],
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 55,
+    "height": 740,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "3": "duas-colunas",
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": [
+      {
+        "x": 0,
+        "w": 298
+      }
+    ]
+  },
+  "questions": {
+    "1": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 740
+        },
+        {
+          "page": 3,
+          "x": 304,
+          "y": 55,
+          "w": 244,
+          "h": 175
+        }
+      ],
+      "reviewedSha256": "fe7f2d6993b3d9e4b390c23a4dfcb615f65cdda7fb81c9a615894020cdbd0791"
+    },
+    "2": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 475
+        },
+        {
+          "page": 3,
+          "x": 304,
+          "y": 246,
+          "w": 244,
+          "h": 372
+        },
+        {
+          "page": 4,
+          "x": 50,
+          "y": 56,
+          "w": 242,
+          "h": 414
+        }
+      ],
+      "reviewedSha256": "f37edbb050a2f3b90cb03f97295c04467d24c3517c9ce4cac5bcbb56b1d2f622"
+    },
+    "3": {
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 50,
+          "y": 478,
+          "w": 242,
+          "h": 317
+        },
+        {
+          "page": 4,
+          "x": 304,
+          "y": 71,
+          "w": 244,
+          "h": 360
+        }
+      ],
+      "reviewedSha256": "09cfb97cbe23c739a1b75996e3ffd9144fcbee09743cb16a8c061f2de293aa78"
+    },
+    "4": {
+      "imageOnly": [
+        {
+          "page": 4,
+          "x": 304,
+          "y": 452,
+          "w": 244,
+          "h": 343
+        },
+        {
+          "page": 5,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 740
+        }
+      ],
+      "reviewedSha256": "0265d6c4ddcd5eea87463d9c489f4458195a54dfee32510dc6d47ee77235aad1"
+    },
+    "5": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 304,
+          "y": 76,
+          "w": 244,
+          "h": 560
+        },
+        {
+          "page": 6,
+          "x": 50,
+          "y": 71,
+          "w": 242,
+          "h": 389
+        }
+      ],
+      "reviewedSha256": "595ff6fef06e39522e01513f704bee9d2f041faec0fd5d3142ebf8ebbd63b48c"
+    },
+    "6": {
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 304,
+          "y": 110,
+          "w": 244,
+          "h": 418
+        }
+      ],
+      "reviewedSha256": "63f4d32a3f8403a6e8f37f0ce9ef9556faca75cc3554a2ac027ca8510971154a"
+    },
+    "7": {
+      "reviewedSha256": "d7bd55942c3b1c1ff9f4b7052ddf832c4b005ac6b8808da8656e898c0af8a677"
+    },
+    "8": {
+      "juntarComAnterior": ["081c91742cdd107e"],
+      "reviewedSha256": "e580d6911da2ac9ccdab74119930e115747b3196a5c067631893092eacc8cb1d"
+    },
+    "9": {
+      "reviewedSha256": "ef1d09e08b320c8eef13083731f09db5fb6984683400c99be1d2ece13634e2c2"
+    },
+    "10": {
+      "reviewedSha256": "673073f21b441fd8dde0b0f575a5de179fb82b7c80a56eeed5373b3f60ecf55a"
+    },
+    "11": {
+      "reviewedSha256": "be761cde1aa64bb79773e4210438d51ad8542f3f703bbe7d408c3dd8e915d08d"
+    },
+    "12": {
+      "skip": "Errata oficial (ERRATAS.pdf, dia 2, módulo 1) deu nova redação à alternativa E; o caderno publicado traz a redação antiga, e nem o texto nem o recorte sairiam fiéis à prova aplicada."
+    },
+    "13": {
+      "reviewedSha256": "5a826bca319cbc253c07c9320da33c3c338f9120e44bf9362da170575b85d69d"
+    },
+    "14": {
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 50,
+          "y": 56,
+          "w": 242,
+          "h": 305
+        }
+      ],
+      "reviewedSha256": "35e8ebf1e8f4f7af75e0512c8e6e6eedbbb652cbf21418814379d701c197cc85"
+    },
+    "15": {
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 50,
+          "y": 381,
+          "w": 242,
+          "h": 385
+        }
+      ],
+      "reviewedSha256": "ebf6747d2a506cf8f6b1d30961f3e87f48550e1a2259b4a8ec76679ab94a628d"
+    },
+    "16": {
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 304,
+          "y": 112,
+          "w": 244,
+          "h": 592
+        }
+      ],
+      "reviewedSha256": "d4e9804f64ebe2d9696d39cf062b10332c61b4c96126adb78f17613250976e2b"
+    },
+    "17": {
+      "reviewedSha256": "b438c0adc65e01cde1c50ef667d742ac914f187f7103d8460657572933f47ccf"
+    },
+    "18": {
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 304,
+          "y": 71,
+          "w": 244,
+          "h": 511
+        },
+        {
+          "page": 12,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 428
+        }
+      ],
+      "reviewedSha256": "5a2c5745e89db25651c565269ce202d1d89075d7b1118aa517c3ad648a75329e"
+    },
+    "19": {
+      "reviewedSha256": "1219e5db3aa1831c8a72d727e7c821d11b0aebd3bcfb6a4e95a6d3519262dfc3"
+    },
+    "20": {
+      "juntarComAnterior": ["4902cc734452274a", "166c4e6516bc2f42"],
+      "reviewedSha256": "b06d5c53e364e6fc9e453bbe0026313c78be7de903285d1b3105ca5613c854ec"
+    }
+  }
+}
