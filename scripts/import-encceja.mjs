@@ -1422,7 +1422,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     await mkdir(tmp, { recursive: true });
     const retrievedAt = new Date().toISOString();
     const files = {};
-    for (const key of ["caderno", "gabarito"]) {
+    // gabarito.pagina: true quando o gabarito oficial é uma página HTML (UFRGS:
+    // vestibular.ufrgs.br/cv<ano>/gabaritos/), sem PDF para baixar nem SHA-256
+    // estável. Só vale com formato "transcrito": as letras ficam na config.
+    if (config.gabarito.pagina && config.gabarito.formato !== "transcrito")
+      throw new Error('gabarito.pagina exige formato "transcrito".');
+    for (const key of config.gabarito.pagina
+      ? ["caderno"]
+      : ["caderno", "gabarito"]) {
       files[key] = path.join(tmp, `${config.idPrefix}-${key}.pdf`);
       await writeFile(
         files[key],
@@ -1434,10 +1441,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // gabarito.paginas: [de, ate] quando o PDF traz várias versões do
     // caderno (Cesgranrio: uma página por "Gabarito N").
     const [gde, gate] = config.gabarito.paginas ?? [];
-    const gabaritoFull = pdftotext(files.gabarito, [
-      "-layout",
-      ...(gde ? ["-f", String(gde), "-l", String(gate ?? gde)] : []),
-    ]);
+    const gabaritoFull = config.gabarito.pagina
+      ? ""
+      : pdftotext(files.gabarito, [
+          "-layout",
+          ...(gde ? ["-f", String(gde), "-l", String(gate ?? gde)] : []),
+        ]);
     // gabarito.trecho: { de, ate } (regex) recorta a parte do PDF que é deste
     // caderno (Udesc: matutino e vespertino na mesma página).
     const trecho = config.gabarito.trecho;
