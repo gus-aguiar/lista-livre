@@ -75,8 +75,25 @@ export function rateLimit({ max, windowMs }) {
   };
 }
 
+const flag = (value) =>
+  ["1", "true", "yes"].includes(String(value).toLowerCase());
+
+// Fail closed: without demo mode there is no per-visitor isolation, so every
+// list is readable, editable and deletable by anyone who can reach the server.
+// That is fine on a laptop, never on a public host. Returns the reason to
+// refuse the boot, or null when it is safe to start.
+export function bootRefusal(env = process.env) {
+  if (env.NODE_ENV !== "production") return null;
+  if (flag(env.DEMO_MODE) || flag(env.SHARED_LISTS)) return null;
+  return (
+    "Refusing to start: NODE_ENV=production without DEMO_MODE=1 would expose " +
+    "every list to every visitor (no authentication). Set DEMO_MODE=1 for a " +
+    "public server, or SHARED_LISTS=1 if one shared list space is intended."
+  );
+}
+
 export function demoConfig(env = process.env) {
-  const on = ["1", "true", "yes"].includes(String(env.DEMO_MODE).toLowerCase());
+  const on = flag(env.DEMO_MODE);
   if (!on) return null;
   let secret = env.DEMO_SECRET;
   if (!secret) {
