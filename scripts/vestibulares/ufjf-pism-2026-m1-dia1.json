@@ -1,0 +1,343 @@
+{
+  "idPrefix": "ufjf-pism-2026-m1-dia1",
+  "edicao": 2026,
+  "aplicacao": "modulo-1-1o-dia",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "PISM",
+    "source": "ufjf-pism",
+    "kind": "vestibular",
+    "banca": "UFJF",
+    "orgao": "Universidade Federal de Juiz de Fora",
+    "restricted": true
+  },
+  "discipline": "linguagens",
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 5,
+      "discipline": "linguagens"
+    },
+    {
+      "de": 6,
+      "ate": 10,
+      "discipline": "ciencias-humanas"
+    },
+    {
+      "de": 11,
+      "ate": 15,
+      "discipline": "matematica"
+    },
+    {
+      "de": 16,
+      "ate": 20,
+      "discipline": "ciencias-natureza"
+    }
+  ],
+  "caderno": {
+    "nome": "Módulo I - 1º dia (Português, Geografia, Matemática e Química)",
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2025/12/Pism-1-dia-1.pdf",
+    "sha256": "8482b32f95f2bf939d0cb892d2bb8b8838c3f962c85bc7bb9e9c59fe36741979"
+  },
+  "gabarito": {
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2026/07/GABARITO-PISM-2026-OBJETIVA-D1-P1_alterado.pdf",
+    "sha256": "daeb64569041f51fb9ef42222daf515bbd4189a1aff767342cf05aabfe7c4fc9",
+    "formato": "transcrito",
+    "nota": "Grade com o nome da disciplina na linha dos números; transcrito do PDF. Questão 12: 'A*', gabarito alterado em 09/07/2026 (a letra já é a definitiva). Nenhuma anulada.",
+    "respostas": {
+      "1": "C",
+      "2": "C",
+      "3": "A",
+      "4": "B",
+      "5": "B",
+      "6": "B",
+      "7": "A",
+      "8": "A",
+      "9": "E",
+      "10": "C",
+      "11": "B",
+      "12": "A",
+      "13": "D",
+      "14": "E",
+      "15": "C",
+      "16": "C",
+      "17": "B",
+      "18": "D",
+      "19": "C",
+      "20": "D"
+    }
+  },
+  "errata": {
+    "url": "https://www2.ufjf.br/copese/wp-content/uploads/sites/42/2025/12/ERRATAS.pdf",
+    "sha256": "179ef3f52172fe42b51b9fe7d8d0e659ddaf23036aeb4d0fbb9e2529ce5d5c68",
+    "nota": "Dia 1, Módulo 1, questão 9 (Geografia): 'Desconsiderar o último mapa da página 7'. O recorte da questão 9 vai só até a fonte do segundo mapa."
+  },
+  "expectedNumbers": [1, 20],
+  "header": "^QUESTÃO\\s+(\\d+)\\.$",
+  "sequencial": true,
+  "letters": ["(A)", "(B)", "(C)", "(D)", "(E)"],
+  "crop": {
+    "top": 55,
+    "height": 740,
+    "width": 595,
+    "columnSplit": 298
+  },
+  "layout": {
+    "4": "duas-colunas",
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": "duas-colunas",
+    "8": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": "duas-colunas",
+    "13": "duas-colunas",
+    "14": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 50,
+          "y": 55,
+          "w": 498,
+          "h": 740
+        },
+        {
+          "page": 4,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 640
+        }
+      ],
+      "reviewedSha256": "9732dc226cda24759e93797d7546f886bb399e74950dbb1aa5b15ed0b29ee080"
+    },
+    "2": {
+      "imageOnly": [
+        {
+          "page": 3,
+          "x": 50,
+          "y": 55,
+          "w": 498,
+          "h": 740
+        },
+        {
+          "page": 4,
+          "x": 50,
+          "y": 55,
+          "w": 242,
+          "h": 207
+        },
+        {
+          "page": 4,
+          "x": 304,
+          "y": 71,
+          "w": 244,
+          "h": 444
+        }
+      ],
+      "reviewedSha256": "5e552f962506f3d9d8c3366cc87de2dd9ca2ff8ee08da64f8f5323bf6c57bfb0"
+    },
+    "3": {
+      "imageOnly": [
+        {
+          "page": 5,
+          "x": 50,
+          "y": 55,
+          "w": 498,
+          "h": 740
+        }
+      ],
+      "reviewedSha256": "e8e03cf3b8d351e5dc0d483095994fe60c515c734b7026b37e26618ece6dea62"
+    },
+    "4": {
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 50,
+          "y": 55,
+          "w": 246,
+          "h": 653
+        }
+      ],
+      "reviewedSha256": "fed0e56e8862ac2fcf32b3e82e8c50711ed1feb1363d8b5eee2682b5420050db"
+    },
+    "5": {
+      "imageOnly": [
+        {
+          "page": 6,
+          "x": 304,
+          "y": 55,
+          "w": 246,
+          "h": 535
+        },
+        {
+          "page": 7,
+          "x": 50,
+          "y": 71,
+          "w": 242,
+          "h": 484
+        }
+      ],
+      "reviewedSha256": "3101a7c57659b7dd550c15af7eda07ead24b8b99093f3454e1ec5f6767fd3c1c"
+    },
+    "6": {
+      "reviewedSha256": "a9840e09f02ae92dd9b800d9d8341d03ac49b2bcca56959fda32b632220cfa50"
+    },
+    "7": {
+      "imageOnly": [
+        {
+          "page": 8,
+          "x": 50,
+          "y": 56,
+          "w": 242,
+          "h": 737
+        },
+        {
+          "page": 8,
+          "x": 304,
+          "y": 55,
+          "w": 244,
+          "h": 40
+        }
+      ],
+      "reviewedSha256": "1c72f49cf8600ebd91b8081696400c0d6e1a06b9ff5b038812f781b2e8fa1e23"
+    },
+    "8": {
+      "reviewedSha256": "5f0a85be95914dfffc95dd82c17119b6142d7d82fe8ac0c7e2b587cba81a8e65"
+    },
+    "9": {
+      "imageOnly": [
+        {
+          "page": 9,
+          "x": 50,
+          "y": 55,
+          "w": 498,
+          "h": 486
+        },
+        {
+          "page": 10,
+          "x": 50,
+          "y": 71,
+          "w": 242,
+          "h": 374
+        }
+      ],
+      "reviewedSha256": "350c6d68ec5261b9d3548e7ca7e91d9ec6b1080078837f857af03df30d3faf7a"
+    },
+    "10": {
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 50,
+          "y": 460,
+          "w": 242,
+          "h": 290
+        },
+        {
+          "page": 10,
+          "x": 304,
+          "y": 55,
+          "w": 244,
+          "h": 383
+        }
+      ],
+      "reviewedSha256": "1057f361da54f6c8478b6a4ea1494e0b222fdb8750dff174cb96b429ba38e84f"
+    },
+    "11": {
+      "imageOnly": [
+        {
+          "page": 10,
+          "x": 304,
+          "y": 486,
+          "w": 244,
+          "h": 222
+        }
+      ],
+      "reviewedSha256": "e85ca323ed2925108b72f69688b8c8617aff5e87378e1f10dfc7b6e48db9c3c0"
+    },
+    "12": {
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 50,
+          "y": 71,
+          "w": 242,
+          "h": 446
+        }
+      ],
+      "reviewedSha256": "0bc3053b9bf521c8dfcbbca3cb549fc2fe5f2d7b9b3985f1f769d51510222bea"
+    },
+    "13": {
+      "imageOnly": [
+        {
+          "page": 11,
+          "x": 304,
+          "y": 71,
+          "w": 244,
+          "h": 391
+        }
+      ],
+      "reviewedSha256": "dd1cb3c3c4489b8e92d4c77c4ceb742b130800a6ef7794802375dd770476180e"
+    },
+    "14": {
+      "imageOnly": [
+        {
+          "page": 12,
+          "x": 50,
+          "y": 74,
+          "w": 242,
+          "h": 721
+        }
+      ],
+      "reviewedSha256": "2545bc10dccc421aba8ced6ea25e3f09242129e19db158e1b93f3cc88772e321"
+    },
+    "15": {
+      "imageOnly": [
+        {
+          "page": 12,
+          "x": 304,
+          "y": 71,
+          "w": 244,
+          "h": 690
+        }
+      ],
+      "reviewedSha256": "7f7df23ca755b64e09649a6f9b8d721356b2f1cccfbccc414ac450e124544fe2"
+    },
+    "16": {
+      "imageOnly": [
+        {
+          "page": 13,
+          "x": 50,
+          "y": 164,
+          "w": 242,
+          "h": 377
+        }
+      ],
+      "reviewedSha256": "f4d3d47e9e3e765d6ec6206791109af41b3bab39bd76abebf86b8d34ae89f6a7"
+    },
+    "17": {
+      "reviewedSha256": "8d2b1a0f979de04e514fa379536d45a7a84e0420a532c056daf3a8486c43aa81"
+    },
+    "18": {
+      "imageOnly": [
+        {
+          "page": 13,
+          "x": 304,
+          "y": 395,
+          "w": 244,
+          "h": 350
+        }
+      ],
+      "reviewedSha256": "cb7778bf19e93d71a335e72967c31d9be15061907155658506bde7e25671e265"
+    },
+    "19": {
+      "reviewedSha256": "53e0e114a86bfdfdce7d22fd14e4dd0c84acc5ee8dfba6c3a311fd12abc3952c"
+    },
+    "20": {
+      "reviewedSha256": "c954cea31b5d5b2dfc3e89851ab6388c9019e07242623854b21c5edebd8f4a86"
+    }
+  }
+}
