@@ -106,6 +106,8 @@ Questão que a extração de texto não representa (fórmula, tabela, figura com
 
 `ufla-pas` segue o mesmo caminho do importador por caderno. As páginas "Provas e processos anteriores" de cada etapa em `pas.ufla.br` levam ao caderno (`pas.ufla.br/images/{AAAA}-P{etapa}D{dia}-PROVA.pdf`) e ao gabarito após recursos (`serverdipsad.ufla.br/asp/{processo}/arquivos/gabaritos_apos_recurso/`), baixados pelo `scripts/fetch-oficial.mjs`. O site não tem robots.txt (o endereço devolve a página inicial). A grade do gabarito tem a matéria escrita na vertical, então é transcrita na config e conferida em duas leituras. As questões têm quatro alternativas, de (A) a (D). O número da página vem escrito na vertical na margem direita: a caixa de texto e os recortes ficam à esquerda dele.
 
+`ufrgs` (Vestibular da UFRGS, COPERSE) segue o mesmo caminho do importador por caderno, com os cadernos de download gratuito de `ufrgs.br/coperse`. O gabarito final só existe como página HTML (`vestibular.ufrgs.br/cv{AAAA}/gabaritos/`), sem PDF nem SHA-256 estável: as letras ficam transcritas na config (`gabarito.pagina`, formato `transcrito`) e são conferidas contra a página em leituras independentes. Cadernos de anos que a UFRGS só vende ficam fora.
+
 ## Mitigações
 
 1. **Atribuição em cada questão**, com banca, ano, número e dataset da transcrição (`rights.attribution`).
