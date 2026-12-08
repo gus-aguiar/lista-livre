@@ -149,6 +149,7 @@ const sourceNames = {
   ueg: "UEG",
   uel: "UEL",
   udesc: "Udesc",
+  "ufjf-pism": "UFJF (PISM)",
 };
 const names = {
   matematica: "Matemática",

@@ -843,7 +843,9 @@ export function buildQuestion(raw, { config, answers, retrievedAt }) {
 //   (Banrisul 2025);
 // - ligaduras tipográficas (U+FB00 a U+FB04: "conﬁança", CNU 2024);
 // - acento em caractere combinante separado da letra (CNU 2024, Transpetro
-//   2023): NFC junta.
+//   2023): NFC junta;
+// - "i" sem pingo seguido de acento combinante (caderno em LaTeX, UFJF PISM
+//   2026: "saı́da"): o NFC não junta; volta a ser "i" e o NFC faz "í".
 export const caracteresTrocados = (text) =>
   text
     .replace(/[\u0000-\u0008\u000B\u000E-\u001F\u00AD]/g, "")
@@ -853,6 +855,7 @@ export const caracteresTrocados = (text) =>
     .replace(/\u02C4/g, "∧")
     .replace(/\u02C5/g, "∨")
     .replace(/[\uFB00-\uFB04]/g, (c) => c.normalize("NFKC"))
+    .replace(/\u0131(?=[\u0300-\u036F])/g, "i")
     .normalize("NFC");
 
 function pdftotext(file, args) {
