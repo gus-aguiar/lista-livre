@@ -1964,7 +1964,30 @@ function App() {
               ))}
             </p>
           )}
-          {discipline && query.trim() && !loading && (
+          {!result.lead &&
+            !loading &&
+            activeFilters > 0 &&
+            !discipline &&
+            !query.trim() &&
+            stats.disciplines.filter((id) => BASIC.has(id)).length > 1 && (
+              <p className="tag-note lead-note">
+                Ver só as de:
+                {stats.disciplines
+                  .filter((id) => BASIC.has(id))
+                  .map((id) => (
+                    <button
+                      key={id}
+                      onClick={() => {
+                        setDiscipline(id);
+                        setPage(1);
+                      }}
+                    >
+                      {areaName(id)}
+                    </button>
+                  ))}
+              </p>
+            )}
+          {discipline && (query.trim() || activeFilters > 1) && !loading && (
             <p className="tag-note lead-note">
               Só as de {areaName(discipline)}.
               <button
@@ -2746,10 +2769,18 @@ function App() {
                   </p>
                 )}
                 {build.classes.length > 0 && (
-                  <p className="form-label">Turma</p>
+                  <p className="form-label">
+                    {build.classes.includes(build.className)
+                      ? "Turma escolhida"
+                      : "Turma (toque para usar)"}
+                  </p>
                 )}
                 {build.classes.length > 0 && (
-                  <div className="choice-row" role="group" aria-label="Turma">
+                  <div
+                    className="choice-row class-row"
+                    role="group"
+                    aria-label="Turma"
+                  >
                     {build.classes.map((c) => (
                       <button
                         key={c}
@@ -2762,6 +2793,7 @@ function App() {
                           })
                         }
                       >
+                        {build.className === c ? "✓ " : ""}
                         {c}
                       </button>
                     ))}

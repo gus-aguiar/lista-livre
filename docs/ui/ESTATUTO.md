@@ -42,7 +42,7 @@ O ciclo roda sem parar. No canal `#lista-livre` vai só o placar de cada ciclo, 
 
 ## Estado
 
-**Pausado em 2026-12-07, depois do ciclo 5**, por decisão do hub: o placar parou de render (T2 a T6 iguais há três ciclos; o que sobra na T1 é digitação do cabeçalho). O ciclo volta quando o Gustavo testar no celular e trouxer queixa nova. O acumulado está em `docs/ui/placar.md`.
+**Reaberto em 2026-12-08 (ciclo 6)**, por decisão do hub, só para as fricções que sobraram no placar do ciclo 5; a proposta está em `docs/ui/qa/proposta-ciclo-6.md`. Tinha sido pausado em 2026-12-07, depois do ciclo 5, porque o placar parou de render (T2 a T6 iguais há três ciclos; o que sobra na T1 é digitação do cabeçalho). O acumulado está em `docs/ui/placar.md`.
 
 ## Limites
 
