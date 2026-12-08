@@ -45,6 +45,20 @@
     "^Um auditor pretende utilizar inteligência",
     "^Ao realizar auditoria de conformidade em"
   ],
+  "continuaParagrafo": [
+    "^arrecadados \\$ 100 mil no exercício financeiro\\.$",
+    "^exercício financeiro no valor de \\$ 100 mil\\.$",
+    "^recebimento dos equipamentos no mesmo exercício de sua$",
+    "^aquisição, 100% inscritos em restos a pagar\\.$"
+  ],
+  "abreParagrafo": [
+    "^• ",
+    "^Tendo como base somente as informações apresentadas, julgue$",
+    "^A partir da situação hipotética precedente, julgue os próximos$",
+    "^A partir dessa situação hipotética, julgue os itens a seguir,$",
+    "^Considerando essa situação hipotética, julgue os itens seguintes\\.$",
+    "^A partir dessa situação hipotética, julgue os itens seguintes\\.$"
+  ],
   "pageTop": {
     "1": 207
   },
