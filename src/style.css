@@ -1296,6 +1296,15 @@ body {
   color: #5b21b6;
   font-weight: 600;
 }
+/* Turmas lembradas: botão do tamanho do texto, para não parecer o campo
+   "Outra turma" já preenchido. */
+.class-row {
+  flex-wrap: wrap;
+}
+.class-row button {
+  flex: 0 1 auto;
+  padding: 0 18px;
+}
 .modal p.form-label {
   margin-bottom: 0;
 }
@@ -1357,10 +1366,12 @@ body {
 }
 .header-line .text-button {
   min-height: 44px;
-  padding: 0 8px;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  min-width: 76px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
 }
 .build-note {
   margin: 2px 4px 10px;
