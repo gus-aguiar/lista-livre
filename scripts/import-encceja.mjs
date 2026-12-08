@@ -86,7 +86,11 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
     descartarBlocos = [],
   } = options;
   let descartando = null;
-  let ordem = 0;
+  // Uma faixa de variantes (objeto) ou várias (lista), cada uma com a sua
+  // contagem de aberturas.
+  const faixasEmOrdem = [variantesEmOrdem ?? []]
+    .flat()
+    .map((faixa) => ({ faixa, ordem: 0 }));
   let faixaVariante = null;
   const questions = [];
   // Material fora de questão (texto-base comum a várias questões), com a
@@ -131,12 +135,17 @@ export function splitQuestions(pages, header = HEADER, options = {}) {
       // variantesEmOrdem (UEM): a mesma linha ("Leia o texto a seguir para
       // responder as questões de 11 a 14.") abre, em ordem, a versão de cada
       // língua. A linha não é consumida: ela é o começo do texto-base.
-      if (variantesEmOrdem && variantesEmOrdem.inicio.test(trimmed)) {
-        variant = variantesEmOrdem.variantes[ordem++] ?? null;
-        faixaVariante = variant && variantesEmOrdem;
+      // Em lista, cada faixa tem o seu `inicio` e a sua ordem (UEM 2022:
+      // línguas em 26-30 e matérias específicas em 31-40). Com `consome`, a
+      // linha é só o título da variante ("BIOLOGIA") e não entra no texto.
+      const emOrdem = faixasEmOrdem.find((f) => f.faixa.inicio.test(trimmed));
+      if (emOrdem) {
+        variant = emOrdem.faixa.variantes[emOrdem.ordem++] ?? null;
+        faixaVariante = variant && emOrdem.faixa;
         current = null;
         orphan = null;
-        last = variantesEmOrdem.de - 1;
+        last = emOrdem.faixa.de - 1;
+        if (emOrdem.faixa.consome) continue;
       }
       // blocoInicio: linha que encerra a questão aberta e abre um bloco de
       // texto-base (mantendo a linha), para texto sem rótulo colado na última
@@ -587,9 +596,14 @@ export const exame = (config) => ({ ...ENCCEJA, ...config.exame });
 
 // Faixas de questões com outra disciplina (ex.: Formação Geral do ENADE,
 // comum a todos os cursos): [{ "de": 1, "ate": 15, "discipline": "formacao-geral" }].
-export function disciplineFor(config, number) {
+// Faixa com `variante` só vale para a questão dessa variante (UEM 2022: 31-40
+// de cada matéria específica); as sem `variante` valem para todas.
+export function disciplineFor(config, number, variant) {
   const range = (config.faixas || []).find(
-    (f) => number >= f.de && number <= f.ate,
+    (f) =>
+      number >= f.de &&
+      number <= f.ate &&
+      (f.variante === undefined || f.variante === variant),
   );
   return range
     ? { discipline: range.discipline, curso: range.curso ?? null }
@@ -652,7 +666,7 @@ export const fromDisplay = (text) =>
     .replace(/^([ \t]*\d+)\\\.(?=\s)/gm, "$1.");
 
 export function buildQuestion(raw, { config, answers, retrievedAt }) {
-  const faixa = disciplineFor(config, raw.number);
+  const faixa = disciplineFor(config, raw.number, raw.variant);
   const ex = {
     ...exame(config),
     ...(faixa.curso !== undefined && { curso: faixa.curso }),
@@ -930,7 +944,7 @@ export function imageOnlyQuestion(
   raw,
   { config, answers, retrievedAt, file, tmp },
 ) {
-  const faixa = disciplineFor(config, raw.number);
+  const faixa = disciplineFor(config, raw.number, raw.variant);
   const ex = {
     ...exame(config),
     ...(faixa.curso !== undefined && { curso: faixa.curso }),
@@ -1486,10 +1500,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
           fim: new RegExp(b.fim),
           ateCabecalho: Boolean(b.ateCabecalho),
         })),
-        variantesEmOrdem: config.variantesEmOrdem && {
-          ...config.variantesEmOrdem,
-          inicio: new RegExp(config.variantesEmOrdem.inicio),
-        },
+        variantesEmOrdem:
+          config.variantesEmOrdem &&
+          [config.variantesEmOrdem].flat().map((faixa) => ({
+            ...faixa,
+            inicio: new RegExp(faixa.inicio),
+          })),
       },
     );
     const expected = config.expectedNumbers;
