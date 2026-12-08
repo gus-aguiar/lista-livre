@@ -129,19 +129,30 @@ Itens com fórmula, tabela, código ou figura que não sai fiel no texto do PDF 
 
 ### Vestibulares, 2026-12-08
 
-Cadernos novos publicados em 2026-12-08, cada um com gabarito conferido em duas leituras e lido inteiro contra o caderno (todos têm menos de 60 itens). Em toda publicação o acervo novo foi comparado com o anterior: só entraram itens novos.
+Cadernos novos publicados em 2026-12-08 (PRs #190 a #252), cada um com o gabarito conferido em duas leituras e o lote inteiro lido contra o caderno. Em toda publicação o acervo novo foi comparado com o anterior: só entraram itens novos. A rodada foi encerrada nesse dia por decisão do autor.
 
-| Fonte       | Provas                                                                                                                       | Questões |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `ueg`       | UEG 2024/1, 2025/1 e 2026/1 (3)                                                                                              | 168      |
-| `ufjf-pism` | UFJF PISM 2026 e 2025: módulos I, II e III, dias 1 e 2 (12)                                                                  | 235      |
-| `ufla-pas`  | UFLA PAS: aplicações de 2016, 2018 e 2019 (1ª e 2ª etapas, dias 1 e 2) e 2ª etapa do Grupo XXI, edição 2020, dias 1 e 2 (14) | 616      |
-| **Total**   |                                                                                                                              | **1019** |
+| Fonte       | Provas                                                                                            | Cadernos | Questões  |
+| ----------- | ------------------------------------------------------------------------------------------------- | -------- | --------- |
+| `ufjf-pism` | UFJF PISM 2015 a 2026: módulos I, II e III (dias 1 e 2; em 2015, um caderno por módulo)           | 69       | 1.426     |
+| `udesc`     | Udesc 2015/1 a 2020/1, 2023/2 e 2025/2, matutino e vespertino                                     | 25       | 1.354     |
+| `upe-ssa`   | UPE SSA 1, 2 e 3 de 2023, 2024 e 2025                                                             | 16       | 795       |
+| `ufla-pas`  | UFLA PAS: aplicações de 2016, 2018 e 2019, 2ª etapa do Grupo XXI (edição 2020) e 1ª etapa de 2022 | 15       | 681       |
+| `uem`       | UEM: Inverno e Verão de 2023 e 2024, Inverno 2025 e Vestibular 2022 (somatória)                   | 6        | 430       |
+| `ueg`       | UEG 2024/1, 2025/1 e 2026/1                                                                       | 3        | 168       |
+| `uel`       | UEL 2026, Conhecimentos Gerais em Inglês e Espanhol                                               | 2        | 65        |
+| **Total**   |                                                                                                   | **136**  | **4.919** |
+
+Produção depois da rodada: 26.720 questões (eram 21.801).
 
 Ficaram fora:
 
-- UFLA PAS, aplicação de 2017 (4 cadernos): os arquivos saíram do ar no site oficial (404).
-- UFLA PAS, 3ª etapa de 2019 (Grupo XIX): a página oficial não tem caderno nem gabarito.
-- UFJF PISM 2026, Módulo I, 2º dia, questão 12: a errata oficial trocou a redação da alternativa E e o caderno publicado traz a antiga.
-- UFJF PISM 2025, Módulo II 2º dia (14 e 15) e Módulo III 1º dia (11 e 15): o gabarito pós-recurso aceita duas respostas e o acervo guarda uma por item.
-- No Módulo III do PISM as 20 objetivas de cada dia são as mesmas nos quatro cadernos de área; entra um lote por dia.
+- **UFRGS inteira:** a capa dos cadernos proíbe a reprodução ("DIREITOS AUTORAIS RESERVADOS. PROIBIDA A REPRODUÇÃO, AINDA QUE PARCIAL, SEM AUTORIZAÇÃO PRÉVIA"). O 1º dia de 2027 chegou a ser publicado e saiu do ar no mesmo dia; ver a regra de 2026-12-08 em `FONTES-RESTRITAS.md`.
+- **UEL 2025 e anteriores:** a página de cada seleção só lista as provas por uma chamada que o hook de segurança bloqueia; não contornamos.
+- **UFRR 2027:** só o gabarito preliminar estava publicado.
+- **Sem camada de texto:** Udesc 2025/1, 2024/2 e 2024/1 (matutino e vespertino) e 2019/1 vespertino; UPE SSA 2 2º dia e SSA 3 1º dia de 2025.
+- **Fora do ar no site oficial:** UFLA PAS, aplicação de 2017; UFJF PISM 2010 a 2014.
+- **Sem caderno publicado:** UFLA PAS, 3ª etapa de 2019.
+- **Gabarito com duas respostas** (o acervo guarda uma por item): 11 questões do PISM (2019 a 2025).
+- **Item com defeito no PDF oficial:** PISM 2026 Módulo I 2º dia, questão 12 (errata); PISM 2015 Módulo III, questões 38 e 39.
+
+Fila que sobrou, para uma próxima rodada: UEM 2021 e anteriores (o importador já aceita o formato de caderno único com várias faixas), UPE SSA 2022 e anteriores, UFRR 2027 quando sair o gabarito definitivo, e o restante da fila das ondas 1 e 2 acima (Fuvest oficial, UFJF anteriores a 2015 se voltarem ao ar, Cebraspe restante).
