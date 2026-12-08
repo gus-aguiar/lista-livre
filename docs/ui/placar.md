@@ -182,3 +182,37 @@ As três piores que sobram:
 Leitura do QA sobre o placar: T2 a T6 não mudam há três ciclos; o que sobra na T1 é digitação, e as demais fricções são de dúvida ou rolagem, não de toque.
 
 Acumulado desde a linha de base: T1 de 25 para 8 toques (e a segunda prova em 6), T2 de 23 para 11, T4 de 20 para 19, T5 e T6 de parciais para concluídas.
+
+## Ciclo 6
+
+Medido em 2026-12-08, em produção (versão com o #189), no fim do ciclo: [proposta do designer](qa/proposta-ciclo-6.md), [relatório do QA](qa/ciclo-6.md). Rodada única, as seis tarefas uma vez cada. A produção mudou durante a passada (o contador do acervo foi de 22.500 para 22.694) e houve um 502 ao abrir a aba da T5, antes do primeiro toque.
+
+| Tarefa                                | Concluiu (antes → depois) | Toques (antes → depois) | Segundos (antes → depois) |
+| ------------------------------------- | ------------------------- | ----------------------- | ------------------------- |
+| T1 Prova de 10 questões com cabeçalho | sim → sim                 | 8 → 8                   | 9 → 9                     |
+| T1 Segunda prova na mesma aba         | sim → sim                 | 6 → 6                   | 8 → 8                     |
+| T2 Simulado do ENEM de uma área       | sim → sim                 | 11 → 11                 | 12 → 12                   |
+| T3 Lista com gabarito no final        | sim → sim                 | 12 → 12                 | 13 → 12                   |
+| T4 Reabrir lista e trocar 2 questões  | sim → sim                 | 19 → 19                 | 23 → 21                   |
+| T5 Mandar a lista para um colega      | sim → sim                 | 8 → 8                   | 8 → 7                     |
+| T6 Achar por figura e por ano         | sim → sim                 | 9 (12 à risca) → **10** | 10 → 10                   |
+
+A T6 mudou de medida neste ciclo, por combinação com o orquestrador: passou a seguir o passo 4 à risca (abrir uma questão de Matemática ou Ciências da natureza), pela linha nova "Ver só as de:". Até o ciclo 5 o QA abria um cartão de outra área e contava 9; o mesmo passo à risca custaria 12. As diferenças de 1 a 2 segundos em T3, T4 e T5 são do script do QA, reescrito a cada sessão, não do site.
+
+O que entrou no ciclo:
+
+| Fricção                                             | Mudança                                                                                                         | Resultado                                                                                                 |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| T6: o filtro de figura não chegava na disciplina    | Linha "Ver só as de:" com um botão por área também quando só há filtros                                         | Matemática com figura em 1 toque, no lugar de 3; a linha ocupa 144 px acima dos cartões                   |
+| T1: o botão da turma lembrada parecia campo pronto  | Rótulo "Turma (toque para usar)", botão do tamanho do texto; escolhida vira "Turma escolhida" com ✓ e cor lilás | O QA diz que a dúvida saiu; nenhuma turma vem marcada, então montar sem tocar ainda sai sem turma         |
+| Provas guardadas sozinhas se acumulavam em "Listas" | Já resolvida no #172 (teto de 3), só conferida agora                                                            | Com 4 guardadas seguidas ficaram 3, com a frase e a marca "guardada sozinha pelo site"; a mais antiga sai |
+
+Vistos uma vez, sem causa conhecida e não reproduzidos: "Imprimir / salvar PDF" desabilitado por mais de 6,5 s depois de "Baixar .docx" (T3), e três toques em "Listas" sem a janela aparecer (T1, fora da contagem). Os dois aconteceram perto das mudanças de produção. Nota do orquestrador: durante a passada houve publicações de acervo às 14:45, 14:47 e 14:49 UTC, e cada uma reinicia o container; o 502 da T5 (14:50:16) vem daí, e o .docx depende de pedidos ao servidor para as figuras. Desde então os lotes são publicados juntos, com menos reinícios.
+
+As três piores que sobram:
+
+1. T1: três campos de cabeçalho na primeira prova (3 dos 8 toques); digitação da primeira vez.
+2. T1: montar sem turma não avisa na janela; a folha diz "falta a turma" só depois, e a prévia sai sem a linha.
+3. T3: o botão de imprimir travado depois do .docx, se voltar a acontecer fora de deploy.
+
+Leitura do QA: nenhum número de toque caiu como o roteiro mede, como a proposta previa; o ciclo tirou dúvida, não toque. Duas das três piores do ciclo 5 saíram da lista.

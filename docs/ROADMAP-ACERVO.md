@@ -126,3 +126,22 @@ Itens com fórmula, tabela, código ou figura que não sai fiel no texto do PDF 
 
 - Petrobras: a Cesgranrio não tem cadernos Petrobras acessíveis (`petrobras.cesgranrio.org.br` não resolve; a busca no site principal não acha concurso Petrobras). A Petrobras 2023 de nível técnico é do Cebraspe (`PETROBRAS_23_NTJ`, `PETROBRAS_23_NM`) e entra por `cebraspe-petrobras`.
 - Transpetro 2023: **acessível**, ao contrário do que a fila dizia. O portal `transpetro.cesgranrio.org.br` (evento 12, API pública `api/PortalEventoConteudos/publico/12`, sem login) traz Provas, Gabarito Final e Resposta aos Recursos de TRANSPETRO/PSP/MAR-2023.3, TERRA/NÍVEL SUPERIOR-2023.2 e TERRA/NÍVEL MÉDIO-2023.1 (PDF 200, links com SAS até 2036). Fica na fila como `cesgranrio-transpetro`.
+
+### Vestibulares, 2026-12-08
+
+Cadernos novos publicados em 2026-12-08, cada um com gabarito conferido em duas leituras e lido inteiro contra o caderno (todos têm menos de 60 itens). Em toda publicação o acervo novo foi comparado com o anterior: só entraram itens novos.
+
+| Fonte       | Provas                                                                                                                       | Questões |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `ueg`       | UEG 2024/1, 2025/1 e 2026/1 (3)                                                                                              | 168      |
+| `ufjf-pism` | UFJF PISM 2026 e 2025: módulos I, II e III, dias 1 e 2 (12)                                                                  | 235      |
+| `ufla-pas`  | UFLA PAS: aplicações de 2016, 2018 e 2019 (1ª e 2ª etapas, dias 1 e 2) e 2ª etapa do Grupo XXI, edição 2020, dias 1 e 2 (14) | 616      |
+| **Total**   |                                                                                                                              | **1019** |
+
+Ficaram fora:
+
+- UFLA PAS, aplicação de 2017 (4 cadernos): os arquivos saíram do ar no site oficial (404).
+- UFLA PAS, 3ª etapa de 2019 (Grupo XIX): a página oficial não tem caderno nem gabarito.
+- UFJF PISM 2026, Módulo I, 2º dia, questão 12: a errata oficial trocou a redação da alternativa E e o caderno publicado traz a antiga.
+- UFJF PISM 2025, Módulo II 2º dia (14 e 15) e Módulo III 1º dia (11 e 15): o gabarito pós-recurso aceita duas respostas e o acervo guarda uma por item.
+- No Módulo III do PISM as 20 objetivas de cada dia são as mesmas nos quatro cadernos de área; entra um lote por dia.
