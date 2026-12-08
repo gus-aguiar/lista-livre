@@ -1,4 +1,10 @@
 import { createApp } from "./app.mjs";
+import { bootRefusal } from "./demo.mjs";
+const refusal = bootRefusal();
+if (refusal) {
+  console.error(refusal);
+  process.exit(1);
+}
 const app = createApp();
 const port = Number(process.env.PORT) || 3000;
 const host = process.env.HOST || "127.0.0.1";
