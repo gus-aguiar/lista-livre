@@ -2769,7 +2769,11 @@ function App() {
                   </p>
                 )}
                 {build.classes.length > 0 && (
-                  <p className="form-label">Turma</p>
+                  <p className="form-label">
+                    {build.classes.includes(build.className)
+                      ? "Turma escolhida"
+                      : "Turma (toque para usar)"}
+                  </p>
                 )}
                 {build.classes.length > 0 && (
                   <div
@@ -2789,6 +2793,7 @@ function App() {
                           })
                         }
                       >
+                        {build.className === c ? "✓ " : ""}
                         {c}
                       </button>
                     ))}

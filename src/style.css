@@ -1366,10 +1366,12 @@ body {
 }
 .header-line .text-button {
   min-height: 44px;
-  padding: 0 8px;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  min-width: 76px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
 }
 .build-note {
   margin: 2px 4px 10px;
