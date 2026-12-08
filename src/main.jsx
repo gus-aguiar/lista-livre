@@ -150,6 +150,7 @@ const sourceNames = {
   uel: "UEL",
   udesc: "Udesc",
   "ufjf-pism": "UFJF (PISM)",
+  "ufla-pas": "UFLA (PAS)",
 };
 const names = {
   matematica: "Matemática",
