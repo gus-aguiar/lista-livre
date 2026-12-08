@@ -65,3 +65,24 @@ Não raspamos nenhuma delas: o robots.txt proíbe, ou o servidor responde 403 ao
 1. Se autoriza o download manual (b) para Unicamp e UERJ.
 2. Se quer enviar os pedidos via LAI. O envio exige o seu login no Fala.BR ou no e-SIC estadual; os textos posso preparar.
 3. Se a gente deve levantar os espelhos oficiais dos órgãos contratantes. Isso é pesquisa, e cada portal tem o próprio robots e os próprios termos.
+
+## 12. Capas da Unicamp e da OAB (regra da proibição expressa)
+
+Pela regra de 2026-12-08 (`docs/FONTES-RESTRITAS.md`), fonte com proibição expressa de reprodução sai do ar. A auditoria (`docs/AUDITORIA-AVISOS-DIREITOS.md`) não conseguiu ler um caderno oficial de duas fontes que vieram de dataset:
+
+- `unicamp` (675 questões): o robots da Comvest proíbe acesso automatizado.
+- `oab-fgv` (2.210 questões): a página de cada exame só libera os arquivos depois de um formulário.
+
+**O que falta:** abrir um caderno de cada no navegador e ler a capa e o rodapé. Se houver proibição expressa, o hub tira a fonte de `ENABLED_RESTRICTED_SOURCES`.
+
+## 13. UFRGS fora do ar
+
+Desligada em 2026-12-08: a capa dos cadernos proíbe a reprodução. Há seis cadernos extraídos e conferidos, não publicados, na branch local `arquivo/ufrgs-nao-publicado` (2027, 2º dia, cinco idiomas; 2026, 1º dia). Só voltam com autorização por escrito da COPERSE; o rascunho do pedido está em `docs/PEDIDOS-AUTORIZACAO.md`.
+
+## 14. UEL 2025 e anteriores
+
+A página de cada seleção em `cops.uel.br` só lista as provas por uma chamada (`/v2/Selecao/execute/`) que o hook `guarda-exfil` bloqueia. O robots do site libera. **Decidir:** liberar esse endpoint no hook, ou passar, por edição, a URL pública de provas e gabaritos (alguém abre a seleção no navegador e copia).
+
+## 15. Questões com gabarito de duas respostas
+
+Onze questões do UFJF PISM ficaram fora porque o gabarito pós-recurso aceita duas respostas e o acervo guarda uma por item. Entrar com elas exige mudar o esquema da resposta. Diga se vale a pena.
