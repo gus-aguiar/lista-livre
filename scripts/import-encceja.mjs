@@ -252,12 +252,16 @@ export function attachShared(
         `Texto fora de questão na p. ${block.page} sem citar a quais questões serve: "${lines[0].slice(0, 60)}…"`,
       );
     const [de, ate] = [Number(m[1]), Number(m[2] ?? m[1])];
-    const targets = questions.filter(
-      (q) =>
-        q.number >= de &&
-        q.number <= ate &&
-        (q.variant ?? null) === block.variant,
-    );
+    const inRange = (variant) =>
+      questions.filter(
+        (q) =>
+          q.number >= de && q.number <= ate && (q.variant ?? null) === variant,
+      );
+    // Texto-base colado na última questão da opção de língua, mas que cita
+    // questões da prova comum ("…responder às questões de 5 a 9" depois da
+    // questão 4 de Inglês, UEG 2026/1): serve à prova comum.
+    const own = inRange(block.variant);
+    const targets = own.length || !block.variant ? own : inRange(null);
     if (!targets.length)
       throw new Error(
         `Texto-base da p. ${block.page}: questões ${de}-${ate} não encontradas.`,
