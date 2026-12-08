@@ -1,0 +1,1775 @@
+{
+  "idPrefix": "uem-ve22",
+  "edicao": 2022,
+  "aplicacao": "vestibular",
+  "nivel": "ensino-medio",
+  "exame": {
+    "nome": "UEM Vestibular",
+    "source": "uem",
+    "kind": "vestibular",
+    "banca": "CVU/UEM",
+    "orgao": "Universidade Estadual de Maringá",
+    "restricted": true
+  },
+  "formato": "somatoria",
+  "discipline": "lingua-portuguesa",
+  "caderno": {
+    "nome": "Vestibular 2022, Caderno de Prova",
+    "url": "https://www.vestibular.uem.br/provas/ve22/P1.pdf",
+    "sha256": "e0a7e6be2b6fe70221d5377bb8ef0bc96a3e2e25f677a04755fb88136a797b2d"
+  },
+  "gabarito": {
+    "url": "https://www.vestibular.uem.br/provas/ve22/gabdef.pdf",
+    "sha256": "7cda1b629659f50fe8b06f5717556657de942bef8acc8c31e5848b4b171cd21f",
+    "formato": "transcrito",
+    "transcricao": "Gabarito definitivo (Edital n. 002/2023-CVU, Anexo I). Transcrito do texto do PDF em duas leituras independentes e conferido pela soma das proposições. Questão 27 de Inglês (21) e questão 48 de Química (08) com resposta retificada. No gabarito, História e Matemática aparecem como 31/41 a 40/50; a chave usa o número impresso no caderno (31 a 40).",
+    "respostas": {
+      "1": ["17", "01-16"],
+      "2": ["11", "01-02-08"],
+      "3": ["13", "01-04-08"],
+      "4": ["28", "04-08-16"],
+      "5": ["26", "02-08-16"],
+      "6": ["31", "01-02-04-08-16"],
+      "7": ["13", "01-04-08"],
+      "8": ["28", "04-08-16"],
+      "9": ["20", "04-16"],
+      "10": ["07", "01-02-04"],
+      "11": ["07", "01-02-04"],
+      "12": ["22", "02-04-16"],
+      "13": ["20", "04-16"],
+      "14": ["13", "01-04-08"],
+      "15": ["18", "02-16"],
+      "16": ["21", "01-04-16"],
+      "17": ["13", "01-04-08"],
+      "18": ["08", "08"],
+      "19": ["08", "08"],
+      "20": ["27", "01-02-08-16"],
+      "21": ["19", "01-02-16"],
+      "22": ["20", "04-16"],
+      "23": ["10", "02-08"],
+      "24": ["25", "01-08-16"],
+      "25": ["05", "01-04"],
+      "26-es": ["24", "08-16"],
+      "27-es": ["21", "01-04-16"],
+      "28-es": ["28", "04-08-16"],
+      "29-es": ["13", "01-04-08"],
+      "30-es": ["19", "01-02-16"],
+      "26-fr": ["25", "01-08-16"],
+      "27-fr": ["18", "02-16"],
+      "28-fr": ["13", "01-04-08"],
+      "29-fr": ["26", "02-08-16"],
+      "30-fr": ["07", "01-02-04"],
+      "26-en": ["03", "01-02"],
+      "27-en": ["21", "01-04-16"],
+      "28-en": ["09", "01-08"],
+      "29-en": ["07", "01-02-04"],
+      "30-en": ["29", "01-04-08-16"],
+      "31-arte": ["13", "01-04-08"],
+      "32-arte": ["10", "02-08"],
+      "33-arte": ["03", "01-02"],
+      "34-arte": ["28", "04-08-16"],
+      "35-arte": ["06", "02-04"],
+      "36-arte": ["25", "01-08-16"],
+      "37-arte": ["14", "02-04-08"],
+      "38-arte": ["21", "01-04-16"],
+      "39-arte": ["11", "01-02-08"],
+      "40-arte": ["26", "02-08-16"],
+      "31-biologia": ["01", "01"],
+      "32-biologia": ["31", "01-02-04-08-16"],
+      "33-biologia": ["25", "01-08-16"],
+      "34-biologia": ["02", "02"],
+      "35-biologia": ["18", "02-16"],
+      "36-biologia": ["04", "04"],
+      "37-biologia": ["26", "02-08-16"],
+      "38-biologia": ["03", "01-02"],
+      "39-biologia": ["10", "02-08"],
+      "40-biologia": ["18", "02-16"],
+      "31-educacao-fisica": ["24", "08-16"],
+      "32-educacao-fisica": ["19", "01-02-16"],
+      "33-educacao-fisica": ["17", "01-16"],
+      "34-educacao-fisica": ["18", "02-16"],
+      "35-educacao-fisica": ["09", "01-08"],
+      "36-educacao-fisica": ["23", "01-02-04-16"],
+      "37-educacao-fisica": ["09", "01-08"],
+      "38-educacao-fisica": ["30", "02-04-08-16"],
+      "39-educacao-fisica": ["25", "01-08-16"],
+      "40-educacao-fisica": ["07", "01-02-04"],
+      "31-filosofia": ["03", "01-02"],
+      "32-filosofia": ["13", "01-04-08"],
+      "33-filosofia": ["12", "04-08"],
+      "34-filosofia": ["15", "01-02-04-08"],
+      "35-filosofia": ["09", "01-08"],
+      "36-filosofia": ["18", "02-16"],
+      "37-filosofia": ["06", "02-04"],
+      "38-filosofia": ["19", "01-02-16"],
+      "39-filosofia": ["21", "01-04-16"],
+      "40-filosofia": ["13", "01-04-08"],
+      "31-fisica": ["11", "01-02-08"],
+      "32-fisica": ["21", "01-04-16"],
+      "33-fisica": ["17", "01-16"],
+      "34-fisica": ["09", "01-08"],
+      "35-fisica": ["22", "02-04-16"],
+      "36-fisica": ["28", "04-08-16"],
+      "37-fisica": ["14", "02-04-08"],
+      "38-fisica": ["07", "01-02-04"],
+      "39-fisica": ["28", "04-08-16"],
+      "40-fisica": ["26", "02-08-16"],
+      "31-geografia": ["09", "01-08"],
+      "32-geografia": ["26", "02-08-16"],
+      "33-geografia": ["05", "01-04"],
+      "34-geografia": ["11", "01-02-08"],
+      "35-geografia": ["27", "01-02-08-16"],
+      "36-geografia": ["19", "01-02-16"],
+      "37-geografia": ["07", "01-02-04"],
+      "38-geografia": ["19", "01-02-16"],
+      "39-geografia": ["07", "01-02-04"],
+      "40-geografia": ["24", "08-16"],
+      "31-historia": ["11", "01-02-08"],
+      "32-historia": ["09", "01-08"],
+      "33-historia": ["22", "02-04-16"],
+      "34-historia": ["14", "02-04-08"],
+      "35-historia": ["19", "01-02-16"],
+      "36-historia": ["14", "02-04-08"],
+      "37-historia": ["26", "02-08-16"],
+      "38-historia": ["29", "01-04-08-16"],
+      "39-historia": ["07", "01-02-04"],
+      "40-historia": ["27", "01-02-08-16"],
+      "31-matematica": ["13", "01-04-08"],
+      "32-matematica": ["12", "04-08"],
+      "33-matematica": ["10", "02-08"],
+      "34-matematica": ["15", "01-02-04-08"],
+      "35-matematica": ["30", "02-04-08-16"],
+      "36-matematica": ["17", "01-16"],
+      "37-matematica": ["11", "01-02-08"],
+      "38-matematica": ["18", "02-16"],
+      "39-matematica": ["21", "01-04-16"],
+      "40-matematica": ["03", "01-02"],
+      "41-quimica": ["23", "01-02-04-16"],
+      "42-quimica": ["09", "01-08"],
+      "43-quimica": ["30", "02-04-08-16"],
+      "44-quimica": ["07", "01-02-04"],
+      "45-quimica": ["30", "02-04-08-16"],
+      "46-quimica": ["07", "01-02-04"],
+      "47-quimica": ["19", "01-02-16"],
+      "48-quimica": ["08", "08"],
+      "49-quimica": ["14", "02-04-08"],
+      "50-quimica": ["27", "01-02-08-16"],
+      "41-sociologia": ["29", "01-04-08-16"],
+      "42-sociologia": ["23", "01-02-04-16"],
+      "43-sociologia": ["13", "01-04-08"],
+      "44-sociologia": ["06", "02-04"],
+      "45-sociologia": ["15", "01-02-04-08"],
+      "46-sociologia": ["31", "01-02-04-08-16"],
+      "47-sociologia": ["06", "02-04"],
+      "48-sociologia": ["07", "01-02-04"],
+      "49-sociologia": ["15", "01-02-04-08"],
+      "50-sociologia": ["19", "01-02-16"]
+    }
+  },
+  "expectedNumbers": [1, 50],
+  "header": "^Questão (\\d{2})(?:/\\d{2})? —+$",
+  "sequencial": true,
+  "variantesEmOrdem": [
+    {
+      "inicio": "^(ESPANHOL|FRANCÊS|INGLÊS)$",
+      "de": 26,
+      "ate": 30,
+      "variantes": ["es", "fr", "en"],
+      "consome": true
+    },
+    {
+      "inicio": "^(ARTE|BIOLOGIA|EDUCAÇÃO FÍSICA|FILOSOFIA|FÍSICA|GEOGRAFIA|HISTÓRIA|MATEMÁTICA)$",
+      "de": 31,
+      "ate": 40,
+      "variantes": [
+        "arte",
+        "biologia",
+        "educacao-fisica",
+        "filosofia",
+        "fisica",
+        "geografia",
+        "historia",
+        "matematica"
+      ],
+      "consome": true
+    },
+    {
+      "inicio": "^(QUÍMICA|SOCIOLOGIA)$",
+      "de": 41,
+      "ate": 50,
+      "variantes": ["quimica", "sociologia"],
+      "consome": true
+    }
+  ],
+  "textoBase": "quest(?:ão|ões)\\s+(?:de\\s+)?(\\d+)(?:\\s+(?:e|a)\\s+(\\d+))?",
+  "ignorar": [
+    "^UEM/CVU – Vestibular 2022$",
+    "^Caderno de Prova$",
+    "^\\d{1,2}$",
+    "^CONHECIMENTOS GERAIS$",
+    "^LITERATURAS EM LÍNGUA PORTUGUESA$"
+  ],
+  "letters": ["01)", "02)", "04)", "08)", "16)"],
+  "crop": {
+    "top": 25,
+    "height": 765,
+    "width": 595,
+    "columnSplit": 300
+  },
+  "layout": {
+    "5": "duas-colunas",
+    "6": "duas-colunas",
+    "7": [
+      {
+        "x": 0,
+        "w": 300,
+        "y": 20,
+        "h": 770
+      }
+    ],
+    "8": [
+      {
+        "x": 0,
+        "w": 300,
+        "y": 524,
+        "h": 266
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 20,
+        "h": 770
+      }
+    ],
+    "9": "duas-colunas",
+    "10": "duas-colunas",
+    "11": "duas-colunas",
+    "12": [
+      {
+        "x": 0,
+        "w": 300,
+        "y": 20,
+        "h": 770
+      },
+      {
+        "x": 300,
+        "w": 295,
+        "y": 20,
+        "h": 22
+      }
+    ],
+    "13": "duas-colunas",
+    "14": [
+      {
+        "x": 300,
+        "w": 295,
+        "y": 20,
+        "h": 22
+      }
+    ],
+    "15": "duas-colunas",
+    "16": [
+      {
+        "x": 300,
+        "w": 295,
+        "y": 20,
+        "h": 22
+      }
+    ],
+    "17": "duas-colunas",
+    "18": "duas-colunas",
+    "19": "duas-colunas",
+    "20": "duas-colunas",
+    "21": "duas-colunas",
+    "22": "duas-colunas",
+    "23": "duas-colunas",
+    "24": "duas-colunas",
+    "25": "duas-colunas",
+    "26": "duas-colunas",
+    "27": "duas-colunas",
+    "29": "duas-colunas",
+    "30": "duas-colunas",
+    "31": "duas-colunas",
+    "32": "duas-colunas",
+    "33": "duas-colunas",
+    "34": "duas-colunas",
+    "35": "duas-colunas",
+    "37": "duas-colunas",
+    "38": "duas-colunas",
+    "39": "duas-colunas",
+    "40": "duas-colunas",
+    "41": "duas-colunas",
+    "42": "duas-colunas",
+    "43": "duas-colunas"
+  },
+  "questions": {
+    "1": {
+      "reviewedSha256": "1cfea1c53e1173bbe6be2f70d3bd2781854c7c09b476523597ed974c2a8519f7"
+    },
+    "2": {
+      "reviewedSha256": "ceae21524e484b4ef4c50c81a94a0cbf6e50457033ebf51f638b74fa9ab8b901"
+    },
+    "3": {
+      "reviewedSha256": "510a8350d626b1fdd0889d3eca2be83065af424cce345fd8b3402cf2e5028d8b"
+    },
+    "4": {
+      "reviewedSha256": "6c32e67188c0b93c27fbf91b392a851309f8da48ca69d86d0a9ae3f5d9450fcd"
+    },
+    "5": {
+      "reviewedSha256": "6406d0bce5afe53e89095a9c6831dc9808b91f58e0e1ce82c21f2d625fc18097"
+    },
+    "6": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 393
+          }
+        ]
+      },
+      "reviewedSha256": "a71ad197b6e6e78a2e7f23e663c92d2e17478399dcc46f32c33fe3d901e8ecd7"
+    },
+    "7": {
+      "reviewedSha256": "04131cc5aaaad5f70ab9eb664b4b8ccabe0e40dffdf2be8925729a1c78255f43"
+    },
+    "8": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 6,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 298
+          }
+        ]
+      },
+      "reviewedSha256": "377629f516ad07728903425223417f7c657982fc55a585f0b47a48556426ed4a"
+    },
+    "9": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 334
+          }
+        ]
+      },
+      "reviewedSha256": "615ce88a7c1b5bb553fd2c03988c9db5a30e51f7cb87747d9189fcb98e6d37bd"
+    },
+    "10": {
+      "reviewedSha256": "8b96c61e138b80f8453ba743962de43f47da51713f9b0b0f533c9f47f813a793"
+    },
+    "11": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 526,
+            "w": 280,
+            "h": 251
+          }
+        ]
+      },
+      "reviewedSha256": "12d32dfea971010428ae03e90f571e4e706f7ebd57b3c9c44504332dcc830ba8"
+    },
+    "12": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 8,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 273
+          }
+        ]
+      },
+      "reviewedSha256": "5720f3600c7421a9abf92b00c6efe38d68c4a64ecfb5e60b41354fb941d45d1e"
+    },
+    "13": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 8,
+            "x": 291,
+            "y": 295,
+            "w": 282,
+            "h": 251
+          }
+        ]
+      },
+      "reviewedSha256": "b5b6b966c40d67aab5c5291139c8910051fb960ff260f7c6ccb834cba5858e25"
+    },
+    "14": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 8,
+            "x": 291,
+            "y": 546,
+            "w": 282,
+            "h": 218
+          }
+        ]
+      },
+      "reviewedSha256": "3b43812220419098c7222438713fd52aee548155c43cc8af9d97b7a173ea0b8b"
+    },
+    "15": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 240
+          }
+        ]
+      },
+      "reviewedSha256": "91d8143c7104dfa42f042b0997848876df7329c049d3c1a5a5562d9a1d96e372"
+    },
+    "16": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 24,
+            "y": 262,
+            "w": 280,
+            "h": 251
+          }
+        ]
+      },
+      "reviewedSha256": "fc77c215599b2fa28b80a231c35f151856a8dc6c943bf65d5e05af38b231b74a"
+    },
+    "17": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 24,
+            "y": 514,
+            "w": 280,
+            "h": 261
+          }
+        ]
+      },
+      "reviewedSha256": "e58c64e081539e76e3ed188837d3e4ac33911c57be6d73c9e1d8b863a191124f"
+    },
+    "18": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 207
+          }
+        ]
+      },
+      "reviewedSha256": "88b377b5a0aef0c1d4abedf534ef77c8ab5eb016c9ad9aa5b9ab602fb2c7fb3a"
+    },
+    "19": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 308,
+            "y": 230,
+            "w": 282,
+            "h": 218
+          }
+        ]
+      },
+      "reviewedSha256": "3e93756a793d97d6efdf94ac59db01a96b2235276a45e5b84d47cf0ed2bbda7a"
+    },
+    "20": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 7,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 764
+          },
+          {
+            "page": 8,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 501
+          },
+          {
+            "page": 9,
+            "x": 308,
+            "y": 448,
+            "w": 282,
+            "h": 229
+          }
+        ]
+      },
+      "reviewedSha256": "4cfa896c8ab710ff3db255ed975b35e9fe020518aefc4e77c891ccb395327c28"
+    },
+    "21": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 7,
+            "y": 45,
+            "w": 280,
+            "h": 700
+          }
+        ]
+      },
+      "reviewedSha256": "f5fb2c68e00d281799bc2abbbf644715fa9cfebf1e8d1475c9f80b327203117a"
+    },
+    "22": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 10,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 566
+          }
+        ]
+      },
+      "reviewedSha256": "dc75d2f2f9a0e48587940d5b6ead11154980eb93596e0b14ed38190ec9cb9b6d"
+    },
+    "23": {
+      "reviewedSha256": "a45296cb8496f652c595b3c5cea4b3c5d31c672ebaf86cff4434160dd99171a5"
+    },
+    "24": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 11,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 695
+          }
+        ]
+      },
+      "reviewedSha256": "8734c8c9575291504645748861470a134028bae5bf45ec8b2ec1ee33ff42133c"
+    },
+    "25": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 758
+          }
+        ]
+      },
+      "reviewedSha256": "d0f22bf6c35b6bee1fb8716a04d13647e151e9a5578300a0cee21a2096f781c5"
+    },
+    "26-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 453
+          },
+          {
+            "page": 13,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 207
+          }
+        ]
+      },
+      "reviewedSha256": "a0a5697018b1b95e563f5a9a04ca2b14d0acfc9ac7751757ab5f057d963626bb"
+    },
+    "27-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 453
+          },
+          {
+            "page": 13,
+            "x": 24,
+            "y": 241,
+            "w": 280,
+            "h": 207
+          }
+        ]
+      },
+      "reviewedSha256": "b8d51b0b14b6a1fb6d12b3edeafdb21007ccf33db5a1a5aed7c85bafcc959f88"
+    },
+    "28-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 453
+          },
+          {
+            "page": 13,
+            "x": 24,
+            "y": 459,
+            "w": 280,
+            "h": 240
+          }
+        ]
+      },
+      "reviewedSha256": "71412ee7ea4c5c124cdfda50a6ad1489322d79227adae0dc07e16f880e992561"
+    },
+    "29-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 453
+          },
+          {
+            "page": 13,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 196
+          }
+        ]
+      },
+      "reviewedSha256": "e409f8a5bf7bdde7366c10b8a246f14007015298d5084599f5c2794cb9de125b"
+    },
+    "30-es": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 12,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 453
+          },
+          {
+            "page": 13,
+            "x": 308,
+            "y": 241,
+            "w": 282,
+            "h": 250
+          }
+        ]
+      },
+      "reviewedSha256": "ae879e3d8e4c1d052734bbb80d1996c51ecb1b68f014bffba6fdfb3f19779004"
+    },
+    "26-fr": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 746
+          },
+          {
+            "page": 15,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 207
+          }
+        ]
+      },
+      "reviewedSha256": "40f9eeaadba525a4944785a5ef34bf14c169c3d8130a4b621b285884de8fce0f"
+    },
+    "27-fr": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 746
+          },
+          {
+            "page": 15,
+            "x": 24,
+            "y": 241,
+            "w": 280,
+            "h": 142
+          }
+        ]
+      },
+      "reviewedSha256": "e5f887777cca566d04ef1e19b24b8faa02600af8ff7baa554cc6986bb522ba9c"
+    },
+    "28-fr": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 746
+          },
+          {
+            "page": 15,
+            "x": 24,
+            "y": 395,
+            "w": 280,
+            "h": 228
+          }
+        ]
+      },
+      "reviewedSha256": "169c5b73a88e9ece56dbc881f4756cbf65f07d57429cdd9e6e68d6d081a72859"
+    },
+    "29-fr": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 746
+          },
+          {
+            "page": 15,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 185
+          }
+        ]
+      },
+      "reviewedSha256": "e4590a9ad75086b3bdca7e855e9c1782a1adb96d266d7a41f0d983c98566c3ca"
+    },
+    "30-fr": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 14,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 746
+          },
+          {
+            "page": 15,
+            "x": 308,
+            "y": 224,
+            "w": 282,
+            "h": 185
+          }
+        ]
+      },
+      "reviewedSha256": "555b9e755e8840f7b5c31be254773c50861e5f9c1b7d2352c6cd508c7457bb12"
+    },
+    "26-en": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 613
+          },
+          {
+            "page": 17,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 185
+          }
+        ]
+      },
+      "reviewedSha256": "bd388375e4237f6a6a50018959ade372b1231e0a443913cbc11609a047ab9102"
+    },
+    "27-en": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 613
+          },
+          {
+            "page": 17,
+            "x": 24,
+            "y": 208,
+            "w": 280,
+            "h": 186
+          }
+        ]
+      },
+      "reviewedSha256": "ef8c67adcfe3fa8c3978ed5161cfcd7c95836f532cb0a7b334b5d80ab407186b"
+    },
+    "28-en": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 613
+          },
+          {
+            "page": 17,
+            "x": 24,
+            "y": 395,
+            "w": 280,
+            "h": 175
+          }
+        ]
+      },
+      "reviewedSha256": "8b40f3f0002d67e9fb043759075710fcc1f1b0eb36c326b0b4ed27be589a704e"
+    },
+    "29-en": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 613
+          },
+          {
+            "page": 17,
+            "x": 308,
+            "y": 23,
+            "w": 282,
+            "h": 185
+          }
+        ]
+      },
+      "reviewedSha256": "a27fdc532e4ca90cce66d8aa2ec432af5d62be2471748f8a2d5c4762371e195d"
+    },
+    "30-en": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 16,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 613
+          },
+          {
+            "page": 17,
+            "x": 308,
+            "y": 231,
+            "w": 282,
+            "h": 219
+          }
+        ]
+      },
+      "reviewedSha256": "6d5598764fb3d848d95e9a65adc7c204e04770229ec70c50fb5db08106571084"
+    },
+    "32-biologia": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 20,
+            "x": 7,
+            "y": 241,
+            "w": 280,
+            "h": 312
+          }
+        ]
+      },
+      "reviewedSha256": "22b387679f09428b8f7b21b566eb6eb792c1f0da74b2790930228bc7aa63e959"
+    },
+    "34-biologia": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 20,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 262
+          }
+        ]
+      },
+      "reviewedSha256": "3ae0fd0121b575342a140770a5907dbffa02a0e5beba7865135d8a2f5bde7dcc"
+    },
+    "40-filosofia": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 27,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 393
+          }
+        ]
+      },
+      "reviewedSha256": "eb5e1f180d89c483a365b3bc8deacad85673ced9c387ed5322f102c4970233d4"
+    },
+    "31-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 29,
+            "x": 24,
+            "y": 44,
+            "w": 280,
+            "h": 202
+          }
+        ]
+      },
+      "reviewedSha256": "4ef6f635dbe964dc50b368244ba9893025b8dff2d718f578dca530ae2dbc2474"
+    },
+    "32-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 29,
+            "x": 24,
+            "y": 247,
+            "w": 280,
+            "h": 262
+          }
+        ]
+      },
+      "reviewedSha256": "1f01dc6151770fb389dbe074f15ad1255e0004d202b543955e3aa72fe532af8c"
+    },
+    "33-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 29,
+            "x": 24,
+            "y": 510,
+            "w": 280,
+            "h": 264
+          }
+        ]
+      },
+      "reviewedSha256": "3341b803f50417ce3bdd521197e4df147b7db8b3ab3fc4cb2433263749d9385d"
+    },
+    "34-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 29,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 251
+          }
+        ]
+      },
+      "reviewedSha256": "62456b714dfbb8a9a22a7c71ae307e899e7df58511d2dfcddb24cdc9b8db4dba"
+    },
+    "35-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 30,
+            "x": 7,
+            "y": 22,
+            "w": 280,
+            "h": 318
+          }
+        ]
+      },
+      "reviewedSha256": "29266f19af1606ac3ce997938ddbfb958bd6308bc6281232c04f522d16cb3727"
+    },
+    "36-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 30,
+            "x": 7,
+            "y": 341,
+            "w": 280,
+            "h": 283
+          }
+        ]
+      },
+      "reviewedSha256": "c72bc040fc6f5fc03bd9247ba9e4626e8a82913e899faa27a59bf494fc99b5fc"
+    },
+    "37-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 30,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 287
+          }
+        ]
+      },
+      "reviewedSha256": "4f81dbdbbbb824e9ae8a8bcd9aff61f38ec94cd6cf33a32296b41c7741ff1ae5"
+    },
+    "38-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 31,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 307
+          }
+        ]
+      },
+      "reviewedSha256": "8f46b360fc929f79301260d0bab5baa0f25aa2aa77554ac4ce1a6ca4bfedd84f"
+    },
+    "39-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 31,
+            "x": 24,
+            "y": 330,
+            "w": 280,
+            "h": 260
+          }
+        ]
+      },
+      "reviewedSha256": "f7d406cc5c64dcb07ebf27db309845c471407239293a1961c66aa4b4f9568cde"
+    },
+    "40-fisica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 31,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 283
+          }
+        ]
+      },
+      "reviewedSha256": "2b0422154e0d48b01fd0b06bc09a50a87c362ab4d4acf72022f0b62d5dfbd7c6"
+    },
+    "31-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 37,
+            "x": 24,
+            "y": 46,
+            "w": 280,
+            "h": 168
+          }
+        ]
+      },
+      "reviewedSha256": "bc6c77acec7189a6e47b66e05e2e28383033ee7c65e4e7069da52ae348fbf7ec"
+    },
+    "32-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 37,
+            "x": 24,
+            "y": 224,
+            "w": 280,
+            "h": 238
+          }
+        ]
+      },
+      "reviewedSha256": "f8abad6c8d4d915d55c89a62bc35419a88a3fb12b4be2068617c323e008e646b"
+    },
+    "33-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 37,
+            "x": 308,
+            "y": 23,
+            "w": 282,
+            "h": 182
+          }
+        ]
+      },
+      "reviewedSha256": "88ef96c1be2fa0aa012fcbac80c3b58157086f0235d6598890ff97068a89885d"
+    },
+    "34-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 37,
+            "x": 308,
+            "y": 217,
+            "w": 282,
+            "h": 144
+          }
+        ]
+      },
+      "reviewedSha256": "e97bbd00d19e4c60d8f5bc68677828635dcc252edf88417529c0f2084b426860"
+    },
+    "35-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 38,
+            "x": 7,
+            "y": 23,
+            "w": 280,
+            "h": 256
+          }
+        ]
+      },
+      "reviewedSha256": "f2e8dbbfb096d5d203b666e30603f35d63f73c138587ad9dbfefcad6a60804d3"
+    },
+    "36-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 38,
+            "x": 7,
+            "y": 291,
+            "w": 280,
+            "h": 230
+          }
+        ]
+      },
+      "reviewedSha256": "f605f4479f8d9e97a05e9bc289af9f9281797d0a0272aea92bcc5896c7fa7ce3"
+    },
+    "37-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 38,
+            "x": 291,
+            "y": 23,
+            "w": 282,
+            "h": 200
+          }
+        ]
+      },
+      "reviewedSha256": "09ad41df16dfc015adf20c6e315f3cd97369b5adc8fce58e972492a39e45dab8"
+    },
+    "38-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 39,
+            "x": 24,
+            "y": 23,
+            "w": 280,
+            "h": 226
+          }
+        ]
+      },
+      "reviewedSha256": "83648283c1847072ce656cb9e9eaf1db6b86802f578582b3e76bdf34b7913a81"
+    },
+    "39-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 39,
+            "x": 24,
+            "y": 250,
+            "w": 280,
+            "h": 262
+          }
+        ]
+      },
+      "reviewedSha256": "312a18313abe934f9cdd27eadae9f9be7227c3cf8acfcacd04a597457cc833ef"
+    },
+    "40-matematica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 39,
+            "x": 308,
+            "y": 33,
+            "w": 282,
+            "h": 256
+          }
+        ]
+      },
+      "reviewedSha256": "6c3a1484b7098ac593f4d7a7487d597080fcaff43f5bf2f2dc6a83c9e83edb04"
+    },
+    "41-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 40,
+            "x": 7,
+            "y": 45,
+            "w": 280,
+            "h": 359
+          }
+        ]
+      },
+      "reviewedSha256": "00d99e66e22d992e123e8da76c92359dbda5ae3bea5ff82fee4a0d7d8b53af8c"
+    },
+    "42-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 40,
+            "x": 7,
+            "y": 405,
+            "w": 280,
+            "h": 244
+          }
+        ]
+      },
+      "reviewedSha256": "1305c8c932a92c61197972f7460a3806c98489637a7a9ca4848a04def6405f08"
+    },
+    "43-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 40,
+            "x": 291,
+            "y": 22,
+            "w": 282,
+            "h": 258
+          }
+        ]
+      },
+      "reviewedSha256": "976f3a6eea2d899046aa3568db227b4357590408101aa2184dfb9491b78b92a6"
+    },
+    "44-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 40,
+            "x": 291,
+            "y": 280,
+            "w": 282,
+            "h": 142
+          }
+        ]
+      },
+      "reviewedSha256": "ddbd060b2c1960b0ca1bc9fd3de97d0619d2882340b48c483d81084d59b073ac"
+    },
+    "45-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 40,
+            "x": 291,
+            "y": 422,
+            "w": 282,
+            "h": 311
+          }
+        ]
+      },
+      "reviewedSha256": "178146c4965a38078d21365e05bd9e197ca497c9ae70097167c2f23d78461f8f"
+    },
+    "46-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 41,
+            "x": 24,
+            "y": 22,
+            "w": 280,
+            "h": 265
+          }
+        ]
+      },
+      "reviewedSha256": "c6cdfa17feb73688218928d1d5248776ce1f75eb30740c878c9cfcf3bb14a20e"
+    },
+    "47-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 41,
+            "x": 24,
+            "y": 287,
+            "w": 280,
+            "h": 229
+          }
+        ]
+      },
+      "reviewedSha256": "f5f2e54832ca113ed2ff83ac2a53fecd728fd363be730569bbe3d17e5e0704db"
+    },
+    "48-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 41,
+            "x": 24,
+            "y": 517,
+            "w": 280,
+            "h": 189
+          }
+        ]
+      },
+      "reviewedSha256": "3b95f5640bce4910e043db32a956ac8389d899abc4cefa4035056ec75264b706"
+    },
+    "49-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 41,
+            "x": 308,
+            "y": 22,
+            "w": 282,
+            "h": 229
+          }
+        ]
+      },
+      "reviewedSha256": "0aa43016bf6e4876d108180446dc055c604c04ffbb9d7a8acba7c0a48728b127"
+    },
+    "50-quimica": {
+      "imageOnly": {
+        "recortes": [
+          {
+            "page": 41,
+            "x": 308,
+            "y": 252,
+            "w": 282,
+            "h": 240
+          }
+        ]
+      },
+      "reviewedSha256": "ff6ed97dd2004a8df53bd5e132cef8340b7dd81311c263955998aa532682f1d7"
+    },
+    "31-arte": {
+      "reviewedSha256": "7432d2ed2d4c60a541abcac6f4815a8249b9c3cde15b36ca9cddcb7629e6dfd6"
+    },
+    "32-arte": {
+      "reviewedSha256": "c80d14f4368798d3ac1f78ab262fbbf2dab20b162207e1a4ac28c2443cd23a2e"
+    },
+    "33-arte": {
+      "reviewedSha256": "eab899ee06e98521286b8b08aa077d58c231ec76bb4aba26f777469a96758473"
+    },
+    "34-arte": {
+      "reviewedSha256": "bea9ccc39fd4f60d82ce3685e9d9bbc76aabff775fedf45067735182de1f08e1"
+    },
+    "35-arte": {
+      "reviewedSha256": "964320d71808c5f6451689ea9b09b4a567c393846c2ce435e6c2b16c57cce46b"
+    },
+    "36-arte": {
+      "reviewedSha256": "d394e3fee59eec0f9a5ce5b825a29da08ee0036cd9f081c01ac7a5f764091271"
+    },
+    "37-arte": {
+      "reviewedSha256": "1bcc6cdf13ba6c818916709c2e78834ccc0995775d0241a355b26e19b479f281"
+    },
+    "38-arte": {
+      "reviewedSha256": "e083b65f100c2bd4814af766bab6a86e9fe554d775874cffb7ca53623e84566e"
+    },
+    "39-arte": {
+      "reviewedSha256": "37b6b49e089199f1ee45808dd964848995f6d7a5ecd2b6a4fe24174ba47407f3"
+    },
+    "40-arte": {
+      "reviewedSha256": "67c0276799e404ffca86a3b4fdd418664a137ca3c6eba730da5be031820e8465"
+    },
+    "31-biologia": {
+      "reviewedSha256": "a065812273cdb8d1c20fb2b4259e0324a07e00387053d5b5bf54b9238d65548e"
+    },
+    "33-biologia": {
+      "reviewedSha256": "672796142b5e7ad68b97fae5d555b9bbfce6b888a27fbcebd6ac79401e7cd8f6"
+    },
+    "35-biologia": {
+      "reviewedSha256": "073bc07a8fe3ab6a6455c04a191fd370cd8e41b44b730a2704730808af3f58a6"
+    },
+    "36-biologia": {
+      "reviewedSha256": "3b847f38c8eb628532aa3cc033c15f148bbabfbdd3034ac832faeec800da2402"
+    },
+    "37-biologia": {
+      "reviewedSha256": "4143e092082d69b1969e4f90458579fce31f8bf4f8ec169cd4334ca17fbe326f"
+    },
+    "38-biologia": {
+      "reviewedSha256": "6bc971c1ba5d2abe9257c9077bcd09e29e13643469102fa91505616acedc0777"
+    },
+    "39-biologia": {
+      "reviewedSha256": "75bd4a40033cb52a77958098993d6e066bc076bb6a7e96cd92067414a4bf404f"
+    },
+    "40-biologia": {
+      "reviewedSha256": "229056ec1c9f62a063594315976c6934722b88dcdc893359a127039e63bd4dc9"
+    },
+    "31-educacao-fisica": {
+      "reviewedSha256": "28c110a0329fbb2f4a154595de809ef2a4ec30e550baeb069fe011b060ed6f2c"
+    },
+    "32-educacao-fisica": {
+      "reviewedSha256": "723c5a267ea5bd40ce601e37e7f7c2ed143c26481dc5b2d52c5eac07e94806f5"
+    },
+    "33-educacao-fisica": {
+      "reviewedSha256": "ee3ba8313bc0b60aa485343d672bd7cf34e4600ba10d9ca8c69b6000c92a49a1"
+    },
+    "34-educacao-fisica": {
+      "reviewedSha256": "021b2486c6c637e8dddbbd443c129b0e609dd482ddfbab17a2338976ea2c8972"
+    },
+    "35-educacao-fisica": {
+      "reviewedSha256": "3eeca749479afb1f06864a008f0869d05e72fd83c9d9dfc6c3376db2a5064890"
+    },
+    "36-educacao-fisica": {
+      "reviewedSha256": "2ab32ecd36941e803b10db7fa1d48f297629a133d5ee2cae42753dca002647ff"
+    },
+    "37-educacao-fisica": {
+      "reviewedSha256": "2b273f00ce70a3d9c699a9772421fd1b22e133f15519df52f267eccfcb985731"
+    },
+    "38-educacao-fisica": {
+      "reviewedSha256": "cf5f382b0af3cd30d5c8cdea8825646399cbe3c3b4948d0ff8f9fbf79403e590"
+    },
+    "39-educacao-fisica": {
+      "reviewedSha256": "cc0416f31a674e283fc0e96443e15ac355bcb7ba81a40cfdd60aa53c3ee931eb"
+    },
+    "40-educacao-fisica": {
+      "reviewedSha256": "1470668c2d297666a395a0fac88f495cb09bc6681fe0aafbab7ed18ad8204624"
+    },
+    "31-filosofia": {
+      "reviewedSha256": "1fd2f640c67e350039007dbe5ea3034b06b80b6cd6acc5d56189a47e0eb76f2e"
+    },
+    "32-filosofia": {
+      "reviewedSha256": "d4c247d2bee45ca8fa18da917f657b3e5ae332e59ea20838a6f199c916d381fb"
+    },
+    "33-filosofia": {
+      "reviewedSha256": "d67caad614f72e6114b05670153d14cbeb0327bd5a24736c9b66330b6039e29e"
+    },
+    "34-filosofia": {
+      "reviewedSha256": "1aef416c98afee14030486269361e4837ce62d620c1f3fd4897c48fa4b87e995"
+    },
+    "35-filosofia": {
+      "reviewedSha256": "bc6e16ccbbb4c518614e7280ee48aa15025f69519f7d6399f8015df1c8a1d213"
+    },
+    "36-filosofia": {
+      "reviewedSha256": "8ab0389068a6340805e1870efe1d9bafa406e667275f08156907caed74827cb6"
+    },
+    "37-filosofia": {
+      "reviewedSha256": "020d5fd2f325b012bac8066dee4fcc46f8afa18fdde31125975e19126792ab6f"
+    },
+    "38-filosofia": {
+      "reviewedSha256": "fb9fc0f09212c27621ad70ae2cdc0d54a49e97f35de48bea5a1e181a16e0d229"
+    },
+    "39-filosofia": {
+      "reviewedSha256": "45615403e7e6e9fda42386b887b62b5b5c1ac5f77145f9a0b95d04fca19f4bdd"
+    },
+    "31-geografia": {
+      "reviewedSha256": "4440a64c58dac5d43e55103a7270c2c6bebe08cb8ae7743369e19cfb110de07c"
+    },
+    "32-geografia": {
+      "reviewedSha256": "a325f02c730031f9bf163a57d746af2ac88ce93239b8d9e95728515ab4a73f4a"
+    },
+    "33-geografia": {
+      "reviewedSha256": "a2698e69d43d8a8d7bb5f7c8b8bcab23d42813a54c8a9e076800ec48b0906290"
+    },
+    "34-geografia": {
+      "reviewedSha256": "bf27cb0d0d652df7c88cb9c51e7262168d6eb87ca5111bd73c6287b4812e7b88"
+    },
+    "35-geografia": {
+      "reviewedSha256": "8ea2be3d18ee4212276fe119e7d8614d186a1498f91ae8c5114177bc48a15209"
+    },
+    "36-geografia": {
+      "reviewedSha256": "a65b1f7e26df435378cf17e2bfe88280d33e640e3b226d3e9ebda97bc5bc9955"
+    },
+    "37-geografia": {
+      "reviewedSha256": "619701fa1a81a0dc1c8ecc019034b8ce64c8c40e078a3f8e62eb5f77bb6beaf5"
+    },
+    "38-geografia": {
+      "reviewedSha256": "778a8c462dd447289efbc0f7b8f4508c62e8c43f15ea96fa5f1be3d4a8c6b0fb"
+    },
+    "39-geografia": {
+      "reviewedSha256": "598a7e4b04813a79758c5635c7b0be1c77f3cfc03bd1ba962f4432c1598a7a06"
+    },
+    "40-geografia": {
+      "reviewedSha256": "7431f43111d933c5fd2ff29fcafe8b286166e8f3e2c9867c8fba7bdcee588e10"
+    },
+    "31-historia": {
+      "reviewedSha256": "ea276f2b6e3cb5b14ca117cc0559ebacc9141b62a5145b9f0884642ae9ec0011"
+    },
+    "32-historia": {
+      "reviewedSha256": "a05bee28d246a7c966ca6346e417aeab058c80f49cd9a9710d62119b52219288"
+    },
+    "33-historia": {
+      "reviewedSha256": "5adf9705a9ce381fa23ce03f56bcf3d7923d41f0013a9e1f24f9dba22795412d"
+    },
+    "34-historia": {
+      "reviewedSha256": "a35c1b8c71a91903bf37b598bf8aee2d62275c44ce6bae780a692bd3f3060128"
+    },
+    "35-historia": {
+      "reviewedSha256": "5646f9f4b3130bfcdddf74076126f15b2b57d170f30ba3a8e9e23cf37a59fb05"
+    },
+    "36-historia": {
+      "reviewedSha256": "74ddc0b7cea33571c58923c1ab3d0289d6eeac2e0de9616c1e28918a98de4711"
+    },
+    "37-historia": {
+      "reviewedSha256": "23fbaf826bf455fe52d815f796f0db2442a00622d61ffa96dc953b7f859bfa87"
+    },
+    "38-historia": {
+      "reviewedSha256": "b1a1836d61fc97a681e3382585c973bc4416c50f1ebb96e869322b77f8577fe4"
+    },
+    "39-historia": {
+      "reviewedSha256": "ac202938a161e4a927404edc5ced7df106736300cefc49aea85dd5e4e51dc8b6"
+    },
+    "40-historia": {
+      "reviewedSha256": "a754e6c23044d6e465f22b8d5412b6fbedf1634b3057179352abf87acddfd8cb"
+    },
+    "41-sociologia": {
+      "reviewedSha256": "2f64df97f8fb932dbd56cf40b5222eba31c15bd08c04c9ab23754491dfb2cb6d"
+    },
+    "42-sociologia": {
+      "reviewedSha256": "ded035e7e463015c86e85850f9cdfb8ac6db8fec6e71afe613fe71ac8c3bc78d"
+    },
+    "43-sociologia": {
+      "reviewedSha256": "2c44527dfe49154ccd80066227a4b6ce3d1cc7f6de50a340d5a4a00d7a071ebe"
+    },
+    "44-sociologia": {
+      "reviewedSha256": "2606ded886b5971e4d13407980a229a8fac1bb205f3f45645bd1ee9e80f2715b"
+    },
+    "45-sociologia": {
+      "reviewedSha256": "92e6e800f9739a99aa2124e6f0be086a611741f16d85f01944f708557addd0ce"
+    },
+    "46-sociologia": {
+      "reviewedSha256": "7664db53705e58ad7ec4662ac0d5eea94889df335da830404b6b7d8b8719fbb0"
+    },
+    "47-sociologia": {
+      "reviewedSha256": "d6b9005bf2987209fccf1c1fcd8bd51af8e38600b30648451c0b7965cfec4fce"
+    },
+    "48-sociologia": {
+      "reviewedSha256": "7e240549c1a8b08bbdde849b3049150dad76b173e0ad882de30cb91343241370"
+    },
+    "49-sociologia": {
+      "reviewedSha256": "ee82adc1af827f231948235e8c8844dc073410766168eff1350f17bfc73c7761"
+    },
+    "50-sociologia": {
+      "reviewedSha256": "c6704358018ccdbb986465b0fd830a7785109068f0e18ed56b6d6c627f9e2214"
+    }
+  },
+  "limparPagina": [
+    "\\f",
+    "^(\\d{1,2} )?UEM/CVU – Vestibular 2022$",
+    "^Caderno de Prova( \\d+)?$",
+    "^\\d{1,2}$"
+  ],
+  "faixas": [
+    {
+      "de": 1,
+      "ate": 10,
+      "discipline": "conhecimentos-gerais"
+    },
+    {
+      "de": 11,
+      "ate": 20,
+      "discipline": "lingua-portuguesa"
+    },
+    {
+      "de": 21,
+      "ate": 25,
+      "discipline": "literatura"
+    },
+    {
+      "de": 26,
+      "ate": 30,
+      "discipline": "lingua-estrangeira"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "arte",
+      "discipline": "arte"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "biologia",
+      "discipline": "biologia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "educacao-fisica",
+      "discipline": "educacao-fisica"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "filosofia",
+      "discipline": "filosofia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "fisica",
+      "discipline": "fisica"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "geografia",
+      "discipline": "geografia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "historia",
+      "discipline": "historia"
+    },
+    {
+      "de": 31,
+      "ate": 40,
+      "variante": "matematica",
+      "discipline": "matematica"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "variante": "quimica",
+      "discipline": "quimica"
+    },
+    {
+      "de": 41,
+      "ate": 50,
+      "variante": "sociologia",
+      "discipline": "sociologia"
+    }
+  ]
+}
