@@ -2,6 +2,15 @@
 
 Decisão do autor (2026-12-01): importar Fuvest, Unicamp, OAB e POSCOMP **assumindo o risco**, com mitigações. A pesquisa jurídica está em `docs/FONTES-VESTIBULARES-CONCURSOS.md`: nenhuma dessas provas tem licença aberta publicada pelo dono, e a licença declarada nos datasets não vale, porque quem os publicou não detém os direitos.
 
+## Regra de 2026-12-08: proibição expressa fica fora
+
+Decisão do autor (2026-12-08), que restringe a de 2026-12-01:
+
+- Fonte cuja capa, página ou edital traga **proibição expressa de reprodução** (por exemplo, "proibida a reprodução, ainda que parcial, sem autorização prévia") **não entra** no acervo e, se estiver no ar, **sai**. Só volta com autorização por escrito.
+- Fonte sem licença aberta, mas **sem proibição expressa** (sem aviso, "©" ou "todos os direitos reservados"), continua valendo pela decisão de 2026-12-01.
+- Antes de começar uma fonte nova, o extrator lê o aviso de direitos da capa do caderno e da página onde ele está publicado, e o texto literal vai junto com o pedido de flag ao hub.
+- Primeira aplicação: `ufrgs`, desligada em 2026-12-08 (a capa dos cadernos proíbe a reprodução). A auditoria das fontes no ar está em [`AUDITORIA-AVISOS-DIREITOS.md`](AUDITORIA-AVISOS-DIREITOS.md).
+
 ## O que foi importado
 
 `npm run import:restritas` (`scripts/import-hf.mjs`) baixa os datasets do Hugging Face com revisão e SHA-256 fixados:
@@ -106,7 +115,7 @@ Questão que a extração de texto não representa (fórmula, tabela, figura com
 
 `ufla-pas` segue o mesmo caminho do importador por caderno. As páginas "Provas e processos anteriores" de cada etapa em `pas.ufla.br` levam ao caderno (`pas.ufla.br/images/{AAAA}-P{etapa}D{dia}-PROVA.pdf`) e ao gabarito após recursos (`serverdipsad.ufla.br/asp/{processo}/arquivos/gabaritos_apos_recurso/`), baixados pelo `scripts/fetch-oficial.mjs`. O site não tem robots.txt (o endereço devolve a página inicial). A grade do gabarito tem a matéria escrita na vertical, então é transcrita na config e conferida em duas leituras. As questões têm quatro alternativas, de (A) a (D). O número da página vem escrito na vertical na margem direita: a caixa de texto e os recortes ficam à esquerda dele.
 
-`ufrgs` (Vestibular da UFRGS, COPERSE) segue o mesmo caminho do importador por caderno, com os cadernos de download gratuito de `ufrgs.br/coperse`. O gabarito final só existe como página HTML (`vestibular.ufrgs.br/cv{AAAA}/gabaritos/`), sem PDF nem SHA-256 estável: as letras ficam transcritas na config (`gabarito.pagina`, formato `transcrito`) e são conferidas contra a página em leituras independentes. Cadernos de anos que a UFRGS só vende ficam fora.
+`ufrgs` (Vestibular da UFRGS, COPERSE) segue o mesmo caminho do importador por caderno, com os cadernos de download gratuito de `ufrgs.br/coperse`. O gabarito final só existe como página HTML (`vestibular.ufrgs.br/cv{AAAA}/gabaritos/`), sem PDF nem SHA-256 estável: as letras ficam transcritas na config (`gabarito.pagina`, formato `transcrito`) e são conferidas contra a página em leituras independentes. Cadernos de anos que a UFRGS só vende ficam fora. **Desligada em 2026-12-08:** a capa dos cadernos traz "DIREITOS AUTORAIS RESERVADOS. PROIBIDA A REPRODUÇÃO, AINDA QUE PARCIAL, SEM AUTORIZAÇÃO PRÉVIA"; o 1º dia de 2027, que chegou a ser publicado, saiu do ar, e os demais cadernos extraídos não foram publicados.
 
 ## Mitigações
 
