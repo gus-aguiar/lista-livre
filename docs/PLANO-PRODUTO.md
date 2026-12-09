@@ -36,14 +36,16 @@ Outros: Unicamp e OAB (2.885 questões) ainda sem a capa lida; cobrar com elas n
 
 ## Próximos 30 dias
 
-| #   | O quê                                                         | Estado                                            |
-| --- | ------------------------------------------------------------- | ------------------------------------------------- |
-| 1   | Página de entrada que explica o produto em 10 segundos        | Pronta, atrás da flag `LANDING_PAGE` (desligada)  |
-| 2   | Cada fonte marcada como aberta ou restrita, com filtro na API | Pronto (`/api/sources`, `classe=aberta`)          |
-| 3   | Contar listas montadas e impressas, sem dado pessoal          | Pronto (`/api/metrics/resumo`)                    |
-| 4   | Desenho de conta de professor e plano pago                    | Documento pronto; nenhum código                   |
-| 5   | Primeiros 20 professores de fora usando                       | Depende do Gustavo publicar (kit em `pesquisas/`) |
-| 6   | Um piloto com escola ou cursinho, pago por Pix, sem sistema   | Depende do Gustavo                                |
+A empresa pôs o lista-livre em **validar** (2026-12-09): nada de conta nem cobrança até 10 professores de fora voltarem para uma segunda prova.
+
+| #   | O quê                                                 | Estado                                             |
+| --- | ----------------------------------------------------- | -------------------------------------------------- |
+| 1   | Página de entrada (`/conheca`)                        | Aprovada pelo validador; atrás de `LANDING_PAGE`   |
+| 2   | Busca e "Montar prova para mim" só com fontes abertas | Pronto, atrás de `RECURSOS=so-abertas`             |
+| 3   | Folha de respostas na prova                           | Pronto, atrás de `RECURSOS=folha-respostas`        |
+| 4   | Fontes marcadas e contagem de uso sem dado pessoal    | No ar (`/api/sources`, `/api/metrics/resumo`)      |
+| 5   | Desenho de conta e plano da escola                    | Só documento; não construir                        |
+| 6   | Primeiros professores de fora usando                  | Depende do Gustavo ligar as chaves e mandar o link |
 
 ## Como saber se está dando certo
 
@@ -55,7 +57,7 @@ Se nada disso aparecer, o problema é o produto, não a cobrança. Não construi
 
 ## Depende do Gustavo
 
-Lista completa, com recomendação, em `docs/DECISOES-PENDENTES.md` (itens 16 a 21): ligar a página de entrada, domínio e contato, aceitar conta de professor na Vision, preço e meio de cobrança, tratar o CNU como fonte aberta.
+Lista completa, com recomendação, em `docs/DECISOES-PENDENTES.md` (itens 16 a 22): ligar a página de entrada, domínio e contato, aceitar conta de professor na Vision, preço e meio de cobrança, tratar o CNU como fonte aberta.
 
 ## O que não fazemos
 

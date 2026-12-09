@@ -109,4 +109,8 @@ Os 430 itens do CNU 2024 estão marcados como restritos. O caderno não traz avi
 
 ## 21. ENEM 2024 e 2025, e disciplina revisada
 
-O acervo aberto que serve à escola tem 3.057 questões e para em 2023 (`docs/ACERVO-ABERTO.md`). **Decidir:** abrir uma rodada só para o ENEM 2024 e 2025 a partir do PDF oficial do INEP (fonte aberta, já aprovada para ENCCEJA), e classificar o ENEM por disciplina escolar. **Recomendo:** as duas coisas antes de qualquer conversa com escola. A extração está encerrada por ordem sua; por isso é pergunta e não tarefa.
+O acervo aberto que serve à escola tem 3.057 questões e para em 2023 (`docs/ACERVO-ABERTO.md`). A extração está encerrada por ordem sua e **não foi reaberta**. **Tamanho do ganho:** cerca de 360 questões (duas edições de uns 180 itens, pelo padrão dos anos anteriores [est]), 12% a mais sobre as 3.057, e justamente as duas provas que a escola pede primeiro. A fonte é o PDF oficial do INEP, aberta e já usada no ENCCEJA. **Decidir:** abrir uma rodada só para essas duas edições. **Recomendo:** sim, antes de mandar o link a professores; sem a prova do ano passado o simulado parece velho. Classificar o ENEM por disciplina escolar (hoje só há a área) não exige extração e também espera o seu OK, porque usa revisão humana ou LLM (item 8).
+
+## 22. Ligar "Só fontes abertas" e a folha de respostas
+
+Os dois estão publicados atrás de `RECURSOS` (vazia: ninguém vê). Prints em `vitrine-kit/provas/lista-livre/2026-12-09/`. **Decidir:** ligar para o teste com professores. **Recomendo:** ligar os dois junto com a página de entrada, depois do validador. É uma linha no `.env` da VPS: `RECURSOS=so-abertas,folha-respostas`.

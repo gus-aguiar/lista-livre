@@ -456,6 +456,7 @@ const URL_KEYS = [
   "cargo",
   "assunto",
   "figura",
+  "classe",
 ];
 function readUrl() {
   const params = new URLSearchParams(location.search);
@@ -834,6 +835,8 @@ function App() {
     [assunto, setAssunto] = useState(initial.assunto),
     // "1" = só questões com figura.
     [figura, setFigura] = useState(initial.figura),
+    // "aberta" = só questões de fonte aberta (recurso "so-abertas").
+    [classe, setClasse] = useState(initial.classe),
     [page, setPage] = useState(initial.page),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -854,6 +857,8 @@ function App() {
     [saved, setSaved] = useState([]),
     [preview, setPreview] = useState(false),
     // A escolha do gabarito sobrevive a recarregar a página.
+    // Folha de respostas (bolinhas) no fim da prova; recurso "folha-respostas".
+    [answerSheet, setAnswerSheet] = useState(false),
     [answers, setAnswers] = useState(() => {
       try {
         return localStorage.getItem("lista-livre-answers") === "1";
@@ -918,8 +923,11 @@ function App() {
     cargo,
     assunto,
     figura,
+    classe,
     page,
   });
+  // Recursos ligados no servidor (variável RECURSOS); vazio por padrão.
+  const recursos = stats.recursos || [];
   const wantedRef = useRef(wanted);
   wantedRef.current = wanted;
   const here = () => location.pathname + location.search;
@@ -977,6 +985,7 @@ function App() {
       setCargo(state.cargo);
       setAssunto(state.assunto);
       setFigura(state.figura);
+      setClasse(state.classe);
       setPage(state.page);
       lastWrite.current = { url: here(), typing: false };
     };
@@ -997,6 +1006,7 @@ function App() {
     cargo,
     assunto,
     figura,
+    classe,
   ].filter(Boolean).length;
   function clearFilters() {
     setDiscipline("");
@@ -1008,6 +1018,7 @@ function App() {
     setCargo("");
     setAssunto("");
     setFigura("");
+    setClasse("");
     setPage(1);
   }
   useEffect(() => setKeyOpen(false), [modal]);
@@ -1036,7 +1047,7 @@ function App() {
   }, [listOpen, filtersOpen]);
   useEffect(() => {
     api(
-      `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto, figura })}`,
+      `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto, figura, classe })}`,
     )
       .then(setStats)
       // Site em atualização: a busca cuida do aviso e repete (attempt).
@@ -1051,6 +1062,7 @@ function App() {
     cargo,
     assunto,
     figura,
+    classe,
     attempt,
   ]);
   useEffect(() => {
@@ -1061,7 +1073,7 @@ function App() {
     const t = setTimeout(
       () =>
         api(
-          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, figura, page, limit: 12 })}`,
+          `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, figura, classe, page, limit: 12 })}`,
         )
           .then((data) => {
             if (active) {
@@ -1115,6 +1127,7 @@ function App() {
     cargo,
     assunto,
     figura,
+    classe,
     page,
     attempt,
   ]);
@@ -1427,7 +1440,7 @@ function App() {
     } catch {}
     try {
       const found = await api(
-        `/suggest?${new URLSearchParams({ q: subject, level: build.level, n: build.n })}`,
+        `/suggest?${new URLSearchParams({ q: subject, level: build.level, n: build.n, classe })}`,
       );
       if (!found.items.length)
         return setBuild({
@@ -1830,6 +1843,23 @@ function App() {
               />
               Só questões com figura
             </label>
+            {recursos.includes("so-abertas") && (
+              <label
+                className="filter-check"
+                title="Provas do INEP sob licença aberta (ENEM, ENCCEJA, ENADE e Revalida)"
+              >
+                <input
+                  type="checkbox"
+                  name="classe"
+                  checked={classe === "aberta"}
+                  onChange={(e) => {
+                    setClasse(e.target.checked ? "aberta" : "");
+                    setPage(1);
+                  }}
+                />
+                Só fontes abertas
+              </label>
+            )}
             <Caption id="source" />
             <select
               id="filter-source"
@@ -3017,6 +3047,17 @@ function App() {
               />{" "}
               Incluir gabarito no final
             </label>
+            {recursos.includes("folha-respostas") && (
+              <label>
+                <input
+                  type="checkbox"
+                  name="answerSheet"
+                  checked={answerSheet}
+                  onChange={(e) => setAnswerSheet(e.target.checked)}
+                />{" "}
+                Incluir folha de respostas
+              </label>
+            )}
             <div className="preview-actions">
               <button disabled={busy} onClick={exportDocx}>
                 <FileText size={17} />
@@ -3068,6 +3109,31 @@ function App() {
                 )}
               </section>
             ))}
+            {answerSheet && recursos.includes("folha-respostas") && (
+              <section className="answer-sheet">
+                <h2>Folha de respostas · {list.title}</h2>
+                <p className="print-student">
+                  <span>Nome:</span>
+                  <span className="print-blank" />
+                  <span>Turma: __________</span>
+                  <span>Data: ____/____/______</span>
+                </p>
+                <p className="answer-sheet-how">
+                  Preencha toda a bolinha da alternativa escolhida. Uma resposta
+                  por questão.
+                </p>
+                <ol>
+                  {picked.map((q, i) => (
+                    <li key={q.id}>
+                      <b>{String(i + 1).padStart(2, "0")}</b>
+                      {(q.alternatives || []).map((a) => (
+                        <span key={a.letter}>{a.letter}</span>
+                      ))}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
             {answers && (
               <section className="answer-key">
                 <h2>Gabarito · {list.title}</h2>

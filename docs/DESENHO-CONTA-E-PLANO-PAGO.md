@@ -138,4 +138,4 @@ Parar no passo 1 se, depois da divulgação, menos de 10 professores voltarem pa
 
 ## 9. Decisões do Gustavo
 
-Em `docs/DECISOES-PENDENTES.md`, itens 16 a 21.
+Em `docs/DECISOES-PENDENTES.md`, itens 16 a 22.

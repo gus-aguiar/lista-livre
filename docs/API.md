@@ -59,3 +59,10 @@ Só se guarda a contagem por dia e evento: nenhum IP, cookie, id de visitante ou
 ## Página de entrada
 
 `/conheca` só existe com `LANDING_PAGE=1`. Sem a variável (padrão), `/conheca` e os arquivos dela respondem `404`.
+
+## Recursos de interface atrás de chave
+
+`RECURSOS` é uma lista separada por vírgula; vazia por padrão. `/api/stats` devolve a lista em `recursos` e o app só mostra o que estiver nela.
+
+- `so-abertas`: caixa "Só fontes abertas" nos filtros (manda `classe=aberta` para a busca e para o "Montar prova para mim").
+- `folha-respostas`: caixa "Incluir folha de respostas" na prévia; a folha sai em página própria, com uma linha de bolinhas por questão. Não entra no `.docx`.
