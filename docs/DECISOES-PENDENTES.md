@@ -89,7 +89,7 @@ Onze questões do UFJF PISM ficaram fora porque o gabarito pós-recurso aceita d
 
 ## 16. Ligar a página de entrada
 
-`/conheca` está pronta e publicada atrás de `LANDING_PAGE` (desligada: hoje responde 404). Prints em `vitrine-kit/provas/lista-livre/2026-12-09/`. **Decidir:** ligar, e se ela vira a porta do site (`/`) ou fica como endereço para divulgar. **Recomendo:** ligar em `/conheca` e divulgar esse endereço; o app continua em `/` para quem já usa. Ligar exige uma linha no `.env` da VPS, que é do root.
+`/conheca` está pronta e publicada atrás de `LANDING_PAGE` (desligada: hoje responde 404). O validador aprovou em 2026-12-09 (commit f23592e). Prints em `vitrine-kit/provas/lista-livre/2026-12-09/`. **Decidir:** ligar, e se ela vira a porta do site (`/`) ou fica como endereço para divulgar. **Recomendo:** ligar em `/conheca` e divulgar esse endereço; o app continua em `/` para quem já usa. Ligar exige uma linha no `.env` da VPS, que é do root.
 
 ## 17. Domínio e contato
 
@@ -101,8 +101,12 @@ O STRATEGY diz "sem conta" e resiste ao H3. A tese da empresa pede conta e cobra
 
 ## 19. Preço e meio de cobrança
 
-Proposta de partida, sem pesquisa de concorrente confirmada: professor R$ 19 por mês, escola R$ 149 por mês. **Decidir:** preço, e se o primeiro piloto é por Pix direto a você, sem provedor. **Recomendo:** Pix manual com uma ou duas escolas antes de qualquer provedor de pagamento.
+Quem paga é a escola; o professor continua grátis (decisão da empresa, 2026-12-09). Proposta de partida, sem preço de concorrente para comparar: R$ 99 por mês ou R$ 990 por ano por escola. **Decidir:** preço, e se o primeiro piloto é por Pix ou boleto direto, sem provedor. **Recomendo:** piloto manual com uma ou duas escolas antes de qualquer provedor de pagamento. Escola pede nota fiscal.
 
 ## 20. CNU (Cesgranrio) como fonte aberta
 
 Os 430 itens do CNU 2024 estão marcados como restritos. O caderno não traz aviso, mas o site que o publica (`gov.br/gestao`) declara CC BY-ND 3.0 (`docs/AUDITORIA-AVISOS-DIREITOS.md`). **Decidir:** tratar como aberta. **Recomendo:** manter restrita até alguém confirmar que a licença do site cobre o PDF da prova; é uma linha em `server/fontes-direitos.mjs` mais a marca no acervo.
+
+## 21. ENEM 2024 e 2025, e disciplina revisada
+
+O acervo aberto que serve à escola tem 3.057 questões e para em 2023 (`docs/ACERVO-ABERTO.md`). **Decidir:** abrir uma rodada só para o ENEM 2024 e 2025 a partir do PDF oficial do INEP (fonte aberta, já aprovada para ENCCEJA), e classificar o ENEM por disciplina escolar. **Recomendo:** as duas coisas antes de qualquer conversa com escola. A extração está encerrada por ordem sua; por isso é pergunta e não tarefa.

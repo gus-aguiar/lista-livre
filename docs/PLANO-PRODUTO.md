@@ -24,13 +24,13 @@ Professor que monta prova ou lista copiando questão de PDF. O lista-livre busca
 
 O lista-livre é uma das duas fontes de receita do portfólio: cobra de professor e de escola.
 
-- Plano professor: R$ 15 a 25 por mês [est]. Plano escola ou cursinho: R$ 100 a 200 por mês [est].
-- Para pagar R$ 1.100 por mês: 45 a 75 professores, ou 6 a 11 escolas [est]. Prazo honesto: 6 a 12 meses [est].
-- O plano pago vende **função** (guardar listas, versões da prova, banco da escola), nunca o acervo, e só opera sobre **fontes abertas**. Desenho em `docs/DESENHO-CONTA-E-PLANO-PAGO.md`.
+- **Quem paga é a escola; o professor continua grátis** (decisão da empresa, 2026-12-09). Plano escola: R$ 99 por mês [est].
+- Para pagar R$ 1.100 por mês: 11 escolas [est]. Prazo honesto: 6 a 12 meses [est].
+- O plano pago vende **função** (cabeçalho da escola, vários professores, simulado com folha de respostas), nunca o acervo, e só opera sobre **fontes abertas**. Desenho em `docs/DESENHO-CONTA-E-PLANO-PAGO.md`.
 
 ## Maior risco
 
-Só 14% do acervo pode entrar em produto pago. O que sobra é ENEM 2009 a 2023, ENCCEJA, ENADE e Revalida. Para professor de ensino médio o ENEM é o centro, então talvez baste [palpite]; para cursinho de vestibular e para concurso, não basta. A contagem nova (`impressao-so-abertas`) mede quantas provas reais sairiam inteiras só com fonte aberta.
+Só 14% do acervo pode entrar em produto pago, e para escola servem 3.057 questões: ENEM 2009 a 2023 e ENCCEJA, sem 2024 e 2025 e sem disciplina revisada (`docs/ACERVO-ABERTO.md`). Para professor de ensino médio o ENEM é o centro, então talvez baste [palpite]; para cursinho de vestibular e para concurso, não basta. A contagem nova (`impressao-so-abertas`) mede quantas provas reais sairiam inteiras só com fonte aberta.
 
 Outros: Unicamp e OAB (2.885 questões) ainda sem a capa lida; cobrar com elas no ar ao lado aumenta a exposição [palpite, não é parecer jurídico]. O STRATEGY ainda diz "sem conta"; conta e plano pago mudam a Vision, que é do Gustavo.
 
@@ -55,7 +55,7 @@ Se nada disso aparecer, o problema é o produto, não a cobrança. Não construi
 
 ## Depende do Gustavo
 
-Lista completa, com recomendação, em `docs/DECISOES-PENDENTES.md` (itens 16 a 20): ligar a página de entrada, domínio e contato, aceitar conta de professor na Vision, preço e meio de cobrança, tratar o CNU como fonte aberta.
+Lista completa, com recomendação, em `docs/DECISOES-PENDENTES.md` (itens 16 a 21): ligar a página de entrada, domínio e contato, aceitar conta de professor na Vision, preço e meio de cobrança, tratar o CNU como fonte aberta.
 
 ## O que não fazemos
 
