@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista Livre · Monte a prova em minutos</title>
+    <meta
+      name="description"
+      content="Busque questões de provas reais por assunto, escolha as que servem e imprima a folha em A4 com gabarito. De graça e sem cadastro."
+    />
+    <meta
+      property="og:title"
+      content="Lista Livre · Monte a prova em minutos"
+    />
+    <meta
+      property="og:description"
+      content="Questões de provas reais, busca por assunto e folha pronta para imprimir. De graça e sem cadastro."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#6d28d9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (() => {
+        let theme = matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        try {
+          const saved = localStorage.getItem("lista-livre-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        font-weight: 800;
+        font-display: swap;
+        src: url("/conheca/manrope-latin-800-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 400;
+        font-display: swap;
+        src: url("/conheca/dm-sans-latin-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 500;
+        font-display: swap;
+        src: url("/conheca/dm-sans-latin-500-normal.woff2") format("woff2");
+      }
+      :root {
+        --bg: #f8f5fc;
+        --fg: #241a33;
+        --muted: #5f4d7a;
+        --line: #e2dbeb;
+        --primary: #6d28d9;
+        --on-primary: #ffffff;
+        --card: #ffffff;
+        --tint: #efe7fb;
+        --frame: #d9cdee;
+      }
+      [data-theme="dark"] {
+        --bg: #171120;
+        --fg: #efe9f8;
+        --muted: #b6a8cc;
+        --line: #33284a;
+        --primary: #8b5cf6;
+        --on-primary: #ffffff;
+        --card: #1f1730;
+        --tint: #251b38;
+        --frame: #3a2d55;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          400 17px/1.55 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+      a {
+        color: var(--primary);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--fg);
+        text-decoration: none;
+        font:
+          800 1.35rem/1 Manrope,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .brand span {
+        font-weight: 400;
+        font-family: "DM Sans", system-ui, sans-serif;
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 12px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn.small {
+        min-height: 44px;
+        padding: 0 16px;
+      }
+      .btn.big {
+        min-height: 56px;
+        padding: 0 28px;
+        font-size: 1.1rem;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-top: 20px;
+        padding-bottom: 40px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        font:
+          800 clamp(1.9rem, 6vw, 3.1rem) / 1.08 Manrope,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--primary);
+      }
+      .lead {
+        margin: 0 0 22px;
+        max-width: 34em;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .acervo {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .acervo strong {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      /* A folha impressa por cima da tela de busca: o produto é a folha. */
+      .mostra {
+        position: relative;
+        padding: 0 0 12% 0;
+      }
+      .mostra img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--frame);
+        border-radius: 12px;
+        background: #fff;
+      }
+      .mostra .tela {
+        width: 94%;
+        box-shadow: 0 18px 40px -24px rgba(60, 20, 120, 0.45);
+      }
+      .mostra .folha {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 68%;
+        border-radius: 6px;
+        box-shadow: 0 22px 44px -20px rgba(40, 10, 90, 0.55);
+        transform: rotate(1.5deg);
+      }
+      section {
+        padding: 36px 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        margin: 0 0 20px;
+        font:
+          800 1.5rem/1.2 Manrope,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .passos {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: passo;
+      }
+      .passos li {
+        counter-increment: passo;
+        padding: 18px 18px 18px 64px;
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .passos li::before {
+        content: counter(passo);
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--tint);
+        color: var(--primary);
+        font:
+          800 1.05rem/1 Manrope,
+          system-ui,
+          sans-serif;
+      }
+      .passos strong,
+      .saiba dt {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 500;
+        font-size: 1.08rem;
+      }
+      .passos p,
+      .saiba dd {
+        margin: 0;
+        color: var(--muted);
+      }
+      .saiba {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px 40px;
+        margin: 0;
+      }
+      .fim {
+        text-align: center;
+      }
+      .fim h2 {
+        margin-bottom: 16px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0 40px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      footer p {
+        margin: 0 0 6px;
+      }
+      @media (min-width: 720px) {
+        .passos {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .saiba {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 900px) {
+        .mostra .tela {
+          width: 88%;
+        }
+        .mostra .folha {
+          width: 58%;
+        }
+        .hero {
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+          align-items: center;
+          gap: 48px;
+          padding-top: 44px;
+          padding-bottom: 64px;
+        }
+        section {
+          padding: 56px 0;
+        }
+      }
+      /* Celular deitado: título, texto e botão cabem sem rolar. */
+      @media (max-height: 480px) and (orientation: landscape) {
+        .hero {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+          align-items: center;
+          gap: 24px;
+          padding-top: 4px;
+          padding-bottom: 24px;
+        }
+        h1 {
+          font-size: 1.7rem;
+          margin-bottom: 8px;
+        }
+        .lead {
+          font-size: 1rem;
+          margin-bottom: 12px;
+        }
+        header .wrap {
+          padding-top: 8px;
+          padding-bottom: 8px;
+        }
+        .btn.big {
+          min-height: 48px;
+          font-size: 1rem;
+        }
+        .acervo {
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/conheca" aria-label="Lista Livre">
+          <img src="/favicon.svg" alt="" />
+          <div>lista<span>livre</span></div>
+        </a>
+        <a class="btn small" href="/">Abrir</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <div>
+          <h1>
+            Monte a prova em minutos, com <em>questões de provas reais</em>.
+          </h1>
+          <p class="lead">
+            Busque por assunto, escolha as questões e imprima a folha em A4, com
+            o gabarito no final se quiser. De graça e sem cadastro.
+          </p>
+          <a class="btn big" href="/">Abrir o Lista Livre</a>
+          <p class="acervo">
+            <strong id="total">Milhares de questões</strong> de ENEM,
+            vestibulares, ENCCEJA, ENADE e concursos.
+          </p>
+        </div>
+        <div class="mostra">
+          <img
+            class="tela"
+            src="/conheca/busca.webp"
+            width="1440"
+            height="900"
+            alt="Tela do Lista Livre: busca por “porcentagem” com 109 questões encontradas e, ao lado, a lista com três questões escolhidas."
+          />
+          <img
+            class="folha"
+            src="/conheca/folha.webp"
+            width="1440"
+            height="900"
+            alt="A folha pronta para imprimir, com título, campo de nome e data e a primeira questão do ENEM com gráfico."
+          />
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <h2>Como funciona</h2>
+          <ol class="passos">
+            <li>
+              <strong>Busque</strong>
+              <p>
+                Digite o assunto, como “porcentagem”, e filtre por prova, ano e
+                área.
+              </p>
+            </li>
+            <li>
+              <strong>Escolha</strong>
+              <p>
+                Toque em Adicionar nas questões que servem. A ordem você muda
+                quando quiser.
+              </p>
+            </li>
+            <li>
+              <strong>Imprima</strong>
+              <p>
+                A folha sai em A4, com nome, data e instruções. Também dá para
+                baixar em Word e editar.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>O que é bom saber</h2>
+          <dl class="saiba">
+            <div>
+              <dt>Não precisa de conta</dt>
+              <dd>Você abre e usa. Não pedimos e-mail nem senha.</dd>
+            </div>
+            <div>
+              <dt>Suas listas ficam neste navegador</dt>
+              <dd>
+                Sem conta, a lista não aparece em outro aparelho e é apagada
+                depois de alguns dias sem uso. Para guardar, use “Guardar em
+                arquivo” ou salve o PDF.
+              </dd>
+            </div>
+            <div>
+              <dt>Toda questão diz de onde veio</dt>
+              <dd>
+                A prova, o ano e o número aparecem em cada questão e na folha.
+                Nenhuma questão é escrita por IA.
+                <a href="/direitos">Fontes e direitos</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>O código é aberto</dt>
+              <dd>
+                Qualquer pessoa pode ler, corrigir e instalar na própria escola.
+                <a href="https://github.com/gus-aguiar/lista-livre"
+                  >Ver no GitHub</a
+                >.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="fim">
+        <div class="wrap">
+          <h2>A próxima prova pode sair hoje.</h2>
+          <a class="btn big" href="/">Abrir o Lista Livre</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>O Lista Livre não é ligado ao INEP nem ao MEC.</p>
+        <p>
+          <a href="/direitos">Fontes, direitos e remoção</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Total de questões do próprio servidor; sem ele, fica o texto genérico.
+      fetch("/api/health")
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.questions > 0)
+            document.getElementById("total").textContent =
+              d.questions.toLocaleString("pt-BR") + " questões";
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

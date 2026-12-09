@@ -3,6 +3,7 @@ import { mkdirSync, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname } from "node:path";
 import { randomUUID } from "node:crypto";
 import { rules as tagRules } from "./tags.mjs";
+import { direitosDaFonte, FONTES_ABERTAS } from "./fontes-direitos.mjs";
 
 export const normalize = (value) =>
   String(value ?? "")
@@ -34,6 +35,9 @@ const ASSUNTO_EXCLUDE = (tag) =>
 const GROUP =
   "CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END";
 const GROUP_OF = { "enem-dev": 0, fuvest: 1, unicamp: 1, "inep-encceja": 2 };
+// Fontes abertas do registro, como lista SQL. Os ids vêm do código, nunca do
+// pedido.
+const ABERTAS_SQL = FONTES_ABERTAS.map((id) => `'${id}'`).join(",");
 // WHERE dos filtros recebidos; `skip` deixa um filtro de fora (para contar as
 // opções do próprio menu).
 export function filterWhere(params = {}, skip) {
@@ -48,6 +52,13 @@ export function filterWhere(params = {}, skip) {
   // figura=1: só questões com figura (campo hasFigure, calculado na carga).
   if (String(params.figura) === "1" && skip !== "figura")
     w.push("json_extract(payload, '$.hasFigure') = 1");
+  // classe=aberta|restrita: classe de direitos (server/fontes-direitos.mjs).
+  // Aberta exige as duas coisas: fonte registrada como aberta e questão sem
+  // rights.restricted.
+  if (params.classe === "aberta" || params.classe === "restrita") {
+    const aberta = `(COALESCE(json_extract(payload, '$.rights.restricted'), 0) = 0 AND ${FACETS.source} IN (${ABERTAS_SQL}))`;
+    w.push(params.classe === "aberta" ? aberta : `NOT ${aberta}`);
+  }
   if (params.assunto && skip !== "assunto") {
     w.push(
       "EXISTS (SELECT 1 FROM json_each(questions.payload, '$.tags') WHERE value = ?)",
@@ -147,6 +158,29 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       }
     }
   }
+  // Classe de direitos por fonte presente no banco. Uma fonte só é aberta se o
+  // registro diz que é e nenhuma questão dela traz rights.restricted.
+  const fontes = db
+    .prepare(
+      `SELECT ${FACETS.source} AS fonte, COUNT(*) AS total, MAX(COALESCE(json_extract(payload, '$.rights.restricted'), 0)) AS marcada FROM questions GROUP BY 1 ORDER BY total DESC, 1`,
+    )
+    .all()
+    .map(({ fonte: id, total, marcada }) => {
+      const d = direitosDaFonte(id);
+      const classe = d.classe === "aberta" && !marcada ? "aberta" : "restrita";
+      if (classe !== d.classe)
+        console.warn(
+          `Fonte ${id}: registro diz aberta, mas o acervo marca rights.restricted. Tratada como restrita.`,
+        );
+      return {
+        id,
+        total,
+        classe,
+        licenca: classe === "aberta" ? d.licenca : null,
+        licencaUrl: classe === "aberta" ? d.licencaUrl : null,
+        aviso: d.aviso,
+      };
+    });
   const listColumns = db.prepare("PRAGMA table_info(lists)").all();
   if (!listColumns.some((c) => c.name === "owner"))
     db.exec("ALTER TABLE lists ADD COLUMN owner TEXT");
@@ -168,6 +202,44 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           "SELECT day, event, n FROM metrics WHERE day >= date('now', ?) ORDER BY day, event",
         )
         .all(`-${Math.max(1, Math.min(365, Number(days) || 30))} days`);
+    },
+    // Totais por evento na janela e desde o início; só contagem.
+    metricsSummary(days = 30) {
+      const total = (rows) =>
+        Object.fromEntries(rows.map((r) => [r.event, r.n]));
+      const janela = Math.max(1, Math.min(365, Number(days) || 30));
+      return {
+        dias: janela,
+        janela: total(
+          db
+            .prepare(
+              "SELECT event, SUM(n) AS n FROM metrics WHERE day >= date('now', ?) GROUP BY event ORDER BY event",
+            )
+            .all(`-${janela} days`),
+        ),
+        desdeOInicio: total(
+          db
+            .prepare(
+              "SELECT event, SUM(n) AS n FROM metrics GROUP BY event ORDER BY event",
+            )
+            .all(),
+        ),
+        primeiroDia:
+          db.prepare("SELECT MIN(day) AS d FROM metrics").get().d || null,
+      };
+    },
+    // Fontes no ar com a classe de direitos e os totais por classe.
+    sources() {
+      const soma = (classe) =>
+        fontes
+          .filter((f) => f.classe === classe)
+          .reduce((n, f) => n + f.total, 0);
+      return {
+        total: fontes.reduce((n, f) => n + f.total, 0),
+        abertas: soma("aberta"),
+        restritas: soma("restrita"),
+        fontes,
+      };
     },
     enabledRestricted: enabled,
     close: () => db.close(),

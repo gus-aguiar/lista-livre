@@ -1567,8 +1567,14 @@ function App() {
     }
   }
   // H9: contagem agregada no próprio servidor; falha não atrapalha o uso.
-  const track = (event) =>
-    fetch("/api/metrics/" + event, { method: "POST" }).catch(() => {});
+  // "-so-abertas" conta a mesma ação quando a lista só tem fonte aberta.
+  const track = (event) => {
+    const send = (name) =>
+      fetch("/api/metrics/" + name, { method: "POST" }).catch(() => {});
+    send(event);
+    if (picked.length && picked.every((q) => !q.rights?.restricted))
+      send(event + "-so-abertas");
+  };
   async function printList() {
     setBusy(true);
     track("impressao");

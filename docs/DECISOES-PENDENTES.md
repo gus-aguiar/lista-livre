@@ -86,3 +86,23 @@ A página de cada seleção em `cops.uel.br` só lista as provas por uma chamada
 ## 15. Questões com gabarito de duas respostas
 
 Onze questões do UFJF PISM ficaram fora porque o gabarito pós-recurso aceita duas respostas e o acervo guarda uma por item. Entrar com elas exige mudar o esquema da resposta. Diga se vale a pena.
+
+## 16. Ligar a página de entrada
+
+`/conheca` está pronta e publicada atrás de `LANDING_PAGE` (desligada: hoje responde 404). Prints em `vitrine-kit/provas/lista-livre/2026-12-09/`. **Decidir:** ligar, e se ela vira a porta do site (`/`) ou fica como endereço para divulgar. **Recomendo:** ligar em `/conheca` e divulgar esse endereço; o app continua em `/` para quem já usa. Ligar exige uma linha no `.env` da VPS, que é do root.
+
+## 17. Domínio e contato
+
+O endereço `sslip.io` com IP no nome parece golpe para quem recebe o link. A página de entrada e a futura página de privacidade precisam de um contato. **Decidir:** domínio (custa dinheiro) e e-mail ou formulário de contato. Sem isso, não recomendo divulgar.
+
+## 18. Conta de professor e plano pago (Vision)
+
+O STRATEGY diz "sem conta" e resiste ao H3. A tese da empresa pede conta e cobrança. Desenho, sem código, em `docs/DESENHO-CONTA-E-PLANO-PAGO.md`. **Decidir:** se a Vision passa a aceitar conta opcional e função paga só sobre fontes abertas. **Recomendo:** aceitar no papel, mas só construir depois que 10 professores de fora voltarem para uma segunda prova.
+
+## 19. Preço e meio de cobrança
+
+Proposta de partida, sem pesquisa de concorrente confirmada: professor R$ 19 por mês, escola R$ 149 por mês. **Decidir:** preço, e se o primeiro piloto é por Pix direto a você, sem provedor. **Recomendo:** Pix manual com uma ou duas escolas antes de qualquer provedor de pagamento.
+
+## 20. CNU (Cesgranrio) como fonte aberta
+
+Os 430 itens do CNU 2024 estão marcados como restritos. O caderno não traz aviso, mas o site que o publica (`gov.br/gestao`) declara CC BY-ND 3.0 (`docs/AUDITORIA-AVISOS-DIREITOS.md`). **Decidir:** tratar como aberta. **Recomendo:** manter restrita até alguém confirmar que a licença do site cobre o PDF da prova; é uma linha em `server/fontes-direitos.mjs` mais a marca no acervo.
