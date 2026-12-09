@@ -362,11 +362,11 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     // há; fora o que tem aviso de qualidade, anulada ou só imagem; uma por
     // texto-base; espalhadas uma por prova e ano, das mais novas para as mais
     // antigas, ENEM na frente. A mesma busca dá sempre a mesma sugestão.
-    suggest({ q = "", level = "", n = 10 } = {}) {
+    suggest({ q = "", level = "", n = 10, classe = "" } = {}) {
       const terms = normalize(q).match(/[\p{L}\p{N}]+/gu) || [];
       const size = Math.min(50, Math.max(1, Math.floor(Number(n)) || 10));
       if (!terms.length) return { items: [], spare: [], total: 0 };
-      const [filters, args] = filterWhere({ level });
+      const [filters, args] = filterWhere({ level, classe });
       args.unshift(
         terms
           .slice(0, 30)

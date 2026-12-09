@@ -56,8 +56,15 @@ export function createApp(options = {}) {
       res.status(503).json({ status: "error", version: pkg.version });
     }
   });
+  // Recursos de interface atrás de chave (padrão: nenhum). Ex.:
+  // RECURSOS=so-abertas,folha-respostas
+  const RECURSOS = ["so-abertas", "folha-respostas"];
+  const recursos = String(options.recursos ?? env.RECURSOS ?? "")
+    .split(",")
+    .map((r) => r.trim())
+    .filter((r) => RECURSOS.includes(r));
   app.get("/api/stats", (req, res) =>
-    res.json({ ...store.stats(req.query), demo: Boolean(demo) }),
+    res.json({ ...store.stats(req.query), demo: Boolean(demo), recursos }),
   );
   // Fontes no ar com a classe de direitos (aberta ou restrita).
   app.get("/api/sources", (_req, res) => res.json(store.sources()));

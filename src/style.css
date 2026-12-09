@@ -1015,6 +1015,54 @@ h1 span {
 .answer-key {
   break-before: page;
 }
+.answer-sheet {
+  break-before: page;
+}
+.answer-sheet h2 {
+  font-size: 20px;
+}
+.answer-sheet-how {
+  font-size: 13px;
+}
+.answer-sheet ol {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  columns: 3;
+  column-gap: 28px;
+}
+.answer-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  break-inside: avoid;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.answer-sheet li b {
+  min-width: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.answer-sheet li span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.2px solid #222;
+  border-radius: 50%;
+  font-size: 10px;
+  color: #222;
+}
+@media (max-width: 640px) {
+  .answer-sheet ol {
+    columns: 1;
+  }
+}
+@media print {
+  .answer-sheet ol {
+    columns: 3;
+  }
+}
 .answer-key > div {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
