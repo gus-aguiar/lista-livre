@@ -44,4 +44,18 @@ Com `DEMO_MODE=1`, `/api/lists` é isolado por visitante (cookie `ll_visitor` as
 - A criação de lista (`POST /api/lists`) também conta, como `lista-criada`.
 - `GET /api/metrics?days=30` → `[{ "day": "2026-12-01", "event": "impressao", "n": 3 }]`.
 
+- Com a lista só de fonte aberta, o app manda também `impressao-so-abertas` ou `docx-so-abertas`.
+- `lista-montada` conta quando uma lista recebe a primeira questão (na criação ou depois).
+- `GET /api/metrics/resumo?days=30` → `{ "dias": 30, "janela": { "impressao": 29 }, "desdeOInicio": { "impressao": 31 }, "primeiroDia": "2026-12-01" }`: totais por evento.
+
 Só se guarda a contagem por dia e evento: nenhum IP, cookie, id de visitante ou script de terceiros.
+
+## Fontes e classe de direitos
+
+`GET /api/sources` → `{ total, abertas, restritas, fontes: [{ id, total, classe, licenca, licencaUrl, aviso }] }`. `classe` é `aberta` (licença aberta publicada pelo dono) ou `restrita` (todo o resto, inclusive fonte sem registro). O registro fica em `server/fontes-direitos.mjs` e segue `docs/AUDITORIA-AVISOS-DIREITOS.md`.
+
+`/api/questions` e `/api/stats` aceitam `classe=aberta` ou `classe=restrita`. Qualquer função paga deve usar só `classe=aberta` (ver `docs/DESENHO-CONTA-E-PLANO-PAGO.md`).
+
+## Página de entrada
+
+`/conheca` só existe com `LANDING_PAGE=1`. Sem a variável (padrão), `/conheca` e os arquivos dela respondem `404`.
