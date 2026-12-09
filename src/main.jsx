@@ -322,6 +322,24 @@ const Caption = ({ id }) => (
     {CAPTIONS[id][1] && <small> · {CAPTIONS[id][1]}</small>}
   </span>
 );
+// Dica da caixa "Só fontes abertas": o que é, o que se ganha e o que se perde;
+// com a caixa ligada e os totais em mãos, quantas questões ficam e saem.
+const ClasseHint = ({ on, ficam, de }) => (
+  <p className="classe-hint">
+    {on && de > 0 ? (
+      <>
+        <strong>
+          Ficam {ficam.toLocaleString("pt-BR")} de {de.toLocaleString("pt-BR")}{" "}
+          questões
+        </strong>
+        {de > ficam ? `; ${(de - ficam).toLocaleString("pt-BR")} saem. ` : ". "}
+      </>
+    ) : null}
+    Fontes abertas são as provas do INEP (ENEM, ENCCEJA, ENADE e Revalida): pode
+    copiar e distribuir sem dúvida de direitos, citando a fonte, que já sai na
+    folha. São menos questões.
+  </p>
+);
 function Facet({ id, label, all, value, options = [], format, onChange }) {
   if (!options.length && !value) return null;
   return (
@@ -837,6 +855,8 @@ function App() {
     [figura, setFigura] = useState(initial.figura),
     // "aberta" = só questões de fonte aberta (recurso "so-abertas").
     [classe, setClasse] = useState(initial.classe),
+    // Total da mesma busca sem a caixa "Só fontes abertas" (para a dica).
+    [semClasse, setSemClasse] = useState(0),
     [page, setPage] = useState(initial.page),
     [result, setResult] = useState({ items: [], total: 0, pages: 1 }),
     [loading, setLoading] = useState(true),
@@ -1045,6 +1065,30 @@ function App() {
     html.classList.add("sheet-open");
     return () => html.classList.remove("sheet-open");
   }, [listOpen, filtersOpen]);
+  useEffect(() => {
+    if (classe !== "aberta") return setSemClasse(0);
+    let live = true;
+    api(
+      `/questions?${new URLSearchParams({ q: query, discipline, year, source, level, banca, orgao, cargo, assunto, figura, limit: 1 })}`,
+    )
+      .then((d) => live && setSemClasse(d.total))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [
+    classe,
+    query,
+    discipline,
+    year,
+    source,
+    level,
+    banca,
+    orgao,
+    cargo,
+    assunto,
+    figura,
+  ]);
   useEffect(() => {
     api(
       `/stats?${new URLSearchParams({ level, discipline, year, source, banca, orgao, cargo, assunto, figura, classe })}`,
@@ -1859,6 +1903,13 @@ function App() {
                 />
                 Só fontes abertas
               </label>
+            )}
+            {recursos.includes("so-abertas") && (
+              <ClasseHint
+                on={classe === "aberta"}
+                ficam={result.total}
+                de={semClasse}
+              />
             )}
             <Caption id="source" />
             <select
@@ -2853,6 +2904,23 @@ function App() {
                     }
                   />
                 </label>
+                {recursos.includes("so-abertas") && (
+                  <>
+                    <label className="filter-check build-classe">
+                      <input
+                        type="checkbox"
+                        name="build-classe"
+                        checked={classe === "aberta"}
+                        onChange={(e) => {
+                          setClasse(e.target.checked ? "aberta" : "");
+                          setPage(1);
+                        }}
+                      />
+                      Só fontes abertas
+                    </label>
+                    <ClasseHint on={false} />
+                  </>
+                )}
                 <p>
                   O site põe primeiro as questões que falam no assunto. Você
                   confere e troca as que não quiser.
@@ -3122,16 +3190,27 @@ function App() {
                   Preencha toda a bolinha da alternativa escolhida. Uma resposta
                   por questão.
                 </p>
-                <ol>
-                  {picked.map((q, i) => (
-                    <li key={q.id}>
-                      <b>{String(i + 1).padStart(2, "0")}</b>
-                      {(q.alternatives || []).map((a) => (
-                        <span key={a.letter}>{a.letter}</span>
+                {/* Blocos de 45: cada um cabe inteiro numa página A4, então
+                    a ordem das colunas nunca se parte entre páginas. */}
+                {Array.from(
+                  { length: Math.ceil(picked.length / 45) },
+                  (_, b) => (
+                    <ol key={b}>
+                      {picked.slice(b * 45, b * 45 + 45).map((q, i) => (
+                        <li key={q.id}>
+                          <b>{String(b * 45 + i + 1).padStart(2, "0")}</b>
+                          {(q.alternatives || []).length ? (
+                            q.alternatives.map((a) => (
+                              <span key={a.letter}>{a.letter}</span>
+                            ))
+                          ) : (
+                            <i>resposta na prova</i>
+                          )}
+                        </li>
                       ))}
-                    </li>
-                  ))}
-                </ol>
+                    </ol>
+                  ),
+                )}
               </section>
             )}
             {answers && (

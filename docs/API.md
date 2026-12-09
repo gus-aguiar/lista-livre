@@ -64,5 +64,5 @@ Só se guarda a contagem por dia e evento: nenhum IP, cookie, id de visitante ou
 
 `RECURSOS` é uma lista separada por vírgula; vazia por padrão. `/api/stats` devolve a lista em `recursos` e o app só mostra o que estiver nela.
 
-- `so-abertas`: caixa "Só fontes abertas" nos filtros (manda `classe=aberta` para a busca e para o "Montar prova para mim").
-- `folha-respostas`: caixa "Incluir folha de respostas" na prévia; a folha sai em página própria, com uma linha de bolinhas por questão. Não entra no `.docx`.
+- `so-abertas`: caixa "Só fontes abertas" nos filtros e na janela "Montar prova para mim" (manda `classe=aberta`), com uma linha que explica o que é e, ligada, quantas questões ficam e saem.
+- `folha-respostas`: caixa "Incluir folha de respostas" na prévia; a folha sai em página própria, com uma linha de bolinhas por questão, em blocos de 45 (um bloco por página A4). Não entra no `.docx`.
