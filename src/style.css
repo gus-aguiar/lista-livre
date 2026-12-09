@@ -1031,6 +1031,34 @@ h1 span {
   columns: 3;
   column-gap: 28px;
 }
+.answer-sheet ol {
+  break-inside: avoid;
+}
+.answer-sheet li i {
+  font-size: 11px;
+}
+.classe-hint {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5f4d7a;
+}
+[data-theme="dark"] .classe-hint {
+  color: #b6a8cc;
+}
+.build-classe + .classe-hint {
+  margin-bottom: 12px;
+}
+.build-classe {
+  margin-top: 14px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .classe-hint {
+    font-size: 14px;
+  }
+}
 .answer-sheet li {
   display: flex;
   align-items: center;
