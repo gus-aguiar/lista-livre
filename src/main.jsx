@@ -1497,7 +1497,7 @@ function App() {
           [exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
             .filter(Boolean)
             .join(" · "),
-        footer: printFooter(picked),
+        footer: printRights(picked),
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
