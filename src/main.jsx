@@ -34,6 +34,8 @@ import {
   Sparkles,
   Repeat,
   Trash2,
+  WifiOff,
+  RotateCw,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -2350,7 +2352,7 @@ function App() {
               {UPDATING}
             </p>
           )}
-          {error && (
+          {error && !searchFailed && (
             <div role="alert" className="error">
               <span>{error}</span>
               {searchFailed && (
@@ -2442,24 +2444,103 @@ function App() {
               );
             })}
           </div>
-          {loading && !result.items.length && (
-            <p className="searching" role="status">
-              Buscando questões…
-            </p>
+          {loading && !result.items.length && !searchFailed && (
+            <>
+              <p className="searching visually-hidden" role="status">
+                Buscando questões…
+              </p>
+              {/* Esqueleto no lugar da tela parada enquanto a busca chega. */}
+              <div className="question-grid skeleton-grid" aria-hidden="true">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <div className="skeleton-card" key={i}>
+                    <div className="sk-row">
+                      <span className="sk sk-chip" />
+                      <span className="sk sk-chip short" />
+                    </div>
+                    <span className="sk sk-line w30" />
+                    <span className="sk sk-line" />
+                    <span className="sk sk-line" />
+                    <span className="sk sk-line w80" />
+                    <span className="sk sk-line w60" />
+                    <div className="sk-foot">
+                      <span className="sk sk-line w30" />
+                      <span className="sk sk-btn" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
           )}
-          {!loading && !searchFailed && !result.items.length && (
-            <div className="empty-results">
-              <Search size={30} />
-              <h3>Nenhuma questão por aqui</h3>
-              <p>Tente outro assunto ou amplie os filtros.</p>
+          {searchFailed && !loading && (
+            <div className="state-panel state-error" role="alert">
+              <span className="state-icon">
+                <WifiOff size={26} />
+              </span>
+              <h3>Não foi possível buscar agora</h3>
+              <p>{error || "A conexão falhou."} Sua lista continua salva.</p>
               <button
+                className="state-primary"
                 onClick={() => {
-                  setQuery("");
-                  clearFilters();
+                  setError("");
+                  setAttempt((n) => n + 1);
                 }}
               >
-                Limpar filtros
+                <RotateCw size={16} /> Tentar de novo
               </button>
+            </div>
+          )}
+          {!loading && !searchFailed && !result.items.length && (
+            <div className="state-panel empty-results">
+              <span className="state-icon">
+                <Search size={26} />
+              </span>
+              <h3>Nenhuma questão por aqui</h3>
+              <p>
+                {query.trim() ? (
+                  <>
+                    Nada encontrado para <strong>“{query.trim()}”</strong>
+                    {activeFilters > 0 && " com esses filtros"}.
+                  </>
+                ) : (
+                  "Nenhuma questão com esses filtros."
+                )}{" "}
+                Tente uma palavra mais curta, sem acento, ou um destes assuntos:
+              </p>
+              <div className="state-chips">
+                {(stats.assuntos || []).slice(0, 5).map((a) => (
+                  <button
+                    key={a.id}
+                    onClick={() => {
+                      setQuery("");
+                      clearFilters();
+                      setAssunto(a.id);
+                      setPage(1);
+                    }}
+                  >
+                    #{tagLabel(a.id)}
+                  </button>
+                ))}
+              </div>
+              <div className="state-actions">
+                {activeFilters > 0 && query.trim() && (
+                  <button className="state-primary" onClick={clearFilters}>
+                    Buscar “{query.trim()}” sem filtros
+                  </button>
+                )}
+                <button
+                  className={
+                    activeFilters > 0 && query.trim()
+                      ? "state-secondary"
+                      : "state-primary"
+                  }
+                  onClick={() => {
+                    setQuery("");
+                    clearFilters();
+                  }}
+                >
+                  Ver todas as questões
+                </button>
+              </div>
             </div>
           )}
           {result.total > 0 && (
@@ -2579,6 +2660,17 @@ function App() {
                   Toque em <strong>Adicionar</strong> numa questão <br />
                   ou arraste-a para cá.
                 </p>
+                <button
+                  className="state-secondary empty-list-cta"
+                  onClick={() => {
+                    setListOpen(false);
+                    const input = document.querySelector(".search-wrap input");
+                    input?.scrollIntoView({ block: "center" });
+                    input?.focus({ preventScroll: true });
+                  }}
+                >
+                  <Search size={15} /> Buscar questões
+                </button>
                 <div className="dashed-line" />
               </div>
             ) : (

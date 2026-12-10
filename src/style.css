@@ -3620,3 +3620,218 @@ body {
     margin-bottom: 16px;
   }
 }
+
+/* Estados de vazio, erro e carregando (2026-12-10); só tela. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media screen {
+  .skeleton-card {
+    background: white;
+    border: 1px solid #e2dbeb;
+    border-radius: 14px;
+    padding: 20px 19px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 270px;
+  }
+  .sk-row,
+  .sk-foot {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sk-row {
+    justify-content: flex-start;
+    margin-bottom: 4px;
+  }
+  .sk-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #ece4f6;
+  }
+  .sk {
+    display: block;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #efe9f7 25%, #f8f4fd 50%, #efe9f7 75%);
+    background-size: 200% 100%;
+    animation: sk-shimmer 1.3s ease-in-out infinite;
+  }
+  .sk-chip {
+    width: 84px;
+    height: 24px;
+  }
+  .sk-chip.short {
+    width: 112px;
+  }
+  .sk-line {
+    height: 12px;
+    width: 100%;
+  }
+  .sk-line.w30 {
+    width: 30%;
+  }
+  .sk-line.w60 {
+    width: 60%;
+  }
+  .sk-line.w80 {
+    width: 80%;
+  }
+  .sk-btn {
+    width: 104px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  @keyframes sk-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  .state-panel {
+    text-align: center;
+    padding: 44px 24px;
+    margin: 4px 0 24px;
+    border: 1px dashed #d6c8ea;
+    border-radius: 16px;
+    background: #fbf9fe;
+    color: #5d4780;
+  }
+  .state-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #efe6fb;
+    color: #6d28d9;
+    margin-bottom: 14px;
+  }
+  .state-panel h3 {
+    font-size: 19px;
+    color: #2d203e;
+    margin-bottom: 8px;
+  }
+  .state-panel p {
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 460px;
+    margin: 0 auto 16px;
+  }
+  .state-error {
+    border-color: #f0c9b3;
+    background: #fffaf6;
+  }
+  .state-error .state-icon {
+    background: #fde9dc;
+    color: #b45a2a;
+  }
+  .state-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .state-chips button {
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #e1d3f3;
+    background: white;
+    color: #6d28d9;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .state-panel .state-primary,
+  .state-panel .state-secondary,
+  .empty-list-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .state-panel .state-primary {
+    background: #6d28d9;
+    color: white;
+  }
+  .state-panel .state-secondary,
+  .empty-list-cta {
+    background: white;
+    color: #6d28d9;
+    border: 1px solid #d9c8f2;
+  }
+  .empty-list-cta {
+    margin: 14px auto 0;
+  }
+  [data-theme="dark"] .skeleton-card {
+    background: #201927;
+    border-color: #3d2e4c;
+  }
+  [data-theme="dark"] .sk-foot {
+    border-color: #3d2e4c;
+  }
+  [data-theme="dark"] .sk {
+    background: linear-gradient(90deg, #2c2236 25%, #3a2e47 50%, #2c2236 75%);
+    background-size: 200% 100%;
+  }
+  [data-theme="dark"] .state-panel {
+    background: #1d1724;
+    border-color: #45345a;
+    color: #cdbde3;
+  }
+  [data-theme="dark"] .state-panel h3 {
+    color: #f1eaf9;
+  }
+  [data-theme="dark"] .state-icon {
+    background: #2f2340;
+    color: #c69cfc;
+  }
+  [data-theme="dark"] .state-error {
+    border-color: #6a3d2a;
+    background: #23191a;
+  }
+  [data-theme="dark"] .state-error .state-icon {
+    background: #3a2418;
+    color: #f0a77c;
+  }
+  [data-theme="dark"]
+    :is(.state-chips button, .state-panel .state-secondary, .empty-list-cta) {
+    background: #201927;
+    border-color: #4a3862;
+    color: #d9c2ff;
+  }
+  [data-theme="dark"] .state-panel .state-primary {
+    background: #8b5cf6;
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+@media screen and (max-width: 480px) {
+  .state-panel {
+    padding: 32px 16px;
+  }
+  .state-actions > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
