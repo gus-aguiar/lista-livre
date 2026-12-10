@@ -7,10 +7,208 @@ import {
   Paragraph,
   TextRun,
   ImageRun,
-  HeadingLevel,
   PageBreak,
   AlignmentType,
+  Table,
+  TableRow,
+  TableCell,
+  WidthType,
+  BorderStyle,
+  ShadingType,
+  VerticalAlign,
+  Footer,
+  PageNumber,
 } from "docx";
+
+// Mesmo padrão da folha impressa: cabeçalho em quadro com Nota, número em
+// selo escuro, gabarito em página nova e rodapé curto com a marca.
+const BRAND = "Lista Livre · lista.spyrotech.com.br";
+const INK = "1C1A20";
+const GREY = "6B6474";
+const SANS = "Arial";
+const SERIF = "Georgia";
+const line = { style: BorderStyle.SINGLE, size: 8, color: INK };
+const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
+const boxed = { top: line, bottom: line, left: line, right: line };
+const open = { top: none, bottom: none, left: none, right: none };
+const label = (text) =>
+  new TextRun({ text: text.toUpperCase(), font: SANS, size: 15, color: GREY });
+const value = (text) =>
+  new TextRun({ text: ` ${text}`, font: SANS, size: 20, bold: true });
+const blank = (n) =>
+  new TextRun({ text: " " + "_".repeat(n), font: SANS, size: 20 });
+const cell = (children, opts = {}) =>
+  new TableCell({
+    borders: open,
+    margins: { top: 60, bottom: 60, left: 100, right: 100 },
+    ...opts,
+    children,
+  });
+const para = (children, opts = {}) => new Paragraph({ children, ...opts });
+
+// Quadro externo: borda na célula (a borda de tabela não sai no LibreOffice).
+const frame = (children) =>
+  new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            borders: boxed,
+            margins: { top: 80, bottom: 40, left: 80, right: 80 },
+            children: [...children, para([])],
+          }),
+        ],
+      }),
+    ],
+  });
+function header(list, count) {
+  return frame([headerTable(list, count)]);
+}
+function headerTable(list, count) {
+  const field = (name, text, n) =>
+    para([label(name), text ? value(text) : blank(n)]);
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: { ...boxed, insideHorizontal: none, insideVertical: none },
+    rows: [
+      new TableRow({
+        children: [
+          cell(
+            [
+              para([
+                new TextRun({
+                  text: (list.school || "Lista de exercícios").toUpperCase(),
+                  font: SANS,
+                  size: 17,
+                  bold: true,
+                  color: "4A4452",
+                  characterSpacing: 30,
+                }),
+              ]),
+              para([
+                new TextRun({
+                  text: list.title || "Lista",
+                  font: SANS,
+                  size: 32,
+                  bold: true,
+                }),
+              ]),
+            ],
+            { columnSpan: 3 },
+          ),
+          cell([para([label("Nota")]), para([]), para([])], {
+            borders: boxed,
+            width: { size: 16, type: WidthType.PERCENTAGE },
+          }),
+        ],
+      }),
+      new TableRow({
+        children: [
+          cell([field("Nome", "", 62)], {
+            columnSpan: 4,
+            borders: { ...open, top: line },
+          }),
+        ],
+      }),
+      new TableRow({
+        children: [
+          cell([field("Professor(a)", list.teacher, 18)]),
+          cell([field("Turma", list.className, 10)]),
+          cell([para([label("Data"), blank(12)])]),
+          cell([field("Questões", String(count))]),
+        ],
+      }),
+      ...(list.instructions
+        ? [
+            new TableRow({
+              children: [
+                cell(
+                  [para(runs(list.instructions, { font: SANS, size: 19 }))],
+                  {
+                    columnSpan: 4,
+                    borders: {
+                      ...open,
+                      top: {
+                        style: BorderStyle.DASHED,
+                        size: 4,
+                        color: "9C94A6",
+                      },
+                    },
+                  },
+                ),
+              ],
+            }),
+          ]
+        : []),
+    ],
+  });
+}
+
+function questionTitle(n, text) {
+  return new Paragraph({
+    keepNext: true,
+    spacing: { before: 320, after: 120 },
+    children: [
+      new TextRun({
+        text: ` ${n} `,
+        font: SANS,
+        bold: true,
+        size: 24,
+        color: "FFFFFF",
+        shading: { type: ShadingType.CLEAR, fill: INK, color: "auto" },
+      }),
+      new TextRun({
+        text: `   ${text.toUpperCase()}`,
+        font: SANS,
+        size: 16,
+        color: GREY,
+      }),
+    ],
+  });
+}
+
+function answerGrid(questions) {
+  const cols = 5;
+  const rows = [];
+  for (let i = 0; i < questions.length; i += cols) {
+    rows.push(
+      new TableRow({
+        cantSplit: true,
+        children: Array.from({ length: cols }, (_, c) => {
+          const q = questions[i + c];
+          if (!q)
+            return new TableCell({ borders: boxed, children: [para([])] });
+          const k =
+            q.answer?.annulled ||
+            (q.qualityWarnings || []).some((w) => /anulada/i.test(w))
+              ? "Anulada"
+              : answerKey(q);
+          return new TableCell({
+            borders: boxed,
+            verticalAlign: VerticalAlign.CENTER,
+            margins: { top: 80, bottom: 80, left: 120, right: 120 },
+            children: [
+              para([
+                new TextRun({
+                  text: String(i + c + 1).padStart(2, "0") + "   ",
+                  font: SANS,
+                  size: 16,
+                  color: GREY,
+                }),
+                new TextRun({ text: k, font: SANS, size: 24, bold: true }),
+              ]),
+            ],
+          });
+        }),
+      }),
+    );
+  }
+  return new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    rows,
+  });
+}
 
 // Markdown simples da questão → blocos de texto e imagens, sem mudar palavras.
 export function blocks(markdown) {
@@ -89,49 +287,9 @@ async function image(url) {
 }
 
 export async function buildDocx({ list, questions, answers, label, footer }) {
-  const children = [
-    new Paragraph({
-      alignment: AlignmentType.CENTER,
-      children: [
-        new TextRun({ text: list.school || "LISTA DE EXERCÍCIOS", bold: true }),
-      ],
-    }),
-    new Paragraph({
-      heading: HeadingLevel.HEADING_1,
-      alignment: AlignmentType.CENTER,
-      children: [new TextRun(list.title || "Lista")],
-    }),
-  ];
-  const meta = [
-    list.teacher && `Professor(a): ${list.teacher}`,
-    list.className && `Turma: ${list.className}`,
-  ]
-    .filter(Boolean)
-    .join("    ");
-  if (meta) children.push(new Paragraph({ children: [new TextRun(meta)] }));
-  children.push(
-    new Paragraph({
-      children: [
-        new TextRun(
-          "Nome: ________________________________________    Data: ____/____/______",
-        ),
-      ],
-    }),
-  );
-  if (list.instructions)
-    children.push(
-      new Paragraph({ children: runs(list.instructions, { italics: true }) }),
-    );
+  const children = [header(list, questions.length)];
   for (const [i, q] of questions.entries()) {
-    children.push(
-      new Paragraph({
-        spacing: { before: 280 },
-        children: [
-          new TextRun({ text: `${i + 1}. `, bold: true }),
-          new TextRun({ text: label(q), bold: true }),
-        ],
-      }),
-    );
+    children.push(questionTitle(i + 1, label(q)));
     const body = [
       ...blocks(q.context),
       ...(q.files || [])
@@ -139,28 +297,57 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
         .map((f) => ({ image: f })),
       ...blocks(q.alternativesIntroduction),
     ];
-    for (const b of body)
+    const alts = q.alternatives || [];
+    for (const [j, b] of body.entries())
       children.push(
         b.image
           ? await image(b.image)
-          : new Paragraph({ children: runs(b.text) }),
+          : new Paragraph({
+              spacing: { after: 100 },
+              // Último parágrafo do enunciado fica na página das alternativas.
+              keepNext: j === body.length - 1 && alts.length > 0,
+              children: runs(b.text, { font: SERIF, size: 22 }),
+            }),
       );
-    for (const a of q.alternatives || []) {
+    for (const [j, a] of alts.entries()) {
       const kids = [
-        new TextRun({ text: `${a.letter}) `, bold: true }),
-        ...runs(plain(a.text || "")),
+        new TextRun({
+          text: `(${a.letter})  `,
+          bold: true,
+          font: SANS,
+          size: 20,
+        }),
+        ...runs(plain(a.text || ""), { font: SERIF, size: 22 }),
       ];
-      children.push(new Paragraph({ indent: { left: 360 }, children: kids }));
+      children.push(
+        new Paragraph({
+          indent: { left: 360 },
+          spacing: { after: 40 },
+          keepLines: true,
+          keepNext: j < alts.length - 1,
+          children: kids,
+        }),
+      );
       if (a.file) children.push(await image(a.file));
     }
     if (q.rights?.attribution)
       children.push(
         new Paragraph({
+          spacing: { before: 80 },
+          border: {
+            bottom: {
+              style: BorderStyle.SINGLE,
+              size: 4,
+              color: "E4E0EA",
+              space: 6,
+            },
+          },
           children: [
             new TextRun({
               text: q.rights.attribution,
-              size: 16,
-              color: "666666",
+              font: SANS,
+              size: 14,
+              color: "77707F",
             }),
           ],
         }),
@@ -169,33 +356,102 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
   if (answers) {
     children.push(new Paragraph({ children: [new PageBreak()] }));
     children.push(
-      new Paragraph({
-        heading: HeadingLevel.HEADING_2,
-        children: [new TextRun(`Gabarito · ${list.title || "Lista"}`)],
-      }),
-    );
-    questions.forEach((q, i) => {
-      const key = answerKey(q);
-      children.push(
-        new Paragraph({
-          children: [
-            new TextRun({ text: `${i + 1}. `, bold: true }),
-            new TextRun(key),
+      frame([
+        new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          borders: { ...boxed, insideHorizontal: none, insideVertical: none },
+          rows: [
+            new TableRow({
+              children: [
+                cell([
+                  para([
+                    new TextRun({
+                      text: "GABARITO · USO DO PROFESSOR",
+                      font: SANS,
+                      size: 17,
+                      bold: true,
+                      color: "4A4452",
+                      characterSpacing: 30,
+                    }),
+                  ]),
+                  para([
+                    new TextRun({
+                      text: list.title || "Lista",
+                      font: SANS,
+                      size: 30,
+                      bold: true,
+                    }),
+                  ]),
+                  para([
+                    new TextRun({
+                      text: [
+                        list.school,
+                        list.className,
+                        `${questions.length} questões`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · "),
+                      font: SANS,
+                      size: 18,
+                      color: GREY,
+                    }),
+                  ]),
+                ]),
+              ],
+            }),
           ],
         }),
-      );
-    });
+      ]),
+      new Paragraph({ spacing: { after: 160 }, children: [] }),
+      answerGrid(questions),
+    );
   }
-  children.push(
-    new Paragraph({
-      spacing: { before: 400 },
-      children: [new TextRun({ text: footer, size: 16, color: "666666" })],
-    }),
-  );
+  if (footer)
+    children.push(
+      new Paragraph({
+        spacing: { before: 400 },
+        children: [
+          new TextRun({ text: footer, font: SANS, size: 15, color: "77707F" }),
+        ],
+      }),
+    );
+  const pageFooter = new Footer({
+    children: [
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [
+          new TextRun({ text: BRAND, font: SANS, size: 15, color: GREY }),
+          new TextRun({
+            text: "   ·   pág. ",
+            font: SANS,
+            size: 15,
+            color: GREY,
+          }),
+          new TextRun({
+            children: [PageNumber.CURRENT],
+            font: SANS,
+            size: 15,
+            color: GREY,
+          }),
+        ],
+      }),
+    ],
+  });
   const doc = new Document({
     creator: "Lista Livre",
     title: list.title || "Lista",
-    sections: [{ children }],
+    sections: [
+      {
+        properties: {
+          page: {
+            size: { width: 11906, height: 16838 },
+            margin: { top: 794, bottom: 794, left: 850, right: 850 },
+          },
+        },
+        footers: { default: pageFooter },
+        children,
+      },
+    ],
   });
   return Packer.toBlob(doc);
 }
