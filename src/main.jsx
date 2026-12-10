@@ -48,6 +48,7 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import "./style.css";
+import { shownTags, tagLabel } from "./tagDisplay.js";
 // Tela cheia: botão discreto no cabeçalho. Some quando o app já roda
 // instalado (PWA/TWA em fullscreen ou standalone); onde a API não existe
 // (iPhone Safari) vira uma dica de "Adicionar à tela inicial".
@@ -1845,6 +1846,8 @@ function App() {
     (pickers[id].options.length > 0 || pickers[id].value) && (
       <PickerButton id={id} {...pickers[id]} onOpen={() => setPicker(id)} />
     );
+  const showVitrine = !query.trim() && activeFilters === 0 && stats.total > 0;
+  const vitrineHasTags = showVitrine && (stats.assuntos || []).length > 0;
   return (
     <>
       <header className="topbar">
@@ -1905,7 +1908,7 @@ function App() {
             Monte uma prova com questões reais em minutos, com gabarito em
             página separada. Grátis, sem cadastro.
           </p>
-          {!query.trim() && activeFilters === 0 && stats.total > 0 && (
+          {showVitrine && (
             <div className="vitrine" aria-label="O que tem no acervo">
               <ul className="vitrine-nums">
                 <li>
@@ -1940,7 +1943,8 @@ function App() {
                         toResults();
                       }}
                     >
-                      #{a.id} <small>{a.total.toLocaleString("pt-BR")}</small>
+                      #{tagLabel(a.id)}{" "}
+                      <small>{a.total.toLocaleString("pt-BR")}</small>
                     </button>
                   ))}
                 </div>
@@ -2143,7 +2147,7 @@ function App() {
               all="Todos os assuntos"
               value={assunto}
               options={stats.assuntos}
-              format={(id) => "#" + id}
+              format={(id) => "#" + tagLabel(id)}
               onChange={(v) => {
                 setAssunto(v);
                 setPage(1);
@@ -2198,22 +2202,25 @@ function App() {
               </button>
             </div>
           </div>
-          <div className="suggestions">
-            <span>Explore conexões</span>
-            {["meio-ambiente", "energia", "tecnologia", "porcentagem"].map(
-              (t) => (
-                <button
-                  key={t}
-                  onClick={() => {
-                    setQuery("#" + t);
-                    setPage(1);
-                  }}
-                >
-                  #{t}
-                </button>
-              ),
-            )}
-          </div>
+          {/* Na tela inicial o bloco "Experimente:" já mostra hashtags. */}
+          {!vitrineHasTags && (
+            <div className="suggestions">
+              <span>Explore conexões</span>
+              {["meio-ambiente", "energia", "tecnologia", "porcentagem"].map(
+                (t) => (
+                  <button
+                    key={t}
+                    onClick={() => {
+                      setQuery("#" + t);
+                      setPage(1);
+                    }}
+                  >
+                    #{tagLabel(t)}
+                  </button>
+                ),
+              )}
+            </div>
+          )}
           <div className="results-heading" ref={resultsRef}>
             <h2>
               {updating
@@ -2379,7 +2386,7 @@ function App() {
                     />
                   </button>
                   <div className="tags">
-                    {(q.tags || []).slice(0, 3).map((t) => (
+                    {shownTags(q).map((t) => (
                       <button
                         key={t}
                         onClick={() => {
@@ -2387,7 +2394,7 @@ function App() {
                           setPage(1);
                         }}
                       >
-                        #{t}
+                        #{tagLabel(t)}
                       </button>
                     ))}
                   </div>
