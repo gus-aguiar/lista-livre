@@ -809,6 +809,30 @@ function printFooter(qs) {
     .filter(Boolean)
     .join(" ");
 }
+const KOFI = "https://ko-fi.com/spyrotech";
+// Apoio voluntário: link simples, sem script nem imagem do Ko-fi.
+function Apoio({ className = "" }) {
+  return (
+    <p className={`apoio ${className}`}>
+      O Lista Livre é grátis. Se ajudou,{" "}
+      <a href={KOFI} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm6 3.2c-.7-1-2.4-.6-2.4.7 0 1.2 2.4 2.6 2.4 2.6s2.4-1.4 2.4-2.6c0-1.3-1.7-1.7-2.4-.7Z"
+          />
+        </svg>
+        apoie no Ko-fi
+      </a>
+      .
+    </p>
+  );
+}
+
 function App() {
   const documentVersion = useRef(0);
   // Antes de ler busca e filtros: a lista recebida sai do endereço.
@@ -842,6 +866,7 @@ function App() {
       localStorage.setItem("lista-livre-theme", next);
     } catch {}
   }
+  const [apoio, setApoio] = useState(false);
   const [stats, setStats] = useState({
       total: 0,
       years: [],
@@ -1352,6 +1377,7 @@ function App() {
       a.click();
       URL.revokeObjectURL(url);
       setNotice("Arquivo .docx baixado.");
+      setApoio(true);
     } catch (e) {
       // Site atualizado no meio do uso: o pedaço antigo do .docx não existe mais.
       setError(
@@ -1653,6 +1679,7 @@ function App() {
         return;
       }
       window.print();
+      setApoio(true);
     } finally {
       setBusy(false);
     }
@@ -2598,6 +2625,9 @@ function App() {
           </div>
         </aside>
       </main>
+      <footer className="app-footer">
+        <Apoio />
+      </footer>
       <button className="list-bar" onClick={() => setListOpen(true)}>
         <span className="counter">{list.questionIds.length}</span>
         <span className="list-bar-text">
@@ -3187,6 +3217,7 @@ function App() {
                 Imprimir / salvar PDF
               </button>
             </div>
+            {apoio && <Apoio className="apoio-depois" />}
           </div>
           <article className="print-sheet">
             <header className="sheet-head">
