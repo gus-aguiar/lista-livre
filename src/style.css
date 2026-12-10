@@ -3833,6 +3833,9 @@ body {
   .state-actions > button {
     width: 100%;
     justify-content: center;
+  }
+}
+
 /* Acabamento das janelas (Ver questão, Minhas listas) no padrão da tela inicial. */
 .modal {
   border-radius: 20px;
