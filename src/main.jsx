@@ -1899,7 +1899,7 @@ function App() {
           <div className="eyebrow">MENOS FORMATAÇÃO. MAIS ENSINO.</div>
           <h1>
             Boas questões. <br />
-            <span>Infinitas conexões.</span>
+            <span>Questões reais, prontas para a turma.</span>
           </h1>
           <p className="intro">
             Monte uma prova com questões reais em minutos, com gabarito em
@@ -1968,7 +1968,7 @@ function App() {
                 setQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder="Busque por assunto, #hashtag ou texto da questão"
+              placeholder="Busque por assunto ou #hashtag"
             />
             <kbd>BUSCAR</kbd>
           </form>
@@ -3331,8 +3331,8 @@ function App() {
                 Imprimir / salvar PDF
               </button>
             </div>
-            {apoio && <Apoio className="apoio-depois" />}
           </div>
+          {apoio && <Apoio className="apoio-depois" />}
           <article className="print-sheet">
             <header className="sheet-head">
               <div className="sheet-head-top">

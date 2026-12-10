@@ -2202,9 +2202,12 @@ body {
     font-size: 9px;
   }
   /* Menos apresentação, busca mais perto do topo. */
-  .bank > .eyebrow,
-  .bank > .intro {
+  .bank > .eyebrow {
     display: none;
+  }
+  .bank > .intro {
+    font-size: 14px;
+    margin: -6px 0 12px;
   }
   .bank > h1 {
     font-size: 26px;
@@ -3524,10 +3527,6 @@ body {
 .apoio svg {
   flex: none;
 }
-.apoio-depois {
-  width: 100%;
-  margin-top: 6px;
-}
 @media print {
   .app-footer,
   .apoio {
@@ -3567,4 +3566,11 @@ body {
   .home-hint {
     display: none !important;
   }
+}
+
+.apoio-depois {
+  max-width: 820px;
+  margin: 10px auto 0;
+  padding: 0 16px;
+  text-align: center;
 }
