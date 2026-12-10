@@ -3180,26 +3180,56 @@ function App() {
             </div>
           </div>
           <article className="print-sheet">
-            <header>
-              <div className="print-school">
-                {list.school || "LISTA DE EXERCÍCIOS"}
+            <header className="sheet-head">
+              <div className="sheet-head-top">
+                <div>
+                  <div className="print-school">
+                    {list.school || "Lista de exercícios"}
+                  </div>
+                  <h1>{list.title}</h1>
+                </div>
+                <div className="sheet-grade" aria-label="Nota">
+                  <span>Nota</span>
+                </div>
               </div>
-              <h1>{list.title}</h1>
-              <div className="print-meta">
-                {list.teacher && <span>Professor(a): {list.teacher}</span>}
-                {list.className && <span>Turma: {list.className}</span>}
+              <div className="sheet-fields">
+                <p className="sheet-field wide">
+                  <span>Nome</span>
+                  <i className="print-blank" />
+                </p>
+                <p className="sheet-field">
+                  <span>Professor(a)</span>
+                  {list.teacher ? (
+                    <b>{list.teacher}</b>
+                  ) : (
+                    <i className="print-blank" />
+                  )}
+                </p>
+                <p className="sheet-field">
+                  <span>Turma</span>
+                  {list.className ? (
+                    <b>{list.className}</b>
+                  ) : (
+                    <i className="print-blank" />
+                  )}
+                </p>
+                <p className="sheet-field">
+                  <span>Data</span>
+                  <i className="print-blank" />
+                </p>
+                <p className="sheet-field">
+                  <span>Questões</span>
+                  <b>{picked.length}</b>
+                </p>
               </div>
-              <p className="print-student">
-                <span>Nome:</span>
-                <span className="print-blank" />
-                <span>Data: ____/____/______</span>
-              </p>
-              <p className="instructions">{list.instructions}</p>
+              {list.instructions && (
+                <p className="instructions">{list.instructions}</p>
+              )}
             </header>
             {picked.map((q, i) => (
               <section className="print-question" key={q.id}>
                 <h3>
-                  {i + 1}.{" "}
+                  <em className="q-num">{i + 1}</em>
                   <span>
                     {[exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
                       .filter(Boolean)
@@ -3257,11 +3287,20 @@ function App() {
             )}
             {answers && (
               <section className="answer-key">
-                <h2>Gabarito · {list.title}</h2>
-                <div>
+                <div className="answer-key-head">
+                  <span>Gabarito · uso do professor</span>
+                  <h2>{list.title}</h2>
+                  <small>
+                    {[list.school, list.className, `${picked.length} questões`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </small>
+                </div>
+                <div className="answer-key-grid">
                   {picked.map((q, i) => (
-                    <p key={q.id}>
-                      <b>{i + 1}.</b> {isAnnulled(q) ? "Anulada" : answerKey(q)}
+                    <p key={q.id} className={isAnnulled(q) ? "annulled" : ""}>
+                      <b>{String(i + 1).padStart(2, "0")}</b>
+                      <span>{isAnnulled(q) ? "Anulada" : answerKey(q)}</span>
                     </p>
                   ))}
                 </div>

@@ -3120,3 +3120,272 @@ body {
     font-size: 1.1rem;
   }
 }
+
+/* ===== Folha impressa premium (a folha é o produto) ===== */
+.print-sheet {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color: #1c1a20;
+}
+.print-sheet .sheet-head {
+  border: 1.4px solid #1c1a20;
+  border-radius: 6px;
+  padding: 14px 16px 12px;
+  margin-bottom: 26px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  break-inside: avoid;
+}
+.sheet-head-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  border-bottom: 1px solid #1c1a20;
+  padding-bottom: 10px;
+}
+.print-sheet .print-school {
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #4a4452;
+}
+.print-sheet h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin: 4px 0 0;
+}
+.sheet-grade {
+  flex: 0 0 74px;
+  height: 58px;
+  border: 1.4px solid #1c1a20;
+  border-radius: 4px;
+  position: relative;
+}
+.sheet-grade span {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #4a4452;
+}
+.sheet-fields {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.1fr 0.7fr;
+  gap: 10px 18px;
+  margin-top: 10px;
+}
+.sheet-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 0;
+  font-size: 11.5px;
+  min-width: 0;
+}
+.sheet-field.wide {
+  grid-column: 1 / -1;
+}
+.sheet-field > span {
+  font-size: 9.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #4a4452;
+  white-space: nowrap;
+}
+.sheet-field > b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sheet-field .print-blank {
+  flex: 1;
+  min-width: 2em;
+  margin-bottom: 0.25em;
+}
+.sheet-date {
+  font-weight: 400 !important;
+  letter-spacing: 0.5px;
+}
+.print-sheet .sheet-head .instructions {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px dashed #9c94a6;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.print-sheet .print-question {
+  margin: 0 0 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e4e0ea;
+}
+.print-sheet .print-question:last-of-type {
+  border-bottom: 0;
+}
+.print-sheet .print-question h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  break-after: avoid;
+}
+.q-num {
+  font-style: normal;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #1c1a20;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.print-sheet .print-question h3 span {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #6b6474;
+}
+.print-sheet .question-body {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.print-sheet .alternatives {
+  margin-top: 10px;
+}
+.print-sheet .alternative {
+  gap: 10px;
+  padding: 3px 0;
+}
+.print-sheet .alternative > b {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  border: 1.2px solid #1c1a20;
+  font-weight: 700;
+}
+.print-sheet footer {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #77707f;
+}
+.answer-key {
+  font-family: "DM Sans", system-ui, sans-serif;
+  margin-top: 30px;
+}
+.answer-key > div.answer-key-head {
+  display: block;
+  border: 1.4px solid #1c1a20;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.answer-key-head > span {
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #4a4452;
+}
+.answer-key .answer-key-head h2 {
+  font-size: 20px;
+  margin: 4px 0 2px;
+}
+.answer-key-head small {
+  font-size: 11px;
+  color: #6b6474;
+}
+.answer-key > div.answer-key-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid #1c1a20;
+  border-left: 1px solid #1c1a20;
+}
+.answer-key-grid p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-right: 1px solid #1c1a20;
+  border-bottom: 1px solid #1c1a20;
+  font-size: 13px;
+  break-inside: avoid;
+  min-width: 0;
+}
+.answer-key-grid p b {
+  font-size: 10.5px;
+  color: #6b6474;
+  font-variant-numeric: tabular-nums;
+}
+.answer-key-grid p span {
+  font-weight: 700;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.answer-key-grid p.annulled span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9b1c1c;
+}
+@media (max-width: 640px) {
+  .sheet-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .answer-key > div.answer-key-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .print-sheet .question-body {
+    font-size: 13.5px;
+  }
+}
+@media print {
+  :root,
+  html,
+  body,
+  #root {
+    background: white !important;
+  }
+  .print-sheet {
+    font-size: 11pt;
+  }
+  .sheet-fields {
+    grid-template-columns: 1.6fr 1fr 1.1fr 0.7fr;
+  }
+  .print-sheet .question-body {
+    font-size: 11pt;
+    line-height: 1.5;
+    orphans: 3;
+    widows: 3;
+  }
+  /* Questão curta nunca se parte; longa pode quebrar, mas cabeçalho,
+     figura e cada alternativa ficam inteiros. */
+  .print-sheet .print-question {
+    break-inside: avoid-page;
+  }
+  .print-sheet .alternatives {
+    break-inside: avoid;
+  }
+  .print-sheet .print-question h3 {
+    break-after: avoid-page;
+  }
+  .q-num {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .answer-key {
+    break-before: page;
+    margin-top: 0;
+  }
+  .answer-key > div.answer-key-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .answer-key-grid p {
+    font-size: 10pt;
+  }
+}
