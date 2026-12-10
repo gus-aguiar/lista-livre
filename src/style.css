@@ -3118,104 +3118,6 @@ body {
   }
   .vitrine-nums b {
     font-size: 1.1rem;
-/* Polimento dos cartões de questão (2026-12-10): chips de prova/área,
-   hierarquia de texto e respiro; só tela, não toca na impressão. */
-@media screen {
-  .question-grid {
-    gap: 18px;
-  }
-  .question-card {
-    border-radius: 14px;
-    box-shadow: 0 1px 2px #382b4a0d;
-  }
-  .question-card:hover {
-    box-shadow: 0 8px 24px #382b4a14;
-  }
-  .card-top {
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .card-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-width: 0;
-  }
-  .card-chips > span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 24px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .chip-exam {
-    background: #2d203e;
-    color: #fff;
-    letter-spacing: 0.2px;
-  }
-  .grip {
-    flex: none;
-    margin-top: 2px;
-  }
-  .exam-meta {
-    font-size: 12px;
-    font-weight: 500;
-    color: #7a6694;
-    margin: 12px 0 8px;
-  }
-  .question-excerpt {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #3a2c4e;
-  }
-  .tags {
-    gap: 6px 10px;
-    margin: 14px 0;
-  }
-  .tags button {
-    font-size: 12px;
-    min-height: 24px;
-  }
-  .tags button:hover {
-    text-decoration: underline;
-  }
-  .text-button {
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .add-button {
-    font-size: 13px;
-    font-weight: 600;
-    padding: 7px 12px;
-    border-radius: 8px;
-  }
-  [data-theme="dark"] .chip-exam {
-    background: #ede6f6;
-    color: #201927;
-  }
-  [data-theme="dark"] .exam-meta {
-    color: #b9a6d3;
-  }
-  [data-theme="dark"] .question-excerpt {
-    color: #e6dcf2;
-  }
-}
-@media screen and (max-width: 480px) {
-  .question-grid {
-    gap: 14px;
-  }
-  .question-card {
-    padding: 16px 16px 0;
-  }
-  .question-excerpt {
-    font-size: 15px;
-    height: 120px;
-  }
-  .tags button {
-    min-height: 32px;
   }
 }
 
@@ -3485,5 +3387,106 @@ body {
   }
   .answer-key-grid p {
     font-size: 10pt;
+  }
+}
+
+/* Polimento dos cartões de questão (2026-12-10): chips de prova/área,
+   hierarquia de texto e respiro; só tela, não toca na impressão. */
+@media screen {
+  .question-grid {
+    gap: 18px;
+  }
+  .question-card {
+    border-radius: 14px;
+    box-shadow: 0 1px 2px #382b4a0d;
+  }
+  .question-card:hover {
+    box-shadow: 0 8px 24px #382b4a14;
+  }
+  .card-top {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .card-chips > span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .chip-exam {
+    background: #2d203e;
+    color: #fff;
+    letter-spacing: 0.2px;
+  }
+  .grip {
+    flex: none;
+    margin-top: 2px;
+  }
+  .exam-meta {
+    font-size: 12px;
+    font-weight: 500;
+    color: #7a6694;
+    margin: 12px 0 8px;
+  }
+  .question-excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3a2c4e;
+  }
+  .tags {
+    gap: 6px 10px;
+    margin: 14px 0;
+  }
+  .tags button {
+    font-size: 12px;
+    min-height: 24px;
+  }
+  .tags button:hover {
+    text-decoration: underline;
+  }
+  .text-button {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .add-button {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+  }
+  [data-theme="dark"] .chip-exam {
+    background: #ede6f6;
+    color: #201927;
+  }
+  [data-theme="dark"] .exam-meta {
+    color: #b9a6d3;
+  }
+  [data-theme="dark"] .question-excerpt {
+    color: #e6dcf2;
+  }
+}
+@media screen and (max-width: 480px) {
+  .question-grid {
+    gap: 14px;
+  }
+  .question-card {
+    padding: 16px 16px 0;
+  }
+  .question-excerpt {
+    font-size: 15px;
+    height: 120px;
+  }
+  .tags button {
+    min-height: 32px;
   }
 }
