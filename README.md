@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/favicon.svg" width="64" alt="Lista Livre" />
   <h1>Lista Livre</h1>
-  <p>Boas questões. Infinitas conexões.</p>
+  <p>Boas questões. Questões reais, prontas para a turma.</p>
   <p>Um editor open source para professores criarem listas de exercícios com questões de provas reais: ENEM, ENCCEJA, ENADE, Revalida, vestibulares e mais.</p>
 
 [![CI](https://github.com/gus-aguiar/lista-livre/actions/workflows/ci.yml/badge.svg)](https://github.com/gus-aguiar/lista-livre/actions/workflows/ci.yml)
