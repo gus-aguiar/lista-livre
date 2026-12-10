@@ -19,7 +19,7 @@ set -euo pipefail
 
 HOST="${DEPLOY_HOST:-vps-ops}"
 REMOTE="sudo lista-livre-deploy"
-URL="${PUBLIC_URL:-https://lista.72-60-148-65.sslip.io}"
+URL="${PUBLIC_URL:-https://lista.spyrotech.com.br}"
 cd "$(dirname "$0")/.."
 
 smoke() {

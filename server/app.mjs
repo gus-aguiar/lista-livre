@@ -32,6 +32,12 @@ export function createApp(options = {}) {
   app.disable("x-powered-by");
   if (env.TRUST_PROXY) app.set("trust proxy", Number(env.TRUST_PROXY) || 1);
   app.use(express.json({ limit: "100kb" }));
+  // Endereço de prévia (sslip, IP): não indexar. O canônico é lista.spyrotech.com.br.
+  app.use((req, res, next) => {
+    if (/sslip\.io$|^\d+\.\d+\.\d+\.\d+(:\d+)?$/.test(req.hostname || ""))
+      res.set("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
   app.locals.store = store;
   app.locals.demo = demo;
   const timers = [];

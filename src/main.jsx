@@ -899,7 +899,7 @@ const BASIC = new Set([
 ]);
 // Rodapé da folha: texto curto de direitos + a marca. Nada de URL de
 // servidor (IP, sslip, localhost) na folha do aluno.
-const SHEET_BRAND = "Lista Livre · spyrotech.com.br";
+const SHEET_BRAND = "Lista Livre · lista.spyrotech.com.br";
 function printRights(qs) {
   const inep = qs.some((q) => !q.rights?.restricted);
   const restricted = qs.some((q) => q.rights?.restricted);
