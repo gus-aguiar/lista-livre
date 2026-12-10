@@ -1755,9 +1755,51 @@ function App() {
             <span>Infinitas conexões.</span>
           </h1>
           <p className="intro">
-            Encontre questões de diferentes áreas e monte uma lista do seu
-            jeito.
+            Monte uma prova com questões reais em minutos, com gabarito em
+            página separada. Grátis, sem cadastro.
           </p>
+          {!query.trim() && activeFilters === 0 && stats.total > 0 && (
+            <div className="vitrine" aria-label="O que tem no acervo">
+              <ul className="vitrine-nums">
+                <li>
+                  <b>{stats.total.toLocaleString("pt-BR")}</b>
+                  questões reais
+                </li>
+                {stats.years.length > 0 && (
+                  <li>
+                    <b>
+                      {Math.min(...stats.years)}–{Math.max(...stats.years)}
+                    </b>
+                    provas de {stats.years.length} anos
+                  </li>
+                )}
+                {(stats.sources || []).length > 0 && (
+                  <li>
+                    <b>{stats.sources.length}</b>
+                    {stats.sources.length === 1 ? "fonte" : "fontes"} com
+                    procedência
+                  </li>
+                )}
+              </ul>
+              {(stats.assuntos || []).length > 0 && (
+                <div className="vitrine-ex">
+                  <span>Experimente:</span>
+                  {stats.assuntos.slice(0, 6).map((a) => (
+                    <button
+                      key={a.id}
+                      onClick={() => {
+                        setAssunto(a.id);
+                        setPage(1);
+                        toResults();
+                      }}
+                    >
+                      #{a.id} <small>{a.total.toLocaleString("pt-BR")}</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
           <form
             className="search-wrap"
             role="search"
