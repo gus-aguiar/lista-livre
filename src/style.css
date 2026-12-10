@@ -3833,5 +3833,107 @@ body {
   .state-actions > button {
     width: 100%;
     justify-content: center;
+/* Acabamento das janelas (Ver questão, Minhas listas) no padrão da tela inicial. */
+.modal {
+  border-radius: 20px;
+  padding: 40px 40px 32px;
+}
+.modal h2 {
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 6px 48px 16px 0;
+}
+.modal > .eyebrow {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.modal > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.close-modal {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.close-modal:hover,
+.close-modal:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.saved-row {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-top: 10px;
+  background: linear-gradient(160deg, var(--primary-soft), transparent 70%);
+}
+.saved-row b {
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.saved-row small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.saved-row > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #6d28d9;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.saved-row > button:hover {
+  background: #5b21b6;
+}
+.saved-row .text-button {
+  min-height: 32px;
+  margin: 4px 0 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.saved-row .text-button:hover {
+  color: #b42323;
+}
+.saved-row > .danger {
+  background: #b42323;
+  color: #fff;
+}
+.saved-row > .danger:hover {
+  background: #8f1b1b;
+}
+@media (max-width: 480px) {
+  .modal {
+    padding: 28px 20px 24px;
+  }
+  .modal h2 {
+    font-size: 22px;
+  }
+  .close-modal {
+    width: 44px;
+    height: 44px;
   }
 }

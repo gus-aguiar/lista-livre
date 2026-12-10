@@ -3001,13 +3001,13 @@ function App() {
                 <h2>Minhas listas</h2>
                 <p>
                   {stats.demo
-                    ? "Salvas no servidor e ligadas a este navegador: outro navegador ou dispositivo não vê estas listas."
-                    : "Salvas no servidor desta instalação da Lista Livre."}
+                    ? "Ficam no servidor, ligadas a este navegador. Em outro aparelho elas não aparecem."
+                    : "Ficam no servidor desta instalação."}
                 </p>
                 {saved.some((item) => autoSaved().includes(item.id)) && (
                   <p>
-                    O site guarda sozinho as 3 últimas provas montadas; as mais
-                    antigas saem. As que você salvou pelo botão ficam.
+                    O site guarda sozinho as 3 últimas provas montadas. As que
+                    você salvou pelo botão ficam.
                   </p>
                 )}
                 {!saved.length && (
