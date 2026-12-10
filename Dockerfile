@@ -7,6 +7,8 @@ RUN npm ci --no-audit --no-fund
 COPY index.html vite.config.js ./
 COPY public ./public
 COPY src ./src
+# src/tagDisplay.js importa as regras de tag do servidor.
+COPY server/tags.mjs ./server/tags.mjs
 RUN npm run build
 
 FROM node:24-slim AS deps
