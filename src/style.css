@@ -3378,9 +3378,17 @@ body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  /* Gabarito sempre começa em página nova (as duas grafias, para todo
+     navegador), e nenhum ancestral pode ser flex/grid, que ignora a quebra. */
+  .preview,
+  .print-sheet {
+    display: block !important;
+  }
   .answer-key {
+    page-break-before: always;
     break-before: page;
     margin-top: 0;
+    padding-top: 0;
   }
   .answer-key > div.answer-key-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));

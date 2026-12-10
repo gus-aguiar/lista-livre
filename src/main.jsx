@@ -786,6 +786,12 @@ const BASIC = new Set([
   "ciencias-natureza",
 ]);
 // Rodapé da folha: diz a verdade sobre as fontes que estão nesta lista.
+// Endereço público do site, que vai impresso na folha. Vem do build
+// (VITE_PUBLIC_URL), nunca do host do navegador: a folha não pode sair
+// com endereço local.
+const PUBLIC_URL = (
+  import.meta.env.VITE_PUBLIC_URL || "https://lista.72-60-148-65.sslip.io"
+).replace(/\/+$/, "");
 function printFooter(qs) {
   const inep = qs.some((q) => !q.rights?.restricted);
   const owners = [
@@ -798,7 +804,7 @@ function printFooter(qs) {
     inep && "Provas do INEP sob CC BY-ND 3.0, texto sem alterações.",
     owners.length &&
       `Questões de ${owners.join(", ")} sem licença aberta, reproduzidas para uso educacional.`,
-    `Direitos e pedidos de remoção: ${location.origin}/direitos`,
+    `Direitos e pedidos de remoção: ${PUBLIC_URL}/direitos`,
   ]
     .filter(Boolean)
     .join(" ");
