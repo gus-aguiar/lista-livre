@@ -3368,10 +3368,21 @@ body {
   }
   /* Questão curta nunca se parte; longa pode quebrar, mas cabeçalho,
      figura e cada alternativa ficam inteiros. */
+  /* Questão longa quebra de página para não deixar meia folha em branco;
+     o bloco de alternativas fica inteiro e preso ao fim do enunciado. */
   .print-sheet .print-question {
-    break-inside: avoid-page;
+    break-inside: auto;
+  }
+  .print-sheet .question-body p,
+  .print-sheet .question-body li {
+    orphans: 3;
+    widows: 3;
   }
   .print-sheet .alternatives {
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  .print-sheet .alternative {
     break-inside: avoid;
   }
   .print-sheet .print-question h3 {
@@ -3573,4 +3584,39 @@ body {
   margin: 10px auto 0;
   padding: 0 16px;
   text-align: center;
+}
+.print-sheet footer .sheet-brand {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Folha econômica: papel é custo do professor. */
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+  .print-sheet .question-body {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+  .print-sheet .question-body p {
+    margin: 0 0 0.45em;
+  }
+  .print-sheet .print-question {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+  }
+  .print-sheet .print-question h3 {
+    margin-bottom: 6px;
+  }
+  .print-sheet .alternatives {
+    margin-top: 4px;
+  }
+  .print-sheet .alternative {
+    padding: 1px 0;
+  }
+  .print-sheet .sheet-head {
+    margin-bottom: 16px;
+  }
 }
