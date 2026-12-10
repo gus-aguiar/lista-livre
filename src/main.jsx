@@ -818,7 +818,7 @@ function Rich({ text, figure }) {
           ),
       }}
     >
-      {text || ""}
+      {joinHyphenation(text || "")}
     </Markdown>
   );
 }
@@ -897,29 +897,45 @@ const BASIC = new Set([
   "ciencias-humanas",
   "ciencias-natureza",
 ]);
-// Rodapé da folha: diz a verdade sobre as fontes que estão nesta lista.
-// Endereço público do site, que vai impresso na folha. Vem do build
-// (VITE_PUBLIC_URL), nunca do host do navegador: a folha não pode sair
-// com endereço local.
-const PUBLIC_URL = (
-  import.meta.env.VITE_PUBLIC_URL || "https://lista.72-60-148-65.sslip.io"
-).replace(/\/+$/, "");
-function printFooter(qs) {
+// Rodapé da folha: texto curto de direitos + a marca. Nada de URL de
+// servidor (IP, sslip, localhost) na folha do aluno.
+const SHEET_BRAND = "Lista Livre · spyrotech.com.br";
+function printRights(qs) {
   const inep = qs.some((q) => !q.rights?.restricted);
-  const owners = [
-    ...new Set(
-      qs.filter((q) => q.rights?.restricted).map((q) => q.rights.owner),
-    ),
-  ].filter(Boolean);
+  const restricted = qs.some((q) => q.rights?.restricted);
   return [
     "Fonte e atribuição em cada questão.",
-    inep && "Provas do INEP sob CC BY-ND 3.0, texto sem alterações.",
-    owners.length &&
-      `Questões de ${owners.join(", ")} sem licença aberta, reproduzidas para uso educacional.`,
-    `Direitos e pedidos de remoção: ${PUBLIC_URL}/direitos`,
+    inep && "INEP: CC BY-ND 3.0.",
+    restricted && "Demais: uso educacional.",
   ]
     .filter(Boolean)
     .join(" ");
+}
+function printFooter(qs) {
+  return `${printRights(qs)} ${SHEET_BRAND}`;
+}
+// Junta a hifenização de quebra de linha do texto de origem, só na
+// exibição: "funda – mentais" → "fundamentais". Regra conservadora:
+// fragmento minúsculo + traço + espaço/quebra + fragmento minúsculo, e só
+// junta se a palavra inteira estiver nesta lista. A lista saiu de uma
+// varredura do acervo (padrão acima cuja junção existe como palavra no
+// próprio acervo); todo o resto, inclusive travessão de verdade
+// ("sociedade em rede – a era", "forte – juntos"), fica como está.
+const HIFENIZADAS = new Set([
+  "capacidade",
+  "contaminando",
+  "exclusivamente",
+  "fundamentais",
+  "independentes",
+  "organização",
+  "posicionamento",
+]);
+function joinHyphenation(text) {
+  if (!text) return text;
+  return text.replace(
+    /(?<!\p{L})(\p{Ll}{3,}) ?[–-]\s{1,3}(\p{Ll}{4,})(?!\p{L})/gu,
+    (m, a, b) => (HIFENIZADAS.has(a + b) ? a + b : m),
+  );
 }
 const KOFI = "https://ko-fi.com/spyrotech";
 // Apoio voluntário: link simples, sem script nem imagem do Ko-fi.
@@ -3467,7 +3483,10 @@ function App() {
                 </div>
               </section>
             )}
-            <footer>{printFooter(picked)}</footer>
+            <footer>
+              {printRights(picked)}{" "}
+              <span className="sheet-brand">{SHEET_BRAND}</span>
+            </footer>
           </article>
         </div>
       )}
