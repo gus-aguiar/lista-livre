@@ -2210,14 +2210,17 @@ function App() {
                   onDragStart={(e) => drag(e, q.id)}
                 >
                   <div className="card-top">
-                    <span className={"area " + q.discipline}>
-                      {areaName(q.discipline)}
-                    </span>
-                    <Badges q={q} figure />
+                    <div className="card-chips">
+                      <span className="chip-exam">{exam(q)}</span>
+                      <span className={"area " + q.discipline}>
+                        {areaName(q.discipline)}
+                      </span>
+                      <Badges q={q} figure />
+                    </div>
                     <GripVertical size={19} className="grip" />
                   </div>
                   <div className="exam-meta">
-                    {exam(q)} <span>•</span> {kind(q)} {q.index}
+                    {kind(q)} {q.index}
                     {q.language && ` · ${q.language}`}
                   </div>
                   <button

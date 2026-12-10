@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#6d28d9"/>
+  <circle cx="1080" cy="80" r="260" fill="#7c3aed"/>
+  <circle cx="1150" cy="560" r="180" fill="#5b21b6"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#fff">
+    <text x="90" y="200" font-size="92" font-weight="bold">Lista Livre</text>
+    <text x="90" y="285" font-size="40" fill="#ede6f6">Listas de exercícios com questões</text>
+    <text x="90" y="340" font-size="40" fill="#ede6f6">de provas reais, prontas para imprimir.</text>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold">
+    <rect x="90" y="420" width="140" height="56" rx="28" fill="#fff"/><text x="160" y="458" text-anchor="middle" fill="#2d203e">ENEM</text>
+    <rect x="250" y="420" width="200" height="56" rx="28" fill="#fff"/><text x="350" y="458" text-anchor="middle" fill="#2d203e">ENCCEJA</text>
+    <rect x="470" y="420" width="170" height="56" rx="28" fill="#fff"/><text x="555" y="458" text-anchor="middle" fill="#2d203e">ENADE</text>
+    <rect x="660" y="420" width="200" height="56" rx="28" fill="#fff"/><text x="760" y="458" text-anchor="middle" fill="#2d203e">Revalida</text>
+  </g>
+  <text x="90" y="560" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#d9c2ff">Gratuito, sem cadastro e open source</text>
+</svg>
