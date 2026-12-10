@@ -3118,6 +3118,9 @@ body {
   }
   .vitrine-nums b {
     font-size: 1.1rem;
+  }
+}
+
 /* ===== Folha impressa premium (a folha é o produto) ===== */
 .print-sheet {
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
