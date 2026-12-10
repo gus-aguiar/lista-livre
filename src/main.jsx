@@ -48,6 +48,117 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import "./style.css";
+// Tela cheia: botão discreto no cabeçalho. Some quando o app já roda
+// instalado (PWA/TWA em fullscreen ou standalone); onde a API não existe
+// (iPhone Safari) vira uma dica de "Adicionar à tela inicial".
+// A orientação NÃO é travada de propósito: o editor de listas e a folha A4
+// servem em pé e deitado (deitado ajuda a ver a folha inteira no celular).
+const fsElement = () =>
+  document.fullscreenElement || document.webkitFullscreenElement || null;
+const fsSupported = () => {
+  const el = document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen);
+};
+// Com a tela cheia pedida pelo botão o Chrome também casa
+// (display-mode: fullscreen); aí não é app instalado e o botão fica.
+const isInstalled = () =>
+  (!fsElement() &&
+    ["fullscreen", "standalone"].some(
+      (m) => window.matchMedia?.(`(display-mode: ${m})`).matches,
+    )) ||
+  window.navigator.standalone === true;
+function FullscreenIcon({ exit }) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {exit ? (
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+      ) : (
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+      )}
+    </svg>
+  );
+}
+function useFullscreen() {
+  const [full, setFull] = useState(() => !!fsElement());
+  const [installed, setInstalled] = useState(isInstalled);
+  useEffect(() => {
+    const sync = () => {
+      setFull(!!fsElement());
+      setInstalled(isInstalled());
+    };
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+    const mqs = ["fullscreen", "standalone"]
+      .map((m) => window.matchMedia?.(`(display-mode: ${m})`))
+      .filter(Boolean);
+    const onMode = () => setInstalled(isInstalled());
+    mqs.forEach((q) => q.addEventListener?.("change", onMode));
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("webkitfullscreenchange", sync);
+      mqs.forEach((q) => q.removeEventListener?.("change", onMode));
+    };
+  }, []);
+  const toggle = () => {
+    const el = document.documentElement;
+    if (fsElement())
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(
+        document,
+      );
+    else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+  };
+  return { full, installed, supported: fsSupported(), toggle };
+}
+function FullscreenButton({ fs }) {
+  if (fs.installed || !fs.supported) return null;
+  const label = fs.full ? "Sair da tela cheia" : "Entrar em tela cheia";
+  return (
+    <button
+      className="theme-toggle fs-toggle"
+      onClick={fs.toggle}
+      aria-label={label}
+      title={label}
+    >
+      <FullscreenIcon exit={fs.full} />
+    </button>
+  );
+}
+function HomeScreenHint({ fs }) {
+  const [closed, setClosed] = useState(() => {
+    try {
+      return localStorage.getItem("lista-livre-dica-tela-inicial") === "1";
+    } catch {
+      return false;
+    }
+  });
+  if (fs.installed || fs.supported || closed) return null;
+  return (
+    <p className="home-hint">
+      Para usar em tela cheia: Compartilhar › Adicionar à Tela de Início.
+      <button
+        aria-label="Fechar dica"
+        onClick={() => {
+          setClosed(true);
+          try {
+            localStorage.setItem("lista-livre-dica-tela-inicial", "1");
+          } catch {}
+        }}
+      >
+        <X size={13} />
+      </button>
+    </p>
+  );
+}
 // Selos do card e da lista: o professor vê antes de usar a questão.
 const isAnnulled = (q) =>
   q.answer?.annulled ||
@@ -834,6 +945,7 @@ function Apoio({ className = "" }) {
 }
 
 function App() {
+  const fs = useFullscreen();
   const documentVersion = useRef(0);
   // Antes de ler busca e filtros: a lista recebida sai do endereço.
   const [received, setReceived] = useState(takeSharedList);
@@ -1775,6 +1887,7 @@ function App() {
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          <FullscreenButton fs={fs} />
           <div className="profile">
             P<span>Espaço do professor</span>
           </div>
@@ -1782,6 +1895,7 @@ function App() {
       </header>
       <main className="workspace">
         <section className="bank">
+          <HomeScreenHint fs={fs} />
           <div className="eyebrow">MENOS FORMATAÇÃO. MAIS ENSINO.</div>
           <h1>
             Boas questões. <br />

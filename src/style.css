@@ -3534,3 +3534,37 @@ body {
     display: none !important;
   }
 }
+
+/* Tela cheia (2026-12-10): botão do cabeçalho e dica do iPhone; só tela. */
+@media screen {
+  .header-actions .fs-toggle {
+    margin-right: 6px;
+  }
+  .home-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: #7a6694;
+  }
+  .home-hint button {
+    display: inline-flex;
+    padding: 4px;
+    color: inherit;
+  }
+  [data-theme="dark"] .home-hint {
+    color: #b9a6d3;
+  }
+}
+@media screen and (max-width: 480px) {
+  .header-actions .fs-toggle {
+    margin-right: 4px;
+  }
+}
+@media print {
+  .fs-toggle,
+  .home-hint {
+    display: none !important;
+  }
+}
