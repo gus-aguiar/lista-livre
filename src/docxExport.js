@@ -304,8 +304,10 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
           ? await image(b.image)
           : new Paragraph({
               spacing: { after: 100 },
-              // Último parágrafo do enunciado fica na página das alternativas.
-              keepNext: j === body.length - 1 && alts.length > 0,
+              // Bloco da questão: cada parágrafo inteiro e preso ao próximo,
+              // para o enunciado não se separar das alternativas.
+              keepLines: true,
+              keepNext: alts.length > 0 || j < body.length - 1,
               children: runs(b.text, { font: SERIF, size: 22 }),
             }),
       );
