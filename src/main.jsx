@@ -1477,7 +1477,7 @@ function App() {
                 updatedAt: value.updatedAt,
               },
         );
-      setNotice("Lista salva no servidor.");
+      setNotice("Lista salva no servidor do Lista Livre.");
       return value;
     } catch (e) {
       setError(e.message);
@@ -3001,8 +3001,8 @@ function App() {
                 <h2>Minhas listas</h2>
                 <p>
                   {stats.demo
-                    ? "Ficam no servidor, ligadas a este navegador. Em outro aparelho elas não aparecem."
-                    : "Ficam no servidor desta instalação."}
+                    ? "Ficam salvas no servidor do Lista Livre, ligadas a este navegador. Em outro aparelho elas não aparecem."
+                    : "Ficam salvas no servidor do Lista Livre."}
                 </p>
                 {saved.some((item) => autoSaved().includes(item.id)) && (
                   <p>
