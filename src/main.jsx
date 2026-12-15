@@ -1,4 +1,5 @@
 import React, {
+  useMemo,
   useState,
   useEffect,
   useRef,
@@ -41,6 +42,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toFile, fromFile, fileName } from "./listFile.js";
 import { answerKey } from "./answerKey.js";
+import { LETRAS, maxVersoes, versoes } from "./versoes.js";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
@@ -913,6 +915,35 @@ function printRights(qs) {
     .filter(Boolean)
     .join(" ");
 }
+function AnswerGrid({ questions }) {
+  return (
+    <div className="answer-key-grid">
+      {questions.map((q, i) => (
+        <p key={q.id} className={isAnnulled(q) ? "annulled" : ""}>
+          <b>{String(i + 1).padStart(2, "0")}</b>
+          <span>{isAnnulled(q) ? "Anulada" : answerKey(q)}</span>
+        </p>
+      ))}
+    </div>
+  );
+}
+// Uma versão da prova (A, B…). Na impressão a faixa do alto se repete em toda
+// página da versão; com uma versão só, nada muda na folha.
+function Versao({ letra, title, rights, children }) {
+  if (!letra) return children;
+  return (
+    <div className="print-version">
+      <div className="version-bar">
+        <p>
+          <b>Versão {letra}</b>
+          <span>{title}</span>
+          <small>{rights}</small>
+        </p>
+      </div>
+      <div className="version-body">{children}</div>
+    </div>
+  );
+}
 function printFooter(qs) {
   return `${printRights(qs)} ${SHEET_BRAND}`;
 }
@@ -1048,6 +1079,8 @@ function App() {
         return false;
       }
     }),
+    // Versões da prova na impressão: 1, 2 ou 4.
+    [quantas, setQuantas] = useState(1),
     [busy, setBusy] = useState(false),
     [over, setOver] = useState(false),
     // Celular: a lista vira uma folha inferior, aberta pela barra fixa.
@@ -1493,7 +1526,7 @@ function App() {
       const { buildDocx } = await import("./docxExport.js");
       const blob = await buildDocx({
         list,
-        questions: picked,
+        versions: folhas,
         answers,
         label: (q) =>
           [exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
@@ -1798,6 +1831,7 @@ function App() {
   async function printList() {
     setBusy(true);
     track("impressao");
+    if (folhas.length > 1) track("impressao-versoes");
     try {
       await document.fonts.ready;
       const images = [...document.querySelectorAll(".print-sheet img")];
@@ -1816,6 +1850,17 @@ function App() {
     }
   }
   const picked = list.questionIds.map((id) => selected[id]).filter(Boolean);
+  const pickedKey = picked.map((q) => q.id).join("|");
+  const limiteVersoes = useMemo(
+    () => (preview ? maxVersoes(picked) : 1),
+    [preview, pickedKey],
+  );
+  // Somatória ("Soma 27: 01 + 02…") pede coluna mais larga no gabarito.
+  const respostaLonga = picked.some((q) => answerKey(q).length > 8);
+  const folhas = useMemo(
+    () => (preview ? versoes(picked, quantas) : [picked]),
+    [preview, pickedKey, quantas],
+  );
   // Filtro ativo que zerou com os outros continua na lista de opções.
   const keep = (options, value) =>
     value && !options.some((o) => o.id === value)
@@ -3419,6 +3464,34 @@ function App() {
               <Sparkles size={16} />
               Montar outra prova
             </button>
+            <fieldset className="versions">
+              <legend>Versões</legend>
+              {[1, 2, 4].map((n) => (
+                <label
+                  key={n}
+                  title={
+                    n > limiteVersoes
+                      ? "Esta lista tem poucas questões para tantas ordens"
+                      : undefined
+                  }
+                >
+                  <input
+                    type="radio"
+                    name="versions"
+                    value={n}
+                    aria-label={n === 1 ? "1 versão" : `${n} versões`}
+                    checked={folhas.length === n}
+                    disabled={n > limiteVersoes}
+                    onChange={() => {
+                      setQuantas(n);
+                      // Com mais de uma ordem, sem gabarito não se corrige.
+                      if (n > 1) setAnswers(true);
+                    }}
+                  />
+                  <span>{n}</span>
+                </label>
+              ))}
+            </fieldset>
             <label>
               <input
                 type="checkbox"
@@ -3426,7 +3499,9 @@ function App() {
                 checked={answers}
                 onChange={(e) => setAnswers(e.target.checked)}
               />{" "}
-              Incluir gabarito no final
+              {folhas.length > 1
+                ? "Incluir gabaritos no final"
+                : "Incluir gabarito no final"}
             </label>
             {recursos.includes("folha-respostas") && (
               <label>
@@ -3451,131 +3526,172 @@ function App() {
             </div>
           </div>
           {apoio && <Apoio className="apoio-depois" />}
+          {limiteVersoes < 4 && picked.length > 0 && (
+            <p className="versions-hint">
+              {limiteVersoes === 1
+                ? "Para ter versões A e B, a lista precisa de 2 questões que não dividam o mesmo texto."
+                : "Para ter 4 versões, a lista precisa de 3 questões que não dividam o mesmo texto."}
+            </p>
+          )}
+          {folhas.length > 1 && (
+            <p className="versions-hint">
+              Mesmas questões em outra ordem; texto e alternativas não mudam.
+              Questões do mesmo texto ficam juntas. A mesma lista gera sempre as
+              mesmas versões.
+            </p>
+          )}
           <article className="print-sheet">
-            <header className="sheet-head">
-              <div className="sheet-head-top">
-                <div>
-                  <div className="print-school">
-                    {list.school || "Lista de exercícios"}
-                  </div>
-                  <h1>{list.title}</h1>
-                </div>
-                <div className="sheet-grade" aria-label="Nota">
-                  <span>Nota</span>
-                </div>
-              </div>
-              <div className="sheet-fields">
-                <p className="sheet-field wide">
-                  <span>Nome</span>
-                  <i className="print-blank" />
-                </p>
-                <p className="sheet-field">
-                  <span>Professor(a)</span>
-                  {list.teacher ? (
-                    <b>{list.teacher}</b>
-                  ) : (
-                    <i className="print-blank" />
+            {folhas.map((folha, v) => {
+              const letra = folhas.length > 1 ? LETRAS[v] : "";
+              return (
+                <Versao
+                  key={v}
+                  letra={letra}
+                  title={list.title}
+                  rights={printFooter(picked)}
+                >
+                  <header className="sheet-head">
+                    <div className="sheet-head-top">
+                      <div>
+                        <div className="print-school">
+                          {list.school || "Lista de exercícios"}
+                        </div>
+                        <h1>{list.title}</h1>
+                      </div>
+                      <div className="sheet-grade" aria-label="Nota">
+                        <span>Nota</span>
+                      </div>
+                    </div>
+                    <div className="sheet-fields">
+                      <p className="sheet-field wide">
+                        <span>Nome</span>
+                        <i className="print-blank" />
+                      </p>
+                      <p className="sheet-field">
+                        <span>Professor(a)</span>
+                        {list.teacher ? (
+                          <b>{list.teacher}</b>
+                        ) : (
+                          <i className="print-blank" />
+                        )}
+                      </p>
+                      <p className="sheet-field">
+                        <span>Turma</span>
+                        {list.className ? (
+                          <b>{list.className}</b>
+                        ) : (
+                          <i className="print-blank" />
+                        )}
+                      </p>
+                      <p className="sheet-field">
+                        <span>Data</span>
+                        <i className="print-blank" />
+                      </p>
+                      <p className="sheet-field">
+                        <span>Questões</span>
+                        <b>{folha.length}</b>
+                      </p>
+                    </div>
+                    {list.instructions && (
+                      <p className="instructions">{list.instructions}</p>
+                    )}
+                  </header>
+                  {folha.map((q, i) => (
+                    <section className="print-question" key={q.id}>
+                      <h3>
+                        <em className="q-num">{i + 1}</em>
+                        <span>
+                          {[exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </h3>
+                      <QuestionBody q={q} printing />
+                      {isBrokenFigure(JSON.stringify(q)) && (
+                        <p className="warning screen-only">
+                          <strong>Atenção:</strong> a figura desta questão está
+                          indisponível na fonte e não sai na folha. Confira o
+                          caderno original antes de usar.
+                        </p>
+                      )}
+                      {q.rights?.attribution && (
+                        <p className="attribution">{q.rights.attribution}</p>
+                      )}
+                    </section>
+                  ))}
+                  {answerSheet && recursos.includes("folha-respostas") && (
+                    <section className="answer-sheet">
+                      <h2>
+                        Folha de respostas{letra && ` · Versão ${letra}`} ·{" "}
+                        {list.title}
+                      </h2>
+                      <p className="print-student">
+                        <span>Nome:</span>
+                        <span className="print-blank" />
+                        <span>Turma: __________</span>
+                        <span>Data: ____/____/______</span>
+                      </p>
+                      <p className="answer-sheet-how">
+                        Preencha toda a bolinha da alternativa escolhida. Uma
+                        resposta por questão.
+                      </p>
+                      {/* Blocos de 45: cada um cabe inteiro numa página A4, então
+                        a ordem das colunas nunca se parte entre páginas. */}
+                      {Array.from(
+                        { length: Math.ceil(folha.length / 45) },
+                        (_, b) => (
+                          <ol key={b}>
+                            {folha.slice(b * 45, b * 45 + 45).map((q, i) => (
+                              <li key={q.id}>
+                                <b>{String(b * 45 + i + 1).padStart(2, "0")}</b>
+                                {(q.alternatives || []).length ? (
+                                  q.alternatives.map((a) => (
+                                    <span key={a.letter}>{a.letter}</span>
+                                  ))
+                                ) : (
+                                  <i>resposta na prova</i>
+                                )}
+                              </li>
+                            ))}
+                          </ol>
+                        ),
+                      )}
+                    </section>
                   )}
-                </p>
-                <p className="sheet-field">
-                  <span>Turma</span>
-                  {list.className ? (
-                    <b>{list.className}</b>
-                  ) : (
-                    <i className="print-blank" />
-                  )}
-                </p>
-                <p className="sheet-field">
-                  <span>Data</span>
-                  <i className="print-blank" />
-                </p>
-                <p className="sheet-field">
-                  <span>Questões</span>
-                  <b>{picked.length}</b>
-                </p>
-              </div>
-              {list.instructions && (
-                <p className="instructions">{list.instructions}</p>
-              )}
-            </header>
-            {picked.map((q, i) => (
-              <section className="print-question" key={q.id}>
-                <h3>
-                  <em className="q-num">{i + 1}</em>
-                  <span>
-                    {[exam(q), areaLabel(q), `${kind(q)} ${q.index}`]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </h3>
-                <QuestionBody q={q} printing />
-                {isBrokenFigure(JSON.stringify(q)) && (
-                  <p className="warning screen-only">
-                    <strong>Atenção:</strong> a figura desta questão está
-                    indisponível na fonte e não sai na folha. Confira o caderno
-                    original antes de usar.
-                  </p>
-                )}
-                {q.rights?.attribution && (
-                  <p className="attribution">{q.rights.attribution}</p>
-                )}
-              </section>
-            ))}
-            {answerSheet && recursos.includes("folha-respostas") && (
-              <section className="answer-sheet">
-                <h2>Folha de respostas · {list.title}</h2>
-                <p className="print-student">
-                  <span>Nome:</span>
-                  <span className="print-blank" />
-                  <span>Turma: __________</span>
-                  <span>Data: ____/____/______</span>
-                </p>
-                <p className="answer-sheet-how">
-                  Preencha toda a bolinha da alternativa escolhida. Uma resposta
-                  por questão.
-                </p>
-                {/* Blocos de 45: cada um cabe inteiro numa página A4, então
-                    a ordem das colunas nunca se parte entre páginas. */}
-                {Array.from(
-                  { length: Math.ceil(picked.length / 45) },
-                  (_, b) => (
-                    <ol key={b}>
-                      {picked.slice(b * 45, b * 45 + 45).map((q, i) => (
-                        <li key={q.id}>
-                          <b>{String(b * 45 + i + 1).padStart(2, "0")}</b>
-                          {(q.alternatives || []).length ? (
-                            q.alternatives.map((a) => (
-                              <span key={a.letter}>{a.letter}</span>
-                            ))
-                          ) : (
-                            <i>resposta na prova</i>
-                          )}
-                        </li>
-                      ))}
-                    </ol>
-                  ),
-                )}
-              </section>
-            )}
+                </Versao>
+              );
+            })}
             {answers && (
               <section className="answer-key">
                 <div className="answer-key-head">
                   <span>Gabarito · uso do professor</span>
                   <h2>{list.title}</h2>
                   <small>
-                    {[list.school, list.className, `${picked.length} questões`]
+                    {[
+                      list.school,
+                      list.className,
+                      `${picked.length} questões`,
+                      folhas.length > 1 && `${folhas.length} versões`,
+                    ]
                       .filter(Boolean)
                       .join(" · ")}
                   </small>
                 </div>
-                <div className="answer-key-grid">
-                  {picked.map((q, i) => (
-                    <p key={q.id} className={isAnnulled(q) ? "annulled" : ""}>
-                      <b>{String(i + 1).padStart(2, "0")}</b>
-                      <span>{isAnnulled(q) ? "Anulada" : answerKey(q)}</span>
-                    </p>
-                  ))}
-                </div>
+                {/* Um gabarito por versão, lado a lado na folha do professor. */}
+                {folhas.length > 1 ? (
+                  <div
+                    className={`answer-keys${respostaLonga ? " long" : ""}${picked.length > 24 ? " dense" : ""}`}
+                  >
+                    {folhas.map((folha, v) => (
+                      <div key={v} className="answer-key-version">
+                        <h3>Versão {LETRAS[v]}</h3>
+                        <AnswerGrid questions={folha} />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <AnswerGrid questions={picked} />
+                )}
               </section>
             )}
             <footer>

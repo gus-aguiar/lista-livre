@@ -120,6 +120,9 @@ export function createApp(options = {}) {
     "impressao",
     "docx",
     "impressao-so-abertas",
+    // Impressão com 2 ou 4 versões da prova; também conta em "impressao".
+    "impressao-versoes",
+    "impressao-versoes-so-abertas",
     "docx-so-abertas",
   ]);
   app.post("/api/metrics/:event", (req, res) => {
