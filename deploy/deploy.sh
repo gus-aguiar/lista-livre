@@ -30,6 +30,22 @@ smoke() {
   curl -fsS --max-time 20 -o /dev/null "$URL/" && echo "/: 200"
 }
 
+# The old bank keeps serving while the new one loads beside it, so "healthy" is
+# not "published": wait until the server says which one is in use.
+wait_bank() {
+  local state i
+  for i in $(seq 1 120); do
+    state=$(curl -fsS --max-time 20 "$URL/api/health" | sed -n 's/.*"acervo":"\([a-z]*\)".*/\1/p') || state=
+    case "$state" in
+      pronto) echo "acervo novo no ar"; return 0 ;;
+      erro) echo "acervo novo recusado; o anterior segue atendendo" >&2; return 1 ;;
+    esac
+    sleep 10
+  done
+  echo "acervo novo não ficou pronto em 20 min" >&2
+  return 1
+}
+
 case "${1:-}" in
   code)
     # Build exactly what is committed: other work in progress in this checkout
@@ -67,8 +83,8 @@ case "${1:-}" in
     rsync -a --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
       data/bank.json data/manifest.json data/media "$HOST:/opt/lista-livre/seed.incoming/"
     ssh "$HOST" "$REMOTE seed"
-    if ! smoke; then
-      echo "smoke público falhou; voltando para o seed anterior" >&2
+    if ! smoke || ! wait_bank; then
+      echo "seed não assumiu; voltando para o seed anterior" >&2
       ssh "$HOST" "$REMOTE seed-rollback"
       exit 1
     fi
