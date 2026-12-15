@@ -4163,4 +4163,12 @@ body {
   .answer-key .answer-keys.dense .answer-key-grid p span {
     font-size: 12px;
   }
+
+/* Expoente e índice: menores e sem empurrar a linha de baixo. */
+.question-body sup,
+.question-body sub,
+.question-card sup,
+.question-card sub {
+  font-size: 0.72em;
+  line-height: 0;
 }

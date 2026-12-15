@@ -54,6 +54,7 @@ export function createApp(options = {}) {
       res.status(questions > 0 ? 200 : 503).json({
         status: questions > 0 ? "ok" : "empty",
         questions,
+        acervo: store.acervo(),
         version: pkg.version,
         demo: Boolean(demo),
       });
@@ -226,7 +227,11 @@ export function createApp(options = {}) {
     );
   }
   app.use((error, _req, res, _next) => {
-    console.error(error);
+    // Erro do pedido (JSON inválido, endereço malformado) carrega o que o
+    // visitante enviou: no log vai só o tipo.
+    if (error.status < 500)
+      console.warn(`Pedido recusado: ${error.status} ${error.type || ""}`);
+    else console.error(error);
     res.status(error.status || 500).json({
       error:
         error.status === 400

@@ -398,6 +398,7 @@ const plainText = (markdown) =>
   String(markdown || "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<\/?su[bp]>/g, "")
     .replace(/[*_#>`|]/g, "")
     .replace(/\s+/g, " ")
     .trim();
@@ -809,10 +810,41 @@ function Figure({ src, alt }) {
     img
   );
 }
+// <sup>…</sup> e <sub>…</sub> do acervo (expoente e índice) viram elemento;
+// qualquer outro HTML do texto continua sem efeito.
+function remarkSupSub() {
+  const walk = (node) => {
+    if (!node.children) return;
+    const out = [];
+    for (let i = 0; i < node.children.length; i++) {
+      const child = node.children[i];
+      const tag =
+        child.type === "html" && child.value.match(/^<(sup|sub)>$/)?.[1];
+      const end = tag
+        ? node.children.findIndex(
+            (c, j) => j > i && c.type === "html" && c.value === `</${tag}>`,
+          )
+        : -1;
+      if (end > 0) {
+        out.push({
+          type: "emphasis",
+          data: { hName: tag },
+          children: node.children.slice(i + 1, end),
+        });
+        i = end;
+      } else {
+        walk(child);
+        out.push(child);
+      }
+    }
+    node.children = out;
+  };
+  return walk;
+}
 function Rich({ text, figure }) {
   return (
     <Markdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={[remarkGfm, remarkSupSub]}
       components={{
         img: ({ src, alt }) =>
           figure ? (

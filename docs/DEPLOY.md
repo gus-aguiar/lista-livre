@@ -29,6 +29,12 @@ deploy/deploy.sh seed
 
 Sincroniza `data/bank.json`, `data/manifest.json` e `data/media` com `/opt/lista-livre/seed.incoming/` (só o que mudou trafega) e chama `lista-livre-deploy seed`, que publica, reinicia e espera o container ficar saudável. O seed anterior fica em `seed.prev-<UTC>` (dois guardados).
 
+O acervo anterior atende enquanto o novo carrega. Depois do reinício, o servidor abre o arquivo que já usava (`/data/acervo/acervo-<id>.sqlite`) e monta o novo ao lado, numa thread de prioridade baixa, lendo o `bank.json` uma questão por vez. O novo só assume depois de conferido: total de questões nas três tabelas, uma questão a cada 500 comparada com o `bank.json`, integridade do arquivo e pelo menos metade do total que está no ar. Se algo falhar, o anterior continua e o `deploy.sh` pede o `seed-rollback`. O arquivo anterior fica guardado, então voltar é só abri-lo.
+
+`/api/health` mostra o estado em `acervo`: `pronto`, `carregando` (o anterior atende) ou `erro` (o novo foi recusado). Cada etapa da carga sai no log com tempo e memória, em linhas `[acervo]`.
+
+Enquanto o novo carrega, as figuras já são as do seed novo: uma figura retirada dele some também para o acervo anterior durante esse intervalo.
+
 ## Voltar atrás
 
 | Situação                   | Comando                          |
