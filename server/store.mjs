@@ -192,6 +192,50 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
   const bump = db.prepare(
     "INSERT INTO metrics (day, event, n) VALUES (?, ?, 1) ON CONFLICT(day, event) DO UPDATE SET n = n + 1",
   );
+  const statsCache = new Map();
+  const computeStats = (params = {}) => {
+    const values = (facet, select, extra = "", cond = "") => {
+      const [clause, args] = filterWhere(params, facet);
+      return db
+        .prepare(
+          `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} ${cond} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
+        )
+        .all(...args);
+    };
+    // Tag igual a uma área (ex.: "matematica") não é assunto.
+    const areas = new Set(
+      db
+        .prepare("SELECT DISTINCT discipline FROM questions")
+        .all()
+        .map((r) => r.discipline),
+    );
+    const withTotal = (rows) => rows.map((r) => ({ id: r.v, total: r.n }));
+    return {
+      total: db.prepare("SELECT COUNT(*) AS n FROM questions").get().n,
+      years: values("year", "year")
+        .map((r) => r.v)
+        .sort((x, y) => y - x),
+      disciplines: values("discipline", "discipline")
+        .map((r) => r.v)
+        .sort(),
+      levels: withTotal(values("level", FACETS.level)),
+      sources: withTotal(values("source", FACETS.source)),
+      bancas: withTotal(values("banca", FACETS.banca)),
+      orgaos: withTotal(values("orgao", FACETS.orgao)),
+      cargos: withTotal(values("cargo", FACETS.cargo)),
+      // Assunto = hashtag por palavra-chave (scripts/tags.mjs), sem as tags
+      // que só repetem área ou banca.
+      assuntos: withTotal(
+        values(
+          "assunto",
+          "t.value",
+          ", json_each(questions.payload, '$.tags') AS t",
+          // A tag com o nome da própria prova ("inss") não é assunto.
+          "AND t.value != lower(coalesce(json_extract(questions.payload, '$.exam.nome'), ''))",
+        ).filter((r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v)),
+      ).slice(0, 80),
+    };
+  };
   return {
     count(event) {
       bump.run(new Date().toISOString().slice(0, 10), event);
@@ -249,48 +293,22 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     // Com filtros, cada menu (área, ano, prova, banca, órgão, cargo, assunto)
     // conta só o que sobra com os OUTROS filtros aplicados: o professor não cai
     // em combinação vazia sem saber.
+    // O acervo só muda na carga (createStore): o resultado de cada combinação
+    // de filtros fica guardado em memória. Antes eram ~9 varreduras com
+    // json_extract por visita; em prod, com pouca memória, isso levava 60 s.
     stats(params = {}) {
-      const values = (facet, select, extra = "", cond = "") => {
-        const [clause, args] = filterWhere(params, facet);
-        return db
-          .prepare(
-            `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} ${cond} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
-          )
-          .all(...args);
-      };
-      // Tag igual a uma área (ex.: "matematica") não é assunto.
-      const areas = new Set(
-        db
-          .prepare("SELECT DISTINCT discipline FROM questions")
-          .all()
-          .map((r) => r.discipline),
+      const key = JSON.stringify(
+        Object.keys(FACETS)
+          .concat("figura", "classe", "assunto")
+          .map((k) => params[k] ?? ""),
       );
-      const withTotal = (rows) => rows.map((r) => ({ id: r.v, total: r.n }));
-      return {
-        total: db.prepare("SELECT COUNT(*) AS n FROM questions").get().n,
-        years: values("year", "year")
-          .map((r) => r.v)
-          .sort((x, y) => y - x),
-        disciplines: values("discipline", "discipline")
-          .map((r) => r.v)
-          .sort(),
-        levels: withTotal(values("level", FACETS.level)),
-        sources: withTotal(values("source", FACETS.source)),
-        bancas: withTotal(values("banca", FACETS.banca)),
-        orgaos: withTotal(values("orgao", FACETS.orgao)),
-        cargos: withTotal(values("cargo", FACETS.cargo)),
-        // Assunto = hashtag por palavra-chave (scripts/tags.mjs), sem as tags
-        // que só repetem área ou banca.
-        assuntos: withTotal(
-          values(
-            "assunto",
-            "t.value",
-            ", json_each(questions.payload, '$.tags') AS t",
-            // A tag com o nome da própria prova ("inss") não é assunto.
-            "AND t.value != lower(coalesce(json_extract(questions.payload, '$.exam.nome'), ''))",
-          ).filter((r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v)),
-        ).slice(0, 80),
-      };
+      const hit = statsCache.get(key);
+      if (hit) return hit;
+      const out = computeStats(params);
+      if (statsCache.size >= 500)
+        statsCache.delete(statsCache.keys().next().value);
+      statsCache.set(key, out);
+      return out;
     },
     questions({ q = "", page = 1, limit = 20, ...params } = {}) {
       const parsedPage = Math.max(1, Math.floor(Number(page)) || 1);
