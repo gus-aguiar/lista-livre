@@ -15,13 +15,13 @@ export const normalize = (value) =>
 // estatística, questão por id nem lista.
 // Filtros da busca: cada um é uma expressão SQL sobre a linha de questions.
 export const FACETS = {
-  level: "json_extract(payload, '$.level')",
+  level: "f_level",
   discipline: "discipline",
   year: "year",
-  source: "json_extract(payload, '$.source')",
-  banca: "json_extract(payload, '$.exam.banca')",
-  orgao: "json_extract(payload, '$.exam.orgao')",
-  cargo: "json_extract(payload, '$.exam.cargo')",
+  source: "f_source",
+  banca: "f_banca",
+  orgao: "f_orgao",
+  cargo: "f_cargo",
 };
 // Tags que não são assunto: área e nome de prova/banca.
 const NOT_ASSUNTO =
@@ -33,7 +33,7 @@ const ASSUNTO_EXCLUDE = (tag) =>
 
 // Ordem das provas no resultado: ENEM, vestibulares, ENCCEJA, demais.
 const GROUP =
-  "CASE json_extract(payload, '$.source') WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END";
+  "CASE f_source WHEN 'enem-dev' THEN 0 WHEN 'fuvest' THEN 1 WHEN 'unicamp' THEN 1 WHEN 'inep-encceja' THEN 2 ELSE 3 END";
 const GROUP_OF = { "enem-dev": 0, fuvest: 1, unicamp: 1, "inep-encceja": 2 };
 // Fontes abertas do registro, como lista SQL. Os ids vêm do código, nunca do
 // pedido.
@@ -51,18 +51,16 @@ export function filterWhere(params = {}, skip) {
   }
   // figura=1: só questões com figura (campo hasFigure, calculado na carga).
   if (String(params.figura) === "1" && skip !== "figura")
-    w.push("json_extract(payload, '$.hasFigure') = 1");
+    w.push("f_figura = 1");
   // classe=aberta|restrita: classe de direitos (server/fontes-direitos.mjs).
   // Aberta exige as duas coisas: fonte registrada como aberta e questão sem
   // rights.restricted.
   if (params.classe === "aberta" || params.classe === "restrita") {
-    const aberta = `(COALESCE(json_extract(payload, '$.rights.restricted'), 0) = 0 AND ${FACETS.source} IN (${ABERTAS_SQL}))`;
+    const aberta = `(f_restricted = 0 AND ${FACETS.source} IN (${ABERTAS_SQL}))`;
     w.push(params.classe === "aberta" ? aberta : `NOT ${aberta}`);
   }
   if (params.assunto && skip !== "assunto") {
-    w.push(
-      "EXISTS (SELECT 1 FROM json_each(questions.payload, '$.tags') WHERE value = ?)",
-    );
+    w.push("questions.id IN (SELECT id FROM question_tags WHERE tag = ?)");
     a.push(String(params.assunto));
   }
   return [w.length ? `AND ${w.join(" AND ")}` : "", a];
@@ -96,12 +94,39 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     CREATE TABLE IF NOT EXISTS questions (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, payload TEXT NOT NULL);
     CREATE VIRTUAL TABLE IF NOT EXISTS question_search USING fts5(id UNINDEXED, text, tokenize='unicode61 remove_diacritics 2');
     CREATE INDEX IF NOT EXISTS questions_filter ON questions(discipline, year);
+    CREATE TABLE IF NOT EXISTS question_tags (id TEXT NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (tag, id)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS question_tags_id ON question_tags(id);
     CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
+  // Filtros em colunas próprias, preenchidas na carga: contar e filtrar não
+  // abre mais o JSON de cada questão (era o que levava 30-60 s em prod).
+  const FILTER_COLUMNS = {
+    f_level: "TEXT",
+    f_source: "TEXT",
+    f_banca: "TEXT",
+    f_orgao: "TEXT",
+    f_cargo: "TEXT",
+    f_exam_nome: "TEXT",
+    f_figura: "INTEGER NOT NULL DEFAULT 0",
+    f_restricted: "INTEGER NOT NULL DEFAULT 0",
+    // Ordem da questão dentro da prova (ORDER BY da busca).
+    f_index: "INTEGER",
+  };
+  const have = new Set(
+    db
+      .prepare("PRAGMA table_info(questions)")
+      .all()
+      .map((c) => c.name),
+  );
+  for (const [col, type] of Object.entries(FILTER_COLUMNS))
+    if (!have.has(col))
+      db.exec(`ALTER TABLE questions ADD COLUMN ${col} ${type}`);
+  for (const col of Object.keys(FILTER_COLUMNS))
+    db.exec(`CREATE INDEX IF NOT EXISTS questions_${col} ON questions(${col})`);
   if (existsSync(dataPath)) {
     const stat = statSync(dataPath);
     // O sufixo é a versão do que a carga calcula: mudou a carga, recarrega.
-    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v2`;
+    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v4`;
     if (
       db.prepare("SELECT value FROM metadata WHERE key=?").get("source")
         ?.value !== signature
@@ -109,13 +134,20 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       const source = JSON.parse(readFileSync(dataPath, "utf8"));
       if (!Array.isArray(source))
         throw new Error("data/questions.json precisa conter um array.");
-      const insert = db.prepare("INSERT INTO questions VALUES (?, ?, ?, ?)");
+      const insert = db.prepare(
+        `INSERT INTO questions (id, year, discipline, payload, ${Object.keys(FILTER_COLUMNS).join(", ")}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS INTEGER))`,
+      );
+      const insertTag = db.prepare(
+        "INSERT OR IGNORE INTO question_tags (id, tag) VALUES (?, ?)",
+      );
       const search = db.prepare(
         "INSERT INTO question_search (id,text) VALUES (?,?)",
       );
       db.exec("BEGIN");
       try {
-        db.exec("DELETE FROM questions; DELETE FROM question_search;");
+        db.exec(
+          "DELETE FROM questions; DELETE FROM question_search; DELETE FROM question_tags;",
+        );
         for (const item of source) {
           if (item.rights?.restricted && !enabled.has(item.source)) continue;
           // Sem o texto-base não dá para responder: fica fora até ser recuperada.
@@ -130,7 +162,18 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
             Number(question.year) || null,
             question.discipline || "",
             JSON.stringify(question),
+            question.level ?? null,
+            question.source ?? null,
+            question.exam?.banca ?? null,
+            question.exam?.orgao ?? null,
+            question.exam?.cargo ?? null,
+            String(question.exam?.nome ?? "").toLowerCase(),
+            question.hasFigure ? 1 : 0,
+            question.rights?.restricted ? 1 : 0,
+            question.index ?? null,
           );
+          for (const tag of question.tags || [])
+            if (typeof tag === "string") insertTag.run(question.id, tag);
           search.run(
             question.id,
             normalize(
@@ -193,25 +236,80 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     "INSERT INTO metrics (day, event, n) VALUES (?, ?, 1) ON CONFLICT(day, event) DO UPDATE SET n = n + 1",
   );
   const statsCache = new Map();
+  let statsRowsCache;
+  const statsRows = () => {
+    if (statsRowsCache) return statsRowsCache;
+    const tags = new Map();
+    for (const { id, tag } of db
+      .prepare("SELECT id, tag FROM question_tags")
+      .all()) {
+      if (!tags.has(id)) tags.set(id, []);
+      tags.get(id).push(tag);
+    }
+    statsRowsCache = db
+      .prepare(
+        `SELECT id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")} FROM questions`,
+      )
+      .all()
+      .map((r) => ({ ...r, tags: tags.get(r.id) || [] }));
+    return statsRowsCache;
+  };
   const computeStats = (params = {}) => {
-    const values = (facet, select, extra = "", cond = "") => {
-      const [clause, args] = filterWhere(params, facet);
-      return db
-        .prepare(
-          `SELECT ${select} AS v, COUNT(*) AS n FROM questions ${extra} WHERE 1=1 ${clause} ${cond} AND v IS NOT NULL AND v != '' GROUP BY v ORDER BY n DESC, v`,
-        )
-        .all(...args);
+    // Contagem em memória sobre as colunas de filtro (poucos MB): 9 GROUP BY
+    // no SQLite custavam ~30 s no 1º acesso de cada filtro em prod.
+    const rows = statsRows();
+    const abertas = new Set(FONTES_ABERTAS);
+    const yearValue = params.year ? Number(params.year) : null;
+    const tests = [];
+    for (const [key, col] of Object.entries(FACETS)) {
+      const value = params[key];
+      if (!value) continue;
+      const want = key === "year" ? yearValue : String(value);
+      tests.push([key, (r) => r[col] === want]);
+    }
+    if (String(params.figura) === "1")
+      tests.push(["figura", (r) => r.f_figura === 1]);
+    if (params.classe === "aberta" || params.classe === "restrita") {
+      const aberta = params.classe === "aberta";
+      tests.push([
+        "classe",
+        (r) => (r.f_restricted === 0 && abertas.has(r.f_source)) === aberta,
+      ]);
+    }
+    if (params.assunto) {
+      const tag = String(params.assunto);
+      tests.push(["assunto", (r) => r.tags.includes(tag)]);
+    }
+    // Mesma ordem do SQL: n desc, depois o valor (número antes de texto).
+    const order = (x, y) =>
+      y.n - x.n ||
+      (typeof x.v === typeof y.v
+        ? x.v < y.v
+          ? -1
+          : x.v > y.v
+            ? 1
+            : 0
+        : typeof x.v === "number"
+          ? -1
+          : 1);
+    const values = (facet, col) => {
+      const counts = new Map();
+      const add = (v) => {
+        if (v === null || v === undefined || v === "") return;
+        counts.set(v, (counts.get(v) || 0) + 1);
+      };
+      for (const r of rows) {
+        if (!tests.every(([key, test]) => key === facet || test(r))) continue;
+        if (col) add(r[col]);
+        else for (const t of r.tags) if (t !== r.f_exam_nome) add(t);
+      }
+      return [...counts].map(([v, n]) => ({ v, n })).sort(order);
     };
     // Tag igual a uma área (ex.: "matematica") não é assunto.
-    const areas = new Set(
-      db
-        .prepare("SELECT DISTINCT discipline FROM questions")
-        .all()
-        .map((r) => r.discipline),
-    );
+    const areas = new Set(rows.map((r) => r.discipline));
     const withTotal = (rows) => rows.map((r) => ({ id: r.v, total: r.n }));
     return {
-      total: db.prepare("SELECT COUNT(*) AS n FROM questions").get().n,
+      total: rows.length,
       years: values("year", "year")
         .map((r) => r.v)
         .sort((x, y) => y - x),
@@ -226,13 +324,10 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       // Assunto = hashtag por palavra-chave (scripts/tags.mjs), sem as tags
       // que só repetem área ou banca.
       assuntos: withTotal(
-        values(
-          "assunto",
-          "t.value",
-          ", json_each(questions.payload, '$.tags') AS t",
-          // A tag com o nome da própria prova ("inss") não é assunto.
-          "AND t.value != lower(coalesce(json_extract(questions.payload, '$.exam.nome'), ''))",
-        ).filter((r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v)),
+        // A tag com o nome da própria prova ("inss") não é assunto.
+        values("assunto", null).filter(
+          (r) => !ASSUNTO_EXCLUDE(r.v) && !areas.has(r.v),
+        ),
       ).slice(0, 80),
     };
   };
@@ -357,7 +452,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       }
       const items = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT ? OFFSET ?`,
+          `SELECT payload FROM questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, f_index, id LIMIT ? OFFSET ?`,
         )
         .all(
           ...args,
@@ -410,7 +505,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           : undefined;
       const rows = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, CAST(json_extract(payload, '$.index') AS INTEGER), id LIMIT 3000`,
+          `SELECT payload FROM questions ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, f_index, id LIMIT 3000`,
         )
         .all(...args, ...(lead ? [lead] : []))
         .map((r) => JSON.parse(r.payload));
