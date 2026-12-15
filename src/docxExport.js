@@ -251,9 +251,22 @@ export const plain = (t) =>
     .replace(/ {2}\n/g, "\n");
 
 const runs = (text, opts = {}) =>
-  text
-    .split("\n")
-    .map((line, i) => new TextRun({ text: line, break: i ? 1 : 0, ...opts }));
+  text.split("\n").flatMap((line, i) =>
+    // Expoente e índice do acervo saem como sobrescrito e subscrito do Word.
+    line
+      .split(/(<su[bp]>.*?<\/su[bp]>)/)
+      .filter((part, j) => part || j === 0)
+      .map((part, j) => {
+        const m = part.match(/^<(su[bp])>(.*)<\/su[bp]>$/);
+        return new TextRun({
+          text: m ? m[2] : part,
+          break: i && !j ? 1 : 0,
+          ...opts,
+          superScript: m?.[1] === "sup",
+          subScript: m?.[1] === "sub",
+        });
+      }),
+  );
 
 async function image(url) {
   try {

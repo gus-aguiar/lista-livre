@@ -7,6 +7,8 @@ import { direitosDaFonte, FONTES_ABERTAS } from "./fontes-direitos.mjs";
 
 export const normalize = (value) =>
   String(value ?? "")
+    // Expoente e índice: "e<sup>0,3</sup>" se busca como "e0,3".
+    .replace(/<\/?su[bp]>/g, "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
