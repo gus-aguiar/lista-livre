@@ -1,20 +1,25 @@
 import { DatabaseSync } from "node:sqlite";
-import { mkdirSync, existsSync, readFileSync, statSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { Worker } from "node:worker_threads";
 import { randomUUID } from "node:crypto";
 import { rules as tagRules } from "./tags.mjs";
+import {
+  FILTER_COLUMNS,
+  arquivoDe,
+  assinatura,
+  carrega,
+  cronometro,
+  meta,
+  montaArquivo,
+} from "./acervo.mjs";
+import { hasFigure, normalize } from "./texto.mjs";
 import { direitosDaFonte, FONTES_ABERTAS } from "./fontes-direitos.mjs";
 
-export const normalize = (value) =>
-  String(value ?? "")
-    // Expoente e índice: "e<sup>0,3</sup>" se busca como "e0,3".
-    .replace(/<\/?su[bp]>/g, "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
 // enabledRestricted: fontes restritas (rights.restricted) que podem ser
 // indexadas. As demais restritas nem entram no banco: não aparecem em busca,
 // estatística, questão por id nem lista.
+export { hasFigure, normalize };
 // Filtros da busca: cada um é uma expressão SQL sobre a linha de questions.
 export const FACETS = {
   level: "f_level",
@@ -68,178 +73,10 @@ export function filterWhere(params = {}, skip) {
   return [w.length ? `AND ${w.join(" AND ")}` : "", a];
 }
 
-// Questão com figura: arquivo anexo, imagem no texto ou numa alternativa, ou
-// item que é só imagem. A imagem de erro da ENEM API não conta.
-const IMAGE = /!\[[^\]]*\]\((?!https:\/\/enem\.dev\/broken-image)/;
-export function hasFigure(item) {
-  const alternatives = item.alternatives || [];
-  return Boolean(
-    (item.files || []).length ||
-    item.imageOnly ||
-    alternatives.some((a) => a.file) ||
-    IMAGE.test(
-      [
-        item.context,
-        item.alternativesIntroduction,
-        ...alternatives.map((a) => a.text),
-      ].join(" "),
-    ),
-  );
-}
-
-export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
-  const enabled = new Set(enabledRestricted);
-  if (dbPath !== ":memory:") mkdirSync(dirname(dbPath), { recursive: true });
-  const db = new DatabaseSync(dbPath);
-  db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
-    CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS questions (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, payload TEXT NOT NULL);
-    CREATE VIRTUAL TABLE IF NOT EXISTS question_search USING fts5(id UNINDEXED, text, tokenize='unicode61 remove_diacritics 2');
-    CREATE INDEX IF NOT EXISTS questions_filter ON questions(discipline, year);
-    CREATE TABLE IF NOT EXISTS question_tags (id TEXT NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (tag, id)) WITHOUT ROWID;
-    CREATE INDEX IF NOT EXISTS question_tags_id ON question_tags(id);
-    CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
-  // Filtros em tabela própria (question_filters), derivada de questions: contar e filtrar não
-  // abre mais o JSON de cada questão (era o que levava 30-60 s em prod).
-  const FILTER_COLUMNS = {
-    f_level: "TEXT",
-    f_source: "TEXT",
-    f_banca: "TEXT",
-    f_orgao: "TEXT",
-    f_cargo: "TEXT",
-    f_exam_nome: "TEXT",
-    f_figura: "INTEGER NOT NULL DEFAULT 0",
-    f_restricted: "INTEGER NOT NULL DEFAULT 0",
-    // Ordem da questão dentro da prova (ORDER BY da busca).
-    f_index: "INTEGER",
-  };
-  const columns = db
-    .prepare("PRAGMA table_info(questions)")
-    .all()
-    .map((c) => c.name);
-  // A versão 234b43d criou colunas f_* em questions. O código anterior insere
-  // por posição e quebraria com elas: a tabela volta às 4 colunas originais.
-  if (columns.some((c) => c.startsWith("f_"))) {
-    db.exec("BEGIN");
-    try {
-      db.exec(`CREATE TABLE questions_4col (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, payload TEXT NOT NULL);
-        INSERT INTO questions_4col SELECT id, year, discipline, payload FROM questions;
-        DROP TABLE questions;
-        ALTER TABLE questions_4col RENAME TO questions;
-        CREATE INDEX questions_filter ON questions(discipline, year);
-        COMMIT`);
-    } catch (error) {
-      db.exec("ROLLBACK");
-      throw error;
-    }
-  }
-  if (existsSync(dataPath)) {
-    const stat = statSync(dataPath);
-    // O sufixo é a versão do que a carga calcula: mudou a carga, recarrega.
-    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v2`;
-    if (
-      db.prepare("SELECT value FROM metadata WHERE key=?").get("source")
-        ?.value !== signature
-    ) {
-      const source = JSON.parse(readFileSync(dataPath, "utf8"));
-      if (!Array.isArray(source))
-        throw new Error("data/questions.json precisa conter um array.");
-      const insert = db.prepare(
-        "INSERT INTO questions (id, year, discipline, payload) VALUES (?, ?, ?, ?)",
-      );
-      const search = db.prepare(
-        "INSERT INTO question_search (id,text) VALUES (?,?)",
-      );
-      db.exec("BEGIN");
-      try {
-        db.exec("DELETE FROM questions; DELETE FROM question_search;");
-        for (const item of source) {
-          if (item.rights?.restricted && !enabled.has(item.source)) continue;
-          // Sem o texto-base não dá para responder: fica fora até ser recuperada.
-          if (item.incomplete) continue;
-          const question = {
-            ...item,
-            id: String(item.id),
-            hasFigure: hasFigure(item),
-          };
-          insert.run(
-            question.id,
-            Number(question.year) || null,
-            question.discipline || "",
-            JSON.stringify(question),
-          );
-          search.run(
-            question.id,
-            normalize(
-              [
-                question.title,
-                question.context,
-                question.alternativesIntroduction,
-                question.discipline,
-                ...(question.tags || []),
-                ...(question.alternatives || []).map((a) => a.text),
-              ]
-                .filter(Boolean)
-                .join(" "),
-            ),
-          );
-        }
-        db.prepare("INSERT OR REPLACE INTO metadata VALUES (?,?)").run(
-          "source",
-          signature,
-        );
-        db.exec("COMMIT");
-      } catch (error) {
-        db.exec("ROLLBACK");
-        throw error;
-      }
-    }
-  }
-  // Derivada do banco, sem reler o bank.json: numa troca de versão, questions
-  // e a busca ficam como estão e voltar para a imagem anterior segue seguro.
-  const filtersSignature = `${db.prepare("SELECT value FROM metadata WHERE key=?").get("source")?.value ?? ""}:f1`;
-  if (
-    db.prepare("SELECT value FROM metadata WHERE key=?").get("filters")
-      ?.value !== filtersSignature
-  ) {
-    db.exec("BEGIN");
-    try {
-      db.exec(`DROP TABLE IF EXISTS question_filters;
-        CREATE TABLE question_filters (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, ${Object.entries(
-          FILTER_COLUMNS,
-        )
-          .map(([col, type]) => `${col} ${type}`)
-          .join(", ")});
-        INSERT INTO question_filters (id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")})
-          SELECT id, year, discipline,
-            json_extract(payload, '$.level'),
-            json_extract(payload, '$.source'),
-            json_extract(payload, '$.exam.banca'),
-            json_extract(payload, '$.exam.orgao'),
-            json_extract(payload, '$.exam.cargo'),
-            lower(coalesce(json_extract(payload, '$.exam.nome'), '')),
-            coalesce(json_extract(payload, '$.hasFigure'), 0),
-            coalesce(json_extract(payload, '$.rights.restricted'), 0),
-            CAST(json_extract(payload, '$.index') AS INTEGER)
-          FROM questions;
-        DELETE FROM question_tags;
-        INSERT OR IGNORE INTO question_tags (id, tag)
-          SELECT questions.id, t.value FROM questions, json_each(questions.payload, '$.tags') AS t
-          WHERE t.type = 'text';`);
-      db.prepare("INSERT OR REPLACE INTO metadata VALUES (?,?)").run(
-        "filters",
-        filtersSignature,
-      );
-      db.exec("COMMIT");
-    } catch (error) {
-      db.exec("ROLLBACK");
-      throw error;
-    }
-  }
-  // Classe de direitos por fonte presente no banco. Uma fonte só é aberta se o
-  // registro diz que é e nenhuma questão dela traz rights.restricted.
-  const fontes = db
+// Classe de direitos por fonte presente no banco. Uma fonte só é aberta se o
+// registro diz que é e nenhuma questão dela traz rights.restricted.
+const fontesDe = (bank) =>
+  bank
     .prepare(
       `SELECT ${FACETS.source} AS fonte, COUNT(*) AS total, MAX(f_restricted) AS marcada FROM question_filters GROUP BY 1 ORDER BY total DESC, 1`,
     )
@@ -260,6 +97,145 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         aviso: d.aviso,
       };
     });
+
+export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
+  const enabled = new Set(enabledRestricted);
+  const emMemoria = dbPath === ":memory:";
+  if (!emMemoria) mkdirSync(dirname(dbPath), { recursive: true });
+  // Listas e contagens ficam em dbPath. O acervo é outro arquivo, só de
+  // leitura, trocado inteiro quando o novo fica pronto (server/acervo.mjs).
+  const db = new DatabaseSync(dbPath);
+  db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
+  let bank;
+  let payloadOf;
+  let fontes;
+  let estado = "pronto";
+  let worker;
+  const statsCache = new Map();
+  let statsRowsCache;
+  // Tudo numa só volta do laço de eventos: nenhum pedido vê meio acervo.
+  const assume = (novo) => {
+    const proximas = fontesDe(novo);
+    const proximoPayload = novo.prepare(
+      "SELECT payload FROM questions WHERE id = ?",
+    );
+    const antigo = bank;
+    bank = novo;
+    fontes = proximas;
+    payloadOf = proximoPayload;
+    statsCache.clear();
+    statsRowsCache = undefined;
+    if (antigo && antigo !== db) antigo.close();
+  };
+  const abre = (file) => new DatabaseSync(file, { readOnly: true });
+  if (emMemoria) {
+    const novo = new DatabaseSync(":memory:");
+    carrega(novo, { dataPath, enabled, sig: "memoria" });
+    assume(novo);
+  } else {
+    const etapa = cronometro();
+    const dir = join(dirname(dbPath), "acervo");
+    mkdirSync(dir, { recursive: true });
+    const sig = existsSync(dataPath)
+      ? assinatura(dataPath, enabled)
+      : "vazio:v2";
+    const destino = join(dir, arquivoDe(sig));
+    // Fica o acervo em uso e o anterior: voltar é só abrir o arquivo.
+    const limpa = (anterior) => {
+      for (const f of readdirSync(dir))
+        if (![destino, anterior].includes(join(dir, f)))
+          rmSync(join(dir, f), { force: true });
+      db.prepare("INSERT OR REPLACE INTO metadata VALUES ('acervo', ?)").run(
+        destino,
+      );
+    };
+    // Acervo que já estava no ar: o último arquivo ou, vindo da versão
+    // anterior do app, as tabelas dentro de dbPath. Não serve se tiver fonte
+    // restrita que deixou de ser habilitada.
+    const emUso = () => {
+      const file = meta(db, "acervo");
+      try {
+        const velho = file && existsSync(file) ? abre(file) : db;
+        const source = meta(velho, "source");
+        if (!source || meta(velho, "filters") !== `${source}:f1`) return null;
+        const proibida = velho
+          .prepare(
+            "SELECT DISTINCT f_source AS s FROM question_filters WHERE f_restricted = 1",
+          )
+          .all()
+          .some((r) => !enabled.has(r.s));
+        return proibida ? null : { velho, file, source };
+      } catch (error) {
+        console.error(`[acervo] o anterior não abriu: ${error.message}`);
+        return null;
+      }
+    };
+    const anterior = emUso();
+    const pedido = { dataPath, enabled: [...enabled], destino, sig };
+    const jaPronto = () => {
+      if (!existsSync(destino)) return false;
+      try {
+        assume(abre(destino));
+        return true;
+      } catch (error) {
+        console.error(`[acervo] ${destino} não abriu: ${error.message}`);
+        rmSync(destino, { force: true });
+        return false;
+      }
+    };
+    // Voltar ao acervo que ainda está nas tabelas da versão anterior do app.
+    const legado =
+      meta(db, "source") === sig && meta(db, "filters") === `${sig}:f1`;
+    if (jaPronto()) {
+      etapa("aberto, já estava pronto");
+      if (anterior?.file !== destino) limpa(anterior?.file);
+    } else if (legado) {
+      assume(db);
+      etapa("aberto, sem mudança");
+    } else if (!anterior) {
+      montaArquivo(pedido);
+      assume(abre(destino));
+      limpa();
+    } else {
+      assume(anterior.velho);
+      estado = "carregando";
+      etapa("o anterior atende enquanto o novo carrega");
+      // Menos da metade do que está no ar é acervo errado, não atualização.
+      const minimo = Math.ceil(
+        bank.prepare("SELECT COUNT(*) AS n FROM questions").get().n / 2,
+      );
+      worker = new Worker(new URL("./acervo-worker.mjs", import.meta.url), {
+        workerData: { ...pedido, minimo },
+      });
+      let falhou = false;
+      const falha = (error) => {
+        if (falhou || estado === "pronto") return;
+        falhou = true;
+        estado = "erro";
+        console.error(
+          `[acervo] novo recusado, o anterior segue no ar: ${error.message}`,
+        );
+      };
+      worker.on("message", (total) => {
+        try {
+          assume(abre(destino));
+          estado = "pronto";
+          etapa("novo no ar", `${total} questões`);
+          limpa(anterior.file);
+        } catch (error) {
+          falha(error);
+        }
+      });
+      worker.on("error", falha);
+      worker.on("exit", (code) => {
+        if (code) falha(new Error(`a carga parou com código ${code}`));
+      });
+      worker.unref();
+    }
+  }
   const listColumns = db.prepare("PRAGMA table_info(lists)").all();
   if (!listColumns.some((c) => c.name === "owner"))
     db.exec("ALTER TABLE lists ADD COLUMN owner TEXT");
@@ -271,21 +247,18 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
   const bump = db.prepare(
     "INSERT INTO metrics (day, event, n) VALUES (?, ?, 1) ON CONFLICT(day, event) DO UPDATE SET n = n + 1",
   );
-  const payloadOf = db.prepare("SELECT payload FROM questions WHERE id = ?");
   const WITH_PAYLOAD =
     "question_filters AS questions JOIN (SELECT id AS pid, payload FROM questions) ON pid = questions.id";
-  const statsCache = new Map();
-  let statsRowsCache;
   const statsRows = () => {
     if (statsRowsCache) return statsRowsCache;
     const tags = new Map();
-    for (const { id, tag } of db
+    for (const { id, tag } of bank
       .prepare("SELECT id, tag FROM question_tags")
       .all()) {
       if (!tags.has(id)) tags.set(id, []);
       tags.get(id).push(tag);
     }
-    statsRowsCache = db
+    statsRowsCache = bank
       .prepare(
         `SELECT id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")} FROM question_filters`,
       )
@@ -420,9 +393,15 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       };
     },
     enabledRestricted: enabled,
-    close: () => db.close(),
+    close: () => {
+      worker?.terminate();
+      if (bank !== db) bank.close();
+      db.close();
+    },
+    // pronto | carregando (o anterior atende) | erro (o anterior ficou)
+    acervo: () => estado,
     health() {
-      return db.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
+      return bank.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
     },
     // Com filtros, cada menu (área, ano, prova, banca, órgão, cargo, assunto)
     // conta só o que sobra com os OUTROS filtros aplicados: o professor não cai
@@ -463,7 +442,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         );
       }
       const clause = `WHERE 1=1 ${where.map((w) => `AND ${w}`).join(" ")} ${filters}`;
-      const total = db
+      const total = bank
         .prepare(
           `SELECT COUNT(*) AS n FROM question_filters AS questions ${clause}`,
         )
@@ -474,7 +453,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       let lead;
       let others = [];
       if (terms.length && !params.discipline) {
-        const groups = db
+        const groups = bank
           .prepare(
             `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM question_filters AS questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
           )
@@ -491,7 +470,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         // As outras áreas do mesmo grupo de prova viram atalho na tela.
         if (lead) others = first.slice(1, 4).map((r) => r.discipline);
       }
-      const items = db
+      const items = bank
         .prepare(
           `SELECT id FROM question_filters AS questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, f_index, id LIMIT ? OFFSET ?`,
         )
@@ -531,7 +510,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         AND json_array_length(coalesce(json_extract(payload, '$.qualityWarnings'), '[]')) = 0
         AND coalesce(json_extract(payload, '$.answer.annulled'), 0) = 0
         AND coalesce(json_extract(payload, '$.imageOnly'), 0) = 0`;
-      const groups = db
+      const groups = bank
         .prepare(
           `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM ${WITH_PAYLOAD} ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
         )
@@ -544,7 +523,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         (first.length === 1 || first[0].n > first[1].n)
           ? first[0].discipline
           : undefined;
-      const rows = db
+      const rows = bank
         .prepare(
           `SELECT payload FROM ${WITH_PAYLOAD} ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, f_index, id LIMIT 3000`,
         )
@@ -629,7 +608,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       };
     },
     question(id) {
-      const row = db
+      const row = bank
         .prepare("SELECT payload FROM questions WHERE id=?")
         .get(String(id));
       return row ? JSON.parse(row.payload) : null;
