@@ -502,7 +502,7 @@
         {
           "campo": "alternativesIntroduction",
           "de": "sísmico M0",
-          "para": "sísmico M<sub>0</sub>"
+          "para": "sísmico M<sub>0</sub> do terremoto de Kobe (em dina⋅cm)?"
         },
         {
           "campo": "A",
@@ -528,8 +528,19 @@
           "campo": "E",
           "de": "1027,00",
           "para": "10<sup>27,00</sup>"
+        },
+        {
+          "campo": "context",
+          "de": "![](/media/enem/1dfc09a8e924b73fb3cb0481.png)",
+          "para": "A Escala de Magnitude de Momento (abreviada como MMS e denotada como M<sub>w</sub>), introduzida em 1979 por Thomas Haks e Hiroo Kanamori, substituiu a Escala de Richter para medir a magnitude dos terremotos em termos de energia liberada. Menos conhecida pelo público, a MMS é, no entanto, a escala usada para estimar as magnitudes de todos os grandes terremotos da atualidade. Assim como a escala Richter, a MMS é uma escala logarítmica. M<sub>W</sub> e M<sub>0</sub> se relacionam pela fórmula:\n\n![](/media/enem/1dfc09a8e924b73fb3cb0481.png)"
+        },
+        {
+          "campo": "context",
+          "de": "Historic Earthquakes.  \nDisponível em: http://earthquake.usgs.gov. Acesso em: 1 maio 2010 (adaptado).",
+          "para": "Historic Earthquakes.  \nDisponível em: http://earthquake.usgs.gov. Acesso em: 1 maio 2010 (adaptado).  \nU.S. GEOLOGICAL SURVEY. **USGS Earthquake Magnitude Policy**.  \nDisponível em: http://earthquake.usgs.gov. Acesso em: 1 maio 2010 (adaptado)."
         }
-      ]
+      ],
+      "texto": "1º parágrafo, 2ª fonte e fim da pergunta, que faltavam na ENEM API, transcritos da mesma página do caderno."
     },
     "enem-2012-168-pt": {
       "caderno": "enem-2012-d2",
