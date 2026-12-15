@@ -98,7 +98,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     CREATE INDEX IF NOT EXISTS question_tags_id ON question_tags(id);
     CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, payload TEXT NOT NULL, updatedAt TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS metrics (day TEXT NOT NULL, event TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, event));`);
-  // Filtros em colunas próprias, preenchidas na carga: contar e filtrar não
+  // Filtros em tabela própria (question_filters), derivada de questions: contar e filtrar não
   // abre mais o JSON de cada questão (era o que levava 30-60 s em prod).
   const FILTER_COLUMNS = {
     f_level: "TEXT",
@@ -112,21 +112,30 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     // Ordem da questão dentro da prova (ORDER BY da busca).
     f_index: "INTEGER",
   };
-  const have = new Set(
-    db
-      .prepare("PRAGMA table_info(questions)")
-      .all()
-      .map((c) => c.name),
-  );
-  for (const [col, type] of Object.entries(FILTER_COLUMNS))
-    if (!have.has(col))
-      db.exec(`ALTER TABLE questions ADD COLUMN ${col} ${type}`);
-  for (const col of Object.keys(FILTER_COLUMNS))
-    db.exec(`CREATE INDEX IF NOT EXISTS questions_${col} ON questions(${col})`);
+  const columns = db
+    .prepare("PRAGMA table_info(questions)")
+    .all()
+    .map((c) => c.name);
+  // A versão 234b43d criou colunas f_* em questions. O código anterior insere
+  // por posição e quebraria com elas: a tabela volta às 4 colunas originais.
+  if (columns.some((c) => c.startsWith("f_"))) {
+    db.exec("BEGIN");
+    try {
+      db.exec(`CREATE TABLE questions_4col (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, payload TEXT NOT NULL);
+        INSERT INTO questions_4col SELECT id, year, discipline, payload FROM questions;
+        DROP TABLE questions;
+        ALTER TABLE questions_4col RENAME TO questions;
+        CREATE INDEX questions_filter ON questions(discipline, year);
+        COMMIT`);
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
   if (existsSync(dataPath)) {
     const stat = statSync(dataPath);
     // O sufixo é a versão do que a carga calcula: mudou a carga, recarrega.
-    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v4`;
+    const signature = `${dataPath}:${stat.size}:${stat.mtimeMs}:${[...enabled].sort().join(",")}:v2`;
     if (
       db.prepare("SELECT value FROM metadata WHERE key=?").get("source")
         ?.value !== signature
@@ -135,19 +144,14 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       if (!Array.isArray(source))
         throw new Error("data/questions.json precisa conter um array.");
       const insert = db.prepare(
-        `INSERT INTO questions (id, year, discipline, payload, ${Object.keys(FILTER_COLUMNS).join(", ")}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(? AS INTEGER))`,
-      );
-      const insertTag = db.prepare(
-        "INSERT OR IGNORE INTO question_tags (id, tag) VALUES (?, ?)",
+        "INSERT INTO questions (id, year, discipline, payload) VALUES (?, ?, ?, ?)",
       );
       const search = db.prepare(
         "INSERT INTO question_search (id,text) VALUES (?,?)",
       );
       db.exec("BEGIN");
       try {
-        db.exec(
-          "DELETE FROM questions; DELETE FROM question_search; DELETE FROM question_tags;",
-        );
+        db.exec("DELETE FROM questions; DELETE FROM question_search;");
         for (const item of source) {
           if (item.rights?.restricted && !enabled.has(item.source)) continue;
           // Sem o texto-base não dá para responder: fica fora até ser recuperada.
@@ -162,18 +166,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
             Number(question.year) || null,
             question.discipline || "",
             JSON.stringify(question),
-            question.level ?? null,
-            question.source ?? null,
-            question.exam?.banca ?? null,
-            question.exam?.orgao ?? null,
-            question.exam?.cargo ?? null,
-            String(question.exam?.nome ?? "").toLowerCase(),
-            question.hasFigure ? 1 : 0,
-            question.rights?.restricted ? 1 : 0,
-            question.index ?? null,
           );
-          for (const tag of question.tags || [])
-            if (typeof tag === "string") insertTag.run(question.id, tag);
           search.run(
             question.id,
             normalize(
@@ -201,11 +194,52 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       }
     }
   }
+  // Derivada do banco, sem reler o bank.json: numa troca de versão, questions
+  // e a busca ficam como estão e voltar para a imagem anterior segue seguro.
+  const filtersSignature = `${db.prepare("SELECT value FROM metadata WHERE key=?").get("source")?.value ?? ""}:f1`;
+  if (
+    db.prepare("SELECT value FROM metadata WHERE key=?").get("filters")
+      ?.value !== filtersSignature
+  ) {
+    db.exec("BEGIN");
+    try {
+      db.exec(`DROP TABLE IF EXISTS question_filters;
+        CREATE TABLE question_filters (id TEXT PRIMARY KEY, year INTEGER, discipline TEXT, ${Object.entries(
+          FILTER_COLUMNS,
+        )
+          .map(([col, type]) => `${col} ${type}`)
+          .join(", ")});
+        INSERT INTO question_filters (id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")})
+          SELECT id, year, discipline,
+            json_extract(payload, '$.level'),
+            json_extract(payload, '$.source'),
+            json_extract(payload, '$.exam.banca'),
+            json_extract(payload, '$.exam.orgao'),
+            json_extract(payload, '$.exam.cargo'),
+            lower(coalesce(json_extract(payload, '$.exam.nome'), '')),
+            coalesce(json_extract(payload, '$.hasFigure'), 0),
+            coalesce(json_extract(payload, '$.rights.restricted'), 0),
+            CAST(json_extract(payload, '$.index') AS INTEGER)
+          FROM questions;
+        DELETE FROM question_tags;
+        INSERT OR IGNORE INTO question_tags (id, tag)
+          SELECT questions.id, t.value FROM questions, json_each(questions.payload, '$.tags') AS t
+          WHERE t.type = 'text';`);
+      db.prepare("INSERT OR REPLACE INTO metadata VALUES (?,?)").run(
+        "filters",
+        filtersSignature,
+      );
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
   // Classe de direitos por fonte presente no banco. Uma fonte só é aberta se o
   // registro diz que é e nenhuma questão dela traz rights.restricted.
   const fontes = db
     .prepare(
-      `SELECT ${FACETS.source} AS fonte, COUNT(*) AS total, MAX(COALESCE(json_extract(payload, '$.rights.restricted'), 0)) AS marcada FROM questions GROUP BY 1 ORDER BY total DESC, 1`,
+      `SELECT ${FACETS.source} AS fonte, COUNT(*) AS total, MAX(f_restricted) AS marcada FROM question_filters GROUP BY 1 ORDER BY total DESC, 1`,
     )
     .all()
     .map(({ fonte: id, total, marcada }) => {
@@ -235,6 +269,9 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
   const bump = db.prepare(
     "INSERT INTO metrics (day, event, n) VALUES (?, ?, 1) ON CONFLICT(day, event) DO UPDATE SET n = n + 1",
   );
+  const payloadOf = db.prepare("SELECT payload FROM questions WHERE id = ?");
+  const WITH_PAYLOAD =
+    "question_filters AS questions JOIN (SELECT id AS pid, payload FROM questions) ON pid = questions.id";
   const statsCache = new Map();
   let statsRowsCache;
   const statsRows = () => {
@@ -248,7 +285,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
     }
     statsRowsCache = db
       .prepare(
-        `SELECT id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")} FROM questions`,
+        `SELECT id, year, discipline, ${Object.keys(FILTER_COLUMNS).join(", ")} FROM question_filters`,
       )
       .all()
       .map((r) => ({ ...r, tags: tags.get(r.id) || [] }));
@@ -425,7 +462,9 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       }
       const clause = `WHERE 1=1 ${where.map((w) => `AND ${w}`).join(" ")} ${filters}`;
       const total = db
-        .prepare(`SELECT COUNT(*) AS n FROM questions ${clause}`)
+        .prepare(
+          `SELECT COUNT(*) AS n FROM question_filters AS questions ${clause}`,
+        )
         .get(...args).n;
       // Busca por texto sem área escolhida: se pelo menos metade dos achados
       // do grupo de prova que vem primeiro é de uma área, ela passa à frente.
@@ -435,7 +474,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       if (terms.length && !params.discipline) {
         const groups = db
           .prepare(
-            `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
+            `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM question_filters AS questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
           )
           .all(...args);
         const first = groups.filter((r) => r.g === groups[0]?.g);
@@ -452,7 +491,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
       }
       const items = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, f_index, id LIMIT ? OFFSET ?`,
+          `SELECT id FROM question_filters AS questions ${clause} ORDER BY ${GROUP}${lead ? ", (discipline != ?)" : ""}, year DESC, f_index, id LIMIT ? OFFSET ?`,
         )
         .all(
           ...args,
@@ -460,7 +499,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           parsedLimit,
           (parsedPage - 1) * parsedLimit,
         )
-        .map((r) => JSON.parse(r.payload));
+        .map((r) => JSON.parse(payloadOf.get(r.id).payload));
       return {
         items,
         total,
@@ -492,7 +531,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
         AND coalesce(json_extract(payload, '$.imageOnly'), 0) = 0`;
       const groups = db
         .prepare(
-          `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM questions ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
+          `SELECT ${GROUP} AS g, discipline, COUNT(*) AS n FROM ${WITH_PAYLOAD} ${clause} GROUP BY g, discipline ORDER BY g, n DESC`,
         )
         .all(...args);
       const first = groups.filter((r) => r.g === groups[0]?.g);
@@ -505,7 +544,7 @@ export function createStore({ dbPath, dataPath, enabledRestricted = [] }) {
           : undefined;
       const rows = db
         .prepare(
-          `SELECT payload FROM questions ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, f_index, id LIMIT 3000`,
+          `SELECT payload FROM ${WITH_PAYLOAD} ${clause} ${lead ? "AND discipline = ?" : ""} ORDER BY ${GROUP}, year DESC, f_index, id LIMIT 3000`,
         )
         .all(...args, ...(lead ? [lead] : []))
         .map((r) => JSON.parse(r.payload));
