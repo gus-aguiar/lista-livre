@@ -2249,7 +2249,10 @@ function App() {
                     ? "Não foi possível buscar"
                     : `${found(result.total)} ${result.total === 1 ? "encontrada" : "encontradas"}`}
             </h2>
-            <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
+            {/* Sem totais ainda: nada de "0 no acervo". */}
+            {stats.total > 0 && (
+              <span>{stats.total.toLocaleString("pt-BR")} no acervo</span>
+            )}
           </div>
           {result.lead && !loading && (
             <p className="tag-note lead-note">
