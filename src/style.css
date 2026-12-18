@@ -4163,6 +4163,7 @@ body {
   .answer-key .answer-keys.dense .answer-key-grid p span {
     font-size: 12px;
   }
+}
 
 /* Expoente e índice: menores e sem empurrar a linha de baixo. */
 .question-body sup,
@@ -4171,4 +4172,60 @@ body {
 .question-card sub {
   font-size: 0.72em;
   line-height: 0;
+}
+
+/* Páginas prontas para o papel (src/paginas.js). */
+.paginas {
+  display: none;
+}
+@media print {
+  .paginado #root {
+    display: none;
+  }
+  .paginado .paginas {
+    display: block;
+  }
+  .paginas .folha + .folha {
+    break-before: page;
+  }
+  .paginas .version-bar,
+  .paginas .version-body {
+    display: block;
+  }
+  .paginas .version-bar b.sem-versao {
+    padding: 0;
+    background: none;
+    color: #1c1a20;
+    font-size: 12px;
+  }
+  .paginas .answer-key {
+    break-before: auto;
+  }
+  .paginas .version-body > :last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .paginas .print-question.continua {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .paginas .alternatives.lado-a-lado {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .folha-branca {
+    font-size: 9px;
+    color: #8a8494;
+  }
+}
+/* Título da prova inteiro ao lado da versão, em até duas linhas. */
+.version-bar span {
+  white-space: normal;
+  line-height: 1.3;
+}
+.sheet-field b {
+  white-space: nowrap;
 }

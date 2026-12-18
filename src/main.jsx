@@ -43,6 +43,7 @@ import remarkGfm from "remark-gfm";
 import { toFile, fromFile, fileName } from "./listFile.js";
 import { answerKey } from "./answerKey.js";
 import { LETRAS, maxVersoes, versoes } from "./versoes.js";
+import { limpaPaginas, montaPaginas } from "./paginas.js";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
 import "@fontsource/dm-sans/600.css";
@@ -891,7 +892,8 @@ function QuestionBody({ q, answers = false, printing = false }) {
             <b>{a.letter}</b>
             <div>
               <Rich
-                text={a.text}
+                // "100." sozinho não é item de lista numerada.
+                text={a.text?.replace(/^(\s*\d+)([.)])(?=\s|$)/, "$1\\$2")}
                 figure={figure && `Figura da alternativa ${a.letter}`}
               />
               {a.file &&
@@ -1881,6 +1883,15 @@ function App() {
       setBusy(false);
     }
   }
+  // Vale também para o Ctrl+P com a prévia aberta.
+  useEffect(() => {
+    if (!preview) return;
+    window.addEventListener("beforeprint", montaPaginas);
+    return () => {
+      window.removeEventListener("beforeprint", montaPaginas);
+      limpaPaginas();
+    };
+  }, [preview]);
   const picked = list.questionIds.map((id) => selected[id]).filter(Boolean);
   const pickedKey = picked.map((q) => q.id).join("|");
   const limiteVersoes = useMemo(
