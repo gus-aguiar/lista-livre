@@ -22,6 +22,7 @@
 - Personalizar título, escola, professor, turma e instruções.
 - Salvar listas no SQLite e recuperar o rascunho no navegador.
 - Imprimir ou salvar PDF, com gabarito opcional em página separada.
+- Imprimir 1, 2 ou 4 versões da mesma prova (A, B, C, D): muda só a ordem das questões, com um gabarito por versão.
 
 ## Começar
 

@@ -45,6 +45,7 @@ Com `DEMO_MODE=1`, `/api/lists` é isolado por visitante (cookie `ll_visitor` as
 - `GET /api/metrics?days=30` → `[{ "day": "2026-12-01", "event": "impressao", "n": 3 }]`.
 
 - Com a lista só de fonte aberta, o app manda também `impressao-so-abertas` ou `docx-so-abertas`.
+- Impressão com 2 ou 4 versões da prova manda também `impressao-versoes` (e `impressao-versoes-so-abertas`).
 - `lista-montada` conta quando uma lista recebe a primeira questão (na criação ou depois).
 - `GET /api/metrics/resumo?days=30` → `{ "dias": 30, "janela": { "impressao": 29 }, "desdeOInicio": { "impressao": 31 }, "primeiroDia": "2026-12-01" }`: totais por evento.
 

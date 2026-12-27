@@ -1,6 +1,7 @@
 // Exportação .docx gerada no navegador (STRATEGY H10: sem serviço externo).
 // Carregado sob demanda: não pesa no bundle principal.
 import { answerKey } from "./answerKey.js";
+import { LETRAS } from "./versoes.js";
 import {
   Document,
   Packer,
@@ -17,6 +18,7 @@ import {
   ShadingType,
   VerticalAlign,
   Footer,
+  Header,
   PageNumber,
 } from "docx";
 
@@ -299,7 +301,46 @@ async function image(url) {
   }
 }
 
-export async function buildDocx({ list, questions, answers, label, footer }) {
+const versionTitle = (letra) =>
+  new Paragraph({
+    keepNext: true,
+    spacing: { before: 240, after: 100 },
+    children: [
+      new TextRun({
+        text: `Versão ${letra}`,
+        font: SANS,
+        size: 24,
+        bold: true,
+      }),
+    ],
+  });
+const versionHeader = (letra, title) =>
+  new Header({
+    children: [
+      new Paragraph({
+        spacing: { after: 120 },
+        children: [
+          new TextRun({
+            text: ` Versão ${letra} `,
+            font: SANS,
+            size: 24,
+            bold: true,
+            color: "FFFFFF",
+            shading: { type: ShadingType.CLEAR, fill: INK, color: "auto" },
+          }),
+          new TextRun({
+            text: `   ${title || "Lista"}`,
+            font: SANS,
+            size: 17,
+            color: GREY,
+          }),
+        ],
+      }),
+    ],
+  });
+
+// Uma versão da prova: cabeçalho e questões na ordem recebida.
+async function examBody(list, questions, label) {
   const children = [header(list, questions.length)];
   for (const [i, q] of questions.entries()) {
     children.push(questionTitle(i + 1, label(q)));
@@ -368,8 +409,36 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
         }),
       );
   }
+  return children;
+}
+
+const textLine = (text, opts) =>
+  new Paragraph({
+    spacing: { before: 400 },
+    children: [new TextRun({ text, font: SANS, size: 15, color: "77707F" })],
+    ...opts,
+  });
+
+// versions: uma lista de questões por versão (uma só = prova sem letra).
+export async function buildDocx({ list, versions, answers, label, footer }) {
+  const questions = versions[0];
+  const many = versions.length > 1;
+  const bodies = [];
+  for (const v of versions) bodies.push(await examBody(list, v, label));
+  // Com versões, cada uma é uma seção e o gabarito outra; com uma só, tudo
+  // segue na mesma seção. Toda seção começa por um parágrafo mínimo: se começa
+  // por tabela, o LibreOffice repete "Versão A" no cabeçalho das demais.
+  const sectionStart = () =>
+    new Paragraph({
+      spacing: { before: 0, after: 0, line: 20, lineRule: "exact" },
+      children: [],
+    });
+  if (many) for (const b of bodies) b.unshift(sectionStart());
+  const children = many ? [] : bodies[0];
   if (answers) {
-    children.push(new Paragraph({ children: [new PageBreak()] }));
+    children.push(
+      many ? sectionStart() : new Paragraph({ children: [new PageBreak()] }),
+    );
     children.push(
       frame([
         new Table({
@@ -403,6 +472,7 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
                         list.school,
                         list.className,
                         `${questions.length} questões`,
+                        many && `${versions.length} versões`,
                       ]
                         .filter(Boolean)
                         .join(" · "),
@@ -418,23 +488,29 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
         }),
       ]),
       new Paragraph({ spacing: { after: 160 }, children: [] }),
-      answerGrid(questions),
+      ...(many
+        ? versions.flatMap((v, i) => [versionTitle(LETRAS[i]), answerGrid(v)])
+        : [answerGrid(questions)]),
     );
   }
-  if (footer)
-    children.push(
-      new Paragraph({
-        spacing: { before: 400 },
-        children: [
-          new TextRun({ text: footer, font: SANS, size: 15, color: "77707F" }),
-        ],
-      }),
-    );
+  if (footer && !many) children.push(textLine(footer));
   const pageFooter = new Footer({
     children: [
       new Paragraph({
         alignment: AlignmentType.CENTER,
         children: [
+          // Com versões, os direitos vão no rodapé de toda página: uma linha
+          // solta no fim poderia gastar uma folha a mais por aluno.
+          ...(many && footer
+            ? [
+                new TextRun({
+                  text: `${footer}  ·  `,
+                  font: SANS,
+                  size: 15,
+                  color: GREY,
+                }),
+              ]
+            : []),
           new TextRun({ text: BRAND, font: SANS, size: 15, color: GREY }),
           new TextRun({
             text: "   ·   pág. ",
@@ -452,21 +528,40 @@ export async function buildDocx({ list, questions, answers, label, footer }) {
       }),
     ],
   });
+  const page = {
+    size: { width: 11906, height: 16838 },
+    margin: { top: 794, bottom: 794, left: 850, right: 850 },
+  };
   const doc = new Document({
     creator: "Lista Livre",
     title: list.title || "Lista",
-    sections: [
-      {
-        properties: {
-          page: {
-            size: { width: 11906, height: 16838 },
-            margin: { top: 794, bottom: 794, left: 850, right: 850 },
+    sections: many
+      ? [
+          ...bodies.map((body, i) => ({
+            properties: { page: { ...page, pageNumbers: { start: 1 } } },
+            // Cabeçalho do Word: a letra aparece em toda página da versão.
+            headers: { default: versionHeader(LETRAS[i], list.title) },
+            footers: { default: pageFooter },
+            children: body,
+          })),
+          ...(children.length
+            ? [
+                {
+                  properties: { page: { ...page, pageNumbers: { start: 1 } } },
+                  headers: { default: new Header({ children: [para([])] }) },
+                  footers: { default: pageFooter },
+                  children,
+                },
+              ]
+            : []),
+        ]
+      : [
+          {
+            properties: { page },
+            footers: { default: pageFooter },
+            children,
           },
-        },
-        footers: { default: pageFooter },
-        children,
-      },
-    ],
+        ],
   });
   return Packer.toBlob(doc);
 }
