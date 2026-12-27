@@ -1,3 +1,4 @@
+- **27/12: PAUSADO a pedido do Gustavo.** Parou na prova A/B (PR #278 aberto, pronto, sem merge nem deploy), aguardando o APROVADO do validador; lotes `lote/ueg-anteriores` e `lote/ufjf-pism` commitados só localmente (.wt/); nenhum timer ou cron do projeto para religar.
 - 20/12: pausa encerrada; prova A/B aguarda o validador (prints em docs/ui/prints/prova-ab).
 - Prova A/B: PR #278 (branch feat/prova-a-b) completo, com a paginação da impressão já no push; build ok; determinismo e 0 pedidos a terceiros conferidos em 18/12.
 - Prints de 1/2/4 versões entregues à Torre para o validador; merge/deploy aguardam o APROVADO.
